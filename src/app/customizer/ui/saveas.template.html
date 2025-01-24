@@ -1,0 +1,14 @@
+<div class='row'>
+    <div class='col-md-12'>
+        <div class='form-group'>
+            <label for='filename'>{{ 'UI_SAVE_AS_SELECT_LABEL' | translate}}</label>
+            <input type='text' class='form-control' id='filwname' placeholder="{{ 'UI_SAVE_AS_ENTER_PLACEHOLDER' | translate}}" ng-model='vm.filename'>
+        </div>
+    </div>
+</div>
+<div class='row'>
+    <div class='col-md-12'>
+        <button class="btn btn-primary" type="button" ng-click="vm.onSavePressed()">{{ 'COMMON_SAVE_BUTTON' | translate}}</button>
+        <button class="btn btn-warning" type="button" ng-click="vm.onCancelPressed()">{{ 'COMMON_CANCEL_BUTTON' | translate}}</button>
+    </div>
+</div>

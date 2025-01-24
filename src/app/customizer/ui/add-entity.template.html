@@ -1,0 +1,61 @@
+<div class="row p-x-20">
+    <div class="col-md-12">
+        <b>
+            {{vm.entity.name}}
+        </b>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <ul class="nav nav-pills nav-justified"> 
+            <li role="presentation" ng-class="{'active' : vm.isSummarySelected(), 'disabled' : vm.entityIsNotPrefilled()}">
+                <a href="#" ng-click="vm.selectSummary()">{{ 'UI_ADD_ENTITY_SUMMARY_LABEL' | translate }}</a>
+            </li> 
+            <li role="presentation" ng-class="{'active' : vm.isNameSelected()}">
+                <a href="#" ng-click="vm.selectName()">{{ 'UI_ADD_ENTITY_NAME_LABEL' | translate }}</a>
+            </li> 
+            <li role="presentation"   ng-class="{'active' : vm.isClassSelected(), 'disabled' : vm.entityIsNotPrefilled()}" >
+                <a href="#" ng-click="vm.selectClass()" >{{ 'UI_ADD_ENTITY_CLASS_LABEL' | translate }}</a>
+            </li>             
+            <li role="presentation" ng-class="{'active' : vm.isTermSelected(), 'disabled' : vm.entityIsNotPrefilled()}">
+                <a href="#" ng-click="vm.selectTerm()">{{ 'UI_ADD_ENTITY_TERM_LABEL' | translate }}</a>
+            </li> 
+            <li role="presentation" ng-class="{'active' : vm.isSyntaxSelected(), 'disabled' : vm.isSyntaxDisabled()}">
+                <a href="#" ng-click="vm.selectSyntax()">{{ 'UI_ADD_ENTITY_SYNTAX_LABEL' | translate }}</a>
+            </li> 
+            <li role="presentation" ng-class="{'active' : vm.isSQLSelected(), 'disabled' : vm.isSQLDisabled()}">
+                <a href="#" ng-click="vm.selectSQL()">{{ 'UI_ADD_ENTITY_SQL_LABEL' | translate }}</a>
+            </li> 
+        </ul>
+    </div>
+</div>
+<div class="row p-x-20">
+    <div class="col-md-12" ng-show="vm.isSummarySelected()">
+        <entity-summary entity="vm.entity"/>
+    </div>    
+    <div class="col-md-12" ng-show="vm.isNameSelected()">
+        <entity-name entity="vm.entity" />
+    </div>    
+    <div class="col-md-12" ng-show="vm.isClassSelected()">
+        <entity-class entity="vm.entity" />
+    </div>    
+    <div class="col-md-12" ng-show="vm.isTermSelected()">
+        <entity-terms entity="vm.entity"/>
+    </div>    
+    <div class="col-md-12" ng-if="vm.isSyntaxSelected()">
+        <entity-syntax entity="vm.entity"/>
+    </div>    
+    <div class="col-md-12" ng-show="vm.isSQLSelected()">
+        <entity-sql entity="vm.entity" />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7"></div>
+    <div class="col-md-2 text-center">
+        <button type="button" class="btn btn-default" ng-disabled="!vm.entity.name" ng-click="vm.onOkPressed()">{{ 'COMMON_OK_BUTTON' | translate }}</button>
+    </div>    
+    <div class="col-md-3 text-center">
+        <button type="button" class="btn btn-danger" ng-click="vm.onRemovePressed()">{{ 'COMMON_DELETE_BUTTON' | translate }}</button>
+    </div>
+</div>

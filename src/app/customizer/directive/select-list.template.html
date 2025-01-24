@@ -1,0 +1,11 @@
+<div class="list-group" data-toggle="items">
+    <span href="#"
+		style="cursor: pointer;"
+	  	class="list-group-item"
+    	ng-repeat="e in elements track by $index"
+    	ng-click="vm.onElementClicked(e)"
+    	ng-dblclick="vm.onElementDblClicked(e)"
+    	ng-class="{'active' : isActive(e)}">{{objectPresentation(e)}}
+	    <a class="glyphicon glyphicon-remove-circle remove-icon" ng-click="vm.onRemoveClicked(e)" ng-show="removable" aria-hidden="true"></a>
+    </span>    	
+</div>

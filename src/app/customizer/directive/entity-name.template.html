@@ -1,0 +1,5 @@
+  <div class='form-group'>
+    <label for='entityname'>{{'DIRECTIVE_ENTITY_NAME_NAME_LABEL' | translate}}</label>
+    <input type='text' class='form-control' id='entityname' placeholder="{{'DIRECTIVE_ENTITY_NAME_NAME_PLACEHOLDER' | translate}}" ng-change="onNameChanged()" ng-model='name' maxlength="25">
+  </div>
+  <div ng-show="isNameExists" class="alert alert-danger" role="alert">{{'DIRECTIVE_ENTITY_NAME_EXIST_MESSAGE' | translate}}</div>

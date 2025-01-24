@@ -1,0 +1,70 @@
+
+<div class='row' ng-show="isVerbPhrasesShown()">
+    <div class='col-md-12'>
+        <h4>
+            {{'DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL' | translate}}
+        </h4>
+    </div>
+</div>
+<div class='row' ng-show="isVerbPhrasesShown()">
+    <div class='col-md-12'>
+        <div class='pre-scrollable'>
+            <select-list presentation="verPhrasePresentation" on-select="onVerbPhraseSelected" elements="verbPhrases" rule="isVerbPhraseSelected"></select-list>
+        </div>
+    </div>
+</div>
+<div class='row' ng-show="isPhrasesListForNounAndAdjShow() || isPhrasesListForVerbShown() ">
+    <div class='col-md-12'>
+        <h4 ng-show="isPhrasesListForNounAndAdjShow()">
+            {{'DIRECTIVE_ENTITY_SYNTAX_SELECT_COMPLEMENTAL_FORMS_LABEL' | translate:'{selected: ' + selections.length + ',alternatives: 4}'}}
+        </h4>        
+        <h4 ng-show="isPhrasesListForVerbShown()">
+            {{'DIRECTIVE_ENTITY_SYNTAX_SELECT_COMPLEMENTAL_FORMS_LABEL' | translate:'{selected: ' + selections.length + ',alternatives: ' + alternatives + '}'}}
+        </h4>
+    </div>
+</div>
+<div class='row' ng-show="isPhrasesListForNounAndAdjShow() || isPhrasesListForVerbShown() ">
+    <div class='col-md-12'>
+        <div class='pre-scrollable'>
+            <select-list presentation="presentation" on-select="onElementSelected" rule="isSelected" elements="list"></select-list>
+        </div>
+    </div>
+</div>
+
+
+<div class='row' ng-show="isPhraseCombinationsShown()">
+    <div class='col-md-12'>
+        <h4>
+            {{'DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL' | translate}}
+		</h4>
+    </div>
+</div>
+<div class='row' ng-show="isPhraseCombinationsShown()">
+    <div class='col-md-12'>
+        <div class='pre-scrollable'>
+            <select-list presentation="presentation" on-select="onPhraseSelected" elements="syntaxPhrases" rule="isPhraseSelected"></select-list>
+        </div>
+    </div>
+</div>
+<div class='row' ng-show="!isSyntaxAdded()">
+    <div class='col-md-12'>
+        <button ng-disabled="isAddPhraseButtonDisabled()" type='button' class='btn btn-success btn-block' ng-click="onAddPhrase()">{{'COMMON_ADD_BUTTON' | translate}}</button>
+    </div>
+</div>
+<div class='row' ng-show="isSyntaxAdded()">
+    <div class='col-md-12'>
+        <h4>
+            {{'DIRECTIVE_ENTITY_SYNTAX_CURRENT_SYNTAX_LABEL' | translate}}
+        </h4>
+
+    </div>
+</div>
+<div class='row' ng-if="isSyntaxAdded()">
+    <div class='col-md-8'>
+        <span ng-bind="entity.getSyntaxDescription()"></span>
+    </div>
+
+    <div class='col-md-4'>
+        <button type='button' class='btn btn-danger pull-right' ng-click="onRemoveSyntaxPressed()">{{'COMMON_DELETE_BUTTON' | translate}}</button>
+    </div>
+</div>

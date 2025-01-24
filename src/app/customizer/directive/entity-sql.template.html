@@ -1,0 +1,18 @@
+<h4>
+    {{'DIRECTIVE_ENTITY_SQL_TITLE' | translate}}
+ </h4>
+<div>
+    <div class="col-md-11">
+        <textarea class='form-control' ng-model="entity.sql" ng-blur="onBlur()"></textarea>
+    </div>
+    <div class='col-md-1'>
+        <button type='button' ng-click="onSaveSql()" ng-disabled="entity.sql == null" class='btn btn-default'>{{ 'COMMON_SAVE_BUTTON' | translate}}</button>
+    </div>
+</div>
+
+<!--<div>{{prolog}}</div>-->
+
+<!--<div style="margin: 16px; float: left;">-->
+    <!--<span class="dev-prolog" ng-repeat="prolog in prologColorizedArray" style="background-color: {{prolog.color}}">&nbsp;{{prolog.text}}&nbsp;</span>-->
+<!--</div>-->
+<!--<button style="margin-left: 16px" type='button' ng-click="recolorize()" ng-disabled="entity.sql == null" class='btn btn-default'>recolorize</button>-->

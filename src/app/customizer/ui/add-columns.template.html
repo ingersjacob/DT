@@ -1,0 +1,66 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{ 'UI_ADD_COLUMNS_TITLE' | translate }}</h3>
+</div>
+<div class="modal-body">
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_COLUMNS_CREATOR_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-6 '>
+            <div class="dropdown">
+                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                    {{model.creator}}
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                    <li ng-repeat="creator in model.creators" ng-click="actions.selectCreator(creator)"><a href="#">{{creator}}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_COLUMNS_TABLE_NAME_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-6 '>
+            <div class="dropdown">
+                <button ng-disabled="model.tables.length === 0" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                    {{model.table.name}}
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenu2">
+                    <li ng-repeat="table in model.tables" ng-click="actions.selectTable(table)"><a href="#">{{table.name}}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_COLUMNS_COLUMNS_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-6 '>
+            <input ng-disabled="model.tables.length === 0" ng-model="model.columnName" type="text" maxlength="254" class="form-control" >
+        </div>
+        <div class='col-md-3 '>
+            <button type="button" ng-disabled="model.tables.length === 0 || settings.isDisabledAddButton()" ng-click="actions.addColumn()" class="btn">{{ 'COMMON_ADD_BUTTON' | translate }}</button>
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_COLUMNS_COLUMNS_DEFINED_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-9'  style="height: 200px; overflow-y: scroll">
+            <span class="help-block">{{ 'UI_ADD_COLUMNS_HELP_MESSAGE' | translate }}</span>
+            <select-list presentation="handlers.columnPresentation"
+                         selectable="false"
+                         removable="true"
+                         elements="model.table.columns"
+                         dbl-click="handlers.openDefineColumn(item)">
+            </select-list>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn" type="button" ng-disabled="data.tables.length === 0" ng-click="form.confirm()">{{ 'COMMON_CONFIRM_BUTTON' | translate }}</button>
+    <button class="btn" type="button" ng-click="form.cancel()">{{ 'COMMON_CANCEL_BUTTON' | translate }}</button>
+</div>

@@ -1,0 +1,45 @@
+<div class="modal-header">
+    <h3 class="modal-title">{{ 'UI_ADD_TABLES_TITLE' | translate }}</h3>
+</div>
+<div class="modal-body">
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_TABLES_CREATOR_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-6 '>
+            <input ng-model="model.selected.creator" placeholder="{{'UI_ADD_TABLES_CREATOR_PLACEHOLDER' | translate}}" type="text" maxlength="254" class="form-control" >
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_TABLES_TABLE_NAME_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-6 form-group' ng-class="{'has-error' : form.hasError}">
+            <input aria-describedby="table-error" ng-model="model.selected.name" placeholder="{{'UI_ADD_TABLES_TABLE_NAME_PLACEHOLDER' | translate}}" type="text" maxlength="254" class="form-control" >
+            <span id="table-error" class="help-block" ng-show="form.hasError">{{ 'UI_ADD_TABLES_TABLE_NAME_ERROR_MESSAGE' | translate }}</span>
+        </div>
+        <div class='col-md-3 '>
+            <button ng-disabled="settings.isDisabledAddButton()" ng-click="handlers.onAddTablePressed()" type="button" class="btn">{{ 'COMMON_ADD_BUTTON' | translate }}</button>
+        </div>
+    </div>
+    <div class='row'>
+        <div class='col-md-3 '>
+            <label>{{ 'UI_ADD_TABLES_TABLES_DEFINED_LABEL' | translate }}</label>
+        </div>
+        <div class='col-md-9'  style="height: 200px; overflow-y: scroll">
+            <select-list
+                    presentation="data.presentation"
+                    selectable="true"
+                    on-select="handlers.selectTable"
+                    rule="handlers.selectionRule"
+                    selections="model.selections"
+                    removable="true"
+                    on-remove="handlers.removeTable"
+                    elements="data.tables"></select-list>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn" type="button" ng-disabled="form.hasError" ng-click="form.confirm()">{{ 'COMMON_CONFIRM_BUTTON' | translate }}</button>
+    <button class="btn" type="button" ng-click="form.cancel()">{{ 'COMMON_CANCEL_BUTTON' | translate }}</button>
+</div>

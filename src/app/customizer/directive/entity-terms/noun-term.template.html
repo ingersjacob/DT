@@ -1,0 +1,66 @@
+<div class='row'>
+    <div class='col-md-12'>
+        <h4>
+            {{'DIRECTIVE_ENTITY_TERMS_TITLE' | translate}}
+        </h4>
+    </div>
+</div>
+<div class='row'>
+    <div class='col-md-2'>
+    </div>
+    <div class='col-md-8'>
+        <form class="form-horizontal" role="form">
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="email">{{'DIRECTIVE_NOUN_SINGULAR_LABEL' | translate}}</label>
+                <div class="col-sm-10">
+                    <input type="text" ng-model="grammar.singular" class="form-control" id="singular" placeholder="{{'DIRECTIVE_NOUN_SINGULAR_PLACEHOLDER' | translate}}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="plural">{{'DIRECTIVE_NOUN_PLURAL_LABEL' | translate}}</label>
+                <div class="col-sm-10">
+                    <input type="text" ng-model="grammar.plural" class="form-control" id="plural" placeholder="{{'DIRECTIVE_NOUN_PLURAL_PLACEHOLDER' | translate}}">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class='row'>
+    <div class='col-md-12'>
+        <h4>
+            {{'DIRECTIVE_NOUN_REFER_MESSAGE' | translate:translateValues}}
+        </h4>
+    </div>
+</div>
+<div class='row'>
+    <div class='col-md-2'>
+    </div>
+    <div class='col-md-8'>
+        <ul class='list-unstyled '>
+            <li>
+                <div class='radio '>
+                    <label>
+                        <input type='checkbox' ng-disabled="!grammar.singular" ng-change='' ng-model='grammar.he'>
+                        <span class='m-x-auto'>{{'DIRECTIVE_NOUN_HE_LABEL' | translate}}</span>
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div class='radio  '>
+                    <label>
+                        <input type='checkbox' ng-disabled="!grammar.singular" ng-change='' ng-model='grammar.she'>
+                        <span class='m-x-auto'>{{'DIRECTIVE_NOUN_SHE_LABEL' | translate}}</span>
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div class='radio '>
+                    <label>
+                        <input type='checkbox' ng-disabled="!grammar.singular" ng-change='' ng-model='grammar.it'>
+                        <span class='m-x-auto'>{{'DIRECTIVE_NOUN_IT_LABEL' | translate}}</span>
+                    </label>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

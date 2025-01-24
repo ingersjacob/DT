@@ -1,0 +1,141 @@
+{
+  "contactsDBEntity": {
+    "entity": {
+      "name": "CONTACTS",
+      "columns": [
+        {
+          "length": "4",
+          "name": "CONTACTSID",
+          "isKey": true,
+          "type": "integer"
+        },
+        {
+          "length": "100",
+          "table": "CONTACTS",
+          "name": "FIRSTNAME",
+          "type": "varchar"
+        },
+        {
+          "length": "100",
+          "table": "CONTACTS",
+          "name": "LASTNAME",
+          "type": "varchar"
+        },
+        {
+          "length": "100",
+          "table": "CONTACTS",
+          "name": "TITLE",
+          "type": "varchar"
+        },
+        {
+          "length": "100",
+          "table": "CONTACTS",
+          "name": "JOBTITLE",
+          "type": "varchar"
+        },
+        {
+          "length": "4",
+          "table": "CONTACTS",
+          "name": "EXISTFLAG",
+          "type": "integer"
+        },
+        {
+          "length": "4",
+          "table": "CONTACTS",
+          "name": "IMAGEID",
+          "type": "integer"
+        },
+        {
+          "length": "512",
+          "table": "CONTACTS",
+          "name": "NOTES",
+          "type": "varchar"
+        }
+      ]
+    },
+    "connections": []
+  },
+  "personsDBEntity": {
+    "entity": {
+      "name": "PERSONS",
+      "columns": [{
+        "length": "4",
+        "table": "PERSONS",
+        "name": "PERSONDETAILSID",
+        "isKey": true,
+
+        "type": "integer"
+      }, {
+        "length": "4",
+        "table": "PERSONS",
+        "name": "CONTACTSID",
+        "type": "integer"
+      }, {
+        "length": "4",
+        "table": "PERSONS",
+        "name": "LOCATION",
+        "type": "integer"
+      },
+
+        {
+          "length": "30",
+          "table": "PERSONS",
+          "name": "PHONE",
+          "type": "varchar"
+        }, {
+          "length": "30",
+          "table": "PERSONS",
+          "name": "MOBILEPHONE",
+          "type": "varchar"
+        }, {
+          "length": "255",
+          "table": "PERSONS",
+          "name": "EMAIL",
+          "type": "varchar"
+        }, {
+          "length": "30",
+          "table": "PERSONS",
+          "name": "PAGER",
+          "type": "varchar"
+        }, {
+          "length": "30",
+          "table": "PERSONS",
+          "name": "FAX",
+          "type": "varchar"
+        }, {
+          "length": "55",
+          "table": "PERSONS",
+          "name": "WEBADDRESS",
+          "type": "varchar"
+        }, {
+          "length": "100",
+          "table": "PERSONS",
+          "name": "COMPANY",
+          "type": "varchar"
+        }, {
+          "length": "255",
+          "table": "PERSONS",
+          "name": "ADDRESS",
+          "type": "varchar"
+        }, {
+          "length": "10",
+          "table": "PERSONS",
+          "name": "ZIPCODE",
+          "type": "varchar"
+        }, {
+          "length": "100",
+          "table": "PERSONS",
+          "name": "CITY",
+          "type": "varchar"
+        }, {
+          "length": "100",
+          "table": "PERSONS",
+          "name": "COUNTRY",
+          "type": "varchar"
+        }
+
+      ]
+    },
+    "connections": []
+  }
+}

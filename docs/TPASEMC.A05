@@ -1,0 +1,1582 @@
+workunit($               Customization Tool Work Unit$).
+description($e1$,$persons-live$).
+description($e2$,$person-person$).
+description($e3$,$contact-contact$).
+description($e4$,$persons-country$).
+description($e5$,$persons-city$).
+description($e6$,$persons-zipcode$).
+description($e7$,$persons-address$).
+description($e8$,$persons-company$).
+description($e9$,$persons-webaddress$).
+description($e10$,$persons-fax$).
+description($e11$,$persons-pager$).
+description($e12$,$persons-email$).
+description($e13$,$persons-mobilephone$).
+description($e14$,$persons-phone$).
+description($e15$,$persons-location$).
+description($e16$,$persons-personsdetailid$).
+description($e17$,$contact-fullname$).
+description($e18$,$contacts-notes$).
+description($e19$,$contacts-imageid$).
+description($e20$,$contacts-personsdetailid$).
+description($e21$,$contacts-jobtitle$).
+description($e22$,$contacts-title$).
+description($e23$,$contacts-lastname$).
+description($e24$,$contacts-firstname$).
+description($e25$,$contacts-contactsid$).
+description($e26$,$image-image$).
+description($e27$,$image-datetimeoriginal$).
+description($e28$,$image-datetime$).
+description($e29$,$image-imagedescription$).
+description($e30$,$image-make$).
+description($e31$,$image-model$).
+description($e32$,$image-usercomments$).
+description($e33$,$image-filename$).
+description($e34$,$image-imageid$).
+description($e35$,$persons-complete-address$).
+description($e36$,$persons-work$).
+description($e37$,$calendar-calid$).
+description($e38$,$calendar-summary$).
+description($e39$,$calendar-description$).
+description($e40$,$calendar-location$).
+description($e41$,$calendar-organizerid$).
+description($e42$,$image-create$).
+description($e43$,$calendar-type$).
+description($e44$,$calendar-startdate$).
+description($e45$,$calendar-enddatetime$).
+description($e46$,$calendar-priority$).
+description($e47$,$calendar-status$).
+description($e48$,$calendar-repeating$).
+description($e49$,$calendar-event$).
+description($e50$,$calendar-start$).
+description($e51$,$calendar-end$).
+description($e52$,$email-emailid$).
+description($e53$,$email-email$).
+description($e55$,$email-priority$).
+description($e56$,$email-timestamp$).
+description($e57$,$email-receive$).
+description($e58$,$email-size$).
+description($e59$,$email-subject$).
+description($e60$,$email-receivedflag$).
+description($e61$,$email-body$).
+description($e62$,$torecipients-torecid$).
+description($e63$,$torecipients-contactsid$).
+description($e64$,$email-receiver$).
+description($e65$,$email-coreceiver$).
+description($e66$,$corecipient-corecid$).
+description($e67$,$corecipients-contactsid$).
+description($e68$,$music-musicid$).
+description($e69$,$music-title$).
+description($e70$,$music-artist$).
+description($e71$,$music-album$).
+description($e72$,$music-rating$).
+description($e73$,$music-genre$).
+description($e74$,$music-file$).
+description($e75$,$music-label$).
+description($e76$,$music-composer$).
+description($e77$,$music-releasedate$).
+description($e78$,$music-mood$).
+description($e79$,$music-lastplayed$).
+description($e80$,$music-compose$).
+description($e81$,$music-release$).
+description($e82$,$music-perform$).
+description($e88$,$attachment-attachment$).
+description($e87$,$attachment-attachmentid$).
+description($e86$,$attachment-emailid$).
+description($e85$,$attachment-type$).
+description($e84$,$attachment-filename$).
+description($e89$,$documents-documentid$).
+description($e83$,$documents-document$).
+description($e90$,$documents-type$).
+description($e91$,$documents-creationdate$).
+description($e92$,$documents-moddate$).
+description($e93$,$documents-create$).
+description($e94$,$documents-modify$).
+description($e95$,$documents-title$).
+description($e96$,$documents-subject$).
+description($e98$,$documents-manager$).
+description($e99$,$documents-company$).
+description($e100$,$documents-category$).
+description($e101$,$documents-keywords$).
+description($e102$,$documents-comments$).
+description($e103$,$documents-filename$).
+description($e97$,$documents-authorid$).
+description($e104$,$document-author$).
+description($e110$,$attendeesid-attendee$).
+description($e109$,$attendeesid-attid$).
+description($e107$,$attendeesid-calendarid$).
+description($e106$,$attendeesid-contactsid$).
+description($e105$,$attendeesid-role$).
+description($e108$,$attendeesid-status$).
+description($e111$,$document-write$).
+description($e112$,$persons-home-number$).
+description($e54$,$person-office-number$).
+description($e114$,$persons-comp-off-addr$).
+description($e115$,$persons-work-zipcode$).
+description($e113$,$persons-work-address$).
+description($e116$,$persons-work-country$).
+description($e117$,$persons-work-city$).
+description($e118$,$email-from$).
+description($e119$,$email-arrive$).
+description($e120$,$music_i$).
+description($e122$,$calendar_i$).
+description($e121$,$calendar-next-meeting$).
+description($e125$,$document-i$).
+image($e1$,$t1$).
+image($e2$,$t2$).
+image($e3$,$t3$).
+image($e4$,$t4$).
+image($e5$,$t5$).
+image($e5$,$t6$).
+image($e6$,$t7$).
+image($e6$,$t8$).
+image($e7$,$t9$).
+image($e8$,$t10$).
+image($e9$,$t11$).
+image($e10$,$t12$).
+image($e10$,$t13$).
+image($e11$,$t14$).
+image($e11$,$t15$).
+image($e12$,$t16$).
+image($e12$,$t17$).
+image($e13$,$t18$).
+image($e13$,$t19$).
+image($e14$,$t20$).
+image($e14$,$t21$).
+image($e15$,$t22$).
+image($e17$,$t23$).
+image($e17$,$t24$).
+image($e18$,$t25$).
+image($e18$,$t26$).
+image($e19$,$t27$).
+image($e20$,$t2$).
+image($e21$,$t28$).
+image($e21$,$t29$).
+image($e22$,$t30$).
+image($e23$,$t31$).
+image($e23$,$t32$).
+image($e24$,$t33$).
+image($e26$,$t27$).
+image($e27$,$t34$).
+image($e29$,$t35$).
+image($e30$,$t36$).
+image($e31$,$t37$).
+image($e32$,$t38$).
+image($e32$,$t26$).
+image($e33$,$t39$).
+image($e33$,$t40$).
+image($e33$,$t41$).
+image($e35$,$t9$).
+image($e36$,$t42$).
+image($e38$,$t43$).
+image($e39$,$t35$).
+image($e40$,$t22$).
+image($e28$,$t34$).
+image($e42$,$t44$).
+image($e42$,$t45$).
+image($e43$,$t46$).
+image($e44$,$t47$).
+image($e45$,$t48$).
+image($e46$,$t49$).
+image($e47$,$t50$).
+image($e48$,$t51$).
+image($e49$,$t52$).
+image($e49$,$t53$).
+image($e50$,$t54$).
+image($e50$,$t55$).
+image($e51$,$t56$).
+image($e51$,$t57$).
+image($e53$,$t16$).
+image($e53$,$t58$).
+image($e55$,$t49$).
+image($e56$,$t60$).
+image($e57$,$t61$).
+image($e58$,$t62$).
+image($e59$,$t63$).
+image($e60$,$t64$).
+image($e61$,$t65$).
+image($e61$,$t66$).
+image($e64$,$t67$).
+image($e64$,$t68$).
+image($e65$,$t69$).
+image($e65$,$t70$).
+image($e65$,$t71$).
+image($e69$,$t72$).
+image($e69$,$t73$).
+image($e69$,$t74$).
+image($e70$,$t75$).
+image($e70$,$t76$).
+image($e71$,$t77$).
+image($e71$,$t78$).
+image($e72$,$t79$).
+image($e73$,$t80$).
+image($e74$,$t40$).
+image($e74$,$t39$).
+image($e74$,$t41$).
+image($e75$,$t81$).
+image($e76$,$t82$).
+image($e76$,$t83$).
+image($e77$,$t84$).
+image($e78$,$t85$).
+image($e80$,$t86$).
+image($e80$,$t87$).
+image($e81$,$t88$).
+image($e82$,$t89$).
+image($e72$,$t90$).
+image($e72$,$t91$).
+image($e88$,$t59$).
+image($e85$,$t46$).
+image($e84$,$t39$).
+image($e84$,$t40$).
+image($e84$,$t92$).
+image($e84$,$t41$).
+image($e83$,$t93$).
+image($e90$,$t46$).
+image($e91$,$t34$).
+image($e91$,$t94$).
+image($e92$,$t95$).
+image($e93$,$t44$).
+image($e94$,$t96$).
+image($e95$,$t30$).
+image($e96$,$t63$).
+image($e98$,$t97$).
+image($e99$,$t10$).
+image($e99$,$t98$).
+image($e100$,$t99$).
+image($e101$,$t100$).
+image($e102$,$t26$).
+image($e103$,$t39$).
+image($e104$,$t101$).
+image($e104$,$t102$).
+image($e110$,$t104$).
+image($e105$,$t103$).
+image($e108$,$t50$).
+image($e111$,$t87$).
+image($e111$,$t44$).
+image($e53$,$t105$).
+image($e53$,$t106$).
+image($e14$,$t107$).
+image($e13$,$t107$).
+image($e11$,$t107$).
+image($e2$,$t3$).
+image($e54$,$t108$).
+image($e54$,$t109$).
+image($e112$,$t110$).
+image($e114$,$t112$).
+image($e113$,$t111$).
+image($e115$,$t7$).
+image($e114$,$t111$).
+image($e114$,$t113$).
+image($e114$,$t114$).
+image($e116$,$t4$).
+image($e117$,$t5$).
+image($e117$,$t6$).
+image($e94$,$t115$).
+image($e113$,$t113$).
+image($e7$,$t116$).
+image($e9$,$t117$).
+image($e9$,$t118$).
+image($e9$,$t119$).
+image($e9$,$t120$).
+image($e9$,$t121$).
+image($e12$,$t122$).
+image($e35$,$t116$).
+image($e118$,$t123$).
+image($e119$,$t124$).
+image($e71$,$t125$).
+image($e120$,$t126$).
+image($e69$,$t127$).
+image($e69$,$t128$).
+image($e122$,$t126$).
+image($e121$,$t129$).
+image($e125$,$t126$).
+db($e4$,set(_00F8,relation($PASEMC$,$PERSONS$,[$COUNTRY$ = _00F8]))).
+db($e5$,set(_00F8,relation($PASEMC$,$PERSONS$,[$CITY$ = _00F8]))).
+db($e6$,set(_00F8,relation($PASEMC$,$PERSONS$,[$ZIPCODE$ = _00F8]))).
+db($e7$,set(_00F8,relation($PASEMC$,$PERSONS$,[$ADDRESS$ = _00F8]))).
+db($e8$,set(_00F8,relation($PASEMC$,$PERSONS$,[$COMPANY$ = _00F8]))).
+db($e9$,set(_00F8,relation($PASEMC$,$PERSONS$,[$WEBADDRESS$ = _00F8]))).
+db($e10$,set(_00F8,relation($PASEMC$,$PERSONS$,[$FAX$ = _00F8]))).
+db($e11$,set(_00F8,relation($PASEMC$,$PERSONS$,[$PAGER$ = _00F8]))).
+db($e12$,set(_00F8,relation($PASEMC$,$PERSONS$,[$EMAIL$ = _00F8]))).
+db($e13$,set(_00F8,relation($PASEMC$,$PERSONS$,[$MOBILEPHONE$ = _00F8]))).
+db($e14$,set(_00F8,relation($PASEMC$,$PERSONS$,[$PHONE$ = _00F8]))).
+db($e15$,set(_00F8,relation($PASEMC$,$PERSONS$,[$LOCATION$ = _00F8]))).
+db($e18$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$NOTES$ = _00F8]))).
+db($e19$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$IMAGEID$ = _00F8]))).
+db($e21$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$JOBTITLE$ = _00F8]))).
+db($e22$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$TITLE$ = _00F8]))).
+db($e23$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$LASTNAME$ = _00F8]))).
+db($e24$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$FIRSTNAME$ = _00F8]))).
+db($e25$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$CONTACTSID$ = _00F8]))).
+db($e20$,set(_00F8,relation($PASEMC$,$CONTACTS$,[$PERSONDETAILSID$ = _00F8]))).
+db($e16$,set(_00F8,relation($PASEMC$,$PERSONS$,[$PERSONDETAILSID$ = _00F8]))).
+db($e2$,set(_00F8,exist(_0104,exist(_0110,(relation($PASEMC$,$CONTACTS$,[$CONTACTSID$ = _00F8,$PERSONSDETAILSID$ = _0104]) & relation($PASEMC$,$PERSONS$,[$PERSONSDETAILSID$ = _0110])) & _0104 = _0110)))).
+db($e27$,set(_00F8,relation($PASEMC$,$IMAGE$,[$DATETIMEORIGINAL$ = _00F8]))).
+db($e28$,set(_00F8,relation($PASEMC$,$IMAGE$,[$DATETIME$ = _00F8]))).
+db($e29$,set(_00F8,relation($PASEMC$,$IMAGE$,[$IMAGEDESCRIPTION$ = _00F8]))).
+db($e30$,set(_00F8,relation($PASEMC$,$IMAGE$,[$MAKE$ = _00F8]))).
+db($e31$,set(_00F8,relation($PASEMC$,$IMAGE$,[$MODEL$ = _00F8]))).
+db($e32$,set(_00F8,relation($PASEMC$,$IMAGE$,[$USERCOMMENTS$ = _00F8]))).
+db($e33$,set(_00F8,relation($PASEMC$,$IMAGE$,[$FILENAME$ = _00F8]))).
+db($e34$,set(_00F8,relation($PASEMC$,$IMAGE$,[$IMAGEID$ = _00F8]))).
+db($e38$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$SUMMARY$ = _00F8]))).
+db($e39$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$DESCRIPTION$ = _00F8]))).
+db($e40$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$LOCATION$ = _00F8]))).
+db($e41$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$ORGANIZERID$ = _00F8]))).
+db($e43$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$TYPE$ = _00F8]))).
+db($e44$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$STARTDATETIME$ = _00F8]))).
+db($e45$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$ENDDATETIME$ = _00F8]))).
+db($e46$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$PRIORITY$ = _00F8]))).
+db($e47$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$STATUS$ = _00F8]))).
+db($e48$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$REPEATING$ = _00F8]))).
+db($e52$,set(_00F8,relation($PASEMC$,$EMAIL$,[$EMAILID$ = _00F8]))).
+db($e55$,set(_00F8,relation($PASEMC$,$EMAIL$,[$PRIORITY$ = _00F8]))).
+db($e56$,set(_00F8,relation($PASEMC$,$EMAIL$,[$TIMESTAMP$ = _00F8]))).
+db($e58$,set(_00F8,relation($PASEMC$,$EMAIL$,[$SIZE$ = _00F8]))).
+db($e59$,set(_00F8,relation($PASEMC$,$EMAIL$,[$SUBJECT$ = _00F8]))).
+db($e60$,set(_00F8,relation($PASEMC$,$EMAIL$,[$RECEIVEDFLAG$ = _00F8]))).
+db($e61$,set(_00F8,relation($PASEMC$,$EMAIL$,[$BODY$ = _00F8]))).
+db($e62$,set(_00F8,relation($PASEMC$,$TORECIPIENTS$,[$TORECIPIENTSID$ = _00F8]))).
+db($e63$,set(_00F8,relation($PASEMC$,$TORECIPIENTS$,[$CONTACTSID$ = _00F8]))).
+db($e64$,set(_00F8,exist(_0104,exist(_0110,exist(_011C,(relation($PASEMC$,$CONTACTS$,[$CONTACTSID$ = _00F8]) & relation($PASEMC$,$EMAIL$,[$TORECIPIENTSID$ = _0104]) & relation($PASEMC$,$TORECIPIENTS$,[$CONTACTSID$ = _011C,$TORECIPIENTSID$ = _0110])) & _0104 = _0110 & _011C = _00F8))))).
+db($e66$,set(_00F8,relation($PASEMC$,$CORECIPIENTS$,[$CORECIPIENTSID$ = _00F8]))).
+db($e67$,set(_00F8,relation($PASEMC$,$CORECIPIENTS$,[$CONTACTSID$ = _00F8]))).
+db($e65$,set(_00F8,exist(_0104,exist(_0110,exist(_011C,(relation($PASEMC$,$CONTACTS$,[$CONTACTSID$ = _00F8]) & relation($PASEMC$,$EMAIL$,[$CORECIPIENTSID$ = _0104]) & relation($PASEMC$,$CORECIPIENTS$,[$CONTACTSID$ = _011C,$CORECIPIENTSID$ = _0110])) & _0104 = _0110 & _011C = _00F8))))).
+db($e68$,set(_00F8,relation($PASEMC$,$MUSIC$,[$MUSICID$ = _00F8]))).
+db($e69$,set(_00F8,relation($PASEMC$,$MUSIC$,[$TITLE$ = _00F8]))).
+db($e70$,set(_00F8,relation($PASEMC$,$MUSIC$,[$ARTIST$ = _00F8]))).
+db($e71$,set(_00F8,relation($PASEMC$,$MUSIC$,[$ALBUM$ = _00F8]))).
+db($e72$,set(_00F8,relation($PASEMC$,$MUSIC$,[$RATING$ = _00F8]))).
+db($e73$,set(_00F8,relation($PASEMC$,$MUSIC$,[$GENRE$ = _00F8]))).
+db($e74$,set(_00F8,relation($PASEMC$,$MUSIC$,[$FILE$ = _00F8]))).
+db($e75$,set(_00F8,relation($PASEMC$,$MUSIC$,[$LABEL$ = _00F8]))).
+db($e76$,set(_00F8,relation($PASEMC$,$MUSIC$,[$COMPOSER$ = _00F8]))).
+db($e77$,set(_00F8,relation($PASEMC$,$MUSIC$,[$RELEASEDATE$ = _00F8]))).
+db($e78$,set(_00F8,relation($PASEMC$,$MUSIC$,[$MOOD$ = _00F8]))).
+db($e79$,set(_00F8,relation($PASEMC$,$MUSIC$,[$LASTPLAYED$ = _00F8]))).
+db($e87$,set(_00F8,relation($PASEMC$,$ATTACHMENT$,[$ATTACHMENTID$ = _00F8]))).
+db($e86$,set(_00F8,relation($PASEMC$,$ATTACHMENT$,[$EMAILID$ = _00F8]))).
+db($e85$,set(_00F8,relation($PASEMC$,$ATTACHMENT$,[$TYPE$ = _00F8]))).
+db($e84$,set(_00F8,relation($PASEMC$,$ATTACHMENT$,[$FILENAME$ = _00F8]))).
+db($e88$,set(_00F8,exist(_0104,exist(_0110,(relation($PASEMC$,$ATTACHMENT$,[$ATTACHMENTID$ = _00F8,$EMAILID$ = _0104]) & relation($PASEMC$,$EMAIL$,[$EMAILID$ = _0110])) & _0104 = _0110)))).
+db($e89$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$DOCUMENTID$ = _00F8]))).
+db($e90$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$TYPE$ = _00F8]))).
+db($e91$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$CREATIONDATE$ = _00F8]))).
+db($e92$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$MODIFIEDDATE$ = _00F8]))).
+db($e95$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$TITLE$ = _00F8]))).
+db($e96$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$SUBJECT$ = _00F8]))).
+db($e97$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$AUTHOR$ = _00F8]))).
+db($e98$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$MANAGER$ = _00F8]))).
+db($e99$,set(_00F8,relation($PASEMC$,$DOCUMENTS$,[$COMPANY$ = _00F8]))).
+db($e100$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$CATEGORY$ = _00FC]))).
+db($e101$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$KEYWORDS$ = _00FC]))).
+db($e102$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$COMMENTS$ = _00FC]))).
+db($e103$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$FILENAME$ = _00FC]))).
+db($e109$,set(_00FC,relation($PASEMC$,$ATTENDEESID$,[$ATTID$ = _00FC]))).
+db($e107$,set(_00FC,relation($PASEMC$,$ATTENDEESID$,[$CALENDARID$ = _00FC]))).
+db($e106$,set(_00FC,relation($PASEMC$,$ATTENDEESID$,[$CONTACTSID$ = _00FC]))).
+db($e105$,set(_00FC,relation($PASEMC$,$ATTENDEESID$,[$ROLE$ = _00FC]))).
+db($e108$,set(_00FC,relation($PASEMC$,$ATTENDEESID$,[$STATUS$ = _00FC]))).
+db($e110$,set(_00FC,exist(_0108,(relation($PASEMC$,$ATTENDEESID$,[$CONTACTSID$ = _00FC]) & relation($PASEMC$,$CONTACTS$,[$CONTACTSID$ = _0108])) & _00FC = _0108))).
+db($e54$,set(_00F8,exist(_0104,relation($PASEMC$,$PERSONS$,[$PHONE$ = _00F8,$LOCATION$ = _0104]) & _0104 = ari_string($2$)))).
+db($e112$,set(_00FC,exist(_0108,relation($PASEMC$,$PERSONS$,[$PHONE$ = _00FC,$LOCATION$ = _0108]) & _0108 = ari_string($1$)))).
+db($e113$,set(_00FC,exist(_0108,relation($PASEMC$,$PERSONS$,[$ADDRESS$ = _00FC,$LOCATION$ = _0108]) & _0108 = ari_string($2$)))).
+db($e115$,set(_00FC,exist(_0108,relation($PASEMC$,$PERSONS$,[$ZIPCODE$ = _00FC,$LOCATION$ = _0108]) & _0108 = ari_string($2$)))).
+db($e116$,set(_00FC,exist(_0108,relation($PASEMC$,$PERSONS$,[$COUNTRY$ = _00FC,$LOCATION$ = _0108]) & _0108 = ari_string($2$)))).
+db($e117$,set(_00FC,exist(_0108,relation($PASEMC$,$PERSONS$,[$CITY$ = _00FC,$LOCATION$ = _0108]) & _0108 = ari_string($2$)))).
+db($e104$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$AUTHOR$ = _00FC]))).
+db($e37$,set(_00F8,relation($PASEMC$,$CALENDAR$,[$CALENDARID$ = _00F8]))).
+db($e118$,set(_00FC,relation($PASEMC$,$EMAIL$,[$FROM$ = _00FC]))).
+db($e120$,set(_00FC,relation($PASEMC$,$MUSIC$,[$MUSICID$ = _00FC]))).
+db($e122$,set(_00FC,relation($PASEMC$,$CALENDAR$,[$CALENDARID$ = _00FC]))).
+db($e121$,set(_00FC,relation($PASEMC$,$CALENDAR$,[$CALENDARID$ = _00FC]))).
+db($e125$,set(_00FC,relation($PASEMC$,$DOCUMENTS$,[$DOCUMENTID$ = _00FC]))).
+category($t1$,$verb$).
+category($t2$,$noun$).
+category($t3$,$noun$).
+category($t4$,$noun$).
+category($t5$,$noun$).
+category($t6$,$noun$).
+category($t7$,$noun$).
+category($t8$,$noun$).
+category($t9$,$noun$).
+category($t10$,$noun$).
+category($t11$,$noun$).
+category($t12$,$noun$).
+category($t13$,$noun$).
+category($t14$,$noun$).
+category($t15$,$noun$).
+category($t16$,$noun$).
+category($t17$,$noun$).
+category($t18$,$noun$).
+category($t19$,$noun$).
+category($t20$,$noun$).
+category($t21$,$noun$).
+category($t22$,$noun$).
+category($t23$,$noun$).
+category($t24$,$noun$).
+category($t25$,$noun$).
+category($t26$,$noun$).
+category($t27$,$noun$).
+category($t28$,$noun$).
+category($t29$,$noun$).
+category($t30$,$noun$).
+category($t31$,$noun$).
+category($t32$,$noun$).
+category($t33$,$noun$).
+category($t34$,$noun$).
+category($t35$,$noun$).
+category($t36$,$noun$).
+category($t37$,$noun$).
+category($t38$,$noun$).
+category($t39$,$noun$).
+category($t40$,$noun$).
+category($t41$,$noun$).
+category($t42$,$verb$).
+category($t43$,$noun$).
+category($t44$,$verb$).
+category($t45$,$verb$).
+category($t46$,$noun$).
+category($t47$,$noun$).
+category($t48$,$noun$).
+category($t49$,$noun$).
+category($t50$,$noun$).
+category($t51$,$noun$).
+category($t52$,$noun$).
+category($t53$,$noun$).
+category($t54$,$verb$).
+category($t55$,$verb$).
+category($t56$,$verb$).
+category($t57$,$verb$).
+category($t58$,$noun$).
+category($t59$,$noun$).
+category($t60$,$noun$).
+category($t61$,$verb$).
+category($t62$,$noun$).
+category($t63$,$noun$).
+category($t64$,$noun$).
+category($t65$,$noun$).
+category($t66$,$noun$).
+category($t67$,$noun$).
+category($t68$,$noun$).
+category($t69$,$noun$).
+category($t70$,$noun$).
+category($t71$,$noun$).
+category($t72$,$noun$).
+category($t73$,$noun$).
+category($t74$,$noun$).
+category($t75$,$noun$).
+category($t76$,$noun$).
+category($t77$,$noun$).
+category($t78$,$noun$).
+category($t79$,$noun$).
+category($t80$,$noun$).
+category($t81$,$noun$).
+category($t82$,$noun$).
+category($t83$,$noun$).
+category($t84$,$noun$).
+category($t85$,$noun$).
+category($t86$,$verb$).
+category($t87$,$verb$).
+category($t88$,$verb$).
+category($t89$,$verb$).
+category($t90$,$noun$).
+category($t91$,$noun$).
+category($t92$,$noun$).
+category($t93$,$noun$).
+category($t94$,$noun$).
+category($t95$,$noun$).
+category($t96$,$verb$).
+category($t97$,$noun$).
+category($t98$,$noun$).
+category($t99$,$noun$).
+category($t100$,$noun$).
+category($t101$,$noun$).
+category($t102$,$noun$).
+category($t104$,$noun$).
+category($t103$,$noun$).
+category($t105$,$noun$).
+category($t106$,$noun$).
+category($t107$,$noun$).
+category($t108$,$noun$).
+category($t109$,$noun$).
+category($t110$,$noun$).
+category($t112$,$noun$).
+category($t111$,$noun$).
+category($t113$,$noun$).
+category($t114$,$noun$).
+category($t115$,$verb$).
+category($t116$,$noun$).
+category($t117$,$noun$).
+category($t118$,$noun$).
+category($t119$,$noun$).
+category($t120$,$noun$).
+category($t121$,$noun$).
+category($t122$,$noun$).
+category($t123$,$noun$).
+category($t124$,$verb$).
+category($t125$,$noun$).
+category($t126$,$noun$).
+category($t127$,$noun$).
+category($t128$,$noun$).
+category($t129$,$adj$).
+syntax($t1$,[$live$,$lives$,$lived$,$lived$,$living$]).
+syntax($t2$,[$person$,$persons$,$i$]).
+syntax($t3$,[$contact$,$contacts$,$i$]).
+syntax($t4$,[$country$,$countries$,$i$]).
+syntax($t5$,[$city$,$cities$,$i$]).
+syntax($t6$,[$town$,$towns$,$i$]).
+syntax($t7$,[$zip code$,$zip codes$,$i$]).
+syntax($t8$,[$postal code$,$postal codes$,$i$]).
+syntax($t9$,[$address$,$addresses$,$i$]).
+syntax($t10$,[$company$,$companies$,$i$]).
+syntax($t11$,[$webaddress$,$webaddresses$,$i$]).
+syntax($t12$,[$fax$,$faxes$,$i$]).
+syntax($t13$,[$fax number$,$fax numbers$,$i$]).
+syntax($t14$,[$pager$,$pagers$,$i$]).
+syntax($t15$,[$pager number$,$pager numbers$,$i$]).
+syntax($t16$,[$email$,$emails$,$i$]).
+syntax($t17$,[$email address$,$email addresses$,$i$]).
+syntax($t18$,[$mobile phone$,$mobile phones$,$i$]).
+syntax($t19$,[$mobile phone number$,$mobile phone numbers$,$i$]).
+syntax($t20$,[$phone$,$phones$,$i$]).
+syntax($t21$,[$phone number$,$phone numbers$,$i$]).
+syntax($t22$,[$location$,$locations$,$i$]).
+syntax($t23$,[$name$,$names$,$i$]).
+syntax($t24$,[$fullname$,$fullnames$,$i$]).
+syntax($t25$,[$note$,$notes$,$i$]).
+syntax($t26$,[$comment$,$comments$,$i$]).
+syntax($t27$,[$image$,$images$,$i$]).
+syntax($t28$,[$jobtitle$,$jobtitles$,$i$]).
+syntax($t29$,[$job title$,$job titles$,$i$]).
+syntax($t30$,[$title$,$titles$,$i$]).
+syntax($t31$,[$lastname$,$lastnames$,$i$]).
+syntax($t32$,[$surname$,$surnames$,$i$]).
+syntax($t33$,[$firstname$,$firstnames$,$i$]).
+syntax($t34$,[$creation date$,$creation dates$,$i$]).
+syntax($t35$,[$description$,$descriptions$,$i$]).
+syntax($t36$,[$make$,$makes$,$i$]).
+syntax($t37$,[$model$,$models$,$i$]).
+syntax($t38$,[$user comment$,$user comments$,$i$]).
+syntax($t39$,[$filename$,$filenames$,$i$]).
+syntax($t40$,[$file$,$files$,$i$]).
+syntax($t41$,[$file name$,$file names$,$i$]).
+syntax($t42$,[$work$,$works$,$worked$,$worked$,$working$]).
+syntax($t43$,[$summary$,$summaries$,$i$]).
+syntax($t44$,[$create$,$creates$,$created$,$created$,$creating$]).
+syntax($t45$,[$take$,$takes$,$took$,$taken$,$taking$]).
+syntax($t46$,[$type$,$types$,$i$]).
+syntax($t47$,[$start date$,$start dates$,$i$]).
+syntax($t48$,[$end date$,$end dates$,$i$]).
+syntax($t49$,[$priority$,$priorities$,$i$]).
+syntax($t50$,[$status$,$statuses$,$i$]).
+syntax($t51$,[$repeating$,$repeatings$,$i$]).
+syntax($t52$,[$event$,$events$,$i$]).
+syntax($t53$,[$meeting$,$meetings$,$i$]).
+syntax($t54$,[$start$,$starts$,$started$,$started$,$starting$]).
+syntax($t55$,[$begin$,$begins$,$began$,$begun$,$begining$]).
+syntax($t56$,[$end$,$ends$,$ended$,$ended$,$ending$]).
+syntax($t57$,[$stop$,$stops$,$stopped$,$stopped$,$stopping$]).
+syntax($t58$,[$e-mail$,$e-mails$,$i$]).
+syntax($t59$,[$attachment$,$attachments$,$i$]).
+syntax($t60$,[$timestamp$,$timestamps$,$i$]).
+syntax($t61$,[$receive$,$receives$,$received$,$received$,$receiving$]).
+syntax($t62$,[$size$,$sizes$,$i$]).
+syntax($t63$,[$subject$,$subjects$,$i$]).
+syntax($t64$,[$received flag$,$received flags$,$i$]).
+syntax($t65$,[$body$,$bodies$,$i$]).
+syntax($t66$,[$content$,$contents$,$i$]).
+syntax($t67$,[$recipient$,$recipients$,$i$]).
+syntax($t68$,[$receiver$,$receivers$,$i$]).
+syntax($t69$,[$co-receiver$,$co-receivers$,$i$]).
+syntax($t70$,[$coreceiver$,$coreceivers$,$i$]).
+syntax($t71$,[$corecipient$,$corecipients$,$i$]).
+syntax($t72$,[$song$,$songs$,$i$]).
+syntax($t73$,[$track$,$tracks$,$i$]).
+syntax($t74$,[$tune$,$tunes$,$i$]).
+syntax($t75$,[$artist$,$artists$,$i$]).
+syntax($t76$,[$group$,$groups$,$i$]).
+syntax($t77$,[$album$,$albums$,$i$]).
+syntax($t78$,[$cd$,$cds$,$i$]).
+syntax($t79$,[$rating$,$ratings$,$i$]).
+syntax($t80$,[$genre$,$genres$,$i$]).
+syntax($t81$,[$label$,$labels$,$i$]).
+syntax($t82$,[$composer$,$composers$,$i$]).
+syntax($t83$,[$writer$,$writers$,$i$]).
+syntax($t84$,[$releasedate$,$releasedates$,$i$]).
+syntax($t85$,[$mood$,$moods$,$i$]).
+syntax($t86$,[$compose$,$composes$,$composed$,$composed$,$composing$]).
+syntax($t87$,[$write$,$writes$,$wrote$,$written$,$writing$]).
+syntax($t88$,[$release$,$releases$,$released$,$released$,$releasing$]).
+syntax($t89$,[$perform$,$performs$,$performed$,$performed$,$performing$]).
+syntax($t90$,[$score$,$scores$,$i$]).
+syntax($t91$,[$grade$,$grades$,$i$]).
+syntax($t92$,[$file-name$,$file-names$,$i$]).
+syntax($t93$,[$document$,$documents$,$i$]).
+syntax($t94$,[$creationdate$,$creationdates$,$i$]).
+syntax($t95$,[$modification date$,$modification dates$,$i$]).
+syntax($t96$,[$modify$,$modifies$,$modified$,$modified$,$modifying$]).
+syntax($t97$,[$manager$,$managers$,$i$]).
+syntax($t98$,[$business$,$businesses$,$i$]).
+syntax($t99$,[$category$,$categories$,$i$]).
+syntax($t100$,[$keyword$,$keywords$,$i$]).
+syntax($t101$,[$author$,$authors$,$i$]).
+syntax($t102$,[$creator$,$creators$,$i$]).
+syntax($t104$,[$attendee$,$attendees$,$i$]).
+syntax($t103$,[$role$,$roles$,$i$]).
+syntax($t105$,[$mail$,$mails$,$i$]).
+syntax($t106$,[$message$,$messages$,$i$]).
+syntax($t107$,[$number$,$numbers$,$i$]).
+syntax($t108$,[$office number$,$office numbers$,$i$]).
+syntax($t109$,[$work number$,$work numbers$,$i$]).
+syntax($t110$,[$home number$,$home numbers$,$i$]).
+syntax($t112$,[$office address$,$office addresses$,$i$]).
+syntax($t111$,[$work address$,$work addresses$,$i$]).
+syntax($t113$,[$work adress$,$work adresses$,$i$]).
+syntax($t114$,[$office adress$,$office adresses$,$i$]).
+syntax($t115$,[$change$,$changes$,$changed$,$changed$,$changing$]).
+syntax($t116$,[$adress$,$adresses$,$i$]).
+syntax($t117$,[$webadress$,$webadresses$,$i$]).
+syntax($t118$,[$web page$,$web pages$,$i$]).
+syntax($t119$,[$webpage$,$webpages$,$i$]).
+syntax($t120$,[$homepage$,$homepages$,$i$]).
+syntax($t121$,[$home page$,$home pages$,$i$]).
+syntax($t122$,[$email adress$,$email adresses$,$i$]).
+syntax($t123$,[$sender$,$senders$,$i$]).
+syntax($t124$,[$arrive$,$arrives$,$arrived$,$arrived$,$arriving$]).
+syntax($t125$,[$record$,$records$,$i$]).
+syntax($t126$,[$i$,$my$,$i$]).
+syntax($t127$,[$piece$,$pieces$,$i$]).
+syntax($t128$,[$something$,$somethings$,$i$]).
+syntax($t129$,[$next$,$nexter$,$nextest$]).
+term($t1$,$live$).
+term($t2$,$person$).
+term($t3$,$contact$).
+term($t4$,$country$).
+term($t5$,$city$).
+term($t6$,$town$).
+term($t7$,$zip code$).
+term($t8$,$postal code$).
+term($t9$,$address$).
+term($t10$,$company$).
+term($t11$,$webaddress$).
+term($t12$,$fax$).
+term($t13$,$fax number$).
+term($t14$,$pager$).
+term($t15$,$pager number$).
+term($t16$,$email$).
+term($t17$,$email address$).
+term($t18$,$mobile phone$).
+term($t19$,$mobile phone number$).
+term($t20$,$phone$).
+term($t21$,$phone number$).
+term($t22$,$location$).
+term($t23$,$name$).
+term($t24$,$fullname$).
+term($t25$,$note$).
+term($t26$,$comment$).
+term($t27$,$image$).
+term($t28$,$jobtitle$).
+term($t29$,$job title$).
+term($t30$,$title$).
+term($t31$,$lastname$).
+term($t32$,$surname$).
+term($t33$,$firstname$).
+term($t34$,$creation date$).
+term($t35$,$description$).
+term($t36$,$make$).
+term($t37$,$model$).
+term($t38$,$user comment$).
+term($t39$,$filename$).
+term($t40$,$file$).
+term($t41$,$file name$).
+term($t42$,$work$).
+term($t43$,$summary$).
+term($t44$,$create$).
+term($t45$,$take$).
+term($t46$,$type$).
+term($t47$,$start date$).
+term($t48$,$end date$).
+term($t49$,$priority$).
+term($t50$,$status$).
+term($t51$,$repeating$).
+term($t52$,$event$).
+term($t53$,$meeting$).
+term($t54$,$start$).
+term($t55$,$begin$).
+term($t56$,$end$).
+term($t57$,$stop$).
+term($t58$,$e-mail$).
+term($t59$,$attachment$).
+term($t60$,$timestamp$).
+term($t61$,$receive$).
+term($t62$,$size$).
+term($t63$,$subject$).
+term($t64$,$received flag$).
+term($t65$,$body$).
+term($t66$,$content$).
+term($t67$,$recipient$).
+term($t68$,$receiver$).
+term($t69$,$co-receiver$).
+term($t70$,$coreceiver$).
+term($t71$,$corecipient$).
+term($t72$,$song$).
+term($t73$,$track$).
+term($t74$,$tune$).
+term($t75$,$artist$).
+term($t76$,$group$).
+term($t77$,$album$).
+term($t78$,$cd$).
+term($t79$,$rating$).
+term($t80$,$genre$).
+term($t81$,$label$).
+term($t82$,$composer$).
+term($t83$,$writer$).
+term($t84$,$releasedate$).
+term($t85$,$mood$).
+term($t86$,$compose$).
+term($t87$,$write$).
+term($t88$,$release$).
+term($t89$,$perform$).
+term($t90$,$score$).
+term($t91$,$grade$).
+term($t92$,$file-name$).
+term($t93$,$document$).
+term($t94$,$creationdate$).
+term($t95$,$modification date$).
+term($t96$,$modify$).
+term($t97$,$manager$).
+term($t98$,$business$).
+term($t99$,$category$).
+term($t100$,$keyword$).
+term($t101$,$author$).
+term($t102$,$creator$).
+term($t104$,$attendee$).
+term($t103$,$role$).
+term($t105$,$mail$).
+term($t106$,$message$).
+term($t107$,$number$).
+term($t108$,$office number$).
+term($t109$,$work number$).
+term($t110$,$home number$).
+term($t112$,$office address$).
+term($t111$,$work address$).
+term($t113$,$work adress$).
+term($t114$,$office adress$).
+term($t115$,$change$).
+term($t116$,$adress$).
+term($t117$,$webadress$).
+term($t118$,$web page$).
+term($t119$,$webpage$).
+term($t120$,$homepage$).
+term($t121$,$home page$).
+term($t122$,$email adress$).
+term($t123$,$sender$).
+term($t124$,$arrive$).
+term($t125$,$record$).
+term($t126$,$i$).
+term($t127$,$piece$).
+term($t128$,$something$).
+term($t129$,$next$).
+table($PASEMC$,$CONTACTS$).
+table($PASEMC$,$PERSONS$).
+table($PASEMC$,$IMAGE$).
+table($PASEMC$,$CALENDAR$).
+table($PASEMC$,$EMAIL$).
+table($PASEMC$,$TORECIPIENTS$).
+table($PASEMC$,$CORECIPIENTS$).
+table($PASEMC$,$MUSIC$).
+table($PASEMC$,$ATTENDEESID$).
+table($PASEMC$,$ATTACHMENT$).
+table($PASEMC$,$DOCUMENTS$).
+column($PASEMC$,$CONTACTS$,$CONTACTSID$,colinfo($INTEGER $,$4$),$l$,$n$).
+column($PASEMC$,$CONTACTS$,$FIRSTNAME$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$LASTNAME$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$TITLE$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$JOBTITLE$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$PERSONSDETAILSID$,colinfo($INTEGER $,$4$),$l$,$n$).
+column($PASEMC$,$CONTACTS$,$IMAGEID$,colinfo($INTEGER $,$4$),$l$,$n$).
+column($PASEMC$,$CONTACTS$,$NOTES$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$SYMBIANID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CONTACTS$,$EXISTFLAG$,colinfo($BOOLEAN $,$4$),$l$,$n$).
+column($PASEMC$,$PERSONS$,$PERSONDETAILSID$,colinfo($INTEGER $,$4$),$l$,$n$).
+column($PASEMC$,$PERSONS$,$LOCATION$,colinfo($INTEGER $,$4$),$l$,$n$).
+column($PASEMC$,$PERSONS$,$PHONE$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$MOBILEPHONE$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$EMAIL$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$PAGER$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$FAX$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$WEBADDRESS$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$COMPANY$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$ADDRESS$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$ZIPCODE$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$CITY$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$PERSONS$,$COUNTRY$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$IMAGEID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$DATETIMEORIGINAL$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$DATETIME$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$IMAGEDESCRIPTION$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$MAKE$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$MODEL$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$USERCOMMENTS$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$IMAGE$,$FILENAME$,colinfo($VARHCAR $,$100$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$CALENDARID$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$SUMMARY$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$DESCRIPTION$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$LOCATION$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$ORGANIZERID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$TYPE$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$STARTDATETIME$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$ENDDATETIME$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$PRIORITY$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$STATUS$,colinfo($VARCHAR $,$10$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$REPEATING$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CALENDAR$,$EXISTFLAG$,colinfo($BOOLEAN $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$EMAILID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$PRIORITY$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$UNREADFLAG$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$TIMESTAMP$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$SIZE$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$SUBJECT$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$FROM$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$TORECIPIENTSID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$CORECIPIENTSID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$RECEIVEDFLAG$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$BODY$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$EMAIL$,$EXISTFLAG$,colinfo($BOOLEAN $,$4$),$n$,$n$).
+column($PASEMC$,$TORECIPIENTS$,$TRID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$TORECIPIENTS$,$TORECIPIENTSID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$TORECIPIENTS$,$EMAIL$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$CORECIPIENTS$,$CRID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CORECIPIENTS$,$CORECIPIENTSID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$CORECIPIENTS$,$EMAIL$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$MUSICID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$TITLE$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$ARTIST$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$ALBUM$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$RATING$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$GENRE$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$FILE$,colinfo($VARCHAR $,$300$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$LABEL$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$COMPOSER$,colinfo($VARCHAR $,$300$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$RELEASEDATE$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$MOOD$,colinfo($VARCHAR $,$300$),$n$,$n$).
+column($PASEMC$,$MUSIC$,$LASTPLAYED$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$ATTENDEESID$,$ATTID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTENDEESID$,$CALENDARID$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$ATTENDEESID$,$CONTACTSID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTENDEESID$,$ROLE$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTENDEESID$,$STATUS$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTACHMENT$,$ATTACHMENTID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTACHMENT$,$EMAILID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTACHMENT$,$TYPE$,colinfo($VARCHAR $,$10$),$n$,$n$).
+column($PASEMC$,$ATTACHMENT$,$COMPLETE$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$ATTACHMENT$,$FILENAME$,colinfo($VARCHAR $,$200$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$DOCUMENTID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$TYPE$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$CREATIONDATE$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$MODIFIEDDATE$,colinfo($TIMESTAMP$,$10$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$TITLE$,colinfo($VARCHAR $,$30$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$AUTHOR$,colinfo($VARCHAR $,$255$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$SUBJECT$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$MANAGER$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$COMPANY$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$CATEGORY$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$KEYWORDS$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$COMMENTS$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$FILENAME$,colinfo($VARCHAR $,$100$),$n$,$n$).
+column($PASEMC$,$DOCUMENTS$,$EXISTFLAG$,colinfo($BOOLEAN $,$4$),$n$,$n$).
+key($PASEMC$,$CONTACTS$,[$CONTACTSID$]).
+key($PASEMC$,$PERSONS$,[$PERSONDETAILSID$]).
+key($PASEMC$,$IMAGE$,[$IMAGEID$]).
+key($PASEMC$,$CALENDAR$,[$CALID$]).
+key($PASEMC$,$EMAIL$,[$EMAILID$]).
+key($PASEMC$,$TORECIPIENTS$,[$TRID$,$TORECIPIENTSID$]).
+key($PASEMC$,$CORECIPIENTS$,[$CRID$,$CORECIPIENTSID$]).
+key($PASEMC$,$MUSIC$,[$MUSICID$]).
+key($PASEMC$,$ATTENDEESID$,[$CALENDARID$,$CONTACTSID$,$ROLE$]).
+key($PASEMC$,$ATTACHMENT$,[$ATTACHMENTID$]).
+key($PASEMC$,$DOCUMENTS$,[$DOCUMENTID$]).
+key($PASEMC$,$ATTENDEESID$,[$ATTID$]).
+inc_dep($PASEMC$,$CONTACTS$,[$PERSONSDETAILSID$],$PASEMC$,$PERSONS$,[$PERSONDETAILSID$]).
+inc_dep($PASEMC$,$ATTENDEESID$,[$CONTACTSID$],$PASEMC$,$CONTACTS$,[$CONTACTSID$]).
+join_path($PASEMC$,$EMAIL$,[$TORECIPIENTSID$],$PASEMC$,$TORECIPIENTS$,[$TORECIPIENTSID$]).
+join_path($PASEMC$,$TORECIPIENTS$,[$CONTACTSID$],$PASEMC$,$CONTACTS$,[$CONTACTSID$]).
+join_path($PASEMC$,$CONTACTS$,[$IMAGEID$],$PASEMC$,$IMAGE$,[$IMAGEID$]).
+join_path($PASEMC$,$CONTACTS$,[$CONTACTSID$],$PASEMC$,$CALENDAR$,[$ORGANIZERID$]).
+join_path($PASEMC$,$EMAIL$,[$CORECIPIENTSID$],$PASEMC$,$CORECIPIENTS$,[$CORECIPIENTSID$]).
+join_path($PASEMC$,$EMAIL$,[$EMAILID$],$PASEMC$,$ATTACHMENT$,[$EMAILID$]).
+join_path($PASEMC$,$EMAIL$,[$FROM$],$PASEMC$,$CONTACTS$,[$CONTACTSID$]).
+join_path($PASEMC$,$DOCUMENTS$,[$AUTHOR$],$PASEMC$,$CONTACTS$,[$CONTACTSID$]).
+join_path($PASEMC$,$CALENDAR$,[$CALID$],$PASEMC$,$ATTENDEESID$,[$CALENDARID$]).
+join_path($PASEMC$,$CONTACTS$,[$CONTACTSID$],$PASEMC$,$ATTENDEESID$,[$CONTACTSID$]).
+nom($e1$,$e2$).
+nom($e36$,$e2$).
+nom($e50$,$e49$).
+nom($e51$,$e49$).
+nom($e80$,$e76$).
+nom($e82$,$e70$).
+nom($e111$,$e104$).
+nom($e119$,$e53$).
+acc($e42$,$e26$).
+acc($e57$,$e53$).
+acc($e80$,$e69$).
+acc($e81$,$e69$).
+acc($e82$,$e69$).
+acc($e82$,$e71$).
+acc($e93$,$e83$).
+acc($e94$,$e83$).
+acc($e111$,$e83$).
+attribute(36,$e12$,$e2$).
+attribute(22,$e36$,$e8$).
+attribute(35,$e46$,$e49$).
+attribute(22,$e55$,$e53$).
+attribute(22,$e56$,$e53$).
+attribute(35,$e58$,$e53$).
+attribute(35,$e59$,$e53$).
+attribute(35,$e61$,$e53$).
+attribute(24,$e69$,$e70$).
+attribute(24,$e71$,$e70$).
+attribute(35,$e85$,$e88$).
+attribute(36,$e88$,$e53$).
+attribute(35,$e90$,$e83$).
+attribute(35,$e95$,$e83$).
+attribute(35,$e96$,$e83$).
+attribute(35,$e98$,$e83$).
+attribute(35,$e100$,$e83$).
+attribute(22,$e101$,$e83$).
+attribute(22,$e102$,$e83$).
+attribute(35,$e104$,$e83$).
+attribute(29,$e110$,$e49$).
+attribute(35,$e108$,$e110$).
+attribute(35,$e105$,$e110$).
+attribute(48,$e49$,$e3$).
+attribute(29,$e2$,$e8$).
+attribute(48,$e49$,$e110$).
+attribute(35,$e118$,$e53$).
+subtype($e1$,$event$).
+subtype($e4$,$place$).
+subtype($e5$,$place$).
+subtype($e6$,$material_thing$).
+subtype($e7$,$address$).
+subtype($e8$,$material_thing$).
+subtype($e9$,$material_thing$).
+subtype($e10$,$material_thing$).
+subtype($e11$,$material_thing$).
+subtype($e12$,$material_thing$).
+subtype($e13$,$material_thing$).
+subtype($e14$,$material_thing$).
+subtype($e15$,$place$).
+subtype($e16$,$identifier$).
+subtype($e17$,$name$).
+subtype($e18$,$material_thing$).
+subtype($e19$,$identifier$).
+subtype($e20$,$identifier$).
+subtype($e21$,$material_thing$).
+subtype($e22$,$material_thing$).
+subtype($e23$,$name$).
+subtype($e24$,$name$).
+subtype($e25$,$identifier$).
+subtype($e3$,$person$).
+subtype($e2$,$e3$).
+subtype($e27$,$timestamp$).
+subtype($e28$,$timestamp$).
+subtype($e29$,$material_thing$).
+subtype($e30$,$material_thing$).
+subtype($e31$,$material_thing$).
+subtype($e32$,$material_thing$).
+subtype($e33$,$material_thing$).
+subtype($e34$,$identifier$).
+subtype($e35$,$address$).
+subtype($e36$,$event$).
+subtype($e37$,$identifier$).
+subtype($e38$,$material_thing$).
+subtype($e39$,$material_thing$).
+subtype($e40$,$place$).
+subtype($e41$,$identifier$).
+subtype($e42$,$event$).
+subtype($e43$,$property$).
+subtype($e44$,$timestamp$).
+subtype($e45$,$timestamp$).
+subtype($e46$,$property$).
+subtype($e47$,$property$).
+subtype($e48$,$property$).
+subtype($e49$,$material_thing$).
+subtype($e26$,$material_thing$).
+subtype($e50$,$event$).
+subtype($e51$,$event$).
+subtype($e52$,$identifier$).
+subtype($e53$,$material_thing$).
+subtype($e55$,$property$).
+subtype($e56$,$timestamp$).
+subtype($e57$,$event$).
+subtype($e58$,$property$).
+subtype($e59$,$material_thing$).
+subtype($e60$,$property$).
+subtype($e61$,$material_thing$).
+subtype($e62$,$identifier$).
+subtype($e63$,$identifier$).
+subtype($e66$,$identifier$).
+subtype($e67$,$identifier$).
+subtype($e68$,$identifier$).
+subtype($e69$,$material_thing$).
+subtype($e70$,$person$).
+subtype($e71$,$material_thing$).
+subtype($e74$,$material_thing$).
+subtype($e75$,$material_thing$).
+subtype($e76$,$person$).
+subtype($e77$,$timestamp$).
+subtype($e78$,$property$).
+subtype($e79$,$timestamp$).
+subtype($e72$,$value$).
+subtype($e73$,$material_thing$).
+subtype($e80$,$event$).
+subtype($e81$,$event$).
+subtype($e82$,$event$).
+subtype($e88$,$material_thing$).
+subtype($e87$,$identifier$).
+subtype($e86$,$identifier$).
+subtype($e85$,$property$).
+subtype($e84$,$material_thing$).
+subtype($e83$,$material_thing$).
+subtype($e89$,$identifier$).
+subtype($e90$,$property$).
+subtype($e91$,$timestamp$).
+subtype($e92$,$timestamp$).
+subtype($e93$,$event$).
+subtype($e94$,$event$).
+subtype($e95$,$material_thing$).
+subtype($e96$,$material_thing$).
+subtype($e97$,$identifier$).
+subtype($e98$,$person$).
+subtype($e99$,$institution$).
+subtype($e100$,$material_thing$).
+subtype($e101$,$material_thing$).
+subtype($e102$,$material_thing$).
+subtype($e103$,$material_thing$).
+subtype($e109$,$identifier$).
+subtype($e107$,$identifier$).
+subtype($e106$,$identifier$).
+subtype($e105$,$property$).
+subtype($e108$,$property$).
+subtype($e111$,$event$).
+subtype($e65$,$e3$).
+subtype($e64$,$e3$).
+subtype($e110$,$e3$).
+subtype($e54$,$e14$).
+subtype($e112$,$e14$).
+subtype($e114$,$address$).
+subtype($e113$,$address$).
+subtype($e115$,$material_thing$).
+subtype($e116$,$place$).
+subtype($e117$,$place$).
+subtype($e104$,$person$).
+subtype($e118$,$material_thing$).
+subtype($e119$,$event$).
+subtype($e120$,$person$).
+subtype($e122$,$person$).
+subtype($e121$,$e49$).
+subtype($e125$,$person$).
+has_parts($e17$,[$e24$,$e23$]).
+has_parts($e35$,[$e7$,$e6$,$e5$,$e4$]).
+has_parts($e114$,[$e113$,$e115$,$e117$,$e116$]).
+identify($e25$,$e3$).
+identify($e34$,$e26$).
+identify($e37$,$e49$).
+identify($e52$,$e53$).
+identify($e62$,$e64$).
+identify($e63$,$e64$).
+identify($e66$,$e65$).
+identify($e67$,$e65$).
+identify($e68$,$e69$).
+identify($e68$,$e74$).
+identify($e87$,$e88$).
+identify($e86$,$e88$).
+identify($e89$,$e83$).
+identify($e109$,$e110$).
+identify($e106$,$e110$).
+identify($e107$,$e110$).
+name($e3$,$e17$).
+measured_by($e69$,$e72$).
+possesses($e2$,$e12$).
+possesses($e2$,$e15$).
+possesses($e2$,$e14$).
+possesses($e2$,$e10$).
+possesses($e3$,$e21$).
+possesses($e3$,$e22$).
+possesses($e3$,$e18$).
+possesses($e10$,$e2$).
+possesses($e11$,$e2$).
+possesses($e14$,$e2$).
+possesses($e26$,$e29$).
+possesses($e26$,$e32$).
+possesses($e2$,$e35$).
+possesses($e2$,$e13$).
+possesses($e2$,$e9$).
+possesses($e26$,$e33$).
+possesses($e26$,$e30$).
+possesses($e26$,$e31$).
+possesses($e3$,$e26$).
+possesses($e49$,$e44$).
+possesses($e49$,$e45$).
+possesses($e49$,$e38$).
+possesses($e49$,$e39$).
+possesses($e49$,$e47$).
+possesses($e49$,$e43$).
+possesses($e49$,$e40$).
+possesses($e49$,$e48$).
+possesses($e49$,$e46$).
+possesses($e53$,$e55$).
+possesses($e53$,$e56$).
+possesses($e53$,$e58$).
+possesses($e53$,$e59$).
+possesses($e53$,$e60$).
+possesses($e53$,$e61$).
+possesses($e53$,$e64$).
+possesses($e53$,$e65$).
+possesses($e70$,$e69$).
+possesses($e69$,$e72$).
+possesses($e73$,$e69$).
+possesses($e71$,$e70$).
+possesses($e70$,$e71$).
+possesses($e88$,$e85$).
+possesses($e88$,$e84$).
+possesses($e53$,$e88$).
+possesses($e83$,$e90$).
+possesses($e83$,$e91$).
+possesses($e83$,$e92$).
+possesses($e83$,$e95$).
+possesses($e83$,$e96$).
+possesses($e83$,$e98$).
+possesses($e83$,$e100$).
+possesses($e83$,$e101$).
+possesses($e83$,$e102$).
+possesses($e83$,$e103$).
+possesses($e83$,$e104$).
+possesses($e49$,$e110$).
+possesses($e110$,$e108$).
+possesses($e110$,$e105$).
+possesses($e3$,$e49$).
+possesses($e2$,$e114$).
+possesses($e53$,$e118$).
+possesses($e120$,$e69$).
+possesses($e69$,$e70$).
+possesses($e78$,$e69$).
+possesses($e120$,$e71$).
+possesses($e122$,$e49$).
+possesses($e125$,$e83$).
+lg(_00D4,$e10$,$e2$).
+lg(_00D4,$e11$,$e2$).
+lg(_00D4,$e12$,$e2$).
+lg(_00D4,$e14$,$e2$).
+lg(_00D4,$e35$,$e2$).
+lg(_00D4,$e13$,$e2$).
+lg(_00D4,$e9$,$e2$).
+lg(_00D4,$e114$,$e2$).
+lp(_00D4,$e2$,$e15$).
+lp(_00D4,$e11$,$e2$).
+lp(_00D4,$e1$,$e35$).
+lp(_00D4,$e36$,$e8$).
+lp(_00D4,$e49$,$e40$).
+lp(_00D4,$e69$,$e71$).
+lp(_00D4,$e2$,$e8$).
+ls(_00D4,$e69$,$e71$).
+ls(_00D4,$e83$,$e104$).
+ls(_00D4,$e53$,$e118$).
+tg(_00D4,$e49$,$e45$).
+tp(_00D4,$e26$,$e27$).
+tp(_00D4,$e26$,$e28$).
+tp(_00D4,$e42$,$e28$).
+tp(_00D4,$e49$,$e44$).
+tp(_00D4,$e50$,$e44$).
+tp(_00D4,$e51$,$e45$).
+tp(_00D4,$e57$,$e56$).
+tp(_00D4,$e81$,$e77$).
+tp(_00D4,$e83$,$e92$).
+tp(_00D4,$e93$,$e91$).
+tp(_00D4,$e94$,$e92$).
+tp(_00D4,$e119$,$e56$).
+ts(_00D4,$e83$,$e91$).
+version($2.0$,$English$).
+schema($TPASEMC$).
+frame($e1$,[$ni$,0,0,0,0]).
+frame($e18$,[$0$,22,0,0,0]).
+frame($e36$,[$npz$,22,0,0,0]).
+frame($e42$,[$na$,0,0,0,0]).
+frame($e49$,[$0$,48,0,0,0]).
+frame($e50$,[$ni$,0,0,0,0]).
+frame($e51$,[$ni$,0,0,0,0]).
+frame($e46$,[$0$,35,0,0,0]).
+frame($e55$,[$0$,22,0,0,0]).
+frame($e56$,[$0$,22,0,0,0]).
+frame($e57$,[$na$,0,0,0,0]).
+frame($e58$,[$0$,35,0,0,0]).
+frame($e59$,[$0$,35,0,0,0]).
+frame($e61$,[$0$,35,0,0,0]).
+frame($e69$,[$0$,24,0,0,0]).
+frame($e71$,[$0$,24,0,0,0]).
+frame($e80$,[$na$,0,0,0,0]).
+frame($e81$,[$na$,0,0,0,0]).
+frame($e82$,[$na$,0,0,0,0]).
+frame($e88$,[$0$,36,0,0,0]).
+frame($e85$,[$0$,35,0,0,0]).
+frame($e90$,[$0$,35,0,0,0]).
+frame($e93$,[$na$,0,0,0,0]).
+frame($e94$,[$na$,0,0,0,0]).
+frame($e95$,[$0$,35,0,0,0]).
+frame($e96$,[$0$,35,0,0,0]).
+frame($e98$,[$0$,35,0,0,0]).
+frame($e100$,[$0$,35,0,0,0]).
+frame($e101$,[$0$,22,0,0,0]).
+frame($e102$,[$0$,22,0,0,0]).
+frame($e104$,[$0$,35,0,0,0]).
+frame($e110$,[$0$,29,0,0,0]).
+frame($e105$,[$0$,35,0,0,0]).
+frame($e108$,[$0$,35,0,0,0]).
+frame($e111$,[$na$,0,0,0,0]).
+frame($e2$,[$0$,29,0,0,0]).
+frame($e118$,[$0$,35,0,0,0]).
+frame($e119$,[$ni$,0,0,0,0]).
+database($DB2$,$$).
+position($e125$,[830,178]).
+position($e121$,[-13,489]).
+position($e122$,[63,513]).
+position($e120$,[-1229,-89]).
+position($e119$,[-2,-260]).
+position($e118$,[-260,-123]).
+position($e117$,[-772,310]).
+position($e116$,[-856,278]).
+position($e113$,[-1038,294]).
+position($e115$,[-942,272]).
+position($e114$,[-888,358]).
+position($e54$,[-1320,464]).
+position($e112$,[-1386,390]).
+position($e111$,[454,-20]).
+position($e108$,[438,306]).
+position($e105$,[590,286]).
+position($e106$,[686,366]).
+position($e107$,[666,448]).
+position($e109$,[584,510]).
+position($e110$,[471,508]).
+position($e104$,[324,84]).
+position($e97$,[516,147]).
+position($e103$,[474,-80]).
+position($e102$,[993,69]).
+position($e101$,[488,-236]).
+position($e100$,[560,-262]).
+position($e99$,[1029,4]).
+position($e98$,[472,-172]).
+position($e96$,[558,60]).
+position($e95$,[663,104]).
+position($e94$,[742,-208]).
+position($e93$,[862,-132]).
+position($e92$,[614,-314]).
+position($e91$,[870,-241]).
+position($e90$,[872,-66]).
+position($e83$,[666,-40]).
+position($e89$,[941,141]).
+position($e84$,[-15,-608]).
+position($e85$,[-125,-643]).
+position($e86$,[-256,-617]).
+position($e87$,[-291,-541]).
+position($e88$,[-81,-498]).
+position($e82$,[-680,-328]).
+position($e81$,[-955,-320]).
+position($e80$,[-845,-185]).
+position($e79$,[-945,-414]).
+position($e78$,[-837,-314]).
+position($e77$,[-1120,-313]).
+position($e76$,[-770,-229]).
+position($e75$,[-1162,-195]).
+position($e74$,[-991,50]).
+position($e73$,[-595,-128]).
+position($e72$,[-866,10]).
+position($e71$,[-716,21]).
+position($e70$,[-623,-40]).
+position($e69$,[-1000,-131]).
+position($e68$,[-1133,14]).
+position($e67$,[230,-426]).
+position($e66$,[66,-416]).
+position($e65$,[148,-298]).
+position($e64$,[116,-52]).
+position($e63$,[307,-35]).
+position($e62$,[316,-116]).
+position($e61$,[-272,-412]).
+position($e60$,[-409,-400]).
+position($e59$,[-467,-352]).
+position($e58$,[-466,-289]).
+position($e57$,[41,-208]).
+position($e56$,[-163,-147]).
+position($e55$,[-422,-221]).
+position($e53$,[-252,-296]).
+position($e52$,[-380,-152]).
+position($e51$,[80,330]).
+position($e50$,[202,526]).
+position($e49$,[-14,398]).
+position($e48$,[-41,185]).
+position($e47$,[-180,393]).
+position($e46$,[-268,468]).
+position($e45$,[48,246]).
+position($e44$,[306,504]).
+position($e43$,[-160,341]).
+position($e42$,[-150,848]).
+position($e41$,[-151,293]).
+position($e40$,[-116,248]).
+position($e39$,[202,406]).
+position($e38$,[186,346]).
+position($e37$,[-106,497]).
+position($e36$,[-558,420]).
+position($e35$,[-638,300]).
+position($e34$,[-242,654]).
+position($e33$,[-12,564]).
+position($e32$,[-4,620]).
+position($e31$,[-1,675]).
+position($e30$,[1,728]).
+position($e29$,[3,781]).
+position($e28$,[-6,848]).
+position($e27$,[-239,823]).
+position($e26$,[-266,735]).
+position($e25$,[-572,830]).
+position($e24$,[-954,775]).
+position($e23$,[-955,686]).
+position($e22$,[-355,793]).
+position($e21$,[-452,846]).
+position($e20$,[-318,634]).
+position($e19$,[-357,695]).
+position($e18$,[-695,831]).
+position($e17$,[-782,733]).
+position($e16$,[-954,594]).
+position($e15$,[-1186,522]).
+position($e14$,[-1200,412]).
+position($e13$,[-494,524]).
+position($e12$,[-604,594]).
+position($e11$,[-1192,348]).
+position($e10$,[-1184,288]).
+position($e9$,[-456,405]).
+position($e8$,[-512,308]).
+position($e7$,[-848,176]).
+position($e6$,[-756,176]).
+position($e5$,[-542,220]).
+position($e4$,[-654,192]).
+position($e3$,[-617,739]).
+position($e2$,[-731,554]).
+position($e1$,[-627,375]).
+sql($e4$,$SELECT X1.COUNTRY FROM PASEMC.PERSONS X1$).
+sql($e5$,$SELECT X1.CITY FROM PASEMC.PERSONS X1$).
+sql($e6$,$SELECT X1.ZIPCODE FROM PASEMC.PERSONS X1$).
+sql($e7$,$SELECT X1.ADDRESS FROM PASEMC.PERSONS X1$).
+sql($e8$,$SELECT X1.COMPANY FROM PASEMC.PERSONS X1$).
+sql($e9$,$SELECT X1.WEBADDRESS FROM PASEMC.PERSONS X1$).
+sql($e10$,$SELECT X1.FAX FROM PASEMC.PERSONS X1$).
+sql($e11$,$SELECT X1.PAGER FROM PASEMC.PERSONS X1$).
+sql($e12$,$SELECT X1.EMAIL FROM PASEMC.PERSONS X1$).
+sql($e13$,$SELECT X1.MOBILEPHONE FROM PASEMC.PERSONS X1$).
+sql($e14$,$SELECT X1.PHONE FROM PASEMC.PERSONS X1$).
+sql($e15$,$SELECT X1.LOCATION FROM PASEMC.PERSONS X1$).
+sql($e18$,$SELECT X1.NOTES FROM PASEMC.CONTACTS X1$).
+sql($e19$,$SELECT X1.IMAGEID FROM PASEMC.CONTACTS X1$).
+sql($e21$,$SELECT X1.JOBTITLE FROM PASEMC.CONTACTS X1$).
+sql($e22$,$SELECT X1.TITLE FROM PASEMC.CONTACTS X1$).
+sql($e23$,$SELECT X1.LASTNAME FROM PASEMC.CONTACTS X1$).
+sql($e24$,$SELECT X1.FIRSTNAME FROM PASEMC.CONTACTS X1$).
+sql($e25$,$SELECT X1.CONTACTSID FROM PASEMC.CONTACTS X1$).
+sql($e20$,$SELECT X1.PERSONDETAILSID FROM PASEMC.CONTACTS X1$).
+sql($e16$,$SELECT X1.PERSONDETAILSID FROM PASEMC.PERSONS X1$).
+sql($e2$,$SELECT X1.CONTACTSID 
+FROM PASEMC.CONTACTS X1,PASEMC.PERSONS X2
+WHERE X1.PERSONSDETAILSID = X2.PERSONSDETAILSID$).
+sql($e27$,$SELECT X1.DATETIMEORIGINAL FROM 
+PASEMC.IMAGE X1$).
+sql($e28$,$SELECT X1.DATETIME FROM PASEMC.IMAGE X1$).
+sql($e29$,$SELECT X1.IMAGEDESCRIPTION FROM PASEMC.IMAGE X1$).
+sql($e30$,$SELECT X1.MAKE FROM PASEMC.IMAGE X1$).
+sql($e31$,$SELECT X1.MODEL FROM PASEMC.IMAGE X1$).
+sql($e32$,$SELECT X1.USERCOMMENTS FROM PASEMC.IMAGE X1$).
+sql($e33$,$SELECT X1.FILENAME FROM PASEMC.IMAGE X1$).
+sql($e34$,$SELECT X1.IMAGEID FROM PASEMC.IMAGE X1$).
+sql($e38$,$SELECT X1.SUMMARY FROM PASEMC.CALENDAR X1$).
+sql($e39$,$SELECT X1.DESCRIPTION FROM PASEMC.CALENDAR X1$).
+sql($e40$,$SELECT X1.LOCATION FROM PASEMC.CALENDAR X1$).
+sql($e41$,$SELECT X1.ORGANIZERID FROM PASEMC.CALENDAR X1$).
+sql($e43$,$SELECT X1.TYPE FROM PASEMC.CALENDAR X1$).
+sql($e44$,$SELECT X1.STARTDATETIME FROM PASEMC.CALENDAR X1$).
+sql($e45$,$SELECT X1.ENDDATETIME FROM PASEMC.CALENDAR X1$).
+sql($e46$,$SELECT X1.PRIORITY FROM PASEMC.CALENDAR X1$).
+sql($e47$,$SELECT X1.STATUS FROM PASEMC.CALENDAR X1$).
+sql($e48$,$SELECT X1.REPEATING FROM PASEMC.CALENDAR X1$).
+sql($e52$,$SELECT X1.EMAILID FROM PASEMC.EMAIL X1$).
+sql($e55$,$SELECT X1.PRIORITY FROM PASEMC.EMAIL X1$).
+sql($e56$,$SELECT X1.TIMESTAMP FROM PASEMC.EMAIL X1$).
+sql($e58$,$SELECT X1.SIZE FROM PASEMC.EMAIL X1$).
+sql($e59$,$SELECT X1.SUBJECT FROM PASEMC.EMAIL X1$).
+sql($e60$,$SELECT X1.RECEIVEDFLAG FROM PASEMC.EMAIL X1$).
+sql($e61$,$SELECT X1.BODY FROM PASEMC.EMAIL X1$).
+sql($e62$,$SELECT X1.TORECIPIENTSID FROM 
+PASEMC.TORECIPIENTS X1$).
+sql($e63$,$SELECT X1.CONTACTSID FROM 
+PASEMC.TORECIPIENTS X1$).
+sql($e64$,$SELECT X1.CONTACTSID FROM 
+PASEMC.CONTACTS X1,PASEMC.EMAIL X2,
+PASEMC.TORECIPIENTS X3 WHERE
+X2.TORECIPIENTSID = X3.TORECIPIENTSID
+AND X3.CONTACTSID = X1.CONTACTSID$).
+sql($e66$,$SELECT X1.CORECIPIENTSID FROM PASEMC.CORECIPIENTS X1$).
+sql($e67$,$SELECT X1.CONTACTSID FROM PASEMC.CORECIPIENTS X1$).
+sql($e65$,$SELECT X1.CONTACTSID FROM 
+PASEMC.CONTACTS X1,PASEMC.EMAIL X2,
+PASEMC.CORECIPIENTS X3 WHERE 
+X2.CORECIPIENTSID = X3.CORECIPIENTSID AND
+X3.CONTACTSID = X1.CONTACTSID$).
+sql($e68$,$SELECT X1.MUSICID FROM PASEMC.MUSIC X1$).
+sql($e69$,$SELECT X1.TITLE FROM PASEMC.MUSIC X1$).
+sql($e70$,$SELECT X1.ARTIST FROM PASEMC.MUSIC X1$).
+sql($e71$,$SELECT X1.ALBUM FROM PASEMC.MUSIC X1$).
+sql($e72$,$SELECT X1.RATING FROM PASEMC.MUSIC X1$).
+sql($e73$,$SELECT X1.GENRE FROM PASEMC.MUSIC X1$).
+sql($e74$,$SELECT X1.FILE FROM PASEMC.MUSIC X1$).
+sql($e75$,$SELECT X1.LABEL FROM PASEMC.MUSIC X1$).
+sql($e76$,$SELECT X1.COMPOSER FROM PASEMC.MUSIC X1$).
+sql($e77$,$SELECT X1.RELEASEDATE FROM PASEMC.MUSIC X1$).
+sql($e78$,$SELECT X1.MOOD FROM PASEMC.MUSIC X1$).
+sql($e79$,$SELECT X1.LASTPLAYED FROM PASEMC.MUSIC X1$).
+sql($e87$,$SELECT X1.ATTACHMENTID FROM PASEMC.ATTACHMENT X1$).
+sql($e86$,$SELECT X1.EMAILID FROM PASEMC.ATTACHMENT X1$).
+sql($e85$,$SELECT X1.TYPE FROM PASEMC.ATTACHMENT X1$).
+sql($e84$,$SELECT X1.FILENAME FROM PASEMC.ATTACHMENT X1$).
+sql($e88$,$SELECT X1.ATTACHMENTID FROM
+PASEMC.ATTACHMENT X1,PASEMC.EMAIL X2
+WHERE X1.EMAILID = X2.EMAILID$).
+sql($e89$,$SELECT X1.DOCUMENTID FROM PASEMC.DOCUMENTS X1$).
+sql($e90$,$SELECT X1.TYPE FROM PASEMC.DOCUMENTS X1$).
+sql($e91$,$SELECT X1.CREATIONDATE FROM PASEMC.DOCUMENTS X1$).
+sql($e92$,$SELECT X1.MODIFIEDDATE FROM PASEMC.DOCUMENTS X1$).
+sql($e95$,$SELECT X1.TITLE FROM PASEMC.DOCUMENTS X1$).
+sql($e96$,$SELECT X1.SUBJECT FROM PASEMC.DOCUMENTS X1$).
+sql($e97$,$SELECT X1.AUTHOR FROM PASEMC.DOCUMENTS X1$).
+sql($e98$,$SELECT X1.MANAGER FROM PASEMC.DOCUMENTS X1$).
+sql($e99$,$SELECT X1.COMPANY FROM PASEMC.DOCUMENTS X1$).
+sql($e100$,$SELECT X1.CATEGORY FROM PASEMC.DOCUMENTS X1$).
+sql($e101$,$SELECT X1.KEYWORDS FROM PASEMC.DOCUMENTS X1$).
+sql($e102$,$SELECT X1.COMMENTS FROM PASEMC.DOCUMENTS X1$).
+sql($e103$,$SELECT X1.FILENAME FROM PASEMC.DOCUMENTS X1$).
+sql($e109$,$SELECT X1.ATTID FROM PASEMC.ATTENDEESID X1$).
+sql($e107$,$SELECT X1.CALENDARID FROM PASEMC.ATTENDEESID X1$).
+sql($e106$,$SELECT X1.CONTACTSID FROM PASEMC.ATTENDEESID X1$).
+sql($e105$,$SELECT X1.ROLE FROM PASEMC.ATTENDEESID X1$).
+sql($e108$,$SELECT X1.STATUS FROM PASEMC.ATTENDEESID X1$).
+sql($e110$,$SELECT X1.CONTACTSID FROM 
+PASEMC.ATTENDEESID X1,PASEMC.CONTACTS X2
+WHERE X1.CONTACTSID = X2.CONTACTSID$).
+sql($e54$,$SELECT X1.PHONE FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '2'$).
+sql($e112$,$SELECT X1.PHONE FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '1'$).
+sql($e113$,$SELECT X1.ADDRESS FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '2'$).
+sql($e115$,$SELECT X1.ZIPCODE FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '2'$).
+sql($e116$,$SELECT X1.COUNTRY FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '2'$).
+sql($e117$,$SELECT X1.CITY FROM PASEMC.PERSONS X1
+WHERE X1.LOCATION = '2'$).
+sql($e104$,$SELECT X1.AUTHOR FROM PASEMC.DOCUMENTS X1$).
+sql($e37$,$SELECT X1.CALENDARID FROM PASEMC.CALENDAR X1$).
+sql($e118$,$SELECT X1.FROM FROM PASEMC.EMAIL X1$).
+sql($e120$,$SELECT X1.MUSICID FROM PASEMC.MUSIC X1$).
+sql($e122$,$SELECT X1.CALENDARID FROM PASEMC.CALENDAR X1$).
+sql($e121$,$SELECT X1.CALENDARID FROM PASEMC.CALENDAR X1$).
+sql($e125$,$SELECT X1.DOCUMENTID FROM PASEMC.DOCUMENTS X1$).
+style(23,0,0,0).
+style(23,1,0,0).
+style(23,2,35,0).
+style(23,3,35,0).
+style(20,0,30146,0).
+style(20,1,160,0).
+style(20,2,218,0).
+style(0,0,0,7).
+style(0,1,0,7).
+style(0,2,0,7).
+style(0,3,0,7).
+style(0,4,0,7).
+style(0,5,0,7).
+style(1,0,8,7).
+style(1,1,2,7).
+style(1,2,-1,2).
+style(1,3,0,7).
+style(1,4,0,7).
+style(1,5,0,7).
+style(2,0,1,7).
+style(2,1,2,7).
+style(2,2,8,2).
+style(2,3,0,7).
+style(2,4,0,7).
+style(2,5,0,7).
+style(3,0,20,16).
+style(3,1,18,16).
+style(3,2,6,16).
+style(3,3,0,16).
+style(3,4,0,16).
+style(3,5,0,16).
+style(4,0,17,16).
+style(4,1,18,16).
+style(4,2,15,16).
+style(4,3,17,16).
+style(4,4,0,16).
+style(4,5,0,16).
+style(5,0,21,16).
+style(5,1,18,16).
+style(5,2,0,16).
+style(5,3,0,16).
+style(5,4,0,16).
+style(5,5,0,16).
+style(6,0,6,16).
+style(6,1,18,16).
+style(6,2,21,16).
+style(6,3,0,16).
+style(6,4,0,16).
+style(6,5,0,16).
+style(7,0,6,16).
+style(7,1,18,16).
+style(7,2,21,16).
+style(7,3,0,16).
+style(7,4,0,16).
+style(7,5,0,16).
+style(8,0,6,16).
+style(8,1,18,16).
+style(8,2,21,16).
+style(8,3,0,16).
+style(8,4,0,16).
+style(8,5,0,16).
+style(9,0,6,16).
+style(9,1,18,16).
+style(9,2,21,16).
+style(9,3,0,16).
+style(9,4,0,16).
+style(9,5,0,16).
+style(21,0,-2,0).
+style(21,1,15,0).
+style(21,2,-1,0).
+style(21,3,-1,0).
+style(21,4,-2,0).
+style(21,5,12,0).
+style(21,6,5,0).
+style(21,7,11,0).
+style(21,8,12,0).
+style(21,9,-2,0).
+style(21,10,11,0).
+style(21,11,-2,0).
+style(22,0,32,0).
+style(22,1,45,0).
+style(22,2,95,0).
+style(22,3,176,0).
+next_entity(126).
+next_term(132).
+reusetermnumber($t131$).
+reusetermnumber($t130$).
+reuseentitynumber($e124$).
+reuseentitynumber($e123$).
+job_step(1).
+create($$,$2006-10-04$,$13.09$).
+abstract($$).
+dev_level($11.4$).

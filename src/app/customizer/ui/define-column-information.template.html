@@ -1,0 +1,69 @@
+<div class="row">
+    <div class="col-md-12">
+        <h3>{{ 'UI_DEFINE_COLUMN_INF_TITLE' | translate }}</h3>
+        <input type="text" class="form-control" placeholder="{{ 'UI_DEFINE_COLUMN_INF_TABLE_NAME_PLACEHOLDER' | translate }}" ng-model="vm.column.name">
+    </div>
+</div>
+<div class="row p-x-20">
+    <div class="col-md-12">
+
+        <ul class="list-unstyled">
+            <li>
+                <label class="checkbox-inline">
+                    <input type="checkbox"  ng-model="vm.column.isKey"> {{ 'UI_DEFINE_COLUMN_INF_KEY_LABEL' | translate }}
+                </label>
+                
+            </li>
+            <li>
+                <label class="checkbox-inline">
+                    <input type="checkbox" ng-change="vm.onConvertCaseToChanged()" ng-disabled="vm.convertDisabled" ng-model="vm.convertCaseToModel">{{ 'UI_DEFINE_COLUMN_INF_CONVERT_CASE_LABEL' | translate }}
+                </label>
+                <ul class="list-unstyled">
+                    <li>
+                        <div class="radio p-x-20 ">
+                            <label>
+                                <input type="radio" ng-model="vm.column.caseConversion" value="u" ng-disabled="!vm.convertCaseToModel || vm.convertDisabled">
+                                    <span class="m-x-auto">{{ 'UI_DEFINE_COLUMN_INF_UPPER_LABEL' | translate }}</span>
+                            </label>                            
+                        </div>                      
+                    </li>                    
+                    <li>
+                        <div class="radio p-x-20 ">  
+                            <label>
+                                <input type="radio" ng-model="vm.column.caseConversion" value="m" ng-disabled="!vm.convertCaseToModel || vm.convertDisabled">
+                                    <span class="m-x-auto">{{ 'UI_DEFINE_COLUMN_INF_UPPER_INITIAL_LABEL' | translate }}</span>
+                            </label>                            
+                        </div>                      
+                    </li>
+                    <li>
+                        <div class="radio p-x-20 ">                           
+                            <label>
+                                <input type="radio" ng-model="vm.column.caseConversion" value="l" ng-disabled="!vm.convertCaseToModel || vm.convertDisabled">
+                                    <span class="m-x-auto">{{ 'UI_DEFINE_COLUMN_INF_LOWER_LABEL' | translate }}</span>
+                            </label>
+                        </div>                      
+                    </li> 
+                </ul>
+            </li>
+            <li>
+                <label class="checkbox-inline">
+                    <input type="checkbox" ng-model="vm.column.excluded"> {{ 'UI_DEFINE_COLUMN_INF_EXCLUDED_LABEL' | translate }}
+                </label>                
+            </li>
+        </ul>
+
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-default" ng-click="vm.onOkPressed()">{{ 'COMMON_OK_BUTTON' | translate }}</button>
+    </div>    
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-default" ng-click="vm.onCancelPressed()">{{ 'COMMON_CANCEL_BUTTON' | translate }}</button>
+    </div>    
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-default">{{ 'COMMON_HELP_BUTTON' | translate }}</button>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+<div class="row">
+    <div class="col-md-12">
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <label class="checkbox-inline">
+            <input type="checkbox" ng-model="vm.isInclusion" />{{ 'UI_DEFINE_DEPENDENCY_INCLUSION_LABEL' | translate }}
+        </label>
+        <div class="p-x-20">
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label for="inputEmail3" class="col-sm-4 control-label">{{ 'UI_DEFINE_DEPENDENCY_COLUMN_LABEL' | translate }}</label>
+                    <div class="col-sm-8">
+                        <div class="dropdown">
+                            <button ng-disabled="vm.isExistingLink" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                {{vm.objectColumn ? vm.objectColumn.name : 'UI_DEFINE_DEPENDENCY_SELECT_COLUMN_LABEL' | translate}}
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                <li ng-repeat="column in vm.objectColumns"><a href="#" ng-click="vm.onObjectColumnSelected(column)" >{{column.name}} ({{column.type}})</a></li>
+                            </ul>
+                        </div>
+                    </div>                    
+                </div>
+                <div class="form-group">
+                    <label  class="col-sm-4 control-label">{{ 'UI_DEFINE_DEPENDENCY_IN_TABLE_LABEL' | translate }}</label>
+                    <div class="col-sm-8">
+                        <div class="dropdown">
+                            <button disabled class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                {{vm.objectTable.name}}
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                <li ><a href="#" ng-click="vm.onObjectTableSelected(vm.object)" >{{vm.object.name}}</a></li>                                
+                            </ul>
+                        </div>
+                    </div> 
+                </div>
+            </form>
+            <div class="boxed-is-a">
+                <ul class="list-unstyled p-x-20">
+                    <li>
+                        <label>
+                            <input type="radio" ng-model="vm.type" value="subset">
+                            <span class="m-x-auto">{{ 'UI_DEFINE_DEPENDENCY_SUBSET_LABEL' | translate }}</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="radio" ng-model="vm.type" value="superset">
+                            <span class="m-x-auto">{{ 'UI_DEFINE_DEPENDENCY_SUPERSET_LABEL' | translate }}</span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label">{{ 'UI_DEFINE_DEPENDENCY_COLUMN_LABEL' | translate }}</label>
+                    <div class="col-sm-8">
+                        <div class="dropdown">
+                            <button ng-disabled="vm.isExistingLink" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                {{vm.subjectColumn ? vm.subjectColumn.name : 'UI_DEFINE_DEPENDENCY_SELECT_COLUMN_LABEL' | translate}}
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                <li ng-repeat="column in vm.subjectColumns"><a href="#" ng-click="vm.onSubjectColumnSelected(column)" >{{column.name}} ({{column.type}})</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-4 control-label">{{ 'UI_DEFINE_DEPENDENCY_IN_TABLE_LABEL' | translate }}</label>
+                    <div class="col-sm-8">
+                        <div class="dropdown">
+                            <button disabled class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                {{vm.subjectTable.name}}
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                <li ><a href="#" ng-click="vm.onSubjectTableSelected(vm.subject)" >{{vm.subject.name}}</a></li>
+                            </ul>
+                        </div>
+                    </div> 
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <label class="checkbox-inline">
+            <input type="checkbox" ng-model="vm.isJoin" /> {{ 'UI_DEFINE_DEPENDENCY_JOIN_LABEL' | translate }}
+        </label>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-default" ng-disabled="!vm.isOkButtonEnabled()" ng-click="vm.onOkPressed()">{{ 'COMMON_OK_BUTTON' | translate }}</button>
+    </div>    
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-danger" ng-disabled="!vm.isExistingLink" ng-click="vm.onDeletePressed()">{{ 'COMMON_DELETE_BUTTON' | translate }}</button>
+    </div>
+    <div class="col-md-4 text-center">
+        <button type="button" class="btn btn-default" ng-click="vm.onCancelPressed()">{{ 'COMMON_CANCEL_BUTTON' | translate }}</button>
+    </div>
+</div>

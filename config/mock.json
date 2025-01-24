@@ -1,0 +1,9 @@
+[
+    {
+	"url": "/mockexpample/1",
+	"filename": "mockdata/mock.json",
+	"enabled": true,
+	"static": false,
+	"type": "GET"
+    }
+]
