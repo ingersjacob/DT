@@ -105,16 +105,7 @@ export class App {
     }
 }
 
-/** The samples in docs/ do not store data types as exactly eight characters, which the parser requires (see KNOWN_ISSUES.md). */
-export const sample = (name: string, { padded = true } = {}): string => {
-    const content = readFileSync(`docs/${name}.A05`, 'utf8');
-    return padded
-        ? content.replace(
-              /colinfo\(\$(\w+)\$/g,
-              (_match, type: string) => `colinfo($${type.replace('TIMESTAMP', 'TIMESTMP').padEnd(8)}$`,
-          )
-        : content;
-};
+export const sample = (name: string): string => readFileSync(`docs/${name}.A05`, 'utf8');
 
 export const test = base.extend<{ app: App; allowedErrors: RegExp[] }>({
     /** Console errors a test expects. Any other error fails it. */

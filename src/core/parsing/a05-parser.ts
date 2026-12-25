@@ -1,5 +1,13 @@
 import { CONSTANTS } from '../data/constants';
+import { t } from '../i18n';
 import { AbstractStateMachine } from './abstract-state-machine';
+
+/** Data types by name, as they are written in files. */
+const DATA_TYPES = (() => {
+    const { INTEGER, SMALLINT, VARCHAR, CHAR, TIMESTAMP, TIME, BOOLEAN, DATE, DECIMAL, FLOAT } = CONSTANTS.A05_ALPHABET;
+    const types = [INTEGER, SMALLINT, VARCHAR, CHAR, TIMESTAMP, TIME, BOOLEAN, DATE, DECIMAL, FLOAT];
+    return new Map([...types.map((type) => [type.trim(), type] as const), ['TIMESTAMP', TIMESTAMP], ['INT', INTEGER]]);
+})();
 
 /**
  * Add relationships marks to result
@@ -155,6 +163,8 @@ export class A05Parser extends AbstractStateMachine {
                 CALLBACK: this.addToBuffer,
             },
             { SYMBOL: A.FLOAT, STATE: S.COLUMN_INFO_TYPE_START, TOSTATE: S.COLUMN_INFO_TYPE_DEFINED, CALLBACK: this.addToBuffer },
+            // the types above are spelled exactly as this app saves them; this accepts other spellings
+            { SYMBOL: A.WORD, STATE: S.COLUMN_INFO_TYPE_START, TOSTATE: S.COLUMN_INFO_TYPE_DEFINED, CALLBACK: this.addType },
             { SYMBOL: A.DOLLAR, STATE: S.COLUMN_INFO_TYPE_DEFINED, TOSTATE: S.COLUMN_INFO_TYPE_END, CALLBACK: undefined },
 
             { SYMBOL: A.COMMA, STATE: S.COLUMN_INFO_TYPE_END, TOSTATE: S.COLUMN_INFO_PRE_LENGTH, CALLBACK: undefined },
@@ -1638,6 +1648,15 @@ export class A05Parser extends AbstractStateMachine {
      * Commit column marks
      * @param thiz
      */
+    /** Data types without the spaces that fill them up to eight characters, or in small letters. */
+    addType(thiz: any, token: any) {
+        const type = DATA_TYPES.get(token.trim().toUpperCase());
+        if (!type) {
+            throw t('OPEN_UNKNOWN_TYPE', { type: token.trim(), line: thiz.line + 1 });
+        }
+        thiz.addToBuffer(thiz, type);
+    }
+
     commitColumn(thiz: any) {
         const column: any = {};
 

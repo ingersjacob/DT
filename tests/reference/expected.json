@@ -1,37 +1,5 @@
 {
  "each": {
-  "docs/SIMPLE": {
-   "model": {
-    "tokens": "a615970-1703c452-6026",
-    "parsed": "65d1030-89a0c8d2-374",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 2"
-   }
-  },
-  "docs/NMUSIC02": {
-   "model": {
-    "tokens": "f45f505a-c1e301b8-132464",
-    "parsed": "1186b2f9-d869d11b-31456",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 801"
-   }
-  },
-  "docs/NMUSIC02_DB_ONLY": {
-   "model": {
-    "tokens": "208f5b24-3f750686-23385",
-    "parsed": "e01e7e61-ac34cc43-771",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 13"
-   }
-  },
-  "docs/TPASEMC": {
-   "model": {
-    "tokens": "1a1915b-b1502b9-145175",
-    "parsed": "3dc16374-90e2e716-29756",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"TIMESTAMP\" has no match with state COLUMN_INFO_TYPE_START. Line: 816"
-   }
-  },
   "padded/SIMPLE": {
    "model": {
     "tokens": "4aa117d0-17027232-6048",
@@ -17076,30 +17044,6 @@
  },
  "sequence": {
   "models": {
-   "docs/SIMPLE": {
-    "tokens": "a615970-1703c452-6026",
-    "parsed": "65d1030-89a0c8d2-374",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 2"
-   },
-   "docs/NMUSIC02": {
-    "tokens": "f45f505a-c1e301b8-132464",
-    "parsed": "1186b2f9-d869d11b-31456",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 801"
-   },
-   "docs/NMUSIC02_DB_ONLY": {
-    "tokens": "208f5b24-3f750686-23385",
-    "parsed": "e01e7e61-ac34cc43-771",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"INTEGER\" has no match with state COLUMN_INFO_TYPE_START. Line: 13"
-   },
-   "docs/TPASEMC": {
-    "tokens": "1a1915b-b1502b9-145175",
-    "parsed": "3dc16374-90e2e716-29756",
-    "failedAt": "parser",
-    "error": "THROW Incomming token \"TIMESTAMP\" has no match with state COLUMN_INFO_TYPE_START. Line: 816"
-   },
    "padded/SIMPLE": {
     "tokens": "4aa117d0-17027232-6048",
     "parsed": "bfbf76b1-f507aed3-3987",

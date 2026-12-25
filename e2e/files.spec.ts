@@ -56,22 +56,18 @@ term($t2$,$band$).`;
     }
 });
 
-test.describe('files that cannot be read', () => {
-    test.use({ allowedErrors: [/token|not found/i] });
+test.describe('files with mistakes in them', () => {
+    test.use({ allowedErrors: [/token|not found|not known/i] });
 
-    // Known issues: these must keep failing with a message, not silently.
-    for (const [name, padded] of [
-        ['SIMPLE', false],
-        ['NMUSIC02', false],
-        ['NMUSIC02_DB_ONLY', false],
-        ['TPASEMC', false],
-        ['SIMPLE', true],
-        ['NMUSIC02', true],
-        ['TPASEMC', true],
+    // See KNOWN_ISSUES.md.
+    for (const [name, message] of [
+        ['SIMPLE', '"100" has no match'],
+        ['NMUSIC02', 'is not found in the table CONTACTS'],
+        ['TPASEMC', 'The data type "VARHCAR" on line 823'],
     ] as const) {
-        test(`shows why ${name} fails to open${padded ? ' even with padded data types' : ''}`, async ({ app }) => {
-            await app.open(`${name}.A05`, sample(name, { padded }));
-            await expect(app.page.getByRole('status')).not.toBeEmpty();
+        test(`shows what is wrong with ${name}`, async ({ app }) => {
+            await app.open(`${name}.A05`, sample(name));
+            await expect(app.page.getByRole('status')).toContainText(message);
         });
     }
 });

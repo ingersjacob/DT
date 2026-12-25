@@ -127,6 +127,7 @@
     "SQL_TYPE_OF": "the data type of \"{{column}}\"",
     "SQL_LENGTH": "a length",
     "SQL_VALUE": "a value",
+    "OPEN_UNKNOWN_TYPE": "The data type \"{{type}}\" on line {{line}} of the file is not known.",
     "SAVE_FAILED_TITLE": "Not saved",
     "SAVE_FAILED_MESSAGE": "The project could not be saved and no file was created. Your changes are still open here.",
     "DIRECTIVE_ENTITY_SQL_SUCCESSFULLY_SAVED_TITLE": "Saved",

@@ -16,6 +16,8 @@ export class AbstractStateMachine {
     nextWord: any;
     buffer: any;
     result: any;
+    /** The line being read, counted from 0. */
+    line = 0;
 
     constructor(sequence: any, states: any) {
         if (!sequence || !states) {
@@ -37,11 +39,11 @@ export class AbstractStateMachine {
     process() {
         const bySymbol = _.groupBy(this.stateTable, 'SYMBOL');
         let relevantToken: any;
-        let line = 0;
+        this.line = 0;
 
         _.forEach(this.sequence, (token: any) => {
             if (token === 'NEW_LINE') {
-                ++line;
+                ++this.line;
                 return true;
             }
 
@@ -75,7 +77,7 @@ export class AbstractStateMachine {
 
             if (!match) {
                 console.log(byState);
-                throw 'Incomming token "' + token + '" has no match with state ' + this.currentState + '. Line: ' + line;
+                throw 'Incomming token "' + token + '" has no match with state ' + this.currentState + '. Line: ' + this.line;
             }
 
             if (match.length > 1) {
@@ -86,7 +88,7 @@ export class AbstractStateMachine {
                     this.currentState +
                     ' gives few alternatives! Your decision table is wrong!s' +
                     '. Line: ' +
-                    line
+                    this.line
                 );
             }
 
