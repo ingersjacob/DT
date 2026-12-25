@@ -1,7673 +1,9359 @@
 export const IRREGULAR: any = {
-      EN : {
-        NOUNS : {
-          'sheep' : 'sheep',
-          'fish' : 'fish',
-          'deer' : 'deer',
-          'species' : 'species',
-          'aircraft' : 'aircraft',
-          'woman' : 'women',
-          'man' : 'men',
-          'child' : 'children',
-          'tooth' : 'teeth',
-          'foot' : 'feet',
-          'person' : 'people',
-          'leaf' : 'leaves',
-          'mouse' : 'mice',
-          'goose' : 'geese',
-          'half' : 'halves',
-          'knife' : 'knives',
-          'wife' : 'wives',
-          'life' : 'lives',
-          'elf' : 'elves',
-          'loaf' : 'loaves',
-          'potato' : 'potatoes',
-          'tomato' : 'tomatoes',
-          'cactus' : 'cacti',
-          'focus' : 'foci',
-          'fungus' : 'fungi',
-          'nucleus' : 'nuclei',
-          'syllabus' : 'syllabi',
-          'analysis' : 'analyses',
-          'diagnosis' : 'diagnoses',
-          'oasis' : 'oases',
-          'thesis' : 'theses',
-          'crisis' : 'crises',
-          'phenomenon' : 'phenomena',
-          'criterion' : 'criteria',
-          'datum' : 'data'
+    EN: {
+        NOUNS: {
+            sheep: 'sheep',
+            fish: 'fish',
+            deer: 'deer',
+            species: 'species',
+            aircraft: 'aircraft',
+            woman: 'women',
+            man: 'men',
+            child: 'children',
+            tooth: 'teeth',
+            foot: 'feet',
+            person: 'people',
+            leaf: 'leaves',
+            mouse: 'mice',
+            goose: 'geese',
+            half: 'halves',
+            knife: 'knives',
+            wife: 'wives',
+            life: 'lives',
+            elf: 'elves',
+            loaf: 'loaves',
+            potato: 'potatoes',
+            tomato: 'tomatoes',
+            cactus: 'cacti',
+            focus: 'foci',
+            fungus: 'fungi',
+            nucleus: 'nuclei',
+            syllabus: 'syllabi',
+            analysis: 'analyses',
+            diagnosis: 'diagnoses',
+            oasis: 'oases',
+            thesis: 'theses',
+            crisis: 'crises',
+            phenomenon: 'phenomena',
+            criterion: 'criteria',
+            datum: 'data',
         },
-        VERBS : {
-          'abash' : {todo : 'abash', nowdoes : 'abashes', yesterdaydid : 'abashed', hasdone : 'abashed', isdoing : 'abashing'},
-          'abate' : {todo : 'abate', nowdoes : 'abates', yesterdaydid : 'abated', hasdone : 'abated', isdoing : 'abating'},
-          'abide' : {todo : 'abide', nowdoes : 'abides', yesterdaydid : 'abode', hasdone : 'abode', isdoing : 'abiding'},
-          'absorb' : {todo : 'absorb', nowdoes : 'absorbs', yesterdaydid : 'absorbed', hasdone : 'absorbed', isdoing : 'absorbing'},
-          'accept' : {todo : 'accept', nowdoes : 'accepts', yesterdaydid : 'accepted', hasdone : 'accepted', isdoing : 'accepting'},
-          'accompany' : {todo : 'accompany', nowdoes : 'accompanies', yesterdaydid : 'accompanied', hasdone : 'accompanied', isdoing : 'accompanying'},
-          'ache' : {todo : 'ache', nowdoes : 'aches', yesterdaydid : 'ached', hasdone : 'ached', isdoing : 'aching'},
-          'achieve' : {todo : 'achieve', nowdoes : 'achieves', yesterdaydid : 'achieved', hasdone : 'achieved', isdoing : 'achieving'},
-          'acquire' : {todo : 'acquire', nowdoes : 'acquires', yesterdaydid : 'acquired', hasdone : 'acquired', isdoing : 'acquiring'},
-          'act' : {todo : 'act', nowdoes : 'acts', yesterdaydid : 'acted', hasdone : 'acted', isdoing : 'acting'},
-          'add' : {todo : 'add', nowdoes : 'adds', yesterdaydid : 'added', hasdone : 'added', isdoing : 'adding'},
-          'address' : {todo : 'address', nowdoes : 'addresses', yesterdaydid : 'addressed', hasdone : 'addressed', isdoing : 'addressing'},
-          'adjust' : {todo : 'adjust', nowdoes : 'adjusts', yesterdaydid : 'adjusted', hasdone : 'adjusted', isdoing : 'adjusting'},
-          'admire' : {todo : 'admire', nowdoes : 'admires', yesterdaydid : 'admired', hasdone : 'admired', isdoing : 'admiring'},
-          'admit' : {todo : 'admit', nowdoes : 'admits', yesterdaydid : 'admitted', hasdone : 'admitted', isdoing : 'admitting'},
-          'advise' : {todo : 'advise', nowdoes : 'advises', yesterdaydid : 'advised', hasdone : 'advised', isdoing : 'advising'},
-          'afford' : {todo : 'afford', nowdoes : 'affords', yesterdaydid : 'afforded', hasdone : 'afforded', isdoing : 'affording'},
-          'agree' : {todo : 'agree', nowdoes : 'agrees', yesterdaydid : 'agreed', hasdone : 'agreed', isdoing : 'agreeing'},
-          'alight' : {todo : 'alight', nowdoes : 'alights', yesterdaydid : 'alit', hasdone : 'alit', isdoing : 'alighting'},
-          'allow' : {todo : 'allow', nowdoes : 'allows', yesterdaydid : 'allowed', hasdone : 'allowed', isdoing : 'allowing'},
-          'animate' : {todo : 'animate', nowdoes : 'animates', yesterdaydid : 'animated', hasdone : 'animated', isdoing : 'animating'},
-          'announce' : {todo : 'announce', nowdoes : 'announces', yesterdaydid : 'announced', hasdone : 'announced', isdoing : 'announcing'},
-          'answer' : {todo : 'answer', nowdoes : 'answers', yesterdaydid : 'answered', hasdone : 'answered', isdoing : 'answering'},
-          'apologize' : {todo : 'apologize', nowdoes : 'apologizes', yesterdaydid : 'apologized', hasdone : 'apologized', isdoing : 'apologizing'},
-          'appear' : {todo : 'appear', nowdoes : 'appears', yesterdaydid : 'appeared', hasdone : 'appeared', isdoing : 'appearing'},
-          'applaud' : {todo : 'applaud', nowdoes : 'applauds', yesterdaydid : 'applauded', hasdone : 'applauded', isdoing : 'applauding'},
-          'apply' : {todo : 'apply', nowdoes : 'applies', yesterdaydid : 'applied', hasdone : 'applied', isdoing : 'applying'},
-          'approach' : {todo : 'approach', nowdoes : 'approaches', yesterdaydid : 'approached', hasdone : 'approached', isdoing : 'approaching'},
-          'approve' : {todo : 'approve', nowdoes : 'approves', yesterdaydid : 'approved', hasdone : 'approved', isdoing : 'approving'},
-          'argue' : {todo : 'argue', nowdoes : 'argues', yesterdaydid : 'argued', hasdone : 'argued', isdoing : 'arguing'},
-          'arise' : {todo : 'arise', nowdoes : 'arises', yesterdaydid : 'arose', hasdone : 'arisen', isdoing : 'arising'},
-          'arrange' : {todo : 'arrange', nowdoes : 'arranges', yesterdaydid : 'arranged', hasdone : 'arranged', isdoing : 'arranging'},
-          'arrest' : {todo : 'arrest', nowdoes : 'arrests', yesterdaydid : 'arrested', hasdone : 'arrested', isdoing : 'arresting'},
-          'ask' : {todo : 'ask', nowdoes : 'asks', yesterdaydid : 'asked', hasdone : 'asked', isdoing : 'asking'},
-          'assert' : {todo : 'assert', nowdoes : 'asserts', yesterdaydid : 'asserted', hasdone : 'asserted', isdoing : 'asserting'},
-          'assort' : {todo : 'assort', nowdoes : 'assorts', yesterdaydid : 'assorted', hasdone : 'assorted', isdoing : 'assorting'},
-          'astonish' : {todo : 'astonish', nowdoes : 'astonishes', yesterdaydid : 'astonished', hasdone : 'astonished', isdoing : 'astonishing'},
-          'attack' : {todo : 'attack', nowdoes : 'attacks', yesterdaydid : 'attacked', hasdone : 'attacked', isdoing : 'attacking'},
-          'attend' : {todo : 'attend', nowdoes : 'attends', yesterdaydid : 'attended', hasdone : 'attended', isdoing : 'attending'},
-          'attract' : {todo : 'attract', nowdoes : 'attracts', yesterdaydid : 'attracted', hasdone : 'attracted', isdoing : 'attracting'},
-          'audit' : {todo : 'audit', nowdoes : 'audits', yesterdaydid : 'audited', hasdone : 'audited', isdoing : 'auditing'},
-          'avoid' : {todo : 'avoid', nowdoes : 'avoids', yesterdaydid : 'avoided', hasdone : 'avoided', isdoing : 'avoiding'},
-          'awake' : {todo : 'awake', nowdoes : 'awakes', yesterdaydid : 'awoke', hasdone : 'awoken', isdoing : 'awaking'},
-          'bang' : {todo : 'bang', nowdoes : 'bangs', yesterdaydid : 'banged', hasdone : 'banged', isdoing : 'banging'},
-          'banish' : {todo : 'banish', nowdoes : 'banishes', yesterdaydid : 'banished', hasdone : 'banished', isdoing : 'banishing'},
-          'bash' : {todo : 'bash', nowdoes : 'bashes', yesterdaydid : 'bashed', hasdone : 'bashed', isdoing : 'bashing'},
-          'bat' : {todo : 'bat', nowdoes : 'bats', yesterdaydid : 'batted', hasdone : 'batted', isdoing : 'batting'},
-          'be' : {todo : 'be', nowdoes : 'is', yesterdaydid : 'was', hasdone : 'been', isdoing : 'being'},
-          'am' : {todo : 'am', nowdoes : 'is', yesterdaydid : 'was', hasdone : 'been', isdoing : 'being'},
-          'are' : {todo : 'are', nowdoes : 'are', yesterdaydid : 'were', hasdone : 'been', isdoing : 'being'},
-          'bear' : {todo : 'bear', nowdoes : 'bears', yesterdaydid : 'bore', hasdone : 'born', isdoing : 'bearing'},
-          /*'bear' : {todo : 'bear', nowdoes : 'bears', yesterdaydid : 'bore', hasdone : 'borne', isdoing : 'bearing'},*/
-          'beat' : {todo : 'beat', nowdoes : 'beats', yesterdaydid : 'beat', hasdone : 'beaten', isdoing : 'beating'},
-          'beautify' : {todo : 'beautify', nowdoes : 'beautifies', yesterdaydid : 'beautified', hasdone : 'beautified', isdoing : 'beautifying'},
-          'become' : {todo : 'become', nowdoes : 'becomes', yesterdaydid : 'became', hasdone : 'become', isdoing : 'becoming'},
-          'befall' : {todo : 'befall', nowdoes : 'befalls', yesterdaydid : 'befell', hasdone : 'befallen', isdoing : 'befalling'},
-          'beg' : {todo : 'beg', nowdoes : 'begs', yesterdaydid : 'begged', hasdone : 'begged', isdoing : 'begging'},
-          'begin' : {todo : 'begin', nowdoes : 'begins', yesterdaydid : 'began', hasdone : 'begun', isdoing : 'beginning'},
-          'behave' : {todo : 'behave', nowdoes : 'behaves', yesterdaydid : 'behaved', hasdone : 'behaved', isdoing : 'behaving'},
-          'behold' : {todo : 'behold', nowdoes : 'beholds', yesterdaydid : 'beheld', hasdone : 'beheld', isdoing : 'beholding'},
-          'believe' : {todo : 'believe', nowdoes : 'believes', yesterdaydid : 'believed', hasdone : 'believed', isdoing : 'believing'},
-          'belong' : {todo : 'belong', nowdoes : 'belongs', yesterdaydid : 'belonged', hasdone : 'belonged', isdoing : 'belonging'},
-          'bend' : {todo : 'bend', nowdoes : 'bends', yesterdaydid : 'bent', hasdone : 'bent', isdoing : 'bending'},
-          'bereave' : {todo : 'bereave', nowdoes : 'bereaves', yesterdaydid : 'bereft', hasdone : 'bereft', isdoing : 'bereaving'},
-          'beseech' : {todo : 'beseech', nowdoes : 'beseeches', yesterdaydid : 'besought', hasdone : 'besought', isdoing : 'beseeching'},
-          'bet' : {todo : 'bet', nowdoes : 'bets', yesterdaydid : 'bet', hasdone : 'bet', isdoing : 'betting'},
-          'betray' : {todo : 'betray', nowdoes : 'betrays', yesterdaydid : 'betrayed', hasdone : 'betrayed', isdoing : 'betraying'},
-          'bid' : {todo : 'bid', nowdoes : 'bids', yesterdaydid : 'bade', hasdone : 'bidden', isdoing : 'bidding'},
-          /*'bid' : {todo : 'bid', nowdoes : 'bids', yesterdaydid : 'bid', hasdone : 'bid', isdoing : 'bidding'},*/
-          'bind' : {todo : 'bind', nowdoes : 'binds', yesterdaydid : 'bound', hasdone : 'bound', isdoing : 'binding'},
-          'bite' : {todo : 'bite', nowdoes : 'bites', yesterdaydid : 'bit', hasdone : 'bitten', isdoing : 'biting'},
-          'bleed' : {todo : 'bleed', nowdoes : 'bleeds', yesterdaydid : 'bled', hasdone : 'bled', isdoing : 'bleeding'},
-          'bless' : {todo : 'bless', nowdoes : 'blesses', yesterdaydid : 'blessed', hasdone : 'blessed', isdoing : 'blessing'},
-          'blossom' : {todo : 'blossom', nowdoes : 'blossoms', yesterdaydid : 'blossomed', hasdone : 'blossomed', isdoing : 'blossoming'},
-          'blow' : {todo : 'blow', nowdoes : 'blows', yesterdaydid : 'blew', hasdone : 'blown', isdoing : 'blowing'},
-          'blur' : {todo : 'blur', nowdoes : 'blurs', yesterdaydid : 'blurred', hasdone : 'blurred', isdoing : 'blurring'},
-          'blush' : {todo : 'blush', nowdoes : 'blushes', yesterdaydid : 'blushed', hasdone : 'blushed', isdoing : 'blushing'},
-          'board' : {todo : 'board', nowdoes : 'boards', yesterdaydid : 'boarded', hasdone : 'boarded', isdoing : 'boarding'},
-          'boast' : {todo : 'boast', nowdoes : 'boasts', yesterdaydid : 'boasted', hasdone : 'boasted', isdoing : 'boasting'},
-          'boil' : {todo : 'boil', nowdoes : 'boils', yesterdaydid : 'boiled', hasdone : 'boiled', isdoing : 'boiling'},
-          'bow' : {todo : 'bow', nowdoes : 'bows', yesterdaydid : 'bowed', hasdone : 'bowed', isdoing : 'bowing'},
-          'box' : {todo : 'box', nowdoes : 'boxes', yesterdaydid : 'boxed', hasdone : 'boxed', isdoing : 'boxing'},
-          'bray' : {todo : 'bray', nowdoes : 'brays', yesterdaydid : 'brayed', hasdone : 'brayed', isdoing : 'braying'},
-          'break' : {todo : 'break', nowdoes : 'breaks', yesterdaydid : 'broke', hasdone : 'broken', isdoing : 'breaking'},
-          'breathe' : {todo : 'breathe', nowdoes : 'breathes', yesterdaydid : 'breathed', hasdone : 'breathed', isdoing : 'breathing'},
-          'breed' : {todo : 'breed', nowdoes : 'breeds', yesterdaydid : 'bred', hasdone : 'bred', isdoing : 'breeding'},
-          'bring' : {todo : 'bring', nowdoes : 'brings', yesterdaydid : 'brought', hasdone : 'brought', isdoing : 'bringing'},
-          'broadcast' : {todo : 'broadcast', nowdoes : 'broadcasts', yesterdaydid : 'broadcast', hasdone : 'broadcast', isdoing : 'broadcasting'},
-          'brush' : {todo : 'brush', nowdoes : 'brushes', yesterdaydid : 'brushed', hasdone : 'brushed', isdoing : 'brushing'},
-          'build' : {todo : 'build', nowdoes : 'builds', yesterdaydid : 'built', hasdone : 'built', isdoing : 'building'},
-          'burn' : {todo : 'burn', nowdoes : 'burns', yesterdaydid : 'burnt', hasdone : 'burnt', isdoing : 'burning'},
-          'burst' : {todo : 'burst', nowdoes : 'bursts', yesterdaydid : 'burst', hasdone : 'burst', isdoing : 'bursting'},
-          'bury' : {todo : 'bury', nowdoes : 'buries', yesterdaydid : 'buried', hasdone : 'buried', isdoing : 'burying'},
-          'bust' : {todo : 'bust', nowdoes : 'busts', yesterdaydid : 'bust', hasdone : 'bust', isdoing : 'busting'},
-          'buy' : {todo : 'buy', nowdoes : 'buys', yesterdaydid : 'bought', hasdone : 'bought', isdoing : 'buying'},
-          'buzz' : {todo : 'buzz', nowdoes : 'buzzes', yesterdaydid : 'buzzed', hasdone : 'buzzed', isdoing : 'buzzing'},
-          'calculate' : {todo : 'calculate', nowdoes : 'calculates', yesterdaydid : 'calculated', hasdone : 'calculated', isdoing : 'calculating'},
-          'call' : {todo : 'call', nowdoes : 'calls', yesterdaydid : 'called', hasdone : 'called', isdoing : 'calling'},
-          'canvass' : {todo : 'canvass', nowdoes : 'canvasses', yesterdaydid : 'canvassed', hasdone : 'canvassed', isdoing : 'canvassing'},
-          'capture' : {todo : 'capture', nowdoes : 'captures', yesterdaydid : 'captured', hasdone : 'captured', isdoing : 'capturing'},
-          'caress' : {todo : 'caress', nowdoes : 'caresses', yesterdaydid : 'caressed', hasdone : 'caressed', isdoing : 'caressing'},
-          'carry' : {todo : 'carry', nowdoes : 'carries', yesterdaydid : 'carried', hasdone : 'carried', isdoing : 'carrying'},
-          'carve' : {todo : 'carve', nowdoes : 'carves', yesterdaydid : 'carved', hasdone : 'carved', isdoing : 'carving'},
-          'cash' : {todo : 'cash', nowdoes : 'cashes', yesterdaydid : 'cashed', hasdone : 'cashed', isdoing : 'cashing'},
-          'cast' : {todo : 'cast', nowdoes : 'casts', yesterdaydid : 'cast', hasdone : 'cast', isdoing : 'casting'},
-          'catch' : {todo : 'catch', nowdoes : 'catches', yesterdaydid : 'caught', hasdone : 'caught', isdoing : 'catching'},
-          'cause' : {todo : 'cause', nowdoes : 'causes', yesterdaydid : 'caused', hasdone : 'caused', isdoing : 'causing'},
-          'cease' : {todo : 'cease', nowdoes : 'ceases', yesterdaydid : 'ceased', hasdone : 'ceased', isdoing : 'ceasing'},
-          'celebrate' : {todo : 'celebrate', nowdoes : 'celebrates', yesterdaydid : 'celebrated', hasdone : 'celebrated', isdoing : 'celebrating'},
-          'challenge' : {todo : 'challenge', nowdoes : 'challenges', yesterdaydid : 'challenged', hasdone : 'challenged', isdoing : 'challenging'},
-          'change' : {todo : 'change', nowdoes : 'changes', yesterdaydid : 'changed', hasdone : 'changed', isdoing : 'changing'},
-          'charge' : {todo : 'charge', nowdoes : 'charges', yesterdaydid : 'charged', hasdone : 'charged', isdoing : 'charging'},
-          'chase' : {todo : 'chase', nowdoes : 'chases', yesterdaydid : 'chased', hasdone : 'chased', isdoing : 'chasing'},
-          'chat' : {todo : 'chat', nowdoes : 'chats', yesterdaydid : 'chatted', hasdone : 'chatted', isdoing : 'chatting'},
-          'check' : {todo : 'check', nowdoes : 'checks', yesterdaydid : 'checked', hasdone : 'checked', isdoing : 'checking'},
-          'cheer' : {todo : 'cheer', nowdoes : 'cheers', yesterdaydid : 'cheered', hasdone : 'cheered', isdoing : 'cheering'},
-          'chew' : {todo : 'chew', nowdoes : 'chews', yesterdaydid : 'chewed', hasdone : 'chewed', isdoing : 'chewing'},
-          'chide' : {todo : 'chide', nowdoes : 'chides', yesterdaydid : 'chid', hasdone : 'chid/chidden', isdoing : 'chiding'},
-          'chip' : {todo : 'chip', nowdoes : 'chips', yesterdaydid : 'chipped', hasdone : 'chipped', isdoing : 'chipping'},
-          'choke' : {todo : 'choke', nowdoes : 'chokes', yesterdaydid : 'choked', hasdone : 'choked', isdoing : 'choking'},
-          'choose' : {todo : 'choose', nowdoes : 'chooses', yesterdaydid : 'chose', hasdone : 'chosen', isdoing : 'choosing'},
-          'classify' : {todo : 'classify', nowdoes : 'classifies', yesterdaydid : 'classified', hasdone : 'classified', isdoing : 'classifying'},
-          'clean' : {todo : 'clean', nowdoes : 'cleans', yesterdaydid : 'cleaned', hasdone : 'cleaned', isdoing : 'cleaning'},
-          'cleave' : {todo : 'cleave', nowdoes : 'cleaves', yesterdaydid : 'clove/cleft', hasdone : 'cloven/cleft', isdoing : 'cleaving'},
-          'click' : {todo : 'click', nowdoes : 'clicks', yesterdaydid : 'clicked', hasdone : 'clicked', isdoing : 'clicking'},
-          'climb' : {todo : 'climb', nowdoes : 'climbs', yesterdaydid : 'climbed', hasdone : 'climbed', isdoing : 'climbing'},
-          'cling' : {todo : 'cling', nowdoes : 'clings', yesterdaydid : 'clung', hasdone : 'clung', isdoing : 'clinging'},
-          'close' : {todo : 'close', nowdoes : 'closes', yesterdaydid : 'closed', hasdone : 'closed', isdoing : 'closing'},
-          'clothe' : {todo : 'clothe', nowdoes : 'clothes', yesterdaydid : 'clad', hasdone : 'clad', isdoing : 'clothing'},
-          'clutch' : {todo : 'clutch', nowdoes : 'clutches', yesterdaydid : 'clutched', hasdone : 'clutched', isdoing : 'clutching'},
-          'collapse' : {todo : 'collapse', nowdoes : 'collapses', yesterdaydid : 'collapsed', hasdone : 'collapsed', isdoing : 'collapsing'},
-          'collect' : {todo : 'collect', nowdoes : 'collects', yesterdaydid : 'collected', hasdone : 'collected', isdoing : 'collecting'},
-          'colour' : {todo : 'colour', nowdoes : 'colours', yesterdaydid : 'coloured', hasdone : 'coloured', isdoing : 'colouring'},
-          'come' : {todo : 'come', nowdoes : 'comes', yesterdaydid : 'came', hasdone : 'come', isdoing : 'coming'},
-          'comment' : {todo : 'comment', nowdoes : 'comments', yesterdaydid : 'commented', hasdone : 'commented', isdoing : 'commenting'},
-          'compare' : {todo : 'compare', nowdoes : 'compares', yesterdaydid : 'compared', hasdone : 'compared', isdoing : 'comparing'},
-          'compel' : {todo : 'compel', nowdoes : 'compels', yesterdaydid : 'compelled', hasdone : 'compelled', isdoing : 'compelling'},
-          'compete' : {todo : 'compete', nowdoes : 'competes', yesterdaydid : 'competed', hasdone : 'competed', isdoing : 'competing'},
-          'complain' : {todo : 'complain', nowdoes : 'complains', yesterdaydid : 'complained', hasdone : 'complained', isdoing : 'complaining'},
-          'complete' : {todo : 'complete', nowdoes : 'completes', yesterdaydid : 'completed', hasdone : 'completed', isdoing : 'completing'},
-          'conclude' : {todo : 'conclude', nowdoes : 'concludes', yesterdaydid : 'concluded', hasdone : 'concluded', isdoing : 'concluding'},
-          'conduct' : {todo : 'conduct', nowdoes : 'conducts', yesterdaydid : 'conducted', hasdone : 'conducted', isdoing : 'conducting'},
-          'confess' : {todo : 'confess', nowdoes : 'confesses', yesterdaydid : 'confessed', hasdone : 'confessed', isdoing : 'confessing'},
-          'confine' : {todo : 'confine', nowdoes : 'confines', yesterdaydid : 'confined', hasdone : 'confined', isdoing : 'confining'},
-          'confiscate' : {todo : 'confiscate', nowdoes : 'confiscates', yesterdaydid : 'confiscated', hasdone : 'confiscated', isdoing : 'confiscating'},
-          'confuse' : {todo : 'confuse', nowdoes : 'confuses', yesterdaydid : 'confused', hasdone : 'confused', isdoing : 'confusing'},
-          'congratulate' : {
-            todo : 'congratulate',
-            nowdoes : 'congratulates',
-            yesterdaydid : 'congratulated',
-            hasdone : 'congratulated',
-            isdoing : 'congratulating'
-          },
-          'connect' : {todo : 'connect', nowdoes : 'connects', yesterdaydid : 'connected', hasdone : 'connected', isdoing : 'connecting'},
-          'connote' : {todo : 'connote', nowdoes : 'connotes', yesterdaydid : 'connoted', hasdone : 'connoted', isdoing : 'connoting'},
-          'conquer' : {todo : 'conquer', nowdoes : 'conquers', yesterdaydid : 'conquered', hasdone : 'conquered', isdoing : 'conquering'},
-          'consecrate' : {todo : 'consecrate', nowdoes : 'consecrates', yesterdaydid : 'consecrated', hasdone : 'consecrated', isdoing : 'consecrating'},
-          'consent' : {todo : 'consent', nowdoes : 'consents', yesterdaydid : 'consented', hasdone : 'consented', isdoing : 'consenting'},
-          'conserve' : {todo : 'conserve', nowdoes : 'conserves', yesterdaydid : 'conserved', hasdone : 'conserved', isdoing : 'conserving'},
-          'consider' : {todo : 'consider', nowdoes : 'considers', yesterdaydid : 'considered', hasdone : 'considered', isdoing : 'considering'},
-          'consign' : {todo : 'consign', nowdoes : 'consigns', yesterdaydid : 'consigned', hasdone : 'consigned', isdoing : 'consigning'},
-          'consist' : {todo : 'consist', nowdoes : 'consists', yesterdaydid : 'consisted', hasdone : 'consisted', isdoing : 'consisting'},
-          'console' : {todo : 'console', nowdoes : 'consoles', yesterdaydid : 'consoled', hasdone : 'consoled', isdoing : 'consoling'},
-          'consort' : {todo : 'consort', nowdoes : 'consorts', yesterdaydid : 'consorted', hasdone : 'consorted', isdoing : 'consorting'},
-          'conspire' : {todo : 'conspire', nowdoes : 'conspires', yesterdaydid : 'conspired', hasdone : 'conspired', isdoing : 'conspiring'},
-          'constitute' : {todo : 'constitute', nowdoes : 'constitutes', yesterdaydid : 'constituted', hasdone : 'constituted', isdoing : 'constituting'},
-          'constrain' : {todo : 'constrain', nowdoes : 'constrains', yesterdaydid : 'constrained', hasdone : 'constrained', isdoing : 'constraining'},
-          'construct' : {todo : 'construct', nowdoes : 'constructs', yesterdaydid : 'constructed', hasdone : 'constructed', isdoing : 'constructing'},
-          'construe' : {todo : 'construe', nowdoes : 'construes', yesterdaydid : 'construed', hasdone : 'construed', isdoing : 'construing'},
-          'consult' : {todo : 'consult', nowdoes : 'consults', yesterdaydid : 'consulted', hasdone : 'consulted', isdoing : 'consulting'},
-          'contain' : {todo : 'contain', nowdoes : 'contains', yesterdaydid : 'contained', hasdone : 'contained', isdoing : 'containing'},
-          'contemn' : {todo : 'contemn', nowdoes : 'contemns', yesterdaydid : 'contemned', hasdone : 'contemned', isdoing : 'contemning'},
-          'contend' : {todo : 'contend', nowdoes : 'contends', yesterdaydid : 'contended', hasdone : 'contended', isdoing : 'contending'},
-          'contest' : {todo : 'contest', nowdoes : 'contests', yesterdaydid : 'contested', hasdone : 'contested', isdoing : 'contesting'},
-          'continue' : {todo : 'continue', nowdoes : 'continues', yesterdaydid : 'continued', hasdone : 'continued', isdoing : 'continuing'},
-          'contract' : {todo : 'contract', nowdoes : 'contracts', yesterdaydid : 'contracted', hasdone : 'contracted', isdoing : 'contracting'},
-          'contradict' : {todo : 'contradict', nowdoes : 'contradicts', yesterdaydid : 'contradicted', hasdone : 'contradicted', isdoing : 'contradicting'},
-          'contrast' : {todo : 'contrast', nowdoes : 'contrasts', yesterdaydid : 'contrasted', hasdone : 'contrasted', isdoing : 'contrasting'},
-          'contribute' : {todo : 'contribute', nowdoes : 'contributes', yesterdaydid : 'contributed', hasdone : 'contributed', isdoing : 'contributing'},
-          'contrive' : {todo : 'contrive', nowdoes : 'contrives', yesterdaydid : 'contrived', hasdone : 'contrived', isdoing : 'contriving'},
-          'control' : {todo : 'control', nowdoes : 'controls', yesterdaydid : 'controlled', hasdone : 'controlled', isdoing : 'controlling'},
-          'convene' : {todo : 'convene', nowdoes : 'convenes', yesterdaydid : 'convened', hasdone : 'convened', isdoing : 'convening'},
-          'converge' : {todo : 'converge', nowdoes : 'converges', yesterdaydid : 'converged', hasdone : 'converged', isdoing : 'converging'},
-          'converse' : {todo : 'converse', nowdoes : 'converses', yesterdaydid : 'conversed', hasdone : 'conversed', isdoing : 'conversing'},
-          'convert' : {todo : 'convert', nowdoes : 'converts', yesterdaydid : 'converted', hasdone : 'converted', isdoing : 'converting'},
-          'convey' : {todo : 'convey', nowdoes : 'conveys', yesterdaydid : 'conveyed', hasdone : 'conveyed', isdoing : 'conveying'},
-          'convict' : {todo : 'convict', nowdoes : 'convicts', yesterdaydid : 'convicted', hasdone : 'convicted', isdoing : 'convicting'},
-          'convince' : {todo : 'convince', nowdoes : 'convinces', yesterdaydid : 'convinced', hasdone : 'convinced', isdoing : 'convincing'},
-          'coo' : {todo : 'coo', nowdoes : 'coos', yesterdaydid : 'cooed', hasdone : 'cooed', isdoing : 'cooing'},
-          'cook' : {todo : 'cook', nowdoes : 'cooks', yesterdaydid : 'cooked', hasdone : 'cooked', isdoing : 'cooking'},
-          'cool' : {todo : 'cool', nowdoes : 'cools', yesterdaydid : 'cooled', hasdone : 'cooled', isdoing : 'cooling'},
-          'co-operate' : {todo : 'co-operate', nowdoes : 'co-operates', yesterdaydid : 'co-operated', hasdone : 'co-operated', isdoing : 'co-operating'},
-          'cope' : {todo : 'cope', nowdoes : 'copes', yesterdaydid : 'coped', hasdone : 'cope', isdoing : 'coping'},
-          'copy' : {todo : 'copy', nowdoes : 'copies', yesterdaydid : 'copied', hasdone : 'copied', isdoing : 'copying'},
-          'correct' : {todo : 'correct', nowdoes : 'corrects', yesterdaydid : 'corrected', hasdone : 'corrected', isdoing : 'correcting'},
-          'correspond' : {todo : 'correspond', nowdoes : 'corresponds', yesterdaydid : 'corresponded', hasdone : 'corresponded', isdoing : 'corresponding'},
-          'corrode' : {todo : 'corrode', nowdoes : 'corrodes', yesterdaydid : 'corroded', hasdone : 'corroded', isdoing : 'corroding'},
-          'corrupt' : {todo : 'corrupt', nowdoes : 'corrupts', yesterdaydid : 'corrupted', hasdone : 'corrupted', isdoing : 'corrupting'},
-          'cost' : {todo : 'cost', nowdoes : 'costs', yesterdaydid : 'cost', hasdone : 'cost', isdoing : 'costing'},
-          'cough' : {todo : 'cough', nowdoes : 'coughs', yesterdaydid : 'coughed', hasdone : 'coughed', isdoing : 'coughing'},
-          'counsel' : {todo : 'counsel', nowdoes : 'counsels', yesterdaydid : 'counselled', hasdone : 'counselled', isdoing : 'counselling'},
-          'count' : {todo : 'count', nowdoes : 'counts', yesterdaydid : 'counted', hasdone : 'counted', isdoing : 'counting'},
-          'course' : {todo : 'course', nowdoes : 'courses', yesterdaydid : 'coursed', hasdone : 'coursed', isdoing : 'coursing'},
-          'cover' : {todo : 'cover', nowdoes : 'covers', yesterdaydid : 'covered', hasdone : 'covered', isdoing : 'covering'},
-          'cower' : {todo : 'cower', nowdoes : 'cowers', yesterdaydid : 'cowered', hasdone : 'cowered', isdoing : 'cowering'},
-          'crack' : {todo : 'crack', nowdoes : 'cracks', yesterdaydid : 'cracked', hasdone : 'cracked', isdoing : 'cracking'},
-          'crackle' : {todo : 'crackle', nowdoes : 'crackles', yesterdaydid : 'crackled', hasdone : 'crackled', isdoing : 'crackling'},
-          'crash' : {todo : 'crash', nowdoes : 'crashes', yesterdaydid : 'crashed', hasdone : 'crashed', isdoing : 'crashing'},
-          'crave' : {todo : 'crave', nowdoes : 'craves', yesterdaydid : 'craved', hasdone : 'craved', isdoing : 'craving'},
-          'create' : {todo : 'create', nowdoes : 'creates', yesterdaydid : 'created', hasdone : 'created', isdoing : 'creating'},
-          'creep' : {todo : 'creep', nowdoes : 'creeps', yesterdaydid : 'crept', hasdone : 'crept', isdoing : 'creeping'},
-          'crib' : {todo : 'crib', nowdoes : 'cribs', yesterdaydid : 'cribbed', hasdone : 'cribbed', isdoing : 'cribbing'},
-          'cross' : {todo : 'cross', nowdoes : 'crosses', yesterdaydid : 'crossed', hasdone : 'crossed', isdoing : 'crossing'},
-          'crowd' : {todo : 'crowd', nowdoes : 'crowds', yesterdaydid : 'crowded', hasdone : 'crowded', isdoing : 'crowding'},
-          'crush' : {todo : 'crush', nowdoes : 'crushes', yesterdaydid : 'crushed', hasdone : 'crushed', isdoing : 'crushing'},
-          'cry' : {todo : 'cry', nowdoes : 'cries', yesterdaydid : 'cried', hasdone : 'cried', isdoing : 'crying'},
-          'curb' : {todo : 'curb', nowdoes : 'curbs', yesterdaydid : 'curbed', hasdone : 'curbed', isdoing : 'curbing'},
-          'cure' : {todo : 'cure', nowdoes : 'cures', yesterdaydid : 'cured', hasdone : 'cured', isdoing : 'curing'},
-          'curve' : {todo : 'curve', nowdoes : 'curves', yesterdaydid : 'curved', hasdone : 'curved', isdoing : 'curving'},
-          'cut' : {todo : 'cut', nowdoes : 'cuts', yesterdaydid : 'cut', hasdone : 'cut', isdoing : 'cutting'},
-          'cycle' : {todo : 'cycle', nowdoes : 'cycles', yesterdaydid : 'cycled', hasdone : 'cycled', isdoing : 'cycling'},
-          'damage' : {todo : 'damage', nowdoes : 'damages', yesterdaydid : 'damaged', hasdone : 'damaged', isdoing : 'damaging'},
-          'damp' : {todo : 'damp', nowdoes : 'damps', yesterdaydid : 'damped', hasdone : 'damped', isdoing : 'damping'},
-          'dance' : {todo : 'dance', nowdoes : 'dances', yesterdaydid : 'danced', hasdone : 'danced', isdoing : 'dancing'},
-          'dare' : {todo : 'dare', nowdoes : 'dares', yesterdaydid : 'dared', hasdone : 'dared', isdoing : 'daring'},
-          'dash' : {todo : 'dash', nowdoes : 'dashes', yesterdaydid : 'dashed', hasdone : 'dashed', isdoing : 'dashing'},
-          'dazzle' : {todo : 'dazzle', nowdoes : 'dazzles', yesterdaydid : 'dazzled', hasdone : 'dazzled', isdoing : 'dazzling'},
-          'deal' : {todo : 'deal', nowdoes : 'deals', yesterdaydid : 'dealt', hasdone : 'dealt', isdoing : 'dealing'},
-          'decay' : {todo : 'decay', nowdoes : 'decays', yesterdaydid : 'decayed', hasdone : 'decayed', isdoing : 'decaying'},
-          'decide' : {todo : 'decide', nowdoes : 'decides', yesterdaydid : 'decided', hasdone : 'decided', isdoing : 'deciding'},
-          'declare' : {todo : 'declare', nowdoes : 'declares', yesterdaydid : 'declared', hasdone : 'declared', isdoing : 'declaring'},
-          'decorate' : {todo : 'decorate', nowdoes : 'decorates', yesterdaydid : 'decorated', hasdone : 'decorated', isdoing : 'decorating'},
-          'decrease' : {todo : 'decrease', nowdoes : 'decreases', yesterdaydid : 'decreased', hasdone : 'decreased', isdoing : 'decreasing'},
-          'dedicate' : {todo : 'dedicate', nowdoes : 'dedicates', yesterdaydid : 'dedicated', hasdone : 'dedicated', isdoing : 'dedicating'},
-          'delay' : {todo : 'delay', nowdoes : 'delays', yesterdaydid : 'delayed', hasdone : 'delayed', isdoing : 'delaying'},
-          'delete' : {todo : 'delete', nowdoes : 'deletes', yesterdaydid : 'deleted', hasdone : 'deleted', isdoing : 'deleting'},
-          'deny' : {todo : 'deny', nowdoes : 'denies', yesterdaydid : 'denied', hasdone : 'denied', isdoing : 'denying'},
-          'depend' : {todo : 'depend', nowdoes : 'depends', yesterdaydid : 'depended', hasdone : 'depended', isdoing : 'depending'},
-          'deprive' : {todo : 'deprive', nowdoes : 'deprives', yesterdaydid : 'deprived', hasdone : 'deprived', isdoing : 'depriving'},
-          'derive' : {todo : 'derive', nowdoes : 'derives', yesterdaydid : 'derived', hasdone : 'derived', isdoing : 'deriving'},
-          'describe' : {todo : 'describe', nowdoes : 'describes', yesterdaydid : 'described', hasdone : 'described', isdoing : 'describing'},
-          'desire' : {todo : 'desire', nowdoes : 'desires', yesterdaydid : 'desired', hasdone : 'desired', isdoing : 'desiring'},
-          'destroy' : {todo : 'destroy', nowdoes : 'destroys', yesterdaydid : 'destroyed', hasdone : 'destroyed', isdoing : 'destroying'},
-          'detach' : {todo : 'detach', nowdoes : 'detaches', yesterdaydid : 'detached', hasdone : 'detached', isdoing : 'detaching'},
-          'detect' : {todo : 'detect', nowdoes : 'detects', yesterdaydid : 'detected', hasdone : 'detected', isdoing : 'detecting'},
-          'determine' : {todo : 'determine', nowdoes : 'determines', yesterdaydid : 'determined', hasdone : 'determined', isdoing : 'determining'},
-          'develop' : {todo : 'develop', nowdoes : 'develops', yesterdaydid : 'developed', hasdone : 'developed', isdoing : 'developing'},
-          'die' : {todo : 'die', nowdoes : 'dies', yesterdaydid : 'died', hasdone : 'died', isdoing : 'dying'},
-          'differ' : {todo : 'differ', nowdoes : 'differs', yesterdaydid : 'differed', hasdone : 'differed', isdoing : 'differing'},
-          'dig' : {todo : 'dig', nowdoes : 'digs', yesterdaydid : 'dug', hasdone : 'dug', isdoing : 'digging'},
-          'digest' : {todo : 'digest', nowdoes : 'digests', yesterdaydid : 'digested', hasdone : 'digested', isdoing : 'digesting'},
-          'dim' : {todo : 'dim', nowdoes : 'dims', yesterdaydid : 'dimmed', hasdone : 'dimmed', isdoing : 'dimming'},
-          'diminish' : {todo : 'diminish', nowdoes : 'diminishes', yesterdaydid : 'diminished', hasdone : 'diminished', isdoing : 'diminishing'},
-          'dine' : {todo : 'dine', nowdoes : 'dines', yesterdaydid : 'dined', hasdone : 'dined', isdoing : 'dining'},
-          'dip' : {todo : 'dip', nowdoes : 'dips', yesterdaydid : 'dipped', hasdone : 'dipped', isdoing : 'dipping'},
-          'direct' : {todo : 'direct', nowdoes : 'directs', yesterdaydid : 'directed', hasdone : 'directed', isdoing : 'directing'},
-          'disappear' : {todo : 'disappear', nowdoes : 'disappears', yesterdaydid : 'disappeared', hasdone : 'disappeared', isdoing : 'disappearing'},
-          'discover' : {todo : 'discover', nowdoes : 'discovers', yesterdaydid : 'discovered', hasdone : 'discovered', isdoing : 'discovering'},
-          'discuss' : {todo : 'discuss', nowdoes : 'discusses', yesterdaydid : 'discussed', hasdone : 'discussed', isdoing : 'discussing'},
-          'disobey' : {todo : 'disobey', nowdoes : 'disobeys', yesterdaydid : 'disobeyed', hasdone : 'disobeyed', isdoing : 'disobeying'},
-          'display' : {todo : 'display', nowdoes : 'displays', yesterdaydid : 'displayed', hasdone : 'displayed', isdoing : 'displaying'},
-          'dispose' : {todo : 'dispose', nowdoes : 'disposes', yesterdaydid : 'disposed', hasdone : 'disposed', isdoing : 'disposing'},
-          'distribute' : {todo : 'distribute', nowdoes : 'distributes', yesterdaydid : 'distributed', hasdone : 'distributed', isdoing : 'distributing'},
-          'disturb' : {todo : 'disturb', nowdoes : 'disturbs', yesterdaydid : 'disturbed', hasdone : 'disturbed', isdoing : 'disturbing'},
-          'disuse' : {todo : 'disuse', nowdoes : 'disuses', yesterdaydid : 'disused', hasdone : 'disused', isdoing : 'disusing'},
-          'dive' : {todo : 'dive', nowdoes : 'dives', yesterdaydid : 'dived', hasdone : 'dived', isdoing : 'diving'},
-          'divide' : {todo : 'divide', nowdoes : 'divides', yesterdaydid : 'divided', hasdone : 'divided', isdoing : 'dividing'},
-          'do' : {todo : 'do', nowdoes : 'does', yesterdaydid : 'did', hasdone : 'done', isdoing : 'doing'},
-          'donate' : {todo : 'donate', nowdoes : 'donates', yesterdaydid : 'donated', hasdone : 'donated', isdoing : 'donating'},
-          'download' : {todo : 'download', nowdoes : 'downloads', yesterdaydid : 'downloaded', hasdone : 'downloaded', isdoing : 'downloading'},
-          'drag' : {todo : 'drag', nowdoes : 'drags', yesterdaydid : 'dragged', hasdone : 'dragged', isdoing : 'dragging'},
-          'draw' : {todo : 'draw', nowdoes : 'draws', yesterdaydid : 'drew', hasdone : 'drawn', isdoing : 'drawing'},
-          'dream' : {todo : 'dream', nowdoes : 'dreams', yesterdaydid : 'dreamt', hasdone : 'dreamt', isdoing : 'dreaming'},
-          'dress' : {todo : 'dress', nowdoes : 'dresses', yesterdaydid : 'dressed', hasdone : 'dressed', isdoing : 'dressing'},
-          'drill' : {todo : 'drill', nowdoes : 'drills', yesterdaydid : 'drilled', hasdone : 'drilled', isdoing : 'drilling'},
-          'drink' : {todo : 'drink', nowdoes : 'drinks', yesterdaydid : 'drank', hasdone : 'drunk', isdoing : 'drinking'},
-          'drive' : {todo : 'drive', nowdoes : 'drives', yesterdaydid : 'drove', hasdone : 'driven', isdoing : 'driving'},
-          'drop' : {todo : 'drop', nowdoes : 'drops', yesterdaydid : 'dropped', hasdone : 'dropped', isdoing : 'dropping'},
-          'dry' : {todo : 'dry', nowdoes : 'dries', yesterdaydid : 'dried', hasdone : 'dried', isdoing : 'drying'},
-          'dump' : {todo : 'dump', nowdoes : 'dumps', yesterdaydid : 'dumped', hasdone : 'dumped', isdoing : 'dumping'},
-          'dwell' : {todo : 'dwell', nowdoes : 'dwells', yesterdaydid : 'dwelt', hasdone : 'dwelt', isdoing : 'dwelling'},
-          'dye' : {todo : 'dye', nowdoes : 'dyes', yesterdaydid : 'dyed', hasdone : 'dyed', isdoing : 'dyeing'},
-          'earn' : {todo : 'earn', nowdoes : 'earns', yesterdaydid : 'earned', hasdone : 'earned', isdoing : 'earning'},
-          'eat' : {todo : 'eat', nowdoes : 'eats', yesterdaydid : 'ate', hasdone : 'eaten', isdoing : 'eating'},
-          'educate' : {todo : 'educate', nowdoes : 'educates', yesterdaydid : 'educated', hasdone : 'educated', isdoing : 'educating'},
-          'empower' : {todo : 'empower', nowdoes : 'empowers', yesterdaydid : 'empowered', hasdone : 'empowered', isdoing : 'empowering'},
-          'empty' : {todo : 'empty', nowdoes : 'empties', yesterdaydid : 'emptied', hasdone : 'emptied', isdoing : 'emptying'},
-          'encircle' : {todo : 'encircle', nowdoes : 'encircles', yesterdaydid : 'encircled', hasdone : 'encircled', isdoing : 'encircling'},
-          'encourage' : {todo : 'encourage', nowdoes : 'encourages', yesterdaydid : 'encouraged', hasdone : 'encouraged', isdoing : 'encouraging'},
-          'encroach' : {todo : 'encroach', nowdoes : 'encroaches', yesterdaydid : 'encroached', hasdone : 'encroached', isdoing : 'encroaching'},
-          'endanger' : {todo : 'endanger', nowdoes : 'endangers', yesterdaydid : 'endangered', hasdone : 'endangered', isdoing : 'entangling'},
-          'endorse' : {todo : 'endorse', nowdoes : 'endorses', yesterdaydid : 'endorsed', hasdone : 'endorsed', isdoing : 'endorsing'},
-          'endure' : {todo : 'endure', nowdoes : 'endures', yesterdaydid : 'endured', hasdone : 'endured', isdoing : 'enduring'},
-          'engrave' : {todo : 'engrave', nowdoes : 'engraves', yesterdaydid : 'engraved', hasdone : 'engraved', isdoing : 'engraving'},
-          'enjoy' : {todo : 'enjoy', nowdoes : 'enjoys', yesterdaydid : 'enjoyed', hasdone : 'enjoyed', isdoing : 'enjoying'},
-          'enlarge' : {todo : 'enlarge', nowdoes : 'enlarges', yesterdaydid : 'enlarged', hasdone : 'enlarged', isdoing : 'enlarging'},
-          'enlighten' : {todo : 'enlighten', nowdoes : 'enlightens', yesterdaydid : 'enlightened', hasdone : 'enlightened', isdoing : 'enlightening'},
-          'enter' : {todo : 'enter', nowdoes : 'enters', yesterdaydid : 'entered', hasdone : 'entered', isdoing : 'entering'},
-          'envy' : {todo : 'envy', nowdoes : 'envies', yesterdaydid : 'envied', hasdone : 'envied', isdoing : 'envying'},
-          'erase' : {todo : 'erase', nowdoes : 'erases', yesterdaydid : 'erased', hasdone : 'erased', isdoing : 'erasing'},
-          'escape' : {todo : 'escape', nowdoes : 'escapes', yesterdaydid : 'escaped', hasdone : 'escaped', isdoing : 'escaping'},
-          'evaporate' : {todo : 'evaporate', nowdoes : 'evaporates', yesterdaydid : 'evaporated', hasdone : 'evaporated', isdoing : 'evaporating'},
-          'exchange' : {todo : 'exchange', nowdoes : 'exchanges', yesterdaydid : 'exchanged', hasdone : 'exchanged', isdoing : 'exchanging'},
-          'exclaim' : {todo : 'exclaim', nowdoes : 'exclaims', yesterdaydid : 'exclaimed', hasdone : 'exclaimed', isdoing : 'exclaiming'},
-          'exclude' : {todo : 'exclude', nowdoes : 'excludes', yesterdaydid : 'excluded', hasdone : 'excluded', isdoing : 'excluding'},
-          'exist' : {todo : 'exist', nowdoes : 'exists', yesterdaydid : 'existed', hasdone : 'existed', isdoing : 'existing'},
-          'expand' : {todo : 'expand', nowdoes : 'expands', yesterdaydid : 'expanded', hasdone : 'expanded', isdoing : 'expanding'},
-          'expect' : {todo : 'expect', nowdoes : 'expects', yesterdaydid : 'expected', hasdone : 'expected', isdoing : 'expecting'},
-          'explain' : {todo : 'explain', nowdoes : 'explains', yesterdaydid : 'explained', hasdone : 'explained', isdoing : 'explaining'},
-          'explore' : {todo : 'explore', nowdoes : 'explores', yesterdaydid : 'explored', hasdone : 'explored', isdoing : 'exploring'},
-          'express' : {todo : 'express', nowdoes : 'expresses', yesterdaydid : 'expressed', hasdone : 'expressed', isdoing : 'expressing'},
-          'extend' : {todo : 'extend', nowdoes : 'extends', yesterdaydid : 'extended', hasdone : 'extended', isdoing : 'extending'},
-          'eye' : {todo : 'eye', nowdoes : 'eyes', yesterdaydid : 'eyed', hasdone : 'eyed', isdoing : 'eyeing'},
-          'face' : {todo : 'face', nowdoes : 'faces', yesterdaydid : 'faced', hasdone : 'faced', isdoing : 'facing'},
-          'fail' : {todo : 'fail', nowdoes : 'fails', yesterdaydid : 'failed', hasdone : 'failed', isdoing : 'failing'},
-          'faint' : {todo : 'faint', nowdoes : 'faints', yesterdaydid : 'fainted', hasdone : 'fainted', isdoing : 'fainting'},
-          'fall' : {todo : 'fall', nowdoes : 'falls', yesterdaydid : 'fell', hasdone : 'fallen', isdoing : 'falling'},
-          'fan' : {todo : 'fan', nowdoes : 'fans', yesterdaydid : 'fanned', hasdone : 'fanned', isdoing : 'fanning'},
-          'fancy' : {todo : 'fancy', nowdoes : 'fancies', yesterdaydid : 'fancied', hasdone : 'fancied', isdoing : 'fancying'},
-          'favour' : {todo : 'favour', nowdoes : 'favours', yesterdaydid : 'favoured', hasdone : 'favoured', isdoing : 'favouring'},
-          'fax' : {todo : 'fax', nowdoes : 'faxes', yesterdaydid : 'faxed', hasdone : 'faxed', isdoing : 'faxing'},
-          'feed' : {todo : 'feed', nowdoes : 'feeds', yesterdaydid : 'fed', hasdone : 'fed', isdoing : 'feeding'},
-          'feel' : {todo : 'feel', nowdoes : 'feels', yesterdaydid : 'felt', hasdone : 'felt', isdoing : 'feeling'},
-          'ferry' : {todo : 'ferry', nowdoes : 'ferries', yesterdaydid : 'ferried', hasdone : 'ferried', isdoing : 'ferrying'},
-          'fetch' : {todo : 'fetch', nowdoes : 'fetches', yesterdaydid : 'fetched', hasdone : 'fetched', isdoing : 'fetching'},
-          'fight' : {todo : 'fight', nowdoes : 'fights', yesterdaydid : 'fought', hasdone : 'fought', isdoing : 'fighting'},
-          'fill' : {todo : 'fill', nowdoes : 'fills', yesterdaydid : 'filled', hasdone : 'filled', isdoing : 'filling'},
-          'find' : {todo : 'find', nowdoes : 'finds', yesterdaydid : 'found', hasdone : 'found', isdoing : 'finding'},
-          'finish' : {todo : 'finish', nowdoes : 'finishes', yesterdaydid : 'finished', hasdone : 'finished', isdoing : 'finishing'},
-          'fish' : {todo : 'fish', nowdoes : 'fishes', yesterdaydid : 'fished', hasdone : 'fished', isdoing : 'fishing'},
-          'fit' : {todo : 'fit', nowdoes : 'fits', yesterdaydid : 'fit/fitted', hasdone : 'fit/fitted', isdoing : 'fitting'},
-          'fix' : {todo : 'fix', nowdoes : 'fixes', yesterdaydid : 'fixed', hasdone : 'fixed', isdoing : 'fixing'},
-          'fizz' : {todo : 'fizz', nowdoes : 'fizzes', yesterdaydid : 'fizzed', hasdone : 'fizzed', isdoing : 'fizzing'},
-          'flap' : {todo : 'flap', nowdoes : 'flaps', yesterdaydid : 'flapped', hasdone : 'flapped', isdoing : 'flapping'},
-          'flash' : {todo : 'flash', nowdoes : 'flashes', yesterdaydid : 'flashed', hasdone : 'flashed', isdoing : 'flashing'},
-          'flee' : {todo : 'flee', nowdoes : 'flees', yesterdaydid : 'fled', hasdone : 'fled', isdoing : 'fleeing'},
-          'fling' : {todo : 'fling', nowdoes : 'flings', yesterdaydid : 'flung', hasdone : 'flung', isdoing : 'flinging'},
-          'float' : {todo : 'float', nowdoes : 'floats', yesterdaydid : 'floated', hasdone : 'floated', isdoing : 'floating'},
-          'flop' : {todo : 'flop', nowdoes : 'flops', yesterdaydid : 'flopped', hasdone : 'flopped', isdoing : 'flopping'},
-          'fly' : {todo : 'fly', nowdoes : 'flies', yesterdaydid : 'flew', hasdone : 'flown', isdoing : 'flying'},
-          'fold' : {todo : 'fold', nowdoes : 'folds', yesterdaydid : 'folded', hasdone : 'folded', isdoing : 'folding'},
-          'follow' : {todo : 'follow', nowdoes : 'follows', yesterdaydid : 'followed', hasdone : 'followed', isdoing : 'following'},
-          'forbid' : {todo : 'forbid', nowdoes : 'forbids', yesterdaydid : 'forbade', hasdone : 'forbidden', isdoing : 'forbidding'},
-          'force' : {todo : 'force', nowdoes : 'forces', yesterdaydid : 'forced', hasdone : 'forced', isdoing : 'forcing'},
-          'forecast' : {todo : 'forecast', nowdoes : 'forecasts', yesterdaydid : 'forecast', hasdone : 'forecast', isdoing : 'forecasting'},
-          'foretell' : {todo : 'foretell', nowdoes : 'foretells', yesterdaydid : 'foretold', hasdone : 'foretold', isdoing : 'foretelling'},
-          'forget' : {todo : 'forget', nowdoes : 'forgets', yesterdaydid : 'forgot', hasdone : 'forgotten', isdoing : 'forgetting'},
-          'forgive' : {todo : 'forgive', nowdoes : 'forgives', yesterdaydid : 'forgave', hasdone : 'forgiven', isdoing : 'forgiving'},
-          'forlese' : {todo : 'forlese', nowdoes : 'forlese', yesterdaydid : 'forlore', hasdone : 'forlorn', isdoing : 'forlesing'},
-          'form' : {todo : 'form', nowdoes : 'forms', yesterdaydid : 'formed', hasdone : 'formed', isdoing : 'forming'},
-          'forsake' : {todo : 'forsake', nowdoes : 'forsakes', yesterdaydid : 'forsook', hasdone : 'forsaken', isdoing : 'forsaking'},
-          'found' : {todo : 'found', nowdoes : 'founds', yesterdaydid : 'founded', hasdone : 'founded', isdoing : 'founding'},
-          'frame' : {todo : 'frame', nowdoes : 'frames', yesterdaydid : 'framed', hasdone : 'framed', isdoing : 'framing'},
-          'free' : {todo : 'free', nowdoes : 'frees', yesterdaydid : 'freed', hasdone : 'freed', isdoing : 'freeing'},
-          'freeze' : {todo : 'freeze', nowdoes : 'freezes', yesterdaydid : 'froze', hasdone : 'frozen', isdoing : 'freezing'},
-          'frighten' : {todo : 'frighten', nowdoes : 'frightens', yesterdaydid : 'frightened', hasdone : 'frightened', isdoing : 'frightening'},
-          'fry' : {todo : 'fry', nowdoes : 'fries', yesterdaydid : 'fried', hasdone : 'fried', isdoing : 'frying'},
-          'fulfil' : {todo : 'fulfil', nowdoes : 'fulfils', yesterdaydid : 'fulfilled', hasdone : 'fulfilled', isdoing : 'fulfilling'},
-          'gag' : {todo : 'gag', nowdoes : 'gags', yesterdaydid : 'gagged', hasdone : 'gagged', isdoing : 'gagging'},
-          'gain' : {todo : 'gain', nowdoes : 'gains', yesterdaydid : 'gained', hasdone : 'gained', isdoing : 'gaining'},
-          'gainsay' : {todo : 'gainsay', nowdoes : 'gainsays', yesterdaydid : 'gainsaid', hasdone : 'gainsaid', isdoing : 'gainsaying'},
-          'gash' : {todo : 'gash', nowdoes : 'gashes', yesterdaydid : 'gashed', hasdone : 'gashed', isdoing : 'gashing'},
-          'gaze' : {todo : 'gaze', nowdoes : 'gazes', yesterdaydid : 'gazed', hasdone : 'gazed', isdoing : 'gazing'},
-          'get' : {todo : 'get', nowdoes : 'gets', yesterdaydid : 'got', hasdone : 'got', isdoing : 'getting'},
-          'give' : {todo : 'give', nowdoes : 'gives', yesterdaydid : 'gave', hasdone : 'given', isdoing : 'giving'},
-          'glance' : {todo : 'glance', nowdoes : 'glances', yesterdaydid : 'glanced', hasdone : 'glanced', isdoing : 'glancing'},
-          'glitter' : {todo : 'glitter', nowdoes : 'glitters', yesterdaydid : 'glittered', hasdone : 'glittered', isdoing : 'glittering'},
-          'glow' : {todo : 'glow', nowdoes : 'glows', yesterdaydid : 'glowed', hasdone : 'glowed', isdoing : 'glowing'},
-          'go' : {todo : 'go', nowdoes : 'goes', yesterdaydid : 'went', hasdone : 'gone', isdoing : 'going'},
-          'google' : {todo : 'google', nowdoes : 'googles', yesterdaydid : 'googled', hasdone : 'googled', isdoing : 'googling'},
-          'govern' : {todo : 'govern', nowdoes : 'governs', yesterdaydid : 'governed', hasdone : 'governed', isdoing : 'governing'},
-          'grab' : {todo : 'grab', nowdoes : 'grabs', yesterdaydid : 'grabbed', hasdone : 'grabbed', isdoing : 'grabbing'},
-          'grade' : {todo : 'grade', nowdoes : 'grades', yesterdaydid : 'graded', hasdone : 'graded', isdoing : 'grading'},
-          'grant' : {todo : 'grant', nowdoes : 'grants', yesterdaydid : 'granted', hasdone : 'granted', isdoing : 'granting'},
-          'greet' : {todo : 'greet', nowdoes : 'greets', yesterdaydid : 'greeted', hasdone : 'greeted', isdoing : 'greeting'},
-          'grind' : {todo : 'grind', nowdoes : 'grinds', yesterdaydid : 'ground', hasdone : 'ground', isdoing : 'grinding'},
-          'grip' : {todo : 'grip', nowdoes : 'grips', yesterdaydid : 'gripped', hasdone : 'gripped', isdoing : 'gripping'},
-          'grow' : {todo : 'grow', nowdoes : 'grows', yesterdaydid : 'grew', hasdone : 'grown', isdoing : 'growing'},
-          'guard' : {todo : 'guard', nowdoes : 'guards', yesterdaydid : 'guarded', hasdone : 'guarded', isdoing : 'guarding'},
-          'guess' : {todo : 'guess', nowdoes : 'guesses', yesterdaydid : 'guessed', hasdone : 'guessed', isdoing : 'guessing'},
-          'guide' : {todo : 'guide', nowdoes : 'guides', yesterdaydid : 'guided', hasdone : 'guided', isdoing : 'guiding'},
-          'handle' : {todo : 'handle', nowdoes : 'handles', yesterdaydid : 'handled', hasdone : 'handled', isdoing : 'handling'},
-          'hang' : {todo : 'hang', nowdoes : 'hangs', yesterdaydid : 'hung', hasdone : 'hung', isdoing : 'hanging'},
-          'happen' : {todo : 'happen', nowdoes : 'happens', yesterdaydid : 'happened', hasdone : 'happened', isdoing : 'happening'},
-          'harm' : {todo : 'harm', nowdoes : 'harms', yesterdaydid : 'harmed', hasdone : 'harmed', isdoing : 'harming'},
-          'hatch' : {todo : 'hatch', nowdoes : 'hatches', yesterdaydid : 'hatched', hasdone : 'hatched', isdoing : 'hatching'},
-          'hate' : {todo : 'hate', nowdoes : 'hates', yesterdaydid : 'hated', hasdone : 'hated', isdoing : 'hating'},
-          'have' : {todo : 'have', nowdoes : 'has', yesterdaydid : 'had', hasdone : 'had', isdoing : 'having'},
-          'heal' : {todo : 'heal', nowdoes : 'heals', yesterdaydid : 'healed', hasdone : 'healed', isdoing : 'healing'},
-          'hear' : {todo : 'hear', nowdoes : 'hears', yesterdaydid : 'heard', hasdone : 'heard', isdoing : 'hearing'},
-          'heave' : {todo : 'heave', nowdoes : 'heaves', yesterdaydid : 'hove', hasdone : 'hove', isdoing : 'heaving'},
-          'help' : {todo : 'help', nowdoes : 'helps', yesterdaydid : 'helped', hasdone : 'helped', isdoing : 'helping'},
-          'hew' : {todo : 'hew', nowdoes : 'hews', yesterdaydid : 'hewed', hasdone : 'hewn', isdoing : 'hewing'},
-          'hide' : {todo : 'hide', nowdoes : 'hides', yesterdaydid : 'hid', hasdone : 'hidden', isdoing : 'hiding'},
-          'hinder' : {todo : 'hinder', nowdoes : 'hinders', yesterdaydid : 'hindered', hasdone : 'hindered', isdoing : 'hindering'},
-          'hiss' : {todo : 'hiss', nowdoes : 'hisses', yesterdaydid : 'hissed', hasdone : 'hissed', isdoing : 'hissing'},
-          'hit' : {todo : 'hit', nowdoes : 'hits', yesterdaydid : 'hit', hasdone : 'hit', isdoing : 'hitting'},
-          'hoax' : {todo : 'hoax', nowdoes : 'hoaxes', yesterdaydid : 'hoaxed', hasdone : 'hoaxed', isdoing : 'hoaxing'},
-          'hold' : {todo : 'hold', nowdoes : 'holds', yesterdaydid : 'held', hasdone : 'held', isdoing : 'holding'},
-          'hop' : {todo : 'hop', nowdoes : 'hops', yesterdaydid : 'hopped', hasdone : 'hopped', isdoing : 'hopping'},
-          'hope' : {todo : 'hope', nowdoes : 'hopes', yesterdaydid : 'hoped', hasdone : 'hoped', isdoing : 'hoping'},
-          'horrify' : {todo : 'horrify', nowdoes : 'horrifies', yesterdaydid : 'horrified', hasdone : 'horrified', isdoing : 'horrifying'},
-          'hug' : {todo : 'hug', nowdoes : 'hugs', yesterdaydid : 'hugged', hasdone : 'hugged', isdoing : 'hugging'},
-          'hum' : {todo : 'hum', nowdoes : 'hums', yesterdaydid : 'hummed', hasdone : 'hummed', isdoing : 'humming'},
-          'humiliate' : {todo : 'humiliate', nowdoes : 'humiliates', yesterdaydid : 'humiliated', hasdone : 'humiliated', isdoing : 'humiliating'},
-          'hunt' : {todo : 'hunt', nowdoes : 'hunts', yesterdaydid : 'hunted', hasdone : 'hunted', isdoing : 'hunting'},
-          'hurl' : {todo : 'hurl', nowdoes : 'hurls', yesterdaydid : 'hurled', hasdone : 'hurled', isdoing : 'hurling'},
-          'hurry' : {todo : 'hurry', nowdoes : 'hurries', yesterdaydid : 'hurried', hasdone : 'hurried', isdoing : 'hurrying'},
-          'hurt' : {todo : 'hurt', nowdoes : 'hurts', yesterdaydid : 'hurt', hasdone : 'hurt', isdoing : 'hurting'},
-          'hush' : {todo : 'hush', nowdoes : 'hushes', yesterdaydid : 'hushed', hasdone : 'hushed', isdoing : 'hushing'},
-          'hustle' : {todo : 'hustle', nowdoes : 'hustles', yesterdaydid : 'hustled', hasdone : 'hustled', isdoing : 'hustling'},
-          'hypnotize' : {todo : 'hypnotize', nowdoes : 'hypnotizes', yesterdaydid : 'hypnotized', hasdone : 'hypnotized', isdoing : 'hypnotizing'},
-          'idealize' : {todo : 'idealize', nowdoes : 'idealizes', yesterdaydid : 'idealized', hasdone : 'idealized', isdoing : 'idealizing'},
-          'identify' : {todo : 'identify', nowdoes : 'identifies', yesterdaydid : 'identified', hasdone : 'identified', isdoing : 'identifying'},
-          'idolize' : {todo : 'idolize', nowdoes : 'idolizes', yesterdaydid : 'idolized', hasdone : 'idolized', isdoing : 'idolizing'},
-          'ignite' : {todo : 'ignite', nowdoes : 'ignites', yesterdaydid : 'ignited', hasdone : 'ignited', isdoing : 'igniting'},
-          'ignore' : {todo : 'ignore', nowdoes : 'ignores', yesterdaydid : 'ignored', hasdone : 'ignored', isdoing : 'ignoring'},
-          'ill-treat' : {todo : 'ill-treat', nowdoes : 'ill-treats', yesterdaydid : 'ill-treated', hasdone : 'ill-treated', isdoing : 'ill-treating'},
-          'illuminate' : {todo : 'illuminate', nowdoes : 'illuminates', yesterdaydid : 'illuminated', hasdone : 'illuminated', isdoing : 'illuminating'},
-          'illumine' : {todo : 'illumine', nowdoes : 'illumines', yesterdaydid : 'illumined', hasdone : 'illumined', isdoing : 'illumining'},
-          'illustrate' : {todo : 'illustrate', nowdoes : 'illustrates', yesterdaydid : 'illustrated', hasdone : 'illustrated', isdoing : 'illustrating'},
-          'imagine' : {todo : 'imagine', nowdoes : 'imagines', yesterdaydid : 'imagined', hasdone : 'imagined', isdoing : 'imagining'},
-          'imbibe' : {todo : 'imbibe', nowdoes : 'imbibes', yesterdaydid : 'imbibed', hasdone : 'imbibed', isdoing : 'imbibing'},
-          'imitate' : {todo : 'imitate', nowdoes : 'imitates', yesterdaydid : 'imitated', hasdone : 'imitated', isdoing : 'imitating'},
-          'immerse' : {todo : 'immerse', nowdoes : 'immerses', yesterdaydid : 'immersed', hasdone : 'immersed', isdoing : 'immersing'},
-          'immolate' : {todo : 'immolate', nowdoes : 'immolates', yesterdaydid : 'immolated', hasdone : 'immolated', isdoing : 'immolating'},
-          'immure' : {todo : 'immure', nowdoes : 'immures', yesterdaydid : 'immured', hasdone : 'immured', isdoing : 'immuring'},
-          'impair' : {todo : 'impair', nowdoes : 'impairs', yesterdaydid : 'impaired', hasdone : 'impaired', isdoing : 'impairing'},
-          'impart' : {todo : 'impart', nowdoes : 'imparts', yesterdaydid : 'imparted', hasdone : 'imparted', isdoing : 'imparting'},
-          'impeach' : {todo : 'impeach', nowdoes : 'impeaches', yesterdaydid : 'impeached', hasdone : 'impeached', isdoing : 'impeaching'},
-          'impede' : {todo : 'impede', nowdoes : 'impedes', yesterdaydid : 'impeded', hasdone : 'impeded', isdoing : 'impeding'},
-          'impel' : {todo : 'impel', nowdoes : 'impels', yesterdaydid : 'impelled', hasdone : 'impelled', isdoing : 'impelling'},
-          'impend' : {todo : 'impend', nowdoes : 'impends', yesterdaydid : 'impended', hasdone : 'impended', isdoing : 'impending'},
-          'imperil' : {todo : 'imperil', nowdoes : 'imperils', yesterdaydid : 'imperilled', hasdone : 'imperilled', isdoing : 'imperilling'},
-          'impinge' : {todo : 'impinge', nowdoes : 'impinges', yesterdaydid : 'impinged', hasdone : 'impinged', isdoing : 'impinging'},
-          'implant' : {todo : 'implant', nowdoes : 'implants', yesterdaydid : 'implanted', hasdone : 'implanted', isdoing : 'implanting'},
-          'implicate' : {todo : 'implicate', nowdoes : 'implicates', yesterdaydid : 'implicated', hasdone : 'implicated', isdoing : 'implicating'},
-          'implode' : {todo : 'implode', nowdoes : 'implodes', yesterdaydid : 'imploded', hasdone : 'imploded', isdoing : 'imploding'},
-          'implore' : {todo : 'implore', nowdoes : 'implores', yesterdaydid : 'implored', hasdone : 'implored', isdoing : 'imploring'},
-          'imply' : {todo : 'imply', nowdoes : 'implies', yesterdaydid : 'implied', hasdone : 'implied', isdoing : 'implying'},
-          'import' : {todo : 'import', nowdoes : 'imports', yesterdaydid : 'imported', hasdone : 'imported', isdoing : 'importing'},
-          'impose' : {todo : 'impose', nowdoes : 'imposes', yesterdaydid : 'imposed', hasdone : 'imposed', isdoing : 'imposing'},
-          'impress' : {todo : 'impress', nowdoes : 'impresses', yesterdaydid : 'impressed', hasdone : 'impressed', isdoing : 'impressing'},
-          'imprint' : {todo : 'imprint', nowdoes : 'imprints', yesterdaydid : 'imprinted', hasdone : 'imprinted', isdoing : 'imprinting'},
-          'imprison' : {todo : 'imprison', nowdoes : 'imprisons', yesterdaydid : 'imprisoned', hasdone : 'imprisoned', isdoing : 'imprisoning'},
-          'improve' : {todo : 'improve', nowdoes : 'improves', yesterdaydid : 'improved', hasdone : 'improved', isdoing : 'improving'},
-          'inaugurate' : {todo : 'inaugurate', nowdoes : 'inaugurates', yesterdaydid : 'inaugurated', hasdone : 'inaugurated', isdoing : 'inaugurating'},
-          'incise' : {todo : 'incise', nowdoes : 'incises', yesterdaydid : 'incised', hasdone : 'incised', isdoing : 'incising'},
-          'include' : {todo : 'include', nowdoes : 'includes', yesterdaydid : 'included', hasdone : 'included', isdoing : 'including'},
-          'increase' : {todo : 'increase', nowdoes : 'increases', yesterdaydid : 'increased', hasdone : 'increased', isdoing : 'increasing'},
-          'inculcate' : {todo : 'inculcate', nowdoes : 'inculcates', yesterdaydid : 'inculcated', hasdone : 'inculcated', isdoing : 'inculcating'},
-          'indent' : {todo : 'indent', nowdoes : 'indents', yesterdaydid : 'indented', hasdone : 'indented', isdoing : 'indenting'},
-          'indicate' : {todo : 'indicate', nowdoes : 'indicates', yesterdaydid : 'indicated', hasdone : 'indicated', isdoing : 'indicating'},
-          'induce' : {todo : 'induce', nowdoes : 'induces', yesterdaydid : 'induced', hasdone : 'induced', isdoing : 'inducing'},
-          'indulge' : {todo : 'indulge', nowdoes : 'indulges', yesterdaydid : 'indulged', hasdone : 'indulged', isdoing : 'indulging'},
-          'infect' : {todo : 'infect', nowdoes : 'infects', yesterdaydid : 'infected', hasdone : 'infected', isdoing : 'infecting'},
-          'infest' : {todo : 'infest', nowdoes : 'infests', yesterdaydid : 'infested', hasdone : 'infested', isdoing : 'infesting'},
-          'inflame' : {todo : 'inflame', nowdoes : 'inflames', yesterdaydid : 'inflamed', hasdone : 'inflamed', isdoing : 'inflaming'},
-          'inflate' : {todo : 'inflate', nowdoes : 'inflates', yesterdaydid : 'inflated', hasdone : 'inflated', isdoing : 'inflating'},
-          'inflect' : {todo : 'inflect', nowdoes : 'inflects', yesterdaydid : 'inflected', hasdone : 'inflected', isdoing : 'inflecting'},
-          'inform' : {todo : 'inform', nowdoes : 'informs', yesterdaydid : 'informed', hasdone : 'informed', isdoing : 'informing'},
-          'infringe' : {todo : 'infringe', nowdoes : 'infringes', yesterdaydid : 'infringed', hasdone : 'infringed', isdoing : 'infringing'},
-          'infuse' : {todo : 'infuse', nowdoes : 'infuses', yesterdaydid : 'infused', hasdone : 'infused', isdoing : 'infusing'},
-          'ingest' : {todo : 'ingest', nowdoes : 'ingests', yesterdaydid : 'ingested', hasdone : 'ingested', isdoing : 'ingesting'},
-          'inhabit' : {todo : 'inhabit', nowdoes : 'inhabits', yesterdaydid : 'inhabited', hasdone : 'inhabited', isdoing : 'inhabiting'},
-          'inhale' : {todo : 'inhale', nowdoes : 'inhales', yesterdaydid : 'inhaled', hasdone : 'inhaled', isdoing : 'inhaling'},
-          'inherit' : {todo : 'inherit', nowdoes : 'inherits', yesterdaydid : 'inherited', hasdone : 'inherited', isdoing : 'inheriting'},
-          'initiate' : {todo : 'initiate', nowdoes : 'initiates', yesterdaydid : 'initiated', hasdone : 'initiated', isdoing : 'initiating'},
-          'inject' : {todo : 'inject', nowdoes : 'injects', yesterdaydid : 'injected', hasdone : 'injected', isdoing : 'injecting'},
-          'injure' : {todo : 'injure', nowdoes : 'injures', yesterdaydid : 'injured', hasdone : 'injured', isdoing : 'injuring'},
-          'inlay' : {todo : 'inlay', nowdoes : 'inlays', yesterdaydid : 'inlaid', hasdone : 'inlaid', isdoing : 'inlaying'},
-          'innovate' : {todo : 'innovate', nowdoes : 'innovates', yesterdaydid : 'innovated', hasdone : 'innovated', isdoing : 'innovating'},
-          'input' : {todo : 'input', nowdoes : 'inputs', yesterdaydid : 'input', hasdone : 'input', isdoing : 'inputting'},
-          'inquire' : {todo : 'inquire', nowdoes : 'inquires', yesterdaydid : 'inquired', hasdone : 'inquired', isdoing : 'inquiring'},
-          'inscribe' : {todo : 'inscribe', nowdoes : 'inscribes', yesterdaydid : 'inscribed', hasdone : 'inscribed', isdoing : 'inscribing'},
-          'insert' : {todo : 'insert', nowdoes : 'inserts', yesterdaydid : 'inserted', hasdone : 'inserted', isdoing : 'inserting'},
-          'inspect' : {todo : 'inspect', nowdoes : 'inspects', yesterdaydid : 'inspected', hasdone : 'inspected', isdoing : 'inspecting'},
-          'inspire' : {todo : 'inspire', nowdoes : 'inspires', yesterdaydid : 'inspired', hasdone : 'inspired', isdoing : 'inspiring'},
-          'install' : {todo : 'install', nowdoes : 'installs', yesterdaydid : 'installed', hasdone : 'installed', isdoing : 'installing'},
-          'insult' : {todo : 'insult', nowdoes : 'insults', yesterdaydid : 'insulted', hasdone : 'insulted', isdoing : 'insulting'},
-          'insure' : {todo : 'insure', nowdoes : 'insures', yesterdaydid : 'insured', hasdone : 'insured', isdoing : 'insuring'},
-          'integrate' : {todo : 'integrate', nowdoes : 'integrates', yesterdaydid : 'integrated', hasdone : 'integrated', isdoing : 'integrating'},
-          'introduce' : {todo : 'introduce', nowdoes : 'introduces', yesterdaydid : 'introduced', hasdone : 'introduced', isdoing : 'introducing'},
-          'invent' : {todo : 'invent', nowdoes : 'invents', yesterdaydid : 'invented', hasdone : 'invented', isdoing : 'inventing'},
-          'invite' : {todo : 'invite', nowdoes : 'invites', yesterdaydid : 'invited', hasdone : 'invited', isdoing : 'inviting'},
-          'join' : {todo : 'join', nowdoes : 'joins', yesterdaydid : 'joined', hasdone : 'joined', isdoing : 'joining'},
-          'jump' : {todo : 'jump', nowdoes : 'jumps', yesterdaydid : 'jumped', hasdone : 'jumped', isdoing : 'jumping'},
-          'justify' : {todo : 'justify', nowdoes : 'justifies', yesterdaydid : 'justified', hasdone : 'justified', isdoing : 'justifying'},
-          'keep' : {todo : 'keep', nowdoes : 'keeps', yesterdaydid : 'kept', hasdone : 'kept', isdoing : 'keeping'},
-          'kick' : {todo : 'kick', nowdoes : 'kicks', yesterdaydid : 'kicked', hasdone : 'kicked', isdoing : 'kicking'},
-          'kid' : {todo : 'kid', nowdoes : 'kids', yesterdaydid : 'kidded', hasdone : 'kidded', isdoing : 'kidding'},
-          'kill' : {todo : 'kill', nowdoes : 'kills', yesterdaydid : 'killed', hasdone : 'killed', isdoing : 'killing'},
-          'kiss' : {todo : 'kiss', nowdoes : 'kisses', yesterdaydid : 'kissed', hasdone : 'kissed', isdoing : 'kissing'},
-          'kneel' : {todo : 'kneel', nowdoes : 'kneels', yesterdaydid : 'knelt', hasdone : 'knelt', isdoing : 'kneeling'},
-          'knit' : {todo : 'knit', nowdoes : 'knits', yesterdaydid : 'knit', hasdone : 'knit', isdoing : 'knitting'},
-          'knock' : {todo : 'knock', nowdoes : 'knocks', yesterdaydid : 'knocked', hasdone : 'knocked', isdoing : 'knocking'},
-          'know' : {todo : 'know', nowdoes : 'knows', yesterdaydid : 'knew', hasdone : 'known', isdoing : 'knowing'},
-          'lade' : {todo : 'lade', nowdoes : 'lades', yesterdaydid : 'laded', hasdone : 'laden', isdoing : 'lading'},
-          'land' : {todo : 'land', nowdoes : 'lands', yesterdaydid : 'landed', hasdone : 'landed', isdoing : 'landing'},
-          'last' : {todo : 'last', nowdoes : 'lasts', yesterdaydid : 'lasted', hasdone : 'lasted', isdoing : 'lasting'},
-          'latch' : {todo : 'latch', nowdoes : 'latches', yesterdaydid : 'latched', hasdone : 'latched', isdoing : 'latching'},
-          'laugh' : {todo : 'laugh', nowdoes : 'laughs', yesterdaydid : 'laughed', hasdone : 'laughed', isdoing : 'laughing'},
-          'lay' : {todo : 'lay', nowdoes : 'lays', yesterdaydid : 'laid', hasdone : 'laid', isdoing : 'laying'},
-          'lead' : {todo : 'lead', nowdoes : 'leads', yesterdaydid : 'led', hasdone : 'led', isdoing : 'leading'},
-          'leak' : {todo : 'leak', nowdoes : 'leaks', yesterdaydid : 'leaked', hasdone : 'leaked', isdoing : 'leaking'},
-          'lean' : {todo : 'lean', nowdoes : 'leans', yesterdaydid : 'leant', hasdone : 'leant', isdoing : 'leaning'},
-          'leap' : {todo : 'leap', nowdoes : 'leaps', yesterdaydid : 'leapt', hasdone : 'leapt', isdoing : 'leaping'},
-          'learn' : {todo : 'learn', nowdoes : 'learns', yesterdaydid : 'learnt', hasdone : 'learnt', isdoing : 'learning'},
-          'leave' : {todo : 'leave', nowdoes : 'leaves', yesterdaydid : 'left', hasdone : 'left', isdoing : 'leaving'},
-          'leer' : {todo : 'leer', nowdoes : 'leers', yesterdaydid : 'leered', hasdone : 'leered', isdoing : 'leering'},
-          'lend' : {todo : 'lend', nowdoes : 'lends', yesterdaydid : 'lent', hasdone : 'lent', isdoing : 'lending'},
-          'let' : {todo : 'let', nowdoes : 'lets', yesterdaydid : 'let', hasdone : 'let', isdoing : 'letting'},
-          'lick' : {todo : 'lick', nowdoes : 'licks', yesterdaydid : 'licked', hasdone : 'licked', isdoing : 'licking'},
-          'lie' : {todo : 'lie', nowdoes : 'lies', yesterdaydid : 'lay', hasdone : 'lain', isdoing : 'lying'},
-          /*'lie' : {todo : 'lie', nowdoes : 'lies', yesterdaydid : 'lied', hasdone : 'lied', isdoing : 'lying'},*/
-          'lift' : {todo : 'lift', nowdoes : 'lifts', yesterdaydid : 'lifted', hasdone : 'lifted', isdoing : 'lifting'},
-          'light' : {todo : 'light', nowdoes : 'lights', yesterdaydid : 'lit', hasdone : 'lit', isdoing : 'lighting'},
-          'like' : {todo : 'like', nowdoes : 'likes', yesterdaydid : 'liked', hasdone : 'liked', isdoing : 'liking'},
-          'limp' : {todo : 'limp', nowdoes : 'limps', yesterdaydid : 'limped', hasdone : 'limped', isdoing : 'limping'},
-          'listen' : {todo : 'listen', nowdoes : 'listens', yesterdaydid : 'listened', hasdone : 'listened', isdoing : 'listening'},
-          'live' : {todo : 'live', nowdoes : 'lives', yesterdaydid : 'lived', hasdone : 'lived', isdoing : 'living'},
-          'look' : {todo : 'look', nowdoes : 'looks', yesterdaydid : 'looked', hasdone : 'looked', isdoing : 'looking'},
-          'lose' : {todo : 'lose', nowdoes : 'loses', yesterdaydid : 'lost', hasdone : 'lost', isdoing : 'losing'},
-          'love' : {todo : 'love', nowdoes : 'loves', yesterdaydid : 'loved', hasdone : 'loved', isdoing : 'loving'},
-          'magnify' : {todo : 'magnify', nowdoes : 'magnifies', yesterdaydid : 'magnified', hasdone : 'magnified', isdoing : 'magnifying'},
-          'maintain' : {todo : 'maintain', nowdoes : 'maintains', yesterdaydid : 'maintained', hasdone : 'maintained', isdoing : 'maintaining'},
-          'make' : {todo : 'make', nowdoes : 'makes', yesterdaydid : 'made', hasdone : 'made', isdoing : 'making'},
-          'manage' : {todo : 'manage', nowdoes : 'manages', yesterdaydid : 'managed', hasdone : 'managed', isdoing : 'managing'},
-          'march' : {todo : 'march', nowdoes : 'marches', yesterdaydid : 'marched', hasdone : 'marched', isdoing : 'marching'},
-          'mark' : {todo : 'mark', nowdoes : 'marks', yesterdaydid : 'marked', hasdone : 'marked', isdoing : 'marking'},
-          'marry' : {todo : 'marry', nowdoes : 'marries', yesterdaydid : 'married', hasdone : 'married', isdoing : 'marrying'},
-          'mash' : {todo : 'mash', nowdoes : 'mashes', yesterdaydid : 'mashed', hasdone : 'mashed', isdoing : 'mashing'},
-          'match' : {todo : 'match', nowdoes : 'matches', yesterdaydid : 'matched', hasdone : 'matched', isdoing : 'matching'},
-          'matter' : {todo : 'matter', nowdoes : 'matters', yesterdaydid : 'mattered', hasdone : 'mattered', isdoing : 'mattering'},
-          'mean' : {todo : 'mean', nowdoes : 'means', yesterdaydid : 'meant', hasdone : 'meant', isdoing : 'meaning'},
-          'measure' : {todo : 'measure', nowdoes : 'measures', yesterdaydid : 'measured', hasdone : 'measured', isdoing : 'measuring'},
-          'meet' : {todo : 'meet', nowdoes : 'meets', yesterdaydid : 'met', hasdone : 'met', isdoing : 'meeting'},
-          'melt' : {todo : 'melt', nowdoes : 'melts', yesterdaydid : 'melted', hasdone : 'melted', isdoing : 'melting'},
-          'merge' : {todo : 'merge', nowdoes : 'merges', yesterdaydid : 'merged', hasdone : 'merged', isdoing : 'merging'},
-          'mew' : {todo : 'mew', nowdoes : 'mews', yesterdaydid : 'mewed', hasdone : 'mewed', isdoing : 'mewing'},
-          'migrate' : {todo : 'migrate', nowdoes : 'migrates', yesterdaydid : 'migrated', hasdone : 'migrated', isdoing : 'migrating'},
-          'milk' : {todo : 'milk', nowdoes : 'milks', yesterdaydid : 'milked', hasdone : 'milked', isdoing : 'milking'},
-          'mind' : {todo : 'mind', nowdoes : 'minds', yesterdaydid : 'minded', hasdone : 'minded', isdoing : 'minding'},
-          'mislead' : {todo : 'mislead', nowdoes : 'misleads', yesterdaydid : 'misled', hasdone : 'misled', isdoing : 'misleading'},
-          'miss' : {todo : 'miss', nowdoes : 'misses', yesterdaydid : 'missed', hasdone : 'missed', isdoing : 'missing'},
-          'mistake' : {todo : 'mistake', nowdoes : 'mistakes', yesterdaydid : 'mistook', hasdone : 'mistaken', isdoing : 'mistaking'},
-          'misuse' : {todo : 'misuse', nowdoes : 'misuses', yesterdaydid : 'misused', hasdone : 'misused', isdoing : 'misusing'},
-          'mix' : {todo : 'mix', nowdoes : 'mixes', yesterdaydid : 'mixed', hasdone : 'mixed', isdoing : 'mixing'},
-          'moan' : {todo : 'moan', nowdoes : 'moans', yesterdaydid : 'moaned', hasdone : 'moaned', isdoing : 'moaning'},
-          'modify' : {todo : 'modify', nowdoes : 'modifies', yesterdaydid : 'modified', hasdone : 'modified', isdoing : 'modifying'},
-          'moo' : {todo : 'moo', nowdoes : 'moos', yesterdaydid : 'mooed', hasdone : 'mooed', isdoing : 'mooing'},
-          'motivate' : {todo : 'motivate', nowdoes : 'motivates', yesterdaydid : 'motivated', hasdone : 'motivated', isdoing : 'motivating'},
-          'mould' : {todo : 'mould', nowdoes : 'moulds', yesterdaydid : 'moulded', hasdone : 'moulded', isdoing : 'moulding'},
-          'moult' : {todo : 'moult', nowdoes : 'moults', yesterdaydid : 'moulted', hasdone : 'moulted', isdoing : 'moulting'},
-          'move' : {todo : 'move', nowdoes : 'moves', yesterdaydid : 'moved', hasdone : 'moved', isdoing : 'moving'},
-          'mow' : {todo : 'mow', nowdoes : 'mows', yesterdaydid : 'mowed', hasdone : 'mown', isdoing : 'mowing'},
-          'multiply' : {todo : 'multiply', nowdoes : 'multiplies', yesterdaydid : 'multiplied', hasdone : 'multiplied', isdoing : 'multiplying'},
-          'murmur' : {todo : 'murmur', nowdoes : 'murmurs', yesterdaydid : 'murmured', hasdone : 'murmured', isdoing : 'murmuring'},
-          'nail' : {todo : 'nail', nowdoes : 'nails', yesterdaydid : 'nailed', hasdone : 'nailed', isdoing : 'nailing'},
-          'nap' : {todo : 'nap', nowdoes : 'naps', yesterdaydid : 'napped', hasdone : 'napped', isdoing : 'napping'},
-          'need' : {todo : 'need', nowdoes : 'needs', yesterdaydid : 'needed', hasdone : 'needed', isdoing : 'needing'},
-          'neglect' : {todo : 'neglect', nowdoes : 'neglects', yesterdaydid : 'neglected', hasdone : 'neglected', isdoing : 'neglecting'},
-          'nip' : {todo : 'nip', nowdoes : 'nips', yesterdaydid : 'nipped', hasdone : 'nipped', isdoing : 'nipping'},
-          'nod' : {todo : 'nod', nowdoes : 'nods', yesterdaydid : 'nodded', hasdone : 'nodded', isdoing : 'nodding'},
-          'note' : {todo : 'note', nowdoes : 'notes', yesterdaydid : 'noted', hasdone : 'noted', isdoing : 'noting'},
-          'notice' : {todo : 'notice', nowdoes : 'notices', yesterdaydid : 'noticed', hasdone : 'noticed', isdoing : 'noticing'},
-          'notify' : {todo : 'notify', nowdoes : 'notifies', yesterdaydid : 'notified', hasdone : 'notified', isdoing : 'notifying'},
-          'nourish' : {todo : 'nourish', nowdoes : 'nourishes', yesterdaydid : 'nourished', hasdone : 'nourished', isdoing : 'nourishing'},
-          'nurse' : {todo : 'nurse', nowdoes : 'nurses', yesterdaydid : 'nursed', hasdone : 'nursed', isdoing : 'nursing'},
-          'obey' : {todo : 'obey', nowdoes : 'obeys', yesterdaydid : 'obeyed', hasdone : 'obeyed', isdoing : 'obeying'},
-          'oblige' : {todo : 'oblige', nowdoes : 'obliges', yesterdaydid : 'obliged', hasdone : 'obliged', isdoing : 'obliging'},
-          'observe' : {todo : 'observe', nowdoes : 'observes', yesterdaydid : 'observed', hasdone : 'observed', isdoing : 'observing'},
-          'obstruct' : {todo : 'obstruct', nowdoes : 'obstructs', yesterdaydid : 'obstructed', hasdone : 'obstructed', isdoing : 'obstructing'},
-          'obtain' : {todo : 'obtain', nowdoes : 'obtains', yesterdaydid : 'obtained', hasdone : 'obtained', isdoing : 'obtaining'},
-          'occupy' : {todo : 'occupy', nowdoes : 'occupies', yesterdaydid : 'occupied', hasdone : 'occupied', isdoing : 'occupying'},
-          'occur' : {todo : 'occur', nowdoes : 'occurs', yesterdaydid : 'occurred', hasdone : 'occurred', isdoing : 'occurring'},
-          'offer' : {todo : 'offer', nowdoes : 'offers', yesterdaydid : 'offered', hasdone : 'offered', isdoing : 'offering'},
-          'offset' : {todo : 'offset', nowdoes : 'offsets', yesterdaydid : 'offset', hasdone : 'offset', isdoing : 'offsetting'},
-          'omit' : {todo : 'omit', nowdoes : 'omits', yesterdaydid : 'omitted', hasdone : 'omitted', isdoing : 'omitting'},
-          'ooze' : {todo : 'ooze', nowdoes : 'oozes', yesterdaydid : 'oozed', hasdone : 'oozed', isdoing : 'oozing'},
-          'open' : {todo : 'open', nowdoes : 'opens', yesterdaydid : 'opened', hasdone : 'opened', isdoing : 'opening'},
-          'operate' : {todo : 'operate', nowdoes : 'operates', yesterdaydid : 'operated', hasdone : 'operated', isdoing : 'operating'},
-          'opine' : {todo : 'opine', nowdoes : 'opines', yesterdaydid : 'opined', hasdone : 'opined', isdoing : 'opining'},
-          'oppress' : {todo : 'oppress', nowdoes : 'oppresses', yesterdaydid : 'oppressed', hasdone : 'oppressed', isdoing : 'oppressing'},
-          'opt' : {todo : 'opt', nowdoes : 'opts', yesterdaydid : 'opted', hasdone : 'opted', isdoing : 'opting'},
-          'optimize' : {todo : 'optimize', nowdoes : 'optimizes', yesterdaydid : 'optimized', hasdone : 'optimized', isdoing : 'optimizing'},
-          'order' : {todo : 'order', nowdoes : 'orders', yesterdaydid : 'ordered', hasdone : 'ordered', isdoing : 'ordering'},
-          'organize' : {todo : 'organize', nowdoes : 'organizes', yesterdaydid : 'organized', hasdone : 'organized', isdoing : 'organizing'},
-          'originate' : {todo : 'originate', nowdoes : 'originates', yesterdaydid : 'originated', hasdone : 'originated', isdoing : 'originating'},
-          'output' : {todo : 'output', nowdoes : 'outputs', yesterdaydid : 'output', hasdone : 'output', isdoing : 'outputting'},
-          'overflow' : {todo : 'overflow', nowdoes : 'overflows', yesterdaydid : 'overflowed', hasdone : 'overflowed', isdoing : 'overflowing'},
-          'overtake' : {todo : 'overtake', nowdoes : 'overtakes', yesterdaydid : 'overtook', hasdone : 'overtaken', isdoing : 'overtaking'},
-          'owe' : {todo : 'owe', nowdoes : 'owes', yesterdaydid : 'owed', hasdone : 'owed', isdoing : 'owing'},
-          'own' : {todo : 'own', nowdoes : 'owns', yesterdaydid : 'owned', hasdone : 'owned', isdoing : 'owning'},
-          'pacify' : {todo : 'pacify', nowdoes : 'pacifies', yesterdaydid : 'pacified', hasdone : 'pacified', isdoing : 'pacifying'},
-          'paint' : {todo : 'paint', nowdoes : 'paints', yesterdaydid : 'painted', hasdone : 'painted', isdoing : 'painting'},
-          'pardon' : {todo : 'pardon', nowdoes : 'pardons', yesterdaydid : 'pardoned', hasdone : 'pardoned', isdoing : 'pardoning'},
-          'part' : {todo : 'part', nowdoes : 'parts', yesterdaydid : 'parted', hasdone : 'parted', isdoing : 'parting'},
-          'partake' : {todo : 'partake', nowdoes : 'partakes', yesterdaydid : 'partook', hasdone : 'partaken', isdoing : 'partaking'},
-          'participate' : {
-            todo : 'participate',
-            nowdoes : 'participates',
-            yesterdaydid : 'participated',
-            hasdone : 'participated',
-            isdoing : 'participating'
-          },
-          'pass' : {todo : 'pass', nowdoes : 'passes', yesterdaydid : 'passed', hasdone : 'passed', isdoing : 'passing'},
-          'paste' : {todo : 'paste', nowdoes : 'pastes', yesterdaydid : 'pasted', hasdone : 'pasted', isdoing : 'pasting'},
-          'pat' : {todo : 'pat', nowdoes : 'pats', yesterdaydid : 'patted', hasdone : 'patted', isdoing : 'patting'},
-          'patch' : {todo : 'patch', nowdoes : 'patches', yesterdaydid : 'patched', hasdone : 'patched', isdoing : 'patching'},
-          'pause' : {todo : 'pause', nowdoes : 'pauses', yesterdaydid : 'paused', hasdone : 'paused', isdoing : 'pausing'},
-          'pay' : {todo : 'pay', nowdoes : 'pays', yesterdaydid : 'paid', hasdone : 'paid', isdoing : 'paying'},
-          'peep' : {todo : 'peep', nowdoes : 'peeps', yesterdaydid : 'peeped', hasdone : 'peeped', isdoing : 'peeping'},
-          'perish' : {todo : 'perish', nowdoes : 'perishes', yesterdaydid : 'perished', hasdone : 'perished', isdoing : 'perishing'},
-          'permit' : {todo : 'permit', nowdoes : 'permits', yesterdaydid : 'permitted', hasdone : 'permitted', isdoing : 'permitting'},
-          'persuade' : {todo : 'persuade', nowdoes : 'persuades', yesterdaydid : 'persuaded', hasdone : 'persuaded', isdoing : 'persuading'},
-          'phone' : {todo : 'phone', nowdoes : 'phones', yesterdaydid : 'phoned', hasdone : 'phoned', isdoing : 'phoning'},
-          'place' : {todo : 'place', nowdoes : 'places', yesterdaydid : 'placed', hasdone : 'placed', isdoing : 'placing'},
-          'plan' : {todo : 'plan', nowdoes : 'plans', yesterdaydid : 'planned', hasdone : 'planned', isdoing : 'planning'},
-          'play' : {todo : 'play', nowdoes : 'plays', yesterdaydid : 'played', hasdone : 'played', isdoing : 'playing'},
-          'plead' : {todo : 'plead', nowdoes : 'pleads', yesterdaydid : 'pled', hasdone : 'pled', isdoing : 'pleading'},
-          'please' : {todo : 'please', nowdoes : 'pleases', yesterdaydid : 'pleased', hasdone : 'pleased', isdoing : 'pleasing'},
-          'plod' : {todo : 'plod', nowdoes : 'plods', yesterdaydid : 'plodded', hasdone : 'plodded', isdoing : 'plodding'},
-          'plot' : {todo : 'plot', nowdoes : 'plots', yesterdaydid : 'plotted', hasdone : 'plotted', isdoing : 'plotting'},
-          'pluck' : {todo : 'pluck', nowdoes : 'plucks', yesterdaydid : 'plucked', hasdone : 'plucked', isdoing : 'plucking'},
-          'ply' : {todo : 'ply', nowdoes : 'plies', yesterdaydid : 'plied', hasdone : 'plied', isdoing : 'plying'},
-          'point' : {todo : 'point', nowdoes : 'points', yesterdaydid : 'pointed', hasdone : 'pointed', isdoing : 'pointing'},
-          'polish' : {todo : 'polish', nowdoes : 'polishes', yesterdaydid : 'polished', hasdone : 'polished', isdoing : 'polishing'},
-          'pollute' : {todo : 'pollute', nowdoes : 'pollutes', yesterdaydid : 'polluted', hasdone : 'polluted', isdoing : 'polluting'},
-          'ponder' : {todo : 'ponder', nowdoes : 'ponders', yesterdaydid : 'pondered', hasdone : 'pondered', isdoing : 'pondering'},
-          'pour' : {todo : 'pour', nowdoes : 'pours', yesterdaydid : 'poured', hasdone : 'poured', isdoing : 'pouring'},
-          'pout' : {todo : 'pout', nowdoes : 'pouts', yesterdaydid : 'pouted', hasdone : 'pouted', isdoing : 'pouting'},
-          'practise' : {todo : 'practise', nowdoes : 'practises', yesterdaydid : 'practised', hasdone : 'practised', isdoing : 'practising'},
-          'praise' : {todo : 'praise', nowdoes : 'praises', yesterdaydid : 'praised', hasdone : 'praised', isdoing : 'praising'},
-          'pray' : {todo : 'pray', nowdoes : 'prays', yesterdaydid : 'prayed', hasdone : 'prayed', isdoing : 'praying'},
-          'preach' : {todo : 'preach', nowdoes : 'preaches', yesterdaydid : 'preached', hasdone : 'preached', isdoing : 'preaching'},
-          'prefer' : {todo : 'prefer', nowdoes : 'prefers', yesterdaydid : 'preferred', hasdone : 'preferred', isdoing : 'preferring'},
-          'prepare' : {todo : 'prepare', nowdoes : 'prepares', yesterdaydid : 'prepared', hasdone : 'prepared', isdoing : 'preparing'},
-          'prescribe' : {todo : 'prescribe', nowdoes : 'prescribes', yesterdaydid : 'prescribed', hasdone : 'prescribed', isdoing : 'prescribing'},
-          'present' : {todo : 'present', nowdoes : 'presents', yesterdaydid : 'presented', hasdone : 'presented', isdoing : 'presenting'},
-          'preserve' : {todo : 'preserve', nowdoes : 'preserves', yesterdaydid : 'preserved', hasdone : 'preserved', isdoing : 'preserving'},
-          'preset' : {todo : 'preset', nowdoes : 'presets', yesterdaydid : 'preset', hasdone : 'preset', isdoing : 'presetting'},
-          'preside' : {todo : 'preside', nowdoes : 'presides', yesterdaydid : 'presided', hasdone : 'presided', isdoing : 'presiding'},
-          'press' : {todo : 'press', nowdoes : 'presses', yesterdaydid : 'pressed', hasdone : 'pressed', isdoing : 'pressing'},
-          'pretend' : {todo : 'pretend', nowdoes : 'pretends', yesterdaydid : 'pretended', hasdone : 'pretended', isdoing : 'pretending'},
-          'prevent' : {todo : 'prevent', nowdoes : 'prevents', yesterdaydid : 'prevented', hasdone : 'prevented', isdoing : 'preventing'},
-          'print' : {todo : 'print', nowdoes : 'prints', yesterdaydid : 'printed', hasdone : 'printed', isdoing : 'printing'},
-          'proceed' : {todo : 'proceed', nowdoes : 'proceeds', yesterdaydid : 'proceeded', hasdone : 'proceeded', isdoing : 'proceeding'},
-          'produce' : {todo : 'produce', nowdoes : 'produces', yesterdaydid : 'produced', hasdone : 'produced', isdoing : 'producing'},
-          'progress' : {todo : 'progress', nowdoes : 'progresses', yesterdaydid : 'progressed', hasdone : 'progressed', isdoing : 'progressing'},
-          'prohibit' : {todo : 'prohibit', nowdoes : 'prohibits', yesterdaydid : 'prohibited', hasdone : 'prohibited', isdoing : 'prohibiting'},
-          'promise' : {todo : 'promise', nowdoes : 'promises', yesterdaydid : 'promised', hasdone : 'promised', isdoing : 'promising'},
-          'propose' : {todo : 'propose', nowdoes : 'proposes', yesterdaydid : 'proposed', hasdone : 'proposed', isdoing : 'proposing'},
-          'prosecute' : {todo : 'prosecute', nowdoes : 'prosecutes', yesterdaydid : 'prosecuted', hasdone : 'prosecuted', isdoing : 'prosecuting'},
-          'protect' : {todo : 'protect', nowdoes : 'protects', yesterdaydid : 'protected', hasdone : 'protected', isdoing : 'protecting'},
-          'prove' : {todo : 'prove', nowdoes : 'proves', yesterdaydid : 'proved', hasdone : 'proved', isdoing : 'proving'},
-          'provide' : {todo : 'provide', nowdoes : 'provides', yesterdaydid : 'provided', hasdone : 'provided', isdoing : 'providing'},
-          'pull' : {todo : 'pull', nowdoes : 'pulls', yesterdaydid : 'pulled', hasdone : 'pulled', isdoing : 'pulling'},
-          'punish' : {todo : 'punish', nowdoes : 'punishes', yesterdaydid : 'punished', hasdone : 'punished', isdoing : 'punishing'},
-          'purify' : {todo : 'purify', nowdoes : 'purifies', yesterdaydid : 'purified', hasdone : 'purified', isdoing : 'purifying'},
-          'push' : {todo : 'push', nowdoes : 'pushes', yesterdaydid : 'pushed', hasdone : 'pushed', isdoing : 'pushing'},
-          'put' : {todo : 'put', nowdoes : 'puts', yesterdaydid : 'put', hasdone : 'put', isdoing : 'putting'},
-          'qualify' : {todo : 'qualify', nowdoes : 'qualifies', yesterdaydid : 'qualified', hasdone : 'qualified', isdoing : 'qualifying'},
-          'quarrel' : {todo : 'quarrel', nowdoes : 'quarrels', yesterdaydid : 'quarrelled', hasdone : 'quarrelled', isdoing : 'quarrelling'},
-          'question' : {todo : 'question', nowdoes : 'questions', yesterdaydid : 'questioned', hasdone : 'questioned', isdoing : 'questioning'},
-          'quit' : {todo : 'quit', nowdoes : 'quits', yesterdaydid : 'quit', hasdone : 'quit', isdoing : 'quitting'},
-          'race' : {todo : 'race', nowdoes : 'races', yesterdaydid : 'raced', hasdone : 'raced', isdoing : 'racing'},
-          'rain' : {todo : 'rain', nowdoes : 'rains', yesterdaydid : 'rained', hasdone : 'rained', isdoing : 'raining'},
-          'rattle' : {todo : 'rattle', nowdoes : 'rattles', yesterdaydid : 'rattled', hasdone : 'rattled', isdoing : 'rattling'},
-          'reach' : {todo : 'reach', nowdoes : 'reaches', yesterdaydid : 'reached', hasdone : 'reached', isdoing : 'reaching'},
-          'read' : {todo : 'read', nowdoes : 'reads', yesterdaydid : 'read', hasdone : 'read', isdoing : 'reading'},
-          'realize' : {todo : 'realize', nowdoes : 'realizes', yesterdaydid : 'realized', hasdone : 'realized', isdoing : 'realizing'},
-          'rebuild' : {todo : 'rebuild', nowdoes : 'rebuilds', yesterdaydid : 'rebuilt', hasdone : 'rebuilt', isdoing : 'rebuilding'},
-          'recall' : {todo : 'recall', nowdoes : 'recalls', yesterdaydid : 'recalled', hasdone : 'recalled', isdoing : 'recalling'},
-          'recast' : {todo : 'recast', nowdoes : 'recasts', yesterdaydid : 'recast', hasdone : 'recast', isdoing : 'recasting'},
-          'receive' : {todo : 'receive', nowdoes : 'receives', yesterdaydid : 'received', hasdone : 'received', isdoing : 'receiving'},
-          'recite' : {todo : 'recite', nowdoes : 'recites', yesterdaydid : 'recited', hasdone : 'recited', isdoing : 'reciting'},
-          'recognize' : {todo : 'recognize', nowdoes : 'recognizes', yesterdaydid : 'recognized', hasdone : 'recognized', isdoing : 'recognizing'},
-          'recollect' : {todo : 'recollect', nowdoes : 'recollects', yesterdaydid : 'recollected', hasdone : 'recollected', isdoing : 'recollecting'},
-          'recur' : {todo : 'recur', nowdoes : 'recurs', yesterdaydid : 'recurred', hasdone : 'recurred', isdoing : 'recurring'},
-          'redo' : {todo : 'redo', nowdoes : 'redoes', yesterdaydid : 'redid', hasdone : 'redone', isdoing : 'redoing'},
-          'reduce' : {todo : 'reduce', nowdoes : 'reduces', yesterdaydid : 'reduced', hasdone : 'reduced', isdoing : 'reducing'},
-          'refer' : {todo : 'refer', nowdoes : 'refers', yesterdaydid : 'referred', hasdone : 'referred', isdoing : 'referring'},
-          'reflect' : {todo : 'reflect', nowdoes : 'reflects', yesterdaydid : 'reflected', hasdone : 'reflected', isdoing : 'reflecting'},
-          'refuse' : {todo : 'refuse', nowdoes : 'refuses', yesterdaydid : 'refused', hasdone : 'refused', isdoing : 'refusing'},
-          'regard' : {todo : 'regard', nowdoes : 'regards', yesterdaydid : 'regarded', hasdone : 'regarded', isdoing : 'regarding'},
-          'regret' : {todo : 'regret', nowdoes : 'regrets', yesterdaydid : 'regretted', hasdone : 'regretted', isdoing : 'regretting'},
-          'relate' : {todo : 'relate', nowdoes : 'relates', yesterdaydid : 'related', hasdone : 'related', isdoing : 'relating'},
-          'relax' : {todo : 'relax', nowdoes : 'relaxes', yesterdaydid : 'relaxed', hasdone : 'relaxed', isdoing : 'relaxing'},
-          'rely' : {todo : 'rely', nowdoes : 'relies', yesterdaydid : 'relied', hasdone : 'relied', isdoing : 'relying'},
-          'remain' : {todo : 'remain', nowdoes : 'remains', yesterdaydid : 'remained', hasdone : 'remained', isdoing : 'remaining'},
-          'remake' : {todo : 'remake', nowdoes : 'remakes', yesterdaydid : 'remade', hasdone : 'remade', isdoing : 'remaking'},
-          'remove' : {todo : 'remove', nowdoes : 'removes', yesterdaydid : 'removed', hasdone : 'removed', isdoing : 'removing'},
-          'rend' : {todo : 'rend', nowdoes : 'rends', yesterdaydid : 'rent', hasdone : 'rent', isdoing : 'rending'},
-          'renew' : {todo : 'renew', nowdoes : 'renews', yesterdaydid : 'renewed', hasdone : 'renewed', isdoing : 'renewing'},
-          'renounce' : {todo : 'renounce', nowdoes : 'renounces', yesterdaydid : 'renounced', hasdone : 'renounced', isdoing : 'renouncing'},
-          'repair' : {todo : 'repair', nowdoes : 'repairs', yesterdaydid : 'repaired', hasdone : 'repaired', isdoing : 'repairing'},
-          'repeat' : {todo : 'repeat', nowdoes : 'repeats', yesterdaydid : 'repeated', hasdone : 'repeated', isdoing : 'repeating'},
-          'replace' : {todo : 'replace', nowdoes : 'replaces', yesterdaydid : 'replaced', hasdone : 'replaced', isdoing : 'replacing'},
-          'reply' : {todo : 'reply', nowdoes : 'replies', yesterdaydid : 'replied', hasdone : 'replied', isdoing : 'replying'},
-          'report' : {todo : 'report', nowdoes : 'reports', yesterdaydid : 'reported', hasdone : 'reported', isdoing : 'reporting'},
-          'request' : {todo : 'request', nowdoes : 'requests', yesterdaydid : 'requested', hasdone : 'requested', isdoing : 'requesting'},
-          'resell' : {todo : 'resell', nowdoes : 'resells', yesterdaydid : 'resold', hasdone : 'resold', isdoing : 'reselling'},
-          'resemble' : {todo : 'resemble', nowdoes : 'resembles', yesterdaydid : 'resembled', hasdone : 'resembled', isdoing : 'resembling'},
-          'reset' : {todo : 'reset', nowdoes : 'resets', yesterdaydid : 'reset', hasdone : 'reset', isdoing : 'resetting'},
-          'resist' : {todo : 'resist', nowdoes : 'resists', yesterdaydid : 'resisted', hasdone : 'resisted', isdoing : 'resisting'},
-          'resolve' : {todo : 'resolve', nowdoes : 'resolves', yesterdaydid : 'resolved', hasdone : 'resolved', isdoing : 'resolving'},
-          'respect' : {todo : 'respect', nowdoes : 'respects', yesterdaydid : 'respected', hasdone : 'respected', isdoing : 'respecting'},
-          'rest' : {todo : 'rest', nowdoes : 'rests', yesterdaydid : 'rested', hasdone : 'rested', isdoing : 'resting'},
-          'restrain' : {todo : 'restrain', nowdoes : 'restrains', yesterdaydid : 'restrained', hasdone : 'restrained', isdoing : 'restraining'},
-          'retain' : {todo : 'retain', nowdoes : 'retains', yesterdaydid : 'retained', hasdone : 'retained', isdoing : 'retaining'},
-          'retch' : {todo : 'retch', nowdoes : 'retches', yesterdaydid : 'retched', hasdone : 'retched', isdoing : 'retching'},
-          'retire' : {todo : 'retire', nowdoes : 'retires', yesterdaydid : 'retired', hasdone : 'retired', isdoing : 'retiring'},
-          'return' : {todo : 'return', nowdoes : 'returns', yesterdaydid : 'returned', hasdone : 'returned', isdoing : 'returning'},
-          'reuse' : {todo : 'reuse', nowdoes : 'reuses', yesterdaydid : 'reused', hasdone : 'reused', isdoing : 'reusing'},
-          'review' : {todo : 'review', nowdoes : 'reviews', yesterdaydid : 'reviewed', hasdone : 'reviewed', isdoing : 'reviewing'},
-          'rewind' : {todo : 'rewind', nowdoes : 'rewinds', yesterdaydid : 'rewound', hasdone : 'rewound', isdoing : 'rewinding'},
-          'rid' : {todo : 'rid', nowdoes : 'rids', yesterdaydid : 'rid', hasdone : 'rid', isdoing : 'ridding'},
-          'ride' : {todo : 'ride', nowdoes : 'rides', yesterdaydid : 'rode', hasdone : 'ridden', isdoing : 'riding'},
-          'ring' : {todo : 'ring', nowdoes : 'rings', yesterdaydid : 'rang', hasdone : 'rung', isdoing : 'ringing'},
-          'rise' : {todo : 'rise', nowdoes : 'rises', yesterdaydid : 'rose', hasdone : 'risen', isdoing : 'rising'},
-          'roar' : {todo : 'roar', nowdoes : 'roars', yesterdaydid : 'roared', hasdone : 'roared', isdoing : 'roaring'},
-          'rob' : {todo : 'rob', nowdoes : 'robs', yesterdaydid : 'robbed', hasdone : 'robbed', isdoing : 'robbing'},
-          'roll' : {todo : 'roll', nowdoes : 'rolls', yesterdaydid : 'rolled', hasdone : 'rolled', isdoing : 'rolling'},
-          'rot' : {todo : 'rot', nowdoes : 'rots', yesterdaydid : 'rotted', hasdone : 'rotted', isdoing : 'rotting'},
-          'rub' : {todo : 'rub', nowdoes : 'rubs', yesterdaydid : 'rubbed', hasdone : 'rubbed', isdoing : 'rubbing'},
-          'rule' : {todo : 'rule', nowdoes : 'rules', yesterdaydid : 'ruled', hasdone : 'ruled', isdoing : 'ruling'},
-          'run' : {todo : 'run', nowdoes : 'runs', yesterdaydid : 'ran', hasdone : 'run', isdoing : 'running'},
-          'rush' : {todo : 'rush', nowdoes : 'rushes', yesterdaydid : 'rushed', hasdone : 'rushed', isdoing : 'rushing'},
-          'sabotage' : {todo : 'sabotage', nowdoes : 'sabotages', yesterdaydid : 'sabotaged', hasdone : 'sabotaged', isdoing : 'sabotaging'},
-          'sack' : {todo : 'sack', nowdoes : 'sacks', yesterdaydid : 'sacked', hasdone : 'sacked', isdoing : 'sacking'},
-          'sacrifice' : {todo : 'sacrifice', nowdoes : 'sacrifices', yesterdaydid : 'sacrificed', hasdone : 'sacrificed', isdoing : 'sacrificing'},
-          'sadden' : {todo : 'sadden', nowdoes : 'saddens', yesterdaydid : 'saddened', hasdone : 'saddened', isdoing : 'saddening'},
-          'saddle' : {todo : 'saddle', nowdoes : 'saddles', yesterdaydid : 'saddled', hasdone : 'saddled', isdoing : 'saddling'},
-          'sag' : {todo : 'sag', nowdoes : 'sags', yesterdaydid : 'sagged', hasdone : 'sagged', isdoing : 'sagging'},
-          'sail' : {todo : 'sail', nowdoes : 'sails', yesterdaydid : 'sailed', hasdone : 'sailed', isdoing : 'sailing'},
-          'sally' : {todo : 'sally', nowdoes : 'sallies', yesterdaydid : 'sallied', hasdone : 'sallied', isdoing : 'sallying'},
-          'salute' : {todo : 'salute', nowdoes : 'salutes', yesterdaydid : 'saluted', hasdone : 'saluted', isdoing : 'saluting'},
-          'salvage' : {todo : 'salvage', nowdoes : 'salvages', yesterdaydid : 'salvaged', hasdone : 'salvaged', isdoing : 'salvaging'},
-          'salve' : {todo : 'salve', nowdoes : 'salves', yesterdaydid : 'salved', hasdone : 'salved', isdoing : 'salving'},
-          'sample' : {todo : 'sample', nowdoes : 'samples', yesterdaydid : 'sampled', hasdone : 'sampled', isdoing : 'sampling'},
-          'sanctify' : {todo : 'sanctify', nowdoes : 'sanctifies', yesterdaydid : 'sanctified', hasdone : 'sanctified', isdoing : 'sanctifying'},
-          'sanction' : {todo : 'sanction', nowdoes : 'sanctions', yesterdaydid : 'sanctioned', hasdone : 'sanctioned', isdoing : 'sanctioning'},
-          'sap' : {todo : 'sap', nowdoes : 'saps', yesterdaydid : 'sapped', hasdone : 'sapped', isdoing : 'sapping'},
-          'saponify' : {todo : 'saponify', nowdoes : 'saponifies', yesterdaydid : 'saponified', hasdone : 'saponified', isdoing : 'saponifying'},
-          'sash' : {todo : 'sash', nowdoes : 'sashes', yesterdaydid : 'sashed', hasdone : 'sashed', isdoing : 'sashing'},
-          'sashay' : {todo : 'sashay', nowdoes : 'sashays', yesterdaydid : 'sashayed', hasdone : 'sashayed', isdoing : 'sashaying'},
-          'sass' : {todo : 'sass', nowdoes : 'sasses', yesterdaydid : 'sassed', hasdone : 'sassed', isdoing : 'sassing'},
-          'sate' : {todo : 'sate', nowdoes : 'sates', yesterdaydid : 'sated', hasdone : 'sated', isdoing : 'sating'},
-          'satiate' : {todo : 'satiate', nowdoes : 'satiates', yesterdaydid : 'satiated', hasdone : 'satiated', isdoing : 'satiating'},
-          'satirise' : {todo : 'satirise', nowdoes : 'satirises', yesterdaydid : 'satirised', hasdone : 'satirised', isdoing : 'satirising'},
-          'satisfy' : {todo : 'satisfy', nowdoes : 'satisfies', yesterdaydid : 'satisfied', hasdone : 'satisfied', isdoing : 'satisfying'},
-          'saturate' : {todo : 'saturate', nowdoes : 'saturates', yesterdaydid : 'saturated', hasdone : 'saturated', isdoing : 'saturating'},
-          'saunter' : {todo : 'saunter', nowdoes : 'saunters', yesterdaydid : 'sauntered', hasdone : 'sauntered', isdoing : 'sauntering'},
-          'save' : {todo : 'save', nowdoes : 'saves', yesterdaydid : 'saved', hasdone : 'saved', isdoing : 'saving'},
-          'savor' : {todo : 'savor', nowdoes : 'savors', yesterdaydid : 'savored', hasdone : 'savored', isdoing : 'savoring'},
-          'savvy' : {todo : 'savvy', nowdoes : 'savvies', yesterdaydid : 'savvied', hasdone : 'savvied', isdoing : 'savvying'},
-          'saw' : {todo : 'saw', nowdoes : 'saws', yesterdaydid : 'sawed', hasdone : 'sawn', isdoing : 'sawing'},
-          'say' : {todo : 'say', nowdoes : 'says', yesterdaydid : 'said', hasdone : 'said', isdoing : 'saying'},
-          'scab' : {todo : 'scab', nowdoes : 'scabs', yesterdaydid : 'scabbed', hasdone : 'scabbed', isdoing : 'scabbing'},
-          'scabble' : {todo : 'scabble', nowdoes : 'scabbles', yesterdaydid : 'scabbled', hasdone : 'scabbled', isdoing : 'scabbling'},
-          'scald' : {todo : 'scald', nowdoes : 'scalds', yesterdaydid : 'scalded', hasdone : 'scalded', isdoing : 'scalding'},
-          'scale' : {todo : 'scale', nowdoes : 'scales', yesterdaydid : 'scaled', hasdone : 'scaled', isdoing : 'scaling'},
-          'scam' : {todo : 'scam', nowdoes : 'scams', yesterdaydid : 'scammed', hasdone : 'scammed', isdoing : 'scamming'},
-          'scan' : {todo : 'scan', nowdoes : 'scans', yesterdaydid : 'scanned', hasdone : 'scanned', isdoing : 'scanning'},
-          'scant' : {todo : 'scant', nowdoes : 'scants', yesterdaydid : 'scanted', hasdone : 'scanted', isdoing : 'scanting'},
-          'scar' : {todo : 'scar', nowdoes : 'scars', yesterdaydid : 'scarred', hasdone : 'scarred', isdoing : 'scarring'},
-          'scare' : {todo : 'scare', nowdoes : 'scares', yesterdaydid : 'scared', hasdone : 'scared', isdoing : 'scaring'},
-          'scarify' : {todo : 'scarify', nowdoes : 'scarifies', yesterdaydid : 'scarified', hasdone : 'scarified', isdoing : 'scarifying'},
-          'scarp' : {todo : 'scarp', nowdoes : 'scarps', yesterdaydid : 'scarped', hasdone : 'scarped', isdoing : 'scarping'},
-          'scat' : {todo : 'scat', nowdoes : 'scats', yesterdaydid : 'scatted', hasdone : 'scatted', isdoing : 'scatting'},
-          'scatter' : {todo : 'scatter', nowdoes : 'scatters', yesterdaydid : 'scattered', hasdone : 'scattered', isdoing : 'scattering'},
-          'scold' : {todo : 'scold', nowdoes : 'scolds', yesterdaydid : 'scolded', hasdone : 'scolded', isdoing : 'scolding'},
-          'scorch' : {todo : 'scorch', nowdoes : 'scorches', yesterdaydid : 'scorched', hasdone : 'scorched', isdoing : 'scorching'},
-          'scowl' : {todo : 'scowl', nowdoes : 'scowls', yesterdaydid : 'scowled', hasdone : 'scowled', isdoing : 'scowling'},
-          'scrawl' : {todo : 'scrawl', nowdoes : 'scrawls', yesterdaydid : 'scrawled', hasdone : 'scrawled', isdoing : 'scrawling'},
-          'scream' : {todo : 'scream', nowdoes : 'screams', yesterdaydid : 'screamed', hasdone : 'screamed', isdoing : 'screaming'},
-          'screw' : {todo : 'screw', nowdoes : 'screws', yesterdaydid : 'screwed', hasdone : 'screwed', isdoing : 'screwing'},
-          'scrub' : {todo : 'scrub', nowdoes : 'scrubs', yesterdaydid : 'scrubbed', hasdone : 'scrubbed', isdoing : 'scrubbing'},
-          'search' : {todo : 'search', nowdoes : 'searches', yesterdaydid : 'searched', hasdone : 'searched', isdoing : 'searching'},
-          'seat' : {todo : 'seat', nowdoes : 'seats', yesterdaydid : 'seated', hasdone : 'seated', isdoing : 'seating'},
-          'secure' : {todo : 'secure', nowdoes : 'secures', yesterdaydid : 'secured', hasdone : 'secured', isdoing : 'securing'},
-          'see' : {todo : 'see', nowdoes : 'sees', yesterdaydid : 'saw', hasdone : 'seen', isdoing : 'seeing'},
-          'seek' : {todo : 'seek', nowdoes : 'seeks', yesterdaydid : 'sought', hasdone : 'sought', isdoing : 'seeking'},
-          'seem' : {todo : 'seem', nowdoes : 'seems', yesterdaydid : 'seemed', hasdone : 'seemed', isdoing : 'seeming'},
-          'seize' : {todo : 'seize', nowdoes : 'seizes', yesterdaydid : 'seized', hasdone : 'seized', isdoing : 'seizing'},
-          'select' : {todo : 'select', nowdoes : 'selects', yesterdaydid : 'selected', hasdone : 'selected', isdoing : 'selecting'},
-          'sell' : {todo : 'sell', nowdoes : 'sells', yesterdaydid : 'sold', hasdone : 'sold', isdoing : 'selling'},
-          'send' : {todo : 'send', nowdoes : 'sends', yesterdaydid : 'sent', hasdone : 'sent', isdoing : 'sending'},
-          'sentence' : {todo : 'sentence', nowdoes : 'sentences', yesterdaydid : 'sentenced', hasdone : 'sentenced', isdoing : 'sentencing'},
-          'separate' : {todo : 'separate', nowdoes : 'separates', yesterdaydid : 'separated', hasdone : 'separated', isdoing : 'separating'},
-          'set' : {todo : 'set', nowdoes : 'sets', yesterdaydid : 'set', hasdone : 'set', isdoing : 'setting'},
-          'sever' : {todo : 'sever', nowdoes : 'severs', yesterdaydid : 'severed', hasdone : 'severed', isdoing : 'severing'},
-          'sew' : {todo : 'sew', nowdoes : 'sews', yesterdaydid : 'sewed', hasdone : 'sewn', isdoing : 'sewing'},
-          'shake' : {todo : 'shake', nowdoes : 'shakes', yesterdaydid : 'shook', hasdone : 'shaken', isdoing : 'shaking'},
-          'shape' : {todo : 'shape', nowdoes : 'shapes', yesterdaydid : 'shaped', hasdone : 'shaped', isdoing : 'shaping'},
-          'share' : {todo : 'share', nowdoes : 'shares', yesterdaydid : 'shared', hasdone : 'shared', isdoing : 'sharing'},
-          'shatter' : {todo : 'shatter', nowdoes : 'shatters', yesterdaydid : 'shattered', hasdone : 'shattered', isdoing : 'shattering'},
-          'shave' : {todo : 'shave', nowdoes : 'shaves', yesterdaydid : 'shove', hasdone : 'shaven', isdoing : 'shaving'},
-          'shear' : {todo : 'shear', nowdoes : 'shears', yesterdaydid : 'shore', hasdone : 'shorn', isdoing : 'shearing'},
-          'shed' : {todo : 'shed', nowdoes : 'sheds', yesterdaydid : 'shed', hasdone : 'shed', isdoing : 'shedding'},
-          'shine' : {todo : 'shine', nowdoes : 'shines', yesterdaydid : 'shone', hasdone : 'shone', isdoing : 'shining'},
-          'shirk' : {todo : 'shirk', nowdoes : 'shirks', yesterdaydid : 'shirked', hasdone : 'shirked', isdoing : 'shirking'},
-          'shit' : {todo : 'shit', nowdoes : 'shits', yesterdaydid : 'shit', hasdone : 'shit', isdoing : 'shitting'},
-          'shiver' : {todo : 'shiver', nowdoes : 'shivers', yesterdaydid : 'shivered', hasdone : 'shivered', isdoing : 'shivering'},
-          'shock' : {todo : 'shock', nowdoes : 'shocks', yesterdaydid : 'shocked', hasdone : 'shocked', isdoing : 'shocking'},
-          'shoe' : {todo : 'shoe', nowdoes : 'shoes', yesterdaydid : 'shod', hasdone : 'shod', isdoing : 'shoeing'},
-          'shoot' : {todo : 'shoot', nowdoes : 'shoots', yesterdaydid : 'shot', hasdone : 'shot', isdoing : 'shooting'},
-          'shorten' : {todo : 'shorten', nowdoes : 'shortens', yesterdaydid : 'shortened', hasdone : 'shortened', isdoing : 'shortening'},
-          'shout' : {todo : 'shout', nowdoes : 'shouts', yesterdaydid : 'shouted', hasdone : 'shouted', isdoing : 'shouting'},
-          'show' : {todo : 'show', nowdoes : 'shows', yesterdaydid : 'showed', hasdone : 'shown', isdoing : 'showing'},
-          'shrink' : {todo : 'shrink', nowdoes : 'shrinks', yesterdaydid : 'shrank', hasdone : 'shrunk', isdoing : 'shrinking'},
-          'shun' : {todo : 'shun', nowdoes : 'shuns', yesterdaydid : 'shunned', hasdone : 'shunned', isdoing : 'shunning'},
-          'shut' : {todo : 'shut', nowdoes : 'shuts', yesterdaydid : 'shut', hasdone : 'shut', isdoing : 'shutting'},
-          'sight' : {todo : 'sight', nowdoes : 'sights', yesterdaydid : 'sighted', hasdone : 'sighted', isdoing : 'sighting'},
-          'signal' : {todo : 'signal', nowdoes : 'signals', yesterdaydid : 'signalled', hasdone : 'signalled', isdoing : 'signalling'},
-          'signify' : {todo : 'signify', nowdoes : 'signifies', yesterdaydid : 'signified', hasdone : 'signified', isdoing : 'signifying'},
-          'sing' : {todo : 'sing', nowdoes : 'sings', yesterdaydid : 'sang', hasdone : 'sung', isdoing : 'singing'},
-          'sink' : {todo : 'sink', nowdoes : 'sinks', yesterdaydid : 'sank', hasdone : 'sunk', isdoing : 'sinking'},
-          'sip' : {todo : 'sip', nowdoes : 'sips', yesterdaydid : 'sipped', hasdone : 'sipped', isdoing : 'sipping'},
-          'sit' : {todo : 'sit', nowdoes : 'sits', yesterdaydid : 'sat', hasdone : 'sat', isdoing : 'sitting'},
-          'ski' : {todo : 'ski', nowdoes : 'skis', yesterdaydid : 'skied', hasdone : 'skied', isdoing : 'skiing'},
-          'skid' : {todo : 'skid', nowdoes : 'skids', yesterdaydid : 'skidded', hasdone : 'skidded', isdoing : 'skidding'},
-          'slam' : {todo : 'slam', nowdoes : 'slams', yesterdaydid : 'slammed', hasdone : 'slammed', isdoing : 'slamming'},
-          'slay' : {todo : 'slay', nowdoes : 'slays', yesterdaydid : 'slew', hasdone : 'slain', isdoing : 'slaying'},
-          'sleep' : {todo : 'sleep', nowdoes : 'sleeps', yesterdaydid : 'slept', hasdone : 'slept', isdoing : 'sleeping'},
-          'slide' : {todo : 'slide', nowdoes : 'slides', yesterdaydid : 'slid', hasdone : 'slid/slide', isdoing : 'sliding'},
-          'slim' : {todo : 'slim', nowdoes : 'slims', yesterdaydid : 'slimmed', hasdone : 'slimmed', isdoing : 'slimming'},
-          'sling' : {todo : 'sling', nowdoes : 'slings', yesterdaydid : 'slung', hasdone : 'slung', isdoing : 'slinging'},
-          'slink' : {todo : 'slink', nowdoes : 'slinks', yesterdaydid : 'slunk', hasdone : 'slunk', isdoing : 'slinking'},
-          'slip' : {todo : 'slip', nowdoes : 'slips', yesterdaydid : 'slipped', hasdone : 'slipped', isdoing : 'slipping'},
-          'slit' : {todo : 'slit', nowdoes : 'slits', yesterdaydid : 'slit', hasdone : 'slit', isdoing : 'slitting'},
-          'smash' : {todo : 'smash', nowdoes : 'smashes', yesterdaydid : 'smashed', hasdone : 'smashed', isdoing : 'smashing'},
-          'smell' : {todo : 'smell', nowdoes : 'smells', yesterdaydid : 'smelt', hasdone : 'smelt', isdoing : 'smelling'},
-          'smile' : {todo : 'smile', nowdoes : 'smiles', yesterdaydid : 'smiled', hasdone : 'smiled', isdoing : 'smiling'},
-          'smite' : {todo : 'smite', nowdoes : 'smites', yesterdaydid : 'smote', hasdone : 'smitten', isdoing : 'smiting'},
-          'smooth' : {todo : 'smooth', nowdoes : 'smoothes', yesterdaydid : 'smoothed', hasdone : 'smoothed', isdoing : 'smoothing'},
-          'smother' : {todo : 'smother', nowdoes : 'smothers', yesterdaydid : 'smothered', hasdone : 'smothered', isdoing : 'smothering'},
-          'snap' : {todo : 'snap', nowdoes : 'snaps', yesterdaydid : 'snapped', hasdone : 'snapped', isdoing : 'snapping'},
-          'snatch' : {todo : 'snatch', nowdoes : 'snatches', yesterdaydid : 'snatched', hasdone : 'snatched', isdoing : 'snatching'},
-          'sneak' : {todo : 'sneak', nowdoes : 'sneaks', yesterdaydid : 'snuck', hasdone : 'snuck', isdoing : 'sneaking'},
-          'sneeze' : {todo : 'sneeze', nowdoes : 'sneezes', yesterdaydid : 'sneezed', hasdone : 'sneezed', isdoing : 'sneezing'},
-          'sniff' : {todo : 'sniff', nowdoes : 'sniffs', yesterdaydid : 'sniffed', hasdone : 'sniffed', isdoing : 'sniffing'},
-          'soar' : {todo : 'soar', nowdoes : 'soars', yesterdaydid : 'soared', hasdone : 'soared', isdoing : 'soaring'},
-          'sob' : {todo : 'sob', nowdoes : 'sobs', yesterdaydid : 'sobbed', hasdone : 'sobbed', isdoing : 'sobbing'},
-          'solicit' : {todo : 'solicit', nowdoes : 'solicits', yesterdaydid : 'solicited', hasdone : 'solicited', isdoing : 'soliciting'},
-          'solve' : {todo : 'solve', nowdoes : 'solves', yesterdaydid : 'solved', hasdone : 'solved', isdoing : 'solving'},
-          'soothe' : {todo : 'soothe', nowdoes : 'soothes', yesterdaydid : 'soothed', hasdone : 'soothed', isdoing : 'soothing'},
-          'sort' : {todo : 'sort', nowdoes : 'sorts', yesterdaydid : 'sorted', hasdone : 'sorted', isdoing : 'sorting'},
-          'sow' : {todo : 'sow', nowdoes : 'sows', yesterdaydid : 'sowed', hasdone : 'sowed', isdoing : 'sowing'},
-          'sparkle' : {todo : 'sparkle', nowdoes : 'sparkles', yesterdaydid : 'sparkled', hasdone : 'sparkled', isdoing : 'sparkling'},
-          'speak' : {todo : 'speak', nowdoes : 'speaks', yesterdaydid : 'spoke', hasdone : 'spoken', isdoing : 'speaking'},
-          'speed' : {todo : 'speed', nowdoes : 'speeds', yesterdaydid : 'sped', hasdone : 'sped', isdoing : 'speeding'},
-          'spell' : {todo : 'spell', nowdoes : 'spells', yesterdaydid : 'spelt', hasdone : 'spelt', isdoing : 'spelling'},
-          'spend' : {todo : 'spend', nowdoes : 'spends', yesterdaydid : 'spent', hasdone : 'spent', isdoing : 'spending'},
-          'spill' : {todo : 'spill', nowdoes : 'spills', yesterdaydid : 'spilt', hasdone : 'spilt', isdoing : 'spilling'},
-          'spin' : {todo : 'spin', nowdoes : 'spins', yesterdaydid : 'span/spun', hasdone : 'spun', isdoing : 'spinning'},
-          'spit' : {todo : 'spit', nowdoes : 'spits', yesterdaydid : 'spat/spit', hasdone : 'spat/spit', isdoing : 'spitting'},
-          'split' : {todo : 'split', nowdoes : 'splits', yesterdaydid : 'split', hasdone : 'split', isdoing : 'splitting'},
-          'spoil' : {todo : 'spoil', nowdoes : 'spoils', yesterdaydid : 'spoilt', hasdone : 'spoilt', isdoing : 'spoiling'},
-          'spray' : {todo : 'spray', nowdoes : 'sprays', yesterdaydid : 'sprayed', hasdone : 'sprayed', isdoing : 'spraying'},
-          'spread' : {todo : 'spread', nowdoes : 'spreads', yesterdaydid : 'spread', hasdone : 'spread', isdoing : 'spreading'},
-          'spring' : {todo : 'spring', nowdoes : 'springs', yesterdaydid : 'sprang', hasdone : 'sprung', isdoing : 'springing'},
-          'sprout' : {todo : 'sprout', nowdoes : 'sprouts', yesterdaydid : 'sprouted', hasdone : 'sprouted', isdoing : 'sprouting'},
-          'squeeze' : {todo : 'squeeze', nowdoes : 'squeezes', yesterdaydid : 'squeezed', hasdone : 'squeezed', isdoing : 'squeezing'},
-          'stand' : {todo : 'stand', nowdoes : 'stands', yesterdaydid : 'stood', hasdone : 'stood', isdoing : 'standing'},
-          'stare' : {todo : 'stare', nowdoes : 'stares', yesterdaydid : 'stared', hasdone : 'stared', isdoing : 'staring'},
-          'start' : {todo : 'start', nowdoes : 'starts', yesterdaydid : 'started', hasdone : 'started', isdoing : 'starting'},
-          'state' : {todo : 'state', nowdoes : 'states', yesterdaydid : 'stated', hasdone : 'stated', isdoing : 'stating'},
-          'stay' : {todo : 'stay', nowdoes : 'stays', yesterdaydid : 'stayed', hasdone : 'stayed', isdoing : 'staying'},
-          'steal' : {todo : 'steal', nowdoes : 'steals', yesterdaydid : 'stole', hasdone : 'stolen', isdoing : 'stealing'},
-          'steep' : {todo : 'steep', nowdoes : 'steeps', yesterdaydid : 'steeped', hasdone : 'steeped', isdoing : 'steeping'},
-          'stem' : {todo : 'stem', nowdoes : 'stems', yesterdaydid : 'stemmed', hasdone : 'stemmed', isdoing : 'stemming'},
-          'step' : {todo : 'step', nowdoes : 'steps', yesterdaydid : 'stepped', hasdone : 'stepped', isdoing : 'stepping'},
-          'sterilize' : {todo : 'sterilize', nowdoes : 'sterilizes', yesterdaydid : 'sterilized', hasdone : 'sterilized', isdoing : 'sterilizing'},
-          'stick' : {todo : 'stick', nowdoes : 'sticks', yesterdaydid : 'stuck', hasdone : 'stuck', isdoing : 'sticking'},
-          'stimulate' : {todo : 'stimulate', nowdoes : 'stimulates', yesterdaydid : 'stimulated', hasdone : 'stimulated', isdoing : 'stimulating'},
-          'sting' : {todo : 'sting', nowdoes : 'stings', yesterdaydid : 'stung', hasdone : 'stung', isdoing : 'stinging'},
-          'stink' : {todo : 'stink', nowdoes : 'stinks', yesterdaydid : 'stank', hasdone : 'stunk', isdoing : 'stinking'},
-          'stir' : {todo : 'stir', nowdoes : 'stirs', yesterdaydid : 'stirred', hasdone : 'stirred', isdoing : 'stirring'},
-          'stitch' : {todo : 'stitch', nowdoes : 'stitches', yesterdaydid : 'stitched', hasdone : 'stitched', isdoing : 'stitching'},
-          'stoop' : {todo : 'stoop', nowdoes : 'stoops', yesterdaydid : 'stooped', hasdone : 'stooped', isdoing : 'stooping'},
-          'stop' : {todo : 'stop', nowdoes : 'stops', yesterdaydid : 'stopped', hasdone : 'stopped', isdoing : 'stopping'},
-          'store' : {todo : 'store', nowdoes : 'stores', yesterdaydid : 'stored', hasdone : 'stored', isdoing : 'storing'},
-          'strain' : {todo : 'strain', nowdoes : 'strains', yesterdaydid : 'strained', hasdone : 'strained', isdoing : 'straining'},
-          'stray' : {todo : 'stray', nowdoes : 'strays', yesterdaydid : 'strayed', hasdone : 'strayed', isdoing : 'straying'},
-          'stress' : {todo : 'stress', nowdoes : 'stresses', yesterdaydid : 'stressed', hasdone : 'stressed', isdoing : 'stressing'},
-          'stretch' : {todo : 'stretch', nowdoes : 'stretches', yesterdaydid : 'stretched', hasdone : 'stretched', isdoing : 'stretching'},
-          'strew' : {todo : 'strew', nowdoes : 'strews', yesterdaydid : 'strewed', hasdone : 'strewn', isdoing : 'strewing'},
-          'stride' : {todo : 'stride', nowdoes : 'strides', yesterdaydid : 'strode', hasdone : 'stridden', isdoing : 'striding'},
-          'strike' : {todo : 'strike', nowdoes : 'strikes', yesterdaydid : 'struck', hasdone : 'struck/stricken', isdoing : 'striking'},
-          'string' : {todo : 'string', nowdoes : 'strings', yesterdaydid : 'strung', hasdone : 'strung', isdoing : 'stringing'},
-          'strive' : {todo : 'strive', nowdoes : 'strives', yesterdaydid : 'strove', hasdone : 'striven', isdoing : 'striving'},
-          'study' : {todo : 'study', nowdoes : 'studies', yesterdaydid : 'studied', hasdone : 'studied', isdoing : 'studying'},
-          'submit' : {todo : 'submit', nowdoes : 'submits', yesterdaydid : 'submitted', hasdone : 'submitted', isdoing : 'submitting'},
-          'subscribe' : {todo : 'subscribe', nowdoes : 'subscribes', yesterdaydid : 'subscribed', hasdone : 'subscribed', isdoing : 'subscribing'},
-          'subtract' : {todo : 'subtract', nowdoes : 'subtracts', yesterdaydid : 'subtracted', hasdone : 'subtracted', isdoing : 'subtracting'},
-          'succeed' : {todo : 'succeed', nowdoes : 'succeeds', yesterdaydid : 'succeeded', hasdone : 'succeeded', isdoing : 'succeeding'},
-          'suck' : {todo : 'suck', nowdoes : 'sucks', yesterdaydid : 'sucked', hasdone : 'sucked', isdoing : 'sucking'},
-          'suffer' : {todo : 'suffer', nowdoes : 'suffers', yesterdaydid : 'suffered', hasdone : 'suffered', isdoing : 'suffering'},
-          'suggest' : {todo : 'suggest', nowdoes : 'suggests', yesterdaydid : 'suggested', hasdone : 'suggested', isdoing : 'suggesting'},
-          'summon' : {todo : 'summon', nowdoes : 'summons', yesterdaydid : 'summoned', hasdone : 'summoned', isdoing : 'summoning'},
-          'supply' : {todo : 'supply', nowdoes : 'supplies', yesterdaydid : 'supplied', hasdone : 'supplied', isdoing : 'supplying'},
-          'support' : {todo : 'support', nowdoes : 'supports', yesterdaydid : 'supported', hasdone : 'supported', isdoing : 'supporting'},
-          'suppose' : {todo : 'suppose', nowdoes : 'supposes', yesterdaydid : 'supposed', hasdone : 'supposed', isdoing : 'supposing'},
-          'surge' : {todo : 'surge', nowdoes : 'surges', yesterdaydid : 'surged', hasdone : 'surged', isdoing : 'surging'},
-          'surmise' : {todo : 'surmise', nowdoes : 'surmises', yesterdaydid : 'surmised', hasdone : 'surmised', isdoing : 'surmising'},
-          'surpass' : {todo : 'surpass', nowdoes : 'surpasses', yesterdaydid : 'surpassed', hasdone : 'surpassed', isdoing : 'surpassing'},
-          'surround' : {todo : 'surround', nowdoes : 'surrounds', yesterdaydid : 'surrounded', hasdone : 'surrounded', isdoing : 'surrounding'},
-          'survey' : {todo : 'survey', nowdoes : 'surveys', yesterdaydid : 'surveyed', hasdone : 'surveyed', isdoing : 'surveying'},
-          'survive' : {todo : 'survive', nowdoes : 'survives', yesterdaydid : 'survived', hasdone : 'survived', isdoing : 'surviving'},
-          'swallow' : {todo : 'swallow', nowdoes : 'swallows', yesterdaydid : 'swallowed', hasdone : 'swallowed', isdoing : 'swallowing'},
-          'sway' : {todo : 'sway', nowdoes : 'sways', yesterdaydid : 'swayed', hasdone : 'swayed', isdoing : 'swaying'},
-          'swear' : {todo : 'swear', nowdoes : 'swears', yesterdaydid : 'swore', hasdone : 'sworn', isdoing : 'swearing'},
-          'sweat' : {todo : 'sweat', nowdoes : 'sweats', yesterdaydid : 'sweat', hasdone : 'sweat', isdoing : 'sweating'},
-          'sweep' : {todo : 'sweep', nowdoes : 'sweeps', yesterdaydid : 'swept', hasdone : 'swept', isdoing : 'sweeping'},
-          'swell' : {todo : 'swell', nowdoes : 'swells', yesterdaydid : 'swelled', hasdone : 'swollen', isdoing : 'swelling'},
-          'swim' : {todo : 'swim', nowdoes : 'swims', yesterdaydid : 'swam', hasdone : 'swum', isdoing : 'swimming'},
-          'swing' : {todo : 'swing', nowdoes : 'swings', yesterdaydid : 'swung', hasdone : 'swung', isdoing : 'swinging'},
-          'swot' : {todo : 'swot', nowdoes : 'swots', yesterdaydid : 'swotted', hasdone : 'swotted', isdoing : 'swotting'},
-          'take' : {todo : 'take', nowdoes : 'takes', yesterdaydid : 'took', hasdone : 'taken', isdoing : 'taking'},
-          'talk' : {todo : 'talk', nowdoes : 'talks', yesterdaydid : 'talked', hasdone : 'talked', isdoing : 'talking'},
-          'tap' : {todo : 'tap', nowdoes : 'taps', yesterdaydid : 'tapped', hasdone : 'tapped', isdoing : 'tapping'},
-          'taste' : {todo : 'taste', nowdoes : 'tastes', yesterdaydid : 'tasted', hasdone : 'tasted', isdoing : 'tasting'},
-          'tax' : {todo : 'tax', nowdoes : 'taxes', yesterdaydid : 'taxed', hasdone : 'taxed', isdoing : 'taxing'},
-          'teach' : {todo : 'teach', nowdoes : 'teaches', yesterdaydid : 'taught', hasdone : 'taught', isdoing : 'teaching'},
-          'tear' : {todo : 'tear', nowdoes : 'tears', yesterdaydid : 'tore', hasdone : 'torn', isdoing : 'tearing'},
-          'tee' : {todo : 'tee', nowdoes : 'tees', yesterdaydid : 'teed', hasdone : 'teed', isdoing : 'teeing'},
-          'tell' : {todo : 'tell', nowdoes : 'tells', yesterdaydid : 'told', hasdone : 'told', isdoing : 'telling'},
-          'tempt' : {todo : 'tempt', nowdoes : 'tempts', yesterdaydid : 'tempted', hasdone : 'tempted', isdoing : 'tempting'},
-          'tend' : {todo : 'tend', nowdoes : 'tends', yesterdaydid : 'tended', hasdone : 'tended', isdoing : 'tending'},
-          'terminate' : {todo : 'terminate', nowdoes : 'terminates', yesterdaydid : 'terminated', hasdone : 'terminated', isdoing : 'terminating'},
-          'terrify' : {todo : 'terrify', nowdoes : 'terrifies', yesterdaydid : 'terrified', hasdone : 'terrified', isdoing : 'terrifying'},
-          'test' : {todo : 'test', nowdoes : 'tests', yesterdaydid : 'tested', hasdone : 'tested', isdoing : 'testing'},
-          'thank' : {todo : 'thank', nowdoes : 'thanks', yesterdaydid : 'thanked', hasdone : 'thanked', isdoing : 'thanking'},
-          'think' : {todo : 'think', nowdoes : 'thinks', yesterdaydid : 'thought', hasdone : 'thought', isdoing : 'thinking'},
-          'thrive' : {todo : 'thrive', nowdoes : 'thrives', yesterdaydid : 'throve', hasdone : 'thriven', isdoing : 'thriving'},
-          'throw' : {todo : 'throw', nowdoes : 'throws', yesterdaydid : 'threw', hasdone : 'thrown', isdoing : 'throwing'},
-          'thrust' : {todo : 'thrust', nowdoes : 'thrusts', yesterdaydid : 'thrust', hasdone : 'thrust', isdoing : 'thrusting'},
-          'thump' : {todo : 'thump', nowdoes : 'thumps', yesterdaydid : 'thumped', hasdone : 'thumped', isdoing : 'thumping'},
-          'tie' : {todo : 'tie', nowdoes : 'ties', yesterdaydid : 'tied', hasdone : 'tied', isdoing : 'tying'},
-          'tire' : {todo : 'tire', nowdoes : 'tires', yesterdaydid : 'tired', hasdone : 'tired', isdoing : 'tiring'},
-          'toss' : {todo : 'toss', nowdoes : 'tosses', yesterdaydid : 'tossed', hasdone : 'tossed', isdoing : 'tossing'},
-          'touch' : {todo : 'touch', nowdoes : 'touches', yesterdaydid : 'touched', hasdone : 'touched', isdoing : 'touching'},
-          'train' : {todo : 'train', nowdoes : 'trains', yesterdaydid : 'trained', hasdone : 'trained', isdoing : 'training'},
-          'trample' : {todo : 'trample', nowdoes : 'tramples', yesterdaydid : 'trampled', hasdone : 'trampled', isdoing : 'trampling'},
-          'transfer' : {todo : 'transfer', nowdoes : 'transfers', yesterdaydid : 'transferred', hasdone : 'transferred', isdoing : 'transferring'},
-          'transform' : {todo : 'transform', nowdoes : 'transforms', yesterdaydid : 'transformed', hasdone : 'transformed', isdoing : 'transforming'},
-          'translate' : {todo : 'translate', nowdoes : 'translates', yesterdaydid : 'translated', hasdone : 'translated', isdoing : 'translating'},
-          'trap' : {todo : 'trap', nowdoes : 'traps', yesterdaydid : 'trapped', hasdone : 'trapped', isdoing : 'trapping'},
-          'travel' : {todo : 'travel', nowdoes : 'travels', yesterdaydid : 'travelled', hasdone : 'travelled', isdoing : 'travelling'},
-          'tread' : {todo : 'tread', nowdoes : 'treads', yesterdaydid : 'trod', hasdone : 'trodden', isdoing : 'treading'},
-          'treasure' : {todo : 'treasure', nowdoes : 'treasures', yesterdaydid : 'treasured', hasdone : 'treasured', isdoing : 'treasuring'},
-          'treat' : {todo : 'treat', nowdoes : 'treats', yesterdaydid : 'treated', hasdone : 'treated', isdoing : 'treating'},
-          'tree' : {todo : 'tree', nowdoes : 'trees', yesterdaydid : 'treed', hasdone : 'treed', isdoing : 'treeing'},
-          'tremble' : {todo : 'tremble', nowdoes : 'trembles', yesterdaydid : 'trembled', hasdone : 'trembled', isdoing : 'trembling'},
-          'triumph' : {todo : 'triumph', nowdoes : 'triumphs', yesterdaydid : 'triumphed', hasdone : 'triumphed', isdoing : 'triumphing'},
-          'trust' : {todo : 'trust', nowdoes : 'trusts', yesterdaydid : 'trusted', hasdone : 'trusted', isdoing : 'trusting'},
-          'try' : {todo : 'try', nowdoes : 'tries', yesterdaydid : 'tried', hasdone : 'tried', isdoing : 'trying'},
-          'turn' : {todo : 'turn', nowdoes : 'turns', yesterdaydid : 'turned', hasdone : 'turned', isdoing : 'turning'},
-          'type' : {todo : 'type', nowdoes : 'types', yesterdaydid : 'typed', hasdone : 'typed', isdoing : 'typing'},
-          'typeset' : {todo : 'typeset', nowdoes : 'typesets', yesterdaydid : 'typeset', hasdone : 'typeset', isdoing : 'typesetting'},
-          'understand' : {todo : 'understand', nowdoes : 'understands', yesterdaydid : 'understood', hasdone : 'understood', isdoing : 'understanding'},
-          'undo' : {todo : 'undo', nowdoes : 'undoes', yesterdaydid : 'undid', hasdone : 'undone', isdoing : 'undoing'},
-          'uproot' : {todo : 'uproot', nowdoes : 'uproots', yesterdaydid : 'uprooted', hasdone : 'uprooted', isdoing : 'uprooting'},
-          'upset' : {todo : 'upset', nowdoes : 'upsets', yesterdaydid : 'upset', hasdone : 'upset', isdoing : 'upsetting'},
-          'urge' : {todo : 'urge', nowdoes : 'urges', yesterdaydid : 'urged', hasdone : 'urged', isdoing : 'urging'},
-          'use' : {todo : 'use', nowdoes : 'uses', yesterdaydid : 'used', hasdone : 'used', isdoing : 'using'},
-          'utter' : {todo : 'utter', nowdoes : 'utters', yesterdaydid : 'uttered', hasdone : 'uttered', isdoing : 'uttering'},
-          'value' : {todo : 'value', nowdoes : 'values', yesterdaydid : 'valued', hasdone : 'valued', isdoing : 'valuing'},
-          'vanish' : {todo : 'vanish', nowdoes : 'vanishes', yesterdaydid : 'vanished', hasdone : 'vanished', isdoing : 'vanishing'},
-          'vary' : {todo : 'vary', nowdoes : 'varies', yesterdaydid : 'varied', hasdone : 'varied', isdoing : 'varying'},
-          'verify' : {todo : 'verify', nowdoes : 'verifies', yesterdaydid : 'verified', hasdone : 'verified', isdoing : 'verifying'},
-          'vex' : {todo : 'vex', nowdoes : 'vexes', yesterdaydid : 'vexed', hasdone : 'vexed', isdoing : 'vexing'},
-          'vie' : {todo : 'vie', nowdoes : 'vies', yesterdaydid : 'vied', hasdone : 'vied', isdoing : 'vying'},
-          'view' : {todo : 'view', nowdoes : 'views', yesterdaydid : 'viewed', hasdone : 'viewed', isdoing : 'viewing'},
-          'violate' : {todo : 'violate', nowdoes : 'violates', yesterdaydid : 'violated', hasdone : 'violated', isdoing : 'violating'},
-          'vomit' : {todo : 'vomit', nowdoes : 'vomits', yesterdaydid : 'vomited', hasdone : 'vomited', isdoing : 'vomiting'},
-          'wake' : {todo : 'wake', nowdoes : 'wakes', yesterdaydid : 'woke', hasdone : 'woken', isdoing : 'waking'},
-          'walk' : {todo : 'walk', nowdoes : 'walks', yesterdaydid : 'walked', hasdone : 'walked', isdoing : 'walking'},
-          'wander' : {todo : 'wander', nowdoes : 'wanders', yesterdaydid : 'wandered', hasdone : 'wandered', isdoing : 'wandering'},
-          'want' : {todo : 'want', nowdoes : 'wants', yesterdaydid : 'wanted', hasdone : 'wanted', isdoing : 'wanting'},
-          'warn' : {todo : 'warn', nowdoes : 'warns', yesterdaydid : 'warned', hasdone : 'warned', isdoing : 'warning'},
-          'waste' : {todo : 'waste', nowdoes : 'wastes', yesterdaydid : 'wasted', hasdone : 'wasted', isdoing : 'wasting'},
-          'watch' : {todo : 'watch', nowdoes : 'watches', yesterdaydid : 'watched', hasdone : 'watched', isdoing : 'watching'},
-          'water' : {todo : 'water', nowdoes : 'waters', yesterdaydid : 'watered', hasdone : 'watered', isdoing : 'watering'},
-          'wave' : {todo : 'wave', nowdoes : 'waves', yesterdaydid : 'waved', hasdone : 'waved', isdoing : 'waving'},
-          'wax' : {todo : 'wax', nowdoes : 'waxes', yesterdaydid : 'waxed', hasdone : 'waxed', isdoing : 'waxing'},
-          'waylay' : {todo : 'waylay', nowdoes : 'waylays', yesterdaydid : 'waylaid', hasdone : 'waylaid', isdoing : 'waylaying'},
-          'wear' : {todo : 'wear', nowdoes : 'wears', yesterdaydid : 'wore', hasdone : 'worn', isdoing : 'wearing'},
-          'weave' : {todo : 'weave', nowdoes : 'weaves', yesterdaydid : 'wove', hasdone : 'woven', isdoing : 'weaving'},
-          'wed' : {todo : 'wed', nowdoes : 'weds', yesterdaydid : 'wed', hasdone : 'wed', isdoing : 'wedding'},
-          'weep' : {todo : 'weep', nowdoes : 'weeps', yesterdaydid : 'wept', hasdone : 'wept', isdoing : 'weeping'},
-          'weigh' : {todo : 'weigh', nowdoes : 'weighs', yesterdaydid : 'weighed', hasdone : 'weighed', isdoing : 'weighing'},
-          'welcome' : {todo : 'welcome', nowdoes : 'welcomes', yesterdaydid : 'welcomed', hasdone : 'welcomed', isdoing : 'welcoming'},
-          'wend' : {todo : 'wend', nowdoes : 'wends', yesterdaydid : 'went', hasdone : 'went', isdoing : 'wending'},
-          'wet' : {todo : 'wet', nowdoes : 'wets', yesterdaydid : 'wet', hasdone : 'wet', isdoing : 'wetting'},
-          'whip' : {todo : 'whip', nowdoes : 'whips', yesterdaydid : 'whipped', hasdone : 'whipped', isdoing : 'whipping'},
-          'whisper' : {todo : 'whisper', nowdoes : 'whispers', yesterdaydid : 'whispered', hasdone : 'whispered', isdoing : 'whispering'},
-          'win' : {todo : 'win', nowdoes : 'wins', yesterdaydid : 'won', hasdone : 'won', isdoing : 'winning'},
-          'wind' : {todo : 'wind', nowdoes : 'winds', yesterdaydid : 'wound', hasdone : 'wound', isdoing : 'winding'},
-          'wish' : {todo : 'wish', nowdoes : 'wishes', yesterdaydid : 'wished', hasdone : 'wished', isdoing : 'wishing'},
-          'withdraw' : {todo : 'withdraw', nowdoes : 'withdraws', yesterdaydid : 'withdrew', hasdone : 'withdrawn', isdoing : 'withdrawing'},
-          'work' : {todo : 'work', nowdoes : 'works', yesterdaydid : 'worked', hasdone : 'worked', isdoing : 'working'},
-          'worry' : {todo : 'worry', nowdoes : 'worries', yesterdaydid : 'worried', hasdone : 'worried', isdoing : 'worrying'},
-          'worship' : {todo : 'worship', nowdoes : 'worships', yesterdaydid : 'worshipped', hasdone : 'worshipped', isdoing : 'worshipping'},
-          'wring' : {todo : 'wring', nowdoes : 'wrings', yesterdaydid : 'wrung', hasdone : 'wrung', isdoing : 'wringing'},
-          'write' : {todo : 'write', nowdoes : 'writes', yesterdaydid : 'wrote', hasdone : 'written', isdoing : 'writing'},
-          'yawn' : {todo : 'yawn', nowdoes : 'yawns', yesterdaydid : 'yawned', hasdone : 'yawned', isdoing : 'yawning'},
-          'yell' : {todo : 'yell', nowdoes : 'yells', yesterdaydid : 'yelled', hasdone : 'yelled', isdoing : 'yelling'},
-          'yield' : {todo : 'yield', nowdoes : 'yields', yesterdaydid : 'yielded', hasdone : 'yielded', isdoing : 'yielding'},
-          'zinc' : {todo : 'zinc', nowdoes : 'zincs', yesterdaydid : 'zincked', hasdone : 'zincked', isdoing : 'zincking'},
-          'zoom' : {todo : 'zoom', nowdoes : 'zooms', yesterdaydid : 'zoomed', hasdone : 'zoomed', isdoing : 'zooming'}
+        VERBS: {
+            abash: { todo: 'abash', nowdoes: 'abashes', yesterdaydid: 'abashed', hasdone: 'abashed', isdoing: 'abashing' },
+            abate: { todo: 'abate', nowdoes: 'abates', yesterdaydid: 'abated', hasdone: 'abated', isdoing: 'abating' },
+            abide: { todo: 'abide', nowdoes: 'abides', yesterdaydid: 'abode', hasdone: 'abode', isdoing: 'abiding' },
+            absorb: { todo: 'absorb', nowdoes: 'absorbs', yesterdaydid: 'absorbed', hasdone: 'absorbed', isdoing: 'absorbing' },
+            accept: { todo: 'accept', nowdoes: 'accepts', yesterdaydid: 'accepted', hasdone: 'accepted', isdoing: 'accepting' },
+            accompany: {
+                todo: 'accompany',
+                nowdoes: 'accompanies',
+                yesterdaydid: 'accompanied',
+                hasdone: 'accompanied',
+                isdoing: 'accompanying',
+            },
+            ache: { todo: 'ache', nowdoes: 'aches', yesterdaydid: 'ached', hasdone: 'ached', isdoing: 'aching' },
+            achieve: {
+                todo: 'achieve',
+                nowdoes: 'achieves',
+                yesterdaydid: 'achieved',
+                hasdone: 'achieved',
+                isdoing: 'achieving',
+            },
+            acquire: {
+                todo: 'acquire',
+                nowdoes: 'acquires',
+                yesterdaydid: 'acquired',
+                hasdone: 'acquired',
+                isdoing: 'acquiring',
+            },
+            act: { todo: 'act', nowdoes: 'acts', yesterdaydid: 'acted', hasdone: 'acted', isdoing: 'acting' },
+            add: { todo: 'add', nowdoes: 'adds', yesterdaydid: 'added', hasdone: 'added', isdoing: 'adding' },
+            address: {
+                todo: 'address',
+                nowdoes: 'addresses',
+                yesterdaydid: 'addressed',
+                hasdone: 'addressed',
+                isdoing: 'addressing',
+            },
+            adjust: { todo: 'adjust', nowdoes: 'adjusts', yesterdaydid: 'adjusted', hasdone: 'adjusted', isdoing: 'adjusting' },
+            admire: { todo: 'admire', nowdoes: 'admires', yesterdaydid: 'admired', hasdone: 'admired', isdoing: 'admiring' },
+            admit: { todo: 'admit', nowdoes: 'admits', yesterdaydid: 'admitted', hasdone: 'admitted', isdoing: 'admitting' },
+            advise: { todo: 'advise', nowdoes: 'advises', yesterdaydid: 'advised', hasdone: 'advised', isdoing: 'advising' },
+            afford: { todo: 'afford', nowdoes: 'affords', yesterdaydid: 'afforded', hasdone: 'afforded', isdoing: 'affording' },
+            agree: { todo: 'agree', nowdoes: 'agrees', yesterdaydid: 'agreed', hasdone: 'agreed', isdoing: 'agreeing' },
+            alight: { todo: 'alight', nowdoes: 'alights', yesterdaydid: 'alit', hasdone: 'alit', isdoing: 'alighting' },
+            allow: { todo: 'allow', nowdoes: 'allows', yesterdaydid: 'allowed', hasdone: 'allowed', isdoing: 'allowing' },
+            animate: {
+                todo: 'animate',
+                nowdoes: 'animates',
+                yesterdaydid: 'animated',
+                hasdone: 'animated',
+                isdoing: 'animating',
+            },
+            announce: {
+                todo: 'announce',
+                nowdoes: 'announces',
+                yesterdaydid: 'announced',
+                hasdone: 'announced',
+                isdoing: 'announcing',
+            },
+            answer: { todo: 'answer', nowdoes: 'answers', yesterdaydid: 'answered', hasdone: 'answered', isdoing: 'answering' },
+            apologize: {
+                todo: 'apologize',
+                nowdoes: 'apologizes',
+                yesterdaydid: 'apologized',
+                hasdone: 'apologized',
+                isdoing: 'apologizing',
+            },
+            appear: { todo: 'appear', nowdoes: 'appears', yesterdaydid: 'appeared', hasdone: 'appeared', isdoing: 'appearing' },
+            applaud: {
+                todo: 'applaud',
+                nowdoes: 'applauds',
+                yesterdaydid: 'applauded',
+                hasdone: 'applauded',
+                isdoing: 'applauding',
+            },
+            apply: { todo: 'apply', nowdoes: 'applies', yesterdaydid: 'applied', hasdone: 'applied', isdoing: 'applying' },
+            approach: {
+                todo: 'approach',
+                nowdoes: 'approaches',
+                yesterdaydid: 'approached',
+                hasdone: 'approached',
+                isdoing: 'approaching',
+            },
+            approve: {
+                todo: 'approve',
+                nowdoes: 'approves',
+                yesterdaydid: 'approved',
+                hasdone: 'approved',
+                isdoing: 'approving',
+            },
+            argue: { todo: 'argue', nowdoes: 'argues', yesterdaydid: 'argued', hasdone: 'argued', isdoing: 'arguing' },
+            arise: { todo: 'arise', nowdoes: 'arises', yesterdaydid: 'arose', hasdone: 'arisen', isdoing: 'arising' },
+            arrange: {
+                todo: 'arrange',
+                nowdoes: 'arranges',
+                yesterdaydid: 'arranged',
+                hasdone: 'arranged',
+                isdoing: 'arranging',
+            },
+            arrest: { todo: 'arrest', nowdoes: 'arrests', yesterdaydid: 'arrested', hasdone: 'arrested', isdoing: 'arresting' },
+            ask: { todo: 'ask', nowdoes: 'asks', yesterdaydid: 'asked', hasdone: 'asked', isdoing: 'asking' },
+            assert: { todo: 'assert', nowdoes: 'asserts', yesterdaydid: 'asserted', hasdone: 'asserted', isdoing: 'asserting' },
+            assort: { todo: 'assort', nowdoes: 'assorts', yesterdaydid: 'assorted', hasdone: 'assorted', isdoing: 'assorting' },
+            astonish: {
+                todo: 'astonish',
+                nowdoes: 'astonishes',
+                yesterdaydid: 'astonished',
+                hasdone: 'astonished',
+                isdoing: 'astonishing',
+            },
+            attack: { todo: 'attack', nowdoes: 'attacks', yesterdaydid: 'attacked', hasdone: 'attacked', isdoing: 'attacking' },
+            attend: { todo: 'attend', nowdoes: 'attends', yesterdaydid: 'attended', hasdone: 'attended', isdoing: 'attending' },
+            attract: {
+                todo: 'attract',
+                nowdoes: 'attracts',
+                yesterdaydid: 'attracted',
+                hasdone: 'attracted',
+                isdoing: 'attracting',
+            },
+            audit: { todo: 'audit', nowdoes: 'audits', yesterdaydid: 'audited', hasdone: 'audited', isdoing: 'auditing' },
+            avoid: { todo: 'avoid', nowdoes: 'avoids', yesterdaydid: 'avoided', hasdone: 'avoided', isdoing: 'avoiding' },
+            awake: { todo: 'awake', nowdoes: 'awakes', yesterdaydid: 'awoke', hasdone: 'awoken', isdoing: 'awaking' },
+            bang: { todo: 'bang', nowdoes: 'bangs', yesterdaydid: 'banged', hasdone: 'banged', isdoing: 'banging' },
+            banish: { todo: 'banish', nowdoes: 'banishes', yesterdaydid: 'banished', hasdone: 'banished', isdoing: 'banishing' },
+            bash: { todo: 'bash', nowdoes: 'bashes', yesterdaydid: 'bashed', hasdone: 'bashed', isdoing: 'bashing' },
+            bat: { todo: 'bat', nowdoes: 'bats', yesterdaydid: 'batted', hasdone: 'batted', isdoing: 'batting' },
+            be: { todo: 'be', nowdoes: 'is', yesterdaydid: 'was', hasdone: 'been', isdoing: 'being' },
+            am: { todo: 'am', nowdoes: 'is', yesterdaydid: 'was', hasdone: 'been', isdoing: 'being' },
+            are: { todo: 'are', nowdoes: 'are', yesterdaydid: 'were', hasdone: 'been', isdoing: 'being' },
+            bear: { todo: 'bear', nowdoes: 'bears', yesterdaydid: 'bore', hasdone: 'born', isdoing: 'bearing' },
+            /*'bear' : {todo : 'bear', nowdoes : 'bears', yesterdaydid : 'bore', hasdone : 'borne', isdoing : 'bearing'},*/
+            beat: { todo: 'beat', nowdoes: 'beats', yesterdaydid: 'beat', hasdone: 'beaten', isdoing: 'beating' },
+            beautify: {
+                todo: 'beautify',
+                nowdoes: 'beautifies',
+                yesterdaydid: 'beautified',
+                hasdone: 'beautified',
+                isdoing: 'beautifying',
+            },
+            become: { todo: 'become', nowdoes: 'becomes', yesterdaydid: 'became', hasdone: 'become', isdoing: 'becoming' },
+            befall: { todo: 'befall', nowdoes: 'befalls', yesterdaydid: 'befell', hasdone: 'befallen', isdoing: 'befalling' },
+            beg: { todo: 'beg', nowdoes: 'begs', yesterdaydid: 'begged', hasdone: 'begged', isdoing: 'begging' },
+            begin: { todo: 'begin', nowdoes: 'begins', yesterdaydid: 'began', hasdone: 'begun', isdoing: 'beginning' },
+            behave: { todo: 'behave', nowdoes: 'behaves', yesterdaydid: 'behaved', hasdone: 'behaved', isdoing: 'behaving' },
+            behold: { todo: 'behold', nowdoes: 'beholds', yesterdaydid: 'beheld', hasdone: 'beheld', isdoing: 'beholding' },
+            believe: {
+                todo: 'believe',
+                nowdoes: 'believes',
+                yesterdaydid: 'believed',
+                hasdone: 'believed',
+                isdoing: 'believing',
+            },
+            belong: { todo: 'belong', nowdoes: 'belongs', yesterdaydid: 'belonged', hasdone: 'belonged', isdoing: 'belonging' },
+            bend: { todo: 'bend', nowdoes: 'bends', yesterdaydid: 'bent', hasdone: 'bent', isdoing: 'bending' },
+            bereave: { todo: 'bereave', nowdoes: 'bereaves', yesterdaydid: 'bereft', hasdone: 'bereft', isdoing: 'bereaving' },
+            beseech: {
+                todo: 'beseech',
+                nowdoes: 'beseeches',
+                yesterdaydid: 'besought',
+                hasdone: 'besought',
+                isdoing: 'beseeching',
+            },
+            bet: { todo: 'bet', nowdoes: 'bets', yesterdaydid: 'bet', hasdone: 'bet', isdoing: 'betting' },
+            betray: { todo: 'betray', nowdoes: 'betrays', yesterdaydid: 'betrayed', hasdone: 'betrayed', isdoing: 'betraying' },
+            bid: { todo: 'bid', nowdoes: 'bids', yesterdaydid: 'bade', hasdone: 'bidden', isdoing: 'bidding' },
+            /*'bid' : {todo : 'bid', nowdoes : 'bids', yesterdaydid : 'bid', hasdone : 'bid', isdoing : 'bidding'},*/
+            bind: { todo: 'bind', nowdoes: 'binds', yesterdaydid: 'bound', hasdone: 'bound', isdoing: 'binding' },
+            bite: { todo: 'bite', nowdoes: 'bites', yesterdaydid: 'bit', hasdone: 'bitten', isdoing: 'biting' },
+            bleed: { todo: 'bleed', nowdoes: 'bleeds', yesterdaydid: 'bled', hasdone: 'bled', isdoing: 'bleeding' },
+            bless: { todo: 'bless', nowdoes: 'blesses', yesterdaydid: 'blessed', hasdone: 'blessed', isdoing: 'blessing' },
+            blossom: {
+                todo: 'blossom',
+                nowdoes: 'blossoms',
+                yesterdaydid: 'blossomed',
+                hasdone: 'blossomed',
+                isdoing: 'blossoming',
+            },
+            blow: { todo: 'blow', nowdoes: 'blows', yesterdaydid: 'blew', hasdone: 'blown', isdoing: 'blowing' },
+            blur: { todo: 'blur', nowdoes: 'blurs', yesterdaydid: 'blurred', hasdone: 'blurred', isdoing: 'blurring' },
+            blush: { todo: 'blush', nowdoes: 'blushes', yesterdaydid: 'blushed', hasdone: 'blushed', isdoing: 'blushing' },
+            board: { todo: 'board', nowdoes: 'boards', yesterdaydid: 'boarded', hasdone: 'boarded', isdoing: 'boarding' },
+            boast: { todo: 'boast', nowdoes: 'boasts', yesterdaydid: 'boasted', hasdone: 'boasted', isdoing: 'boasting' },
+            boil: { todo: 'boil', nowdoes: 'boils', yesterdaydid: 'boiled', hasdone: 'boiled', isdoing: 'boiling' },
+            bow: { todo: 'bow', nowdoes: 'bows', yesterdaydid: 'bowed', hasdone: 'bowed', isdoing: 'bowing' },
+            box: { todo: 'box', nowdoes: 'boxes', yesterdaydid: 'boxed', hasdone: 'boxed', isdoing: 'boxing' },
+            bray: { todo: 'bray', nowdoes: 'brays', yesterdaydid: 'brayed', hasdone: 'brayed', isdoing: 'braying' },
+            break: { todo: 'break', nowdoes: 'breaks', yesterdaydid: 'broke', hasdone: 'broken', isdoing: 'breaking' },
+            breathe: {
+                todo: 'breathe',
+                nowdoes: 'breathes',
+                yesterdaydid: 'breathed',
+                hasdone: 'breathed',
+                isdoing: 'breathing',
+            },
+            breed: { todo: 'breed', nowdoes: 'breeds', yesterdaydid: 'bred', hasdone: 'bred', isdoing: 'breeding' },
+            bring: { todo: 'bring', nowdoes: 'brings', yesterdaydid: 'brought', hasdone: 'brought', isdoing: 'bringing' },
+            broadcast: {
+                todo: 'broadcast',
+                nowdoes: 'broadcasts',
+                yesterdaydid: 'broadcast',
+                hasdone: 'broadcast',
+                isdoing: 'broadcasting',
+            },
+            brush: { todo: 'brush', nowdoes: 'brushes', yesterdaydid: 'brushed', hasdone: 'brushed', isdoing: 'brushing' },
+            build: { todo: 'build', nowdoes: 'builds', yesterdaydid: 'built', hasdone: 'built', isdoing: 'building' },
+            burn: { todo: 'burn', nowdoes: 'burns', yesterdaydid: 'burnt', hasdone: 'burnt', isdoing: 'burning' },
+            burst: { todo: 'burst', nowdoes: 'bursts', yesterdaydid: 'burst', hasdone: 'burst', isdoing: 'bursting' },
+            bury: { todo: 'bury', nowdoes: 'buries', yesterdaydid: 'buried', hasdone: 'buried', isdoing: 'burying' },
+            bust: { todo: 'bust', nowdoes: 'busts', yesterdaydid: 'bust', hasdone: 'bust', isdoing: 'busting' },
+            buy: { todo: 'buy', nowdoes: 'buys', yesterdaydid: 'bought', hasdone: 'bought', isdoing: 'buying' },
+            buzz: { todo: 'buzz', nowdoes: 'buzzes', yesterdaydid: 'buzzed', hasdone: 'buzzed', isdoing: 'buzzing' },
+            calculate: {
+                todo: 'calculate',
+                nowdoes: 'calculates',
+                yesterdaydid: 'calculated',
+                hasdone: 'calculated',
+                isdoing: 'calculating',
+            },
+            call: { todo: 'call', nowdoes: 'calls', yesterdaydid: 'called', hasdone: 'called', isdoing: 'calling' },
+            canvass: {
+                todo: 'canvass',
+                nowdoes: 'canvasses',
+                yesterdaydid: 'canvassed',
+                hasdone: 'canvassed',
+                isdoing: 'canvassing',
+            },
+            capture: {
+                todo: 'capture',
+                nowdoes: 'captures',
+                yesterdaydid: 'captured',
+                hasdone: 'captured',
+                isdoing: 'capturing',
+            },
+            caress: { todo: 'caress', nowdoes: 'caresses', yesterdaydid: 'caressed', hasdone: 'caressed', isdoing: 'caressing' },
+            carry: { todo: 'carry', nowdoes: 'carries', yesterdaydid: 'carried', hasdone: 'carried', isdoing: 'carrying' },
+            carve: { todo: 'carve', nowdoes: 'carves', yesterdaydid: 'carved', hasdone: 'carved', isdoing: 'carving' },
+            cash: { todo: 'cash', nowdoes: 'cashes', yesterdaydid: 'cashed', hasdone: 'cashed', isdoing: 'cashing' },
+            cast: { todo: 'cast', nowdoes: 'casts', yesterdaydid: 'cast', hasdone: 'cast', isdoing: 'casting' },
+            catch: { todo: 'catch', nowdoes: 'catches', yesterdaydid: 'caught', hasdone: 'caught', isdoing: 'catching' },
+            cause: { todo: 'cause', nowdoes: 'causes', yesterdaydid: 'caused', hasdone: 'caused', isdoing: 'causing' },
+            cease: { todo: 'cease', nowdoes: 'ceases', yesterdaydid: 'ceased', hasdone: 'ceased', isdoing: 'ceasing' },
+            celebrate: {
+                todo: 'celebrate',
+                nowdoes: 'celebrates',
+                yesterdaydid: 'celebrated',
+                hasdone: 'celebrated',
+                isdoing: 'celebrating',
+            },
+            challenge: {
+                todo: 'challenge',
+                nowdoes: 'challenges',
+                yesterdaydid: 'challenged',
+                hasdone: 'challenged',
+                isdoing: 'challenging',
+            },
+            change: { todo: 'change', nowdoes: 'changes', yesterdaydid: 'changed', hasdone: 'changed', isdoing: 'changing' },
+            charge: { todo: 'charge', nowdoes: 'charges', yesterdaydid: 'charged', hasdone: 'charged', isdoing: 'charging' },
+            chase: { todo: 'chase', nowdoes: 'chases', yesterdaydid: 'chased', hasdone: 'chased', isdoing: 'chasing' },
+            chat: { todo: 'chat', nowdoes: 'chats', yesterdaydid: 'chatted', hasdone: 'chatted', isdoing: 'chatting' },
+            check: { todo: 'check', nowdoes: 'checks', yesterdaydid: 'checked', hasdone: 'checked', isdoing: 'checking' },
+            cheer: { todo: 'cheer', nowdoes: 'cheers', yesterdaydid: 'cheered', hasdone: 'cheered', isdoing: 'cheering' },
+            chew: { todo: 'chew', nowdoes: 'chews', yesterdaydid: 'chewed', hasdone: 'chewed', isdoing: 'chewing' },
+            chide: { todo: 'chide', nowdoes: 'chides', yesterdaydid: 'chid', hasdone: 'chid/chidden', isdoing: 'chiding' },
+            chip: { todo: 'chip', nowdoes: 'chips', yesterdaydid: 'chipped', hasdone: 'chipped', isdoing: 'chipping' },
+            choke: { todo: 'choke', nowdoes: 'chokes', yesterdaydid: 'choked', hasdone: 'choked', isdoing: 'choking' },
+            choose: { todo: 'choose', nowdoes: 'chooses', yesterdaydid: 'chose', hasdone: 'chosen', isdoing: 'choosing' },
+            classify: {
+                todo: 'classify',
+                nowdoes: 'classifies',
+                yesterdaydid: 'classified',
+                hasdone: 'classified',
+                isdoing: 'classifying',
+            },
+            clean: { todo: 'clean', nowdoes: 'cleans', yesterdaydid: 'cleaned', hasdone: 'cleaned', isdoing: 'cleaning' },
+            cleave: {
+                todo: 'cleave',
+                nowdoes: 'cleaves',
+                yesterdaydid: 'clove/cleft',
+                hasdone: 'cloven/cleft',
+                isdoing: 'cleaving',
+            },
+            click: { todo: 'click', nowdoes: 'clicks', yesterdaydid: 'clicked', hasdone: 'clicked', isdoing: 'clicking' },
+            climb: { todo: 'climb', nowdoes: 'climbs', yesterdaydid: 'climbed', hasdone: 'climbed', isdoing: 'climbing' },
+            cling: { todo: 'cling', nowdoes: 'clings', yesterdaydid: 'clung', hasdone: 'clung', isdoing: 'clinging' },
+            close: { todo: 'close', nowdoes: 'closes', yesterdaydid: 'closed', hasdone: 'closed', isdoing: 'closing' },
+            clothe: { todo: 'clothe', nowdoes: 'clothes', yesterdaydid: 'clad', hasdone: 'clad', isdoing: 'clothing' },
+            clutch: { todo: 'clutch', nowdoes: 'clutches', yesterdaydid: 'clutched', hasdone: 'clutched', isdoing: 'clutching' },
+            collapse: {
+                todo: 'collapse',
+                nowdoes: 'collapses',
+                yesterdaydid: 'collapsed',
+                hasdone: 'collapsed',
+                isdoing: 'collapsing',
+            },
+            collect: {
+                todo: 'collect',
+                nowdoes: 'collects',
+                yesterdaydid: 'collected',
+                hasdone: 'collected',
+                isdoing: 'collecting',
+            },
+            colour: { todo: 'colour', nowdoes: 'colours', yesterdaydid: 'coloured', hasdone: 'coloured', isdoing: 'colouring' },
+            come: { todo: 'come', nowdoes: 'comes', yesterdaydid: 'came', hasdone: 'come', isdoing: 'coming' },
+            comment: {
+                todo: 'comment',
+                nowdoes: 'comments',
+                yesterdaydid: 'commented',
+                hasdone: 'commented',
+                isdoing: 'commenting',
+            },
+            compare: {
+                todo: 'compare',
+                nowdoes: 'compares',
+                yesterdaydid: 'compared',
+                hasdone: 'compared',
+                isdoing: 'comparing',
+            },
+            compel: {
+                todo: 'compel',
+                nowdoes: 'compels',
+                yesterdaydid: 'compelled',
+                hasdone: 'compelled',
+                isdoing: 'compelling',
+            },
+            compete: {
+                todo: 'compete',
+                nowdoes: 'competes',
+                yesterdaydid: 'competed',
+                hasdone: 'competed',
+                isdoing: 'competing',
+            },
+            complain: {
+                todo: 'complain',
+                nowdoes: 'complains',
+                yesterdaydid: 'complained',
+                hasdone: 'complained',
+                isdoing: 'complaining',
+            },
+            complete: {
+                todo: 'complete',
+                nowdoes: 'completes',
+                yesterdaydid: 'completed',
+                hasdone: 'completed',
+                isdoing: 'completing',
+            },
+            conclude: {
+                todo: 'conclude',
+                nowdoes: 'concludes',
+                yesterdaydid: 'concluded',
+                hasdone: 'concluded',
+                isdoing: 'concluding',
+            },
+            conduct: {
+                todo: 'conduct',
+                nowdoes: 'conducts',
+                yesterdaydid: 'conducted',
+                hasdone: 'conducted',
+                isdoing: 'conducting',
+            },
+            confess: {
+                todo: 'confess',
+                nowdoes: 'confesses',
+                yesterdaydid: 'confessed',
+                hasdone: 'confessed',
+                isdoing: 'confessing',
+            },
+            confine: {
+                todo: 'confine',
+                nowdoes: 'confines',
+                yesterdaydid: 'confined',
+                hasdone: 'confined',
+                isdoing: 'confining',
+            },
+            confiscate: {
+                todo: 'confiscate',
+                nowdoes: 'confiscates',
+                yesterdaydid: 'confiscated',
+                hasdone: 'confiscated',
+                isdoing: 'confiscating',
+            },
+            confuse: {
+                todo: 'confuse',
+                nowdoes: 'confuses',
+                yesterdaydid: 'confused',
+                hasdone: 'confused',
+                isdoing: 'confusing',
+            },
+            congratulate: {
+                todo: 'congratulate',
+                nowdoes: 'congratulates',
+                yesterdaydid: 'congratulated',
+                hasdone: 'congratulated',
+                isdoing: 'congratulating',
+            },
+            connect: {
+                todo: 'connect',
+                nowdoes: 'connects',
+                yesterdaydid: 'connected',
+                hasdone: 'connected',
+                isdoing: 'connecting',
+            },
+            connote: {
+                todo: 'connote',
+                nowdoes: 'connotes',
+                yesterdaydid: 'connoted',
+                hasdone: 'connoted',
+                isdoing: 'connoting',
+            },
+            conquer: {
+                todo: 'conquer',
+                nowdoes: 'conquers',
+                yesterdaydid: 'conquered',
+                hasdone: 'conquered',
+                isdoing: 'conquering',
+            },
+            consecrate: {
+                todo: 'consecrate',
+                nowdoes: 'consecrates',
+                yesterdaydid: 'consecrated',
+                hasdone: 'consecrated',
+                isdoing: 'consecrating',
+            },
+            consent: {
+                todo: 'consent',
+                nowdoes: 'consents',
+                yesterdaydid: 'consented',
+                hasdone: 'consented',
+                isdoing: 'consenting',
+            },
+            conserve: {
+                todo: 'conserve',
+                nowdoes: 'conserves',
+                yesterdaydid: 'conserved',
+                hasdone: 'conserved',
+                isdoing: 'conserving',
+            },
+            consider: {
+                todo: 'consider',
+                nowdoes: 'considers',
+                yesterdaydid: 'considered',
+                hasdone: 'considered',
+                isdoing: 'considering',
+            },
+            consign: {
+                todo: 'consign',
+                nowdoes: 'consigns',
+                yesterdaydid: 'consigned',
+                hasdone: 'consigned',
+                isdoing: 'consigning',
+            },
+            consist: {
+                todo: 'consist',
+                nowdoes: 'consists',
+                yesterdaydid: 'consisted',
+                hasdone: 'consisted',
+                isdoing: 'consisting',
+            },
+            console: {
+                todo: 'console',
+                nowdoes: 'consoles',
+                yesterdaydid: 'consoled',
+                hasdone: 'consoled',
+                isdoing: 'consoling',
+            },
+            consort: {
+                todo: 'consort',
+                nowdoes: 'consorts',
+                yesterdaydid: 'consorted',
+                hasdone: 'consorted',
+                isdoing: 'consorting',
+            },
+            conspire: {
+                todo: 'conspire',
+                nowdoes: 'conspires',
+                yesterdaydid: 'conspired',
+                hasdone: 'conspired',
+                isdoing: 'conspiring',
+            },
+            constitute: {
+                todo: 'constitute',
+                nowdoes: 'constitutes',
+                yesterdaydid: 'constituted',
+                hasdone: 'constituted',
+                isdoing: 'constituting',
+            },
+            constrain: {
+                todo: 'constrain',
+                nowdoes: 'constrains',
+                yesterdaydid: 'constrained',
+                hasdone: 'constrained',
+                isdoing: 'constraining',
+            },
+            construct: {
+                todo: 'construct',
+                nowdoes: 'constructs',
+                yesterdaydid: 'constructed',
+                hasdone: 'constructed',
+                isdoing: 'constructing',
+            },
+            construe: {
+                todo: 'construe',
+                nowdoes: 'construes',
+                yesterdaydid: 'construed',
+                hasdone: 'construed',
+                isdoing: 'construing',
+            },
+            consult: {
+                todo: 'consult',
+                nowdoes: 'consults',
+                yesterdaydid: 'consulted',
+                hasdone: 'consulted',
+                isdoing: 'consulting',
+            },
+            contain: {
+                todo: 'contain',
+                nowdoes: 'contains',
+                yesterdaydid: 'contained',
+                hasdone: 'contained',
+                isdoing: 'containing',
+            },
+            contemn: {
+                todo: 'contemn',
+                nowdoes: 'contemns',
+                yesterdaydid: 'contemned',
+                hasdone: 'contemned',
+                isdoing: 'contemning',
+            },
+            contend: {
+                todo: 'contend',
+                nowdoes: 'contends',
+                yesterdaydid: 'contended',
+                hasdone: 'contended',
+                isdoing: 'contending',
+            },
+            contest: {
+                todo: 'contest',
+                nowdoes: 'contests',
+                yesterdaydid: 'contested',
+                hasdone: 'contested',
+                isdoing: 'contesting',
+            },
+            continue: {
+                todo: 'continue',
+                nowdoes: 'continues',
+                yesterdaydid: 'continued',
+                hasdone: 'continued',
+                isdoing: 'continuing',
+            },
+            contract: {
+                todo: 'contract',
+                nowdoes: 'contracts',
+                yesterdaydid: 'contracted',
+                hasdone: 'contracted',
+                isdoing: 'contracting',
+            },
+            contradict: {
+                todo: 'contradict',
+                nowdoes: 'contradicts',
+                yesterdaydid: 'contradicted',
+                hasdone: 'contradicted',
+                isdoing: 'contradicting',
+            },
+            contrast: {
+                todo: 'contrast',
+                nowdoes: 'contrasts',
+                yesterdaydid: 'contrasted',
+                hasdone: 'contrasted',
+                isdoing: 'contrasting',
+            },
+            contribute: {
+                todo: 'contribute',
+                nowdoes: 'contributes',
+                yesterdaydid: 'contributed',
+                hasdone: 'contributed',
+                isdoing: 'contributing',
+            },
+            contrive: {
+                todo: 'contrive',
+                nowdoes: 'contrives',
+                yesterdaydid: 'contrived',
+                hasdone: 'contrived',
+                isdoing: 'contriving',
+            },
+            control: {
+                todo: 'control',
+                nowdoes: 'controls',
+                yesterdaydid: 'controlled',
+                hasdone: 'controlled',
+                isdoing: 'controlling',
+            },
+            convene: {
+                todo: 'convene',
+                nowdoes: 'convenes',
+                yesterdaydid: 'convened',
+                hasdone: 'convened',
+                isdoing: 'convening',
+            },
+            converge: {
+                todo: 'converge',
+                nowdoes: 'converges',
+                yesterdaydid: 'converged',
+                hasdone: 'converged',
+                isdoing: 'converging',
+            },
+            converse: {
+                todo: 'converse',
+                nowdoes: 'converses',
+                yesterdaydid: 'conversed',
+                hasdone: 'conversed',
+                isdoing: 'conversing',
+            },
+            convert: {
+                todo: 'convert',
+                nowdoes: 'converts',
+                yesterdaydid: 'converted',
+                hasdone: 'converted',
+                isdoing: 'converting',
+            },
+            convey: { todo: 'convey', nowdoes: 'conveys', yesterdaydid: 'conveyed', hasdone: 'conveyed', isdoing: 'conveying' },
+            convict: {
+                todo: 'convict',
+                nowdoes: 'convicts',
+                yesterdaydid: 'convicted',
+                hasdone: 'convicted',
+                isdoing: 'convicting',
+            },
+            convince: {
+                todo: 'convince',
+                nowdoes: 'convinces',
+                yesterdaydid: 'convinced',
+                hasdone: 'convinced',
+                isdoing: 'convincing',
+            },
+            coo: { todo: 'coo', nowdoes: 'coos', yesterdaydid: 'cooed', hasdone: 'cooed', isdoing: 'cooing' },
+            cook: { todo: 'cook', nowdoes: 'cooks', yesterdaydid: 'cooked', hasdone: 'cooked', isdoing: 'cooking' },
+            cool: { todo: 'cool', nowdoes: 'cools', yesterdaydid: 'cooled', hasdone: 'cooled', isdoing: 'cooling' },
+            'co-operate': {
+                todo: 'co-operate',
+                nowdoes: 'co-operates',
+                yesterdaydid: 'co-operated',
+                hasdone: 'co-operated',
+                isdoing: 'co-operating',
+            },
+            cope: { todo: 'cope', nowdoes: 'copes', yesterdaydid: 'coped', hasdone: 'cope', isdoing: 'coping' },
+            copy: { todo: 'copy', nowdoes: 'copies', yesterdaydid: 'copied', hasdone: 'copied', isdoing: 'copying' },
+            correct: {
+                todo: 'correct',
+                nowdoes: 'corrects',
+                yesterdaydid: 'corrected',
+                hasdone: 'corrected',
+                isdoing: 'correcting',
+            },
+            correspond: {
+                todo: 'correspond',
+                nowdoes: 'corresponds',
+                yesterdaydid: 'corresponded',
+                hasdone: 'corresponded',
+                isdoing: 'corresponding',
+            },
+            corrode: {
+                todo: 'corrode',
+                nowdoes: 'corrodes',
+                yesterdaydid: 'corroded',
+                hasdone: 'corroded',
+                isdoing: 'corroding',
+            },
+            corrupt: {
+                todo: 'corrupt',
+                nowdoes: 'corrupts',
+                yesterdaydid: 'corrupted',
+                hasdone: 'corrupted',
+                isdoing: 'corrupting',
+            },
+            cost: { todo: 'cost', nowdoes: 'costs', yesterdaydid: 'cost', hasdone: 'cost', isdoing: 'costing' },
+            cough: { todo: 'cough', nowdoes: 'coughs', yesterdaydid: 'coughed', hasdone: 'coughed', isdoing: 'coughing' },
+            counsel: {
+                todo: 'counsel',
+                nowdoes: 'counsels',
+                yesterdaydid: 'counselled',
+                hasdone: 'counselled',
+                isdoing: 'counselling',
+            },
+            count: { todo: 'count', nowdoes: 'counts', yesterdaydid: 'counted', hasdone: 'counted', isdoing: 'counting' },
+            course: { todo: 'course', nowdoes: 'courses', yesterdaydid: 'coursed', hasdone: 'coursed', isdoing: 'coursing' },
+            cover: { todo: 'cover', nowdoes: 'covers', yesterdaydid: 'covered', hasdone: 'covered', isdoing: 'covering' },
+            cower: { todo: 'cower', nowdoes: 'cowers', yesterdaydid: 'cowered', hasdone: 'cowered', isdoing: 'cowering' },
+            crack: { todo: 'crack', nowdoes: 'cracks', yesterdaydid: 'cracked', hasdone: 'cracked', isdoing: 'cracking' },
+            crackle: {
+                todo: 'crackle',
+                nowdoes: 'crackles',
+                yesterdaydid: 'crackled',
+                hasdone: 'crackled',
+                isdoing: 'crackling',
+            },
+            crash: { todo: 'crash', nowdoes: 'crashes', yesterdaydid: 'crashed', hasdone: 'crashed', isdoing: 'crashing' },
+            crave: { todo: 'crave', nowdoes: 'craves', yesterdaydid: 'craved', hasdone: 'craved', isdoing: 'craving' },
+            create: { todo: 'create', nowdoes: 'creates', yesterdaydid: 'created', hasdone: 'created', isdoing: 'creating' },
+            creep: { todo: 'creep', nowdoes: 'creeps', yesterdaydid: 'crept', hasdone: 'crept', isdoing: 'creeping' },
+            crib: { todo: 'crib', nowdoes: 'cribs', yesterdaydid: 'cribbed', hasdone: 'cribbed', isdoing: 'cribbing' },
+            cross: { todo: 'cross', nowdoes: 'crosses', yesterdaydid: 'crossed', hasdone: 'crossed', isdoing: 'crossing' },
+            crowd: { todo: 'crowd', nowdoes: 'crowds', yesterdaydid: 'crowded', hasdone: 'crowded', isdoing: 'crowding' },
+            crush: { todo: 'crush', nowdoes: 'crushes', yesterdaydid: 'crushed', hasdone: 'crushed', isdoing: 'crushing' },
+            cry: { todo: 'cry', nowdoes: 'cries', yesterdaydid: 'cried', hasdone: 'cried', isdoing: 'crying' },
+            curb: { todo: 'curb', nowdoes: 'curbs', yesterdaydid: 'curbed', hasdone: 'curbed', isdoing: 'curbing' },
+            cure: { todo: 'cure', nowdoes: 'cures', yesterdaydid: 'cured', hasdone: 'cured', isdoing: 'curing' },
+            curve: { todo: 'curve', nowdoes: 'curves', yesterdaydid: 'curved', hasdone: 'curved', isdoing: 'curving' },
+            cut: { todo: 'cut', nowdoes: 'cuts', yesterdaydid: 'cut', hasdone: 'cut', isdoing: 'cutting' },
+            cycle: { todo: 'cycle', nowdoes: 'cycles', yesterdaydid: 'cycled', hasdone: 'cycled', isdoing: 'cycling' },
+            damage: { todo: 'damage', nowdoes: 'damages', yesterdaydid: 'damaged', hasdone: 'damaged', isdoing: 'damaging' },
+            damp: { todo: 'damp', nowdoes: 'damps', yesterdaydid: 'damped', hasdone: 'damped', isdoing: 'damping' },
+            dance: { todo: 'dance', nowdoes: 'dances', yesterdaydid: 'danced', hasdone: 'danced', isdoing: 'dancing' },
+            dare: { todo: 'dare', nowdoes: 'dares', yesterdaydid: 'dared', hasdone: 'dared', isdoing: 'daring' },
+            dash: { todo: 'dash', nowdoes: 'dashes', yesterdaydid: 'dashed', hasdone: 'dashed', isdoing: 'dashing' },
+            dazzle: { todo: 'dazzle', nowdoes: 'dazzles', yesterdaydid: 'dazzled', hasdone: 'dazzled', isdoing: 'dazzling' },
+            deal: { todo: 'deal', nowdoes: 'deals', yesterdaydid: 'dealt', hasdone: 'dealt', isdoing: 'dealing' },
+            decay: { todo: 'decay', nowdoes: 'decays', yesterdaydid: 'decayed', hasdone: 'decayed', isdoing: 'decaying' },
+            decide: { todo: 'decide', nowdoes: 'decides', yesterdaydid: 'decided', hasdone: 'decided', isdoing: 'deciding' },
+            declare: {
+                todo: 'declare',
+                nowdoes: 'declares',
+                yesterdaydid: 'declared',
+                hasdone: 'declared',
+                isdoing: 'declaring',
+            },
+            decorate: {
+                todo: 'decorate',
+                nowdoes: 'decorates',
+                yesterdaydid: 'decorated',
+                hasdone: 'decorated',
+                isdoing: 'decorating',
+            },
+            decrease: {
+                todo: 'decrease',
+                nowdoes: 'decreases',
+                yesterdaydid: 'decreased',
+                hasdone: 'decreased',
+                isdoing: 'decreasing',
+            },
+            dedicate: {
+                todo: 'dedicate',
+                nowdoes: 'dedicates',
+                yesterdaydid: 'dedicated',
+                hasdone: 'dedicated',
+                isdoing: 'dedicating',
+            },
+            delay: { todo: 'delay', nowdoes: 'delays', yesterdaydid: 'delayed', hasdone: 'delayed', isdoing: 'delaying' },
+            delete: { todo: 'delete', nowdoes: 'deletes', yesterdaydid: 'deleted', hasdone: 'deleted', isdoing: 'deleting' },
+            deny: { todo: 'deny', nowdoes: 'denies', yesterdaydid: 'denied', hasdone: 'denied', isdoing: 'denying' },
+            depend: { todo: 'depend', nowdoes: 'depends', yesterdaydid: 'depended', hasdone: 'depended', isdoing: 'depending' },
+            deprive: {
+                todo: 'deprive',
+                nowdoes: 'deprives',
+                yesterdaydid: 'deprived',
+                hasdone: 'deprived',
+                isdoing: 'depriving',
+            },
+            derive: { todo: 'derive', nowdoes: 'derives', yesterdaydid: 'derived', hasdone: 'derived', isdoing: 'deriving' },
+            describe: {
+                todo: 'describe',
+                nowdoes: 'describes',
+                yesterdaydid: 'described',
+                hasdone: 'described',
+                isdoing: 'describing',
+            },
+            desire: { todo: 'desire', nowdoes: 'desires', yesterdaydid: 'desired', hasdone: 'desired', isdoing: 'desiring' },
+            destroy: {
+                todo: 'destroy',
+                nowdoes: 'destroys',
+                yesterdaydid: 'destroyed',
+                hasdone: 'destroyed',
+                isdoing: 'destroying',
+            },
+            detach: { todo: 'detach', nowdoes: 'detaches', yesterdaydid: 'detached', hasdone: 'detached', isdoing: 'detaching' },
+            detect: { todo: 'detect', nowdoes: 'detects', yesterdaydid: 'detected', hasdone: 'detected', isdoing: 'detecting' },
+            determine: {
+                todo: 'determine',
+                nowdoes: 'determines',
+                yesterdaydid: 'determined',
+                hasdone: 'determined',
+                isdoing: 'determining',
+            },
+            develop: {
+                todo: 'develop',
+                nowdoes: 'develops',
+                yesterdaydid: 'developed',
+                hasdone: 'developed',
+                isdoing: 'developing',
+            },
+            die: { todo: 'die', nowdoes: 'dies', yesterdaydid: 'died', hasdone: 'died', isdoing: 'dying' },
+            differ: { todo: 'differ', nowdoes: 'differs', yesterdaydid: 'differed', hasdone: 'differed', isdoing: 'differing' },
+            dig: { todo: 'dig', nowdoes: 'digs', yesterdaydid: 'dug', hasdone: 'dug', isdoing: 'digging' },
+            digest: { todo: 'digest', nowdoes: 'digests', yesterdaydid: 'digested', hasdone: 'digested', isdoing: 'digesting' },
+            dim: { todo: 'dim', nowdoes: 'dims', yesterdaydid: 'dimmed', hasdone: 'dimmed', isdoing: 'dimming' },
+            diminish: {
+                todo: 'diminish',
+                nowdoes: 'diminishes',
+                yesterdaydid: 'diminished',
+                hasdone: 'diminished',
+                isdoing: 'diminishing',
+            },
+            dine: { todo: 'dine', nowdoes: 'dines', yesterdaydid: 'dined', hasdone: 'dined', isdoing: 'dining' },
+            dip: { todo: 'dip', nowdoes: 'dips', yesterdaydid: 'dipped', hasdone: 'dipped', isdoing: 'dipping' },
+            direct: { todo: 'direct', nowdoes: 'directs', yesterdaydid: 'directed', hasdone: 'directed', isdoing: 'directing' },
+            disappear: {
+                todo: 'disappear',
+                nowdoes: 'disappears',
+                yesterdaydid: 'disappeared',
+                hasdone: 'disappeared',
+                isdoing: 'disappearing',
+            },
+            discover: {
+                todo: 'discover',
+                nowdoes: 'discovers',
+                yesterdaydid: 'discovered',
+                hasdone: 'discovered',
+                isdoing: 'discovering',
+            },
+            discuss: {
+                todo: 'discuss',
+                nowdoes: 'discusses',
+                yesterdaydid: 'discussed',
+                hasdone: 'discussed',
+                isdoing: 'discussing',
+            },
+            disobey: {
+                todo: 'disobey',
+                nowdoes: 'disobeys',
+                yesterdaydid: 'disobeyed',
+                hasdone: 'disobeyed',
+                isdoing: 'disobeying',
+            },
+            display: {
+                todo: 'display',
+                nowdoes: 'displays',
+                yesterdaydid: 'displayed',
+                hasdone: 'displayed',
+                isdoing: 'displaying',
+            },
+            dispose: {
+                todo: 'dispose',
+                nowdoes: 'disposes',
+                yesterdaydid: 'disposed',
+                hasdone: 'disposed',
+                isdoing: 'disposing',
+            },
+            distribute: {
+                todo: 'distribute',
+                nowdoes: 'distributes',
+                yesterdaydid: 'distributed',
+                hasdone: 'distributed',
+                isdoing: 'distributing',
+            },
+            disturb: {
+                todo: 'disturb',
+                nowdoes: 'disturbs',
+                yesterdaydid: 'disturbed',
+                hasdone: 'disturbed',
+                isdoing: 'disturbing',
+            },
+            disuse: { todo: 'disuse', nowdoes: 'disuses', yesterdaydid: 'disused', hasdone: 'disused', isdoing: 'disusing' },
+            dive: { todo: 'dive', nowdoes: 'dives', yesterdaydid: 'dived', hasdone: 'dived', isdoing: 'diving' },
+            divide: { todo: 'divide', nowdoes: 'divides', yesterdaydid: 'divided', hasdone: 'divided', isdoing: 'dividing' },
+            do: { todo: 'do', nowdoes: 'does', yesterdaydid: 'did', hasdone: 'done', isdoing: 'doing' },
+            donate: { todo: 'donate', nowdoes: 'donates', yesterdaydid: 'donated', hasdone: 'donated', isdoing: 'donating' },
+            download: {
+                todo: 'download',
+                nowdoes: 'downloads',
+                yesterdaydid: 'downloaded',
+                hasdone: 'downloaded',
+                isdoing: 'downloading',
+            },
+            drag: { todo: 'drag', nowdoes: 'drags', yesterdaydid: 'dragged', hasdone: 'dragged', isdoing: 'dragging' },
+            draw: { todo: 'draw', nowdoes: 'draws', yesterdaydid: 'drew', hasdone: 'drawn', isdoing: 'drawing' },
+            dream: { todo: 'dream', nowdoes: 'dreams', yesterdaydid: 'dreamt', hasdone: 'dreamt', isdoing: 'dreaming' },
+            dress: { todo: 'dress', nowdoes: 'dresses', yesterdaydid: 'dressed', hasdone: 'dressed', isdoing: 'dressing' },
+            drill: { todo: 'drill', nowdoes: 'drills', yesterdaydid: 'drilled', hasdone: 'drilled', isdoing: 'drilling' },
+            drink: { todo: 'drink', nowdoes: 'drinks', yesterdaydid: 'drank', hasdone: 'drunk', isdoing: 'drinking' },
+            drive: { todo: 'drive', nowdoes: 'drives', yesterdaydid: 'drove', hasdone: 'driven', isdoing: 'driving' },
+            drop: { todo: 'drop', nowdoes: 'drops', yesterdaydid: 'dropped', hasdone: 'dropped', isdoing: 'dropping' },
+            dry: { todo: 'dry', nowdoes: 'dries', yesterdaydid: 'dried', hasdone: 'dried', isdoing: 'drying' },
+            dump: { todo: 'dump', nowdoes: 'dumps', yesterdaydid: 'dumped', hasdone: 'dumped', isdoing: 'dumping' },
+            dwell: { todo: 'dwell', nowdoes: 'dwells', yesterdaydid: 'dwelt', hasdone: 'dwelt', isdoing: 'dwelling' },
+            dye: { todo: 'dye', nowdoes: 'dyes', yesterdaydid: 'dyed', hasdone: 'dyed', isdoing: 'dyeing' },
+            earn: { todo: 'earn', nowdoes: 'earns', yesterdaydid: 'earned', hasdone: 'earned', isdoing: 'earning' },
+            eat: { todo: 'eat', nowdoes: 'eats', yesterdaydid: 'ate', hasdone: 'eaten', isdoing: 'eating' },
+            educate: {
+                todo: 'educate',
+                nowdoes: 'educates',
+                yesterdaydid: 'educated',
+                hasdone: 'educated',
+                isdoing: 'educating',
+            },
+            empower: {
+                todo: 'empower',
+                nowdoes: 'empowers',
+                yesterdaydid: 'empowered',
+                hasdone: 'empowered',
+                isdoing: 'empowering',
+            },
+            empty: { todo: 'empty', nowdoes: 'empties', yesterdaydid: 'emptied', hasdone: 'emptied', isdoing: 'emptying' },
+            encircle: {
+                todo: 'encircle',
+                nowdoes: 'encircles',
+                yesterdaydid: 'encircled',
+                hasdone: 'encircled',
+                isdoing: 'encircling',
+            },
+            encourage: {
+                todo: 'encourage',
+                nowdoes: 'encourages',
+                yesterdaydid: 'encouraged',
+                hasdone: 'encouraged',
+                isdoing: 'encouraging',
+            },
+            encroach: {
+                todo: 'encroach',
+                nowdoes: 'encroaches',
+                yesterdaydid: 'encroached',
+                hasdone: 'encroached',
+                isdoing: 'encroaching',
+            },
+            endanger: {
+                todo: 'endanger',
+                nowdoes: 'endangers',
+                yesterdaydid: 'endangered',
+                hasdone: 'endangered',
+                isdoing: 'entangling',
+            },
+            endorse: {
+                todo: 'endorse',
+                nowdoes: 'endorses',
+                yesterdaydid: 'endorsed',
+                hasdone: 'endorsed',
+                isdoing: 'endorsing',
+            },
+            endure: { todo: 'endure', nowdoes: 'endures', yesterdaydid: 'endured', hasdone: 'endured', isdoing: 'enduring' },
+            engrave: {
+                todo: 'engrave',
+                nowdoes: 'engraves',
+                yesterdaydid: 'engraved',
+                hasdone: 'engraved',
+                isdoing: 'engraving',
+            },
+            enjoy: { todo: 'enjoy', nowdoes: 'enjoys', yesterdaydid: 'enjoyed', hasdone: 'enjoyed', isdoing: 'enjoying' },
+            enlarge: {
+                todo: 'enlarge',
+                nowdoes: 'enlarges',
+                yesterdaydid: 'enlarged',
+                hasdone: 'enlarged',
+                isdoing: 'enlarging',
+            },
+            enlighten: {
+                todo: 'enlighten',
+                nowdoes: 'enlightens',
+                yesterdaydid: 'enlightened',
+                hasdone: 'enlightened',
+                isdoing: 'enlightening',
+            },
+            enter: { todo: 'enter', nowdoes: 'enters', yesterdaydid: 'entered', hasdone: 'entered', isdoing: 'entering' },
+            envy: { todo: 'envy', nowdoes: 'envies', yesterdaydid: 'envied', hasdone: 'envied', isdoing: 'envying' },
+            erase: { todo: 'erase', nowdoes: 'erases', yesterdaydid: 'erased', hasdone: 'erased', isdoing: 'erasing' },
+            escape: { todo: 'escape', nowdoes: 'escapes', yesterdaydid: 'escaped', hasdone: 'escaped', isdoing: 'escaping' },
+            evaporate: {
+                todo: 'evaporate',
+                nowdoes: 'evaporates',
+                yesterdaydid: 'evaporated',
+                hasdone: 'evaporated',
+                isdoing: 'evaporating',
+            },
+            exchange: {
+                todo: 'exchange',
+                nowdoes: 'exchanges',
+                yesterdaydid: 'exchanged',
+                hasdone: 'exchanged',
+                isdoing: 'exchanging',
+            },
+            exclaim: {
+                todo: 'exclaim',
+                nowdoes: 'exclaims',
+                yesterdaydid: 'exclaimed',
+                hasdone: 'exclaimed',
+                isdoing: 'exclaiming',
+            },
+            exclude: {
+                todo: 'exclude',
+                nowdoes: 'excludes',
+                yesterdaydid: 'excluded',
+                hasdone: 'excluded',
+                isdoing: 'excluding',
+            },
+            exist: { todo: 'exist', nowdoes: 'exists', yesterdaydid: 'existed', hasdone: 'existed', isdoing: 'existing' },
+            expand: { todo: 'expand', nowdoes: 'expands', yesterdaydid: 'expanded', hasdone: 'expanded', isdoing: 'expanding' },
+            expect: { todo: 'expect', nowdoes: 'expects', yesterdaydid: 'expected', hasdone: 'expected', isdoing: 'expecting' },
+            explain: {
+                todo: 'explain',
+                nowdoes: 'explains',
+                yesterdaydid: 'explained',
+                hasdone: 'explained',
+                isdoing: 'explaining',
+            },
+            explore: {
+                todo: 'explore',
+                nowdoes: 'explores',
+                yesterdaydid: 'explored',
+                hasdone: 'explored',
+                isdoing: 'exploring',
+            },
+            express: {
+                todo: 'express',
+                nowdoes: 'expresses',
+                yesterdaydid: 'expressed',
+                hasdone: 'expressed',
+                isdoing: 'expressing',
+            },
+            extend: { todo: 'extend', nowdoes: 'extends', yesterdaydid: 'extended', hasdone: 'extended', isdoing: 'extending' },
+            eye: { todo: 'eye', nowdoes: 'eyes', yesterdaydid: 'eyed', hasdone: 'eyed', isdoing: 'eyeing' },
+            face: { todo: 'face', nowdoes: 'faces', yesterdaydid: 'faced', hasdone: 'faced', isdoing: 'facing' },
+            fail: { todo: 'fail', nowdoes: 'fails', yesterdaydid: 'failed', hasdone: 'failed', isdoing: 'failing' },
+            faint: { todo: 'faint', nowdoes: 'faints', yesterdaydid: 'fainted', hasdone: 'fainted', isdoing: 'fainting' },
+            fall: { todo: 'fall', nowdoes: 'falls', yesterdaydid: 'fell', hasdone: 'fallen', isdoing: 'falling' },
+            fan: { todo: 'fan', nowdoes: 'fans', yesterdaydid: 'fanned', hasdone: 'fanned', isdoing: 'fanning' },
+            fancy: { todo: 'fancy', nowdoes: 'fancies', yesterdaydid: 'fancied', hasdone: 'fancied', isdoing: 'fancying' },
+            favour: { todo: 'favour', nowdoes: 'favours', yesterdaydid: 'favoured', hasdone: 'favoured', isdoing: 'favouring' },
+            fax: { todo: 'fax', nowdoes: 'faxes', yesterdaydid: 'faxed', hasdone: 'faxed', isdoing: 'faxing' },
+            feed: { todo: 'feed', nowdoes: 'feeds', yesterdaydid: 'fed', hasdone: 'fed', isdoing: 'feeding' },
+            feel: { todo: 'feel', nowdoes: 'feels', yesterdaydid: 'felt', hasdone: 'felt', isdoing: 'feeling' },
+            ferry: { todo: 'ferry', nowdoes: 'ferries', yesterdaydid: 'ferried', hasdone: 'ferried', isdoing: 'ferrying' },
+            fetch: { todo: 'fetch', nowdoes: 'fetches', yesterdaydid: 'fetched', hasdone: 'fetched', isdoing: 'fetching' },
+            fight: { todo: 'fight', nowdoes: 'fights', yesterdaydid: 'fought', hasdone: 'fought', isdoing: 'fighting' },
+            fill: { todo: 'fill', nowdoes: 'fills', yesterdaydid: 'filled', hasdone: 'filled', isdoing: 'filling' },
+            find: { todo: 'find', nowdoes: 'finds', yesterdaydid: 'found', hasdone: 'found', isdoing: 'finding' },
+            finish: { todo: 'finish', nowdoes: 'finishes', yesterdaydid: 'finished', hasdone: 'finished', isdoing: 'finishing' },
+            fish: { todo: 'fish', nowdoes: 'fishes', yesterdaydid: 'fished', hasdone: 'fished', isdoing: 'fishing' },
+            fit: { todo: 'fit', nowdoes: 'fits', yesterdaydid: 'fit/fitted', hasdone: 'fit/fitted', isdoing: 'fitting' },
+            fix: { todo: 'fix', nowdoes: 'fixes', yesterdaydid: 'fixed', hasdone: 'fixed', isdoing: 'fixing' },
+            fizz: { todo: 'fizz', nowdoes: 'fizzes', yesterdaydid: 'fizzed', hasdone: 'fizzed', isdoing: 'fizzing' },
+            flap: { todo: 'flap', nowdoes: 'flaps', yesterdaydid: 'flapped', hasdone: 'flapped', isdoing: 'flapping' },
+            flash: { todo: 'flash', nowdoes: 'flashes', yesterdaydid: 'flashed', hasdone: 'flashed', isdoing: 'flashing' },
+            flee: { todo: 'flee', nowdoes: 'flees', yesterdaydid: 'fled', hasdone: 'fled', isdoing: 'fleeing' },
+            fling: { todo: 'fling', nowdoes: 'flings', yesterdaydid: 'flung', hasdone: 'flung', isdoing: 'flinging' },
+            float: { todo: 'float', nowdoes: 'floats', yesterdaydid: 'floated', hasdone: 'floated', isdoing: 'floating' },
+            flop: { todo: 'flop', nowdoes: 'flops', yesterdaydid: 'flopped', hasdone: 'flopped', isdoing: 'flopping' },
+            fly: { todo: 'fly', nowdoes: 'flies', yesterdaydid: 'flew', hasdone: 'flown', isdoing: 'flying' },
+            fold: { todo: 'fold', nowdoes: 'folds', yesterdaydid: 'folded', hasdone: 'folded', isdoing: 'folding' },
+            follow: { todo: 'follow', nowdoes: 'follows', yesterdaydid: 'followed', hasdone: 'followed', isdoing: 'following' },
+            forbid: { todo: 'forbid', nowdoes: 'forbids', yesterdaydid: 'forbade', hasdone: 'forbidden', isdoing: 'forbidding' },
+            force: { todo: 'force', nowdoes: 'forces', yesterdaydid: 'forced', hasdone: 'forced', isdoing: 'forcing' },
+            forecast: {
+                todo: 'forecast',
+                nowdoes: 'forecasts',
+                yesterdaydid: 'forecast',
+                hasdone: 'forecast',
+                isdoing: 'forecasting',
+            },
+            foretell: {
+                todo: 'foretell',
+                nowdoes: 'foretells',
+                yesterdaydid: 'foretold',
+                hasdone: 'foretold',
+                isdoing: 'foretelling',
+            },
+            forget: { todo: 'forget', nowdoes: 'forgets', yesterdaydid: 'forgot', hasdone: 'forgotten', isdoing: 'forgetting' },
+            forgive: { todo: 'forgive', nowdoes: 'forgives', yesterdaydid: 'forgave', hasdone: 'forgiven', isdoing: 'forgiving' },
+            forlese: { todo: 'forlese', nowdoes: 'forlese', yesterdaydid: 'forlore', hasdone: 'forlorn', isdoing: 'forlesing' },
+            form: { todo: 'form', nowdoes: 'forms', yesterdaydid: 'formed', hasdone: 'formed', isdoing: 'forming' },
+            forsake: { todo: 'forsake', nowdoes: 'forsakes', yesterdaydid: 'forsook', hasdone: 'forsaken', isdoing: 'forsaking' },
+            found: { todo: 'found', nowdoes: 'founds', yesterdaydid: 'founded', hasdone: 'founded', isdoing: 'founding' },
+            frame: { todo: 'frame', nowdoes: 'frames', yesterdaydid: 'framed', hasdone: 'framed', isdoing: 'framing' },
+            free: { todo: 'free', nowdoes: 'frees', yesterdaydid: 'freed', hasdone: 'freed', isdoing: 'freeing' },
+            freeze: { todo: 'freeze', nowdoes: 'freezes', yesterdaydid: 'froze', hasdone: 'frozen', isdoing: 'freezing' },
+            frighten: {
+                todo: 'frighten',
+                nowdoes: 'frightens',
+                yesterdaydid: 'frightened',
+                hasdone: 'frightened',
+                isdoing: 'frightening',
+            },
+            fry: { todo: 'fry', nowdoes: 'fries', yesterdaydid: 'fried', hasdone: 'fried', isdoing: 'frying' },
+            fulfil: {
+                todo: 'fulfil',
+                nowdoes: 'fulfils',
+                yesterdaydid: 'fulfilled',
+                hasdone: 'fulfilled',
+                isdoing: 'fulfilling',
+            },
+            gag: { todo: 'gag', nowdoes: 'gags', yesterdaydid: 'gagged', hasdone: 'gagged', isdoing: 'gagging' },
+            gain: { todo: 'gain', nowdoes: 'gains', yesterdaydid: 'gained', hasdone: 'gained', isdoing: 'gaining' },
+            gainsay: {
+                todo: 'gainsay',
+                nowdoes: 'gainsays',
+                yesterdaydid: 'gainsaid',
+                hasdone: 'gainsaid',
+                isdoing: 'gainsaying',
+            },
+            gash: { todo: 'gash', nowdoes: 'gashes', yesterdaydid: 'gashed', hasdone: 'gashed', isdoing: 'gashing' },
+            gaze: { todo: 'gaze', nowdoes: 'gazes', yesterdaydid: 'gazed', hasdone: 'gazed', isdoing: 'gazing' },
+            get: { todo: 'get', nowdoes: 'gets', yesterdaydid: 'got', hasdone: 'got', isdoing: 'getting' },
+            give: { todo: 'give', nowdoes: 'gives', yesterdaydid: 'gave', hasdone: 'given', isdoing: 'giving' },
+            glance: { todo: 'glance', nowdoes: 'glances', yesterdaydid: 'glanced', hasdone: 'glanced', isdoing: 'glancing' },
+            glitter: {
+                todo: 'glitter',
+                nowdoes: 'glitters',
+                yesterdaydid: 'glittered',
+                hasdone: 'glittered',
+                isdoing: 'glittering',
+            },
+            glow: { todo: 'glow', nowdoes: 'glows', yesterdaydid: 'glowed', hasdone: 'glowed', isdoing: 'glowing' },
+            go: { todo: 'go', nowdoes: 'goes', yesterdaydid: 'went', hasdone: 'gone', isdoing: 'going' },
+            google: { todo: 'google', nowdoes: 'googles', yesterdaydid: 'googled', hasdone: 'googled', isdoing: 'googling' },
+            govern: { todo: 'govern', nowdoes: 'governs', yesterdaydid: 'governed', hasdone: 'governed', isdoing: 'governing' },
+            grab: { todo: 'grab', nowdoes: 'grabs', yesterdaydid: 'grabbed', hasdone: 'grabbed', isdoing: 'grabbing' },
+            grade: { todo: 'grade', nowdoes: 'grades', yesterdaydid: 'graded', hasdone: 'graded', isdoing: 'grading' },
+            grant: { todo: 'grant', nowdoes: 'grants', yesterdaydid: 'granted', hasdone: 'granted', isdoing: 'granting' },
+            greet: { todo: 'greet', nowdoes: 'greets', yesterdaydid: 'greeted', hasdone: 'greeted', isdoing: 'greeting' },
+            grind: { todo: 'grind', nowdoes: 'grinds', yesterdaydid: 'ground', hasdone: 'ground', isdoing: 'grinding' },
+            grip: { todo: 'grip', nowdoes: 'grips', yesterdaydid: 'gripped', hasdone: 'gripped', isdoing: 'gripping' },
+            grow: { todo: 'grow', nowdoes: 'grows', yesterdaydid: 'grew', hasdone: 'grown', isdoing: 'growing' },
+            guard: { todo: 'guard', nowdoes: 'guards', yesterdaydid: 'guarded', hasdone: 'guarded', isdoing: 'guarding' },
+            guess: { todo: 'guess', nowdoes: 'guesses', yesterdaydid: 'guessed', hasdone: 'guessed', isdoing: 'guessing' },
+            guide: { todo: 'guide', nowdoes: 'guides', yesterdaydid: 'guided', hasdone: 'guided', isdoing: 'guiding' },
+            handle: { todo: 'handle', nowdoes: 'handles', yesterdaydid: 'handled', hasdone: 'handled', isdoing: 'handling' },
+            hang: { todo: 'hang', nowdoes: 'hangs', yesterdaydid: 'hung', hasdone: 'hung', isdoing: 'hanging' },
+            happen: { todo: 'happen', nowdoes: 'happens', yesterdaydid: 'happened', hasdone: 'happened', isdoing: 'happening' },
+            harm: { todo: 'harm', nowdoes: 'harms', yesterdaydid: 'harmed', hasdone: 'harmed', isdoing: 'harming' },
+            hatch: { todo: 'hatch', nowdoes: 'hatches', yesterdaydid: 'hatched', hasdone: 'hatched', isdoing: 'hatching' },
+            hate: { todo: 'hate', nowdoes: 'hates', yesterdaydid: 'hated', hasdone: 'hated', isdoing: 'hating' },
+            have: { todo: 'have', nowdoes: 'has', yesterdaydid: 'had', hasdone: 'had', isdoing: 'having' },
+            heal: { todo: 'heal', nowdoes: 'heals', yesterdaydid: 'healed', hasdone: 'healed', isdoing: 'healing' },
+            hear: { todo: 'hear', nowdoes: 'hears', yesterdaydid: 'heard', hasdone: 'heard', isdoing: 'hearing' },
+            heave: { todo: 'heave', nowdoes: 'heaves', yesterdaydid: 'hove', hasdone: 'hove', isdoing: 'heaving' },
+            help: { todo: 'help', nowdoes: 'helps', yesterdaydid: 'helped', hasdone: 'helped', isdoing: 'helping' },
+            hew: { todo: 'hew', nowdoes: 'hews', yesterdaydid: 'hewed', hasdone: 'hewn', isdoing: 'hewing' },
+            hide: { todo: 'hide', nowdoes: 'hides', yesterdaydid: 'hid', hasdone: 'hidden', isdoing: 'hiding' },
+            hinder: { todo: 'hinder', nowdoes: 'hinders', yesterdaydid: 'hindered', hasdone: 'hindered', isdoing: 'hindering' },
+            hiss: { todo: 'hiss', nowdoes: 'hisses', yesterdaydid: 'hissed', hasdone: 'hissed', isdoing: 'hissing' },
+            hit: { todo: 'hit', nowdoes: 'hits', yesterdaydid: 'hit', hasdone: 'hit', isdoing: 'hitting' },
+            hoax: { todo: 'hoax', nowdoes: 'hoaxes', yesterdaydid: 'hoaxed', hasdone: 'hoaxed', isdoing: 'hoaxing' },
+            hold: { todo: 'hold', nowdoes: 'holds', yesterdaydid: 'held', hasdone: 'held', isdoing: 'holding' },
+            hop: { todo: 'hop', nowdoes: 'hops', yesterdaydid: 'hopped', hasdone: 'hopped', isdoing: 'hopping' },
+            hope: { todo: 'hope', nowdoes: 'hopes', yesterdaydid: 'hoped', hasdone: 'hoped', isdoing: 'hoping' },
+            horrify: {
+                todo: 'horrify',
+                nowdoes: 'horrifies',
+                yesterdaydid: 'horrified',
+                hasdone: 'horrified',
+                isdoing: 'horrifying',
+            },
+            hug: { todo: 'hug', nowdoes: 'hugs', yesterdaydid: 'hugged', hasdone: 'hugged', isdoing: 'hugging' },
+            hum: { todo: 'hum', nowdoes: 'hums', yesterdaydid: 'hummed', hasdone: 'hummed', isdoing: 'humming' },
+            humiliate: {
+                todo: 'humiliate',
+                nowdoes: 'humiliates',
+                yesterdaydid: 'humiliated',
+                hasdone: 'humiliated',
+                isdoing: 'humiliating',
+            },
+            hunt: { todo: 'hunt', nowdoes: 'hunts', yesterdaydid: 'hunted', hasdone: 'hunted', isdoing: 'hunting' },
+            hurl: { todo: 'hurl', nowdoes: 'hurls', yesterdaydid: 'hurled', hasdone: 'hurled', isdoing: 'hurling' },
+            hurry: { todo: 'hurry', nowdoes: 'hurries', yesterdaydid: 'hurried', hasdone: 'hurried', isdoing: 'hurrying' },
+            hurt: { todo: 'hurt', nowdoes: 'hurts', yesterdaydid: 'hurt', hasdone: 'hurt', isdoing: 'hurting' },
+            hush: { todo: 'hush', nowdoes: 'hushes', yesterdaydid: 'hushed', hasdone: 'hushed', isdoing: 'hushing' },
+            hustle: { todo: 'hustle', nowdoes: 'hustles', yesterdaydid: 'hustled', hasdone: 'hustled', isdoing: 'hustling' },
+            hypnotize: {
+                todo: 'hypnotize',
+                nowdoes: 'hypnotizes',
+                yesterdaydid: 'hypnotized',
+                hasdone: 'hypnotized',
+                isdoing: 'hypnotizing',
+            },
+            idealize: {
+                todo: 'idealize',
+                nowdoes: 'idealizes',
+                yesterdaydid: 'idealized',
+                hasdone: 'idealized',
+                isdoing: 'idealizing',
+            },
+            identify: {
+                todo: 'identify',
+                nowdoes: 'identifies',
+                yesterdaydid: 'identified',
+                hasdone: 'identified',
+                isdoing: 'identifying',
+            },
+            idolize: {
+                todo: 'idolize',
+                nowdoes: 'idolizes',
+                yesterdaydid: 'idolized',
+                hasdone: 'idolized',
+                isdoing: 'idolizing',
+            },
+            ignite: { todo: 'ignite', nowdoes: 'ignites', yesterdaydid: 'ignited', hasdone: 'ignited', isdoing: 'igniting' },
+            ignore: { todo: 'ignore', nowdoes: 'ignores', yesterdaydid: 'ignored', hasdone: 'ignored', isdoing: 'ignoring' },
+            'ill-treat': {
+                todo: 'ill-treat',
+                nowdoes: 'ill-treats',
+                yesterdaydid: 'ill-treated',
+                hasdone: 'ill-treated',
+                isdoing: 'ill-treating',
+            },
+            illuminate: {
+                todo: 'illuminate',
+                nowdoes: 'illuminates',
+                yesterdaydid: 'illuminated',
+                hasdone: 'illuminated',
+                isdoing: 'illuminating',
+            },
+            illumine: {
+                todo: 'illumine',
+                nowdoes: 'illumines',
+                yesterdaydid: 'illumined',
+                hasdone: 'illumined',
+                isdoing: 'illumining',
+            },
+            illustrate: {
+                todo: 'illustrate',
+                nowdoes: 'illustrates',
+                yesterdaydid: 'illustrated',
+                hasdone: 'illustrated',
+                isdoing: 'illustrating',
+            },
+            imagine: {
+                todo: 'imagine',
+                nowdoes: 'imagines',
+                yesterdaydid: 'imagined',
+                hasdone: 'imagined',
+                isdoing: 'imagining',
+            },
+            imbibe: { todo: 'imbibe', nowdoes: 'imbibes', yesterdaydid: 'imbibed', hasdone: 'imbibed', isdoing: 'imbibing' },
+            imitate: {
+                todo: 'imitate',
+                nowdoes: 'imitates',
+                yesterdaydid: 'imitated',
+                hasdone: 'imitated',
+                isdoing: 'imitating',
+            },
+            immerse: {
+                todo: 'immerse',
+                nowdoes: 'immerses',
+                yesterdaydid: 'immersed',
+                hasdone: 'immersed',
+                isdoing: 'immersing',
+            },
+            immolate: {
+                todo: 'immolate',
+                nowdoes: 'immolates',
+                yesterdaydid: 'immolated',
+                hasdone: 'immolated',
+                isdoing: 'immolating',
+            },
+            immure: { todo: 'immure', nowdoes: 'immures', yesterdaydid: 'immured', hasdone: 'immured', isdoing: 'immuring' },
+            impair: { todo: 'impair', nowdoes: 'impairs', yesterdaydid: 'impaired', hasdone: 'impaired', isdoing: 'impairing' },
+            impart: { todo: 'impart', nowdoes: 'imparts', yesterdaydid: 'imparted', hasdone: 'imparted', isdoing: 'imparting' },
+            impeach: {
+                todo: 'impeach',
+                nowdoes: 'impeaches',
+                yesterdaydid: 'impeached',
+                hasdone: 'impeached',
+                isdoing: 'impeaching',
+            },
+            impede: { todo: 'impede', nowdoes: 'impedes', yesterdaydid: 'impeded', hasdone: 'impeded', isdoing: 'impeding' },
+            impel: { todo: 'impel', nowdoes: 'impels', yesterdaydid: 'impelled', hasdone: 'impelled', isdoing: 'impelling' },
+            impend: { todo: 'impend', nowdoes: 'impends', yesterdaydid: 'impended', hasdone: 'impended', isdoing: 'impending' },
+            imperil: {
+                todo: 'imperil',
+                nowdoes: 'imperils',
+                yesterdaydid: 'imperilled',
+                hasdone: 'imperilled',
+                isdoing: 'imperilling',
+            },
+            impinge: {
+                todo: 'impinge',
+                nowdoes: 'impinges',
+                yesterdaydid: 'impinged',
+                hasdone: 'impinged',
+                isdoing: 'impinging',
+            },
+            implant: {
+                todo: 'implant',
+                nowdoes: 'implants',
+                yesterdaydid: 'implanted',
+                hasdone: 'implanted',
+                isdoing: 'implanting',
+            },
+            implicate: {
+                todo: 'implicate',
+                nowdoes: 'implicates',
+                yesterdaydid: 'implicated',
+                hasdone: 'implicated',
+                isdoing: 'implicating',
+            },
+            implode: {
+                todo: 'implode',
+                nowdoes: 'implodes',
+                yesterdaydid: 'imploded',
+                hasdone: 'imploded',
+                isdoing: 'imploding',
+            },
+            implore: {
+                todo: 'implore',
+                nowdoes: 'implores',
+                yesterdaydid: 'implored',
+                hasdone: 'implored',
+                isdoing: 'imploring',
+            },
+            imply: { todo: 'imply', nowdoes: 'implies', yesterdaydid: 'implied', hasdone: 'implied', isdoing: 'implying' },
+            import: { todo: 'import', nowdoes: 'imports', yesterdaydid: 'imported', hasdone: 'imported', isdoing: 'importing' },
+            impose: { todo: 'impose', nowdoes: 'imposes', yesterdaydid: 'imposed', hasdone: 'imposed', isdoing: 'imposing' },
+            impress: {
+                todo: 'impress',
+                nowdoes: 'impresses',
+                yesterdaydid: 'impressed',
+                hasdone: 'impressed',
+                isdoing: 'impressing',
+            },
+            imprint: {
+                todo: 'imprint',
+                nowdoes: 'imprints',
+                yesterdaydid: 'imprinted',
+                hasdone: 'imprinted',
+                isdoing: 'imprinting',
+            },
+            imprison: {
+                todo: 'imprison',
+                nowdoes: 'imprisons',
+                yesterdaydid: 'imprisoned',
+                hasdone: 'imprisoned',
+                isdoing: 'imprisoning',
+            },
+            improve: {
+                todo: 'improve',
+                nowdoes: 'improves',
+                yesterdaydid: 'improved',
+                hasdone: 'improved',
+                isdoing: 'improving',
+            },
+            inaugurate: {
+                todo: 'inaugurate',
+                nowdoes: 'inaugurates',
+                yesterdaydid: 'inaugurated',
+                hasdone: 'inaugurated',
+                isdoing: 'inaugurating',
+            },
+            incise: { todo: 'incise', nowdoes: 'incises', yesterdaydid: 'incised', hasdone: 'incised', isdoing: 'incising' },
+            include: {
+                todo: 'include',
+                nowdoes: 'includes',
+                yesterdaydid: 'included',
+                hasdone: 'included',
+                isdoing: 'including',
+            },
+            increase: {
+                todo: 'increase',
+                nowdoes: 'increases',
+                yesterdaydid: 'increased',
+                hasdone: 'increased',
+                isdoing: 'increasing',
+            },
+            inculcate: {
+                todo: 'inculcate',
+                nowdoes: 'inculcates',
+                yesterdaydid: 'inculcated',
+                hasdone: 'inculcated',
+                isdoing: 'inculcating',
+            },
+            indent: { todo: 'indent', nowdoes: 'indents', yesterdaydid: 'indented', hasdone: 'indented', isdoing: 'indenting' },
+            indicate: {
+                todo: 'indicate',
+                nowdoes: 'indicates',
+                yesterdaydid: 'indicated',
+                hasdone: 'indicated',
+                isdoing: 'indicating',
+            },
+            induce: { todo: 'induce', nowdoes: 'induces', yesterdaydid: 'induced', hasdone: 'induced', isdoing: 'inducing' },
+            indulge: {
+                todo: 'indulge',
+                nowdoes: 'indulges',
+                yesterdaydid: 'indulged',
+                hasdone: 'indulged',
+                isdoing: 'indulging',
+            },
+            infect: { todo: 'infect', nowdoes: 'infects', yesterdaydid: 'infected', hasdone: 'infected', isdoing: 'infecting' },
+            infest: { todo: 'infest', nowdoes: 'infests', yesterdaydid: 'infested', hasdone: 'infested', isdoing: 'infesting' },
+            inflame: {
+                todo: 'inflame',
+                nowdoes: 'inflames',
+                yesterdaydid: 'inflamed',
+                hasdone: 'inflamed',
+                isdoing: 'inflaming',
+            },
+            inflate: {
+                todo: 'inflate',
+                nowdoes: 'inflates',
+                yesterdaydid: 'inflated',
+                hasdone: 'inflated',
+                isdoing: 'inflating',
+            },
+            inflect: {
+                todo: 'inflect',
+                nowdoes: 'inflects',
+                yesterdaydid: 'inflected',
+                hasdone: 'inflected',
+                isdoing: 'inflecting',
+            },
+            inform: { todo: 'inform', nowdoes: 'informs', yesterdaydid: 'informed', hasdone: 'informed', isdoing: 'informing' },
+            infringe: {
+                todo: 'infringe',
+                nowdoes: 'infringes',
+                yesterdaydid: 'infringed',
+                hasdone: 'infringed',
+                isdoing: 'infringing',
+            },
+            infuse: { todo: 'infuse', nowdoes: 'infuses', yesterdaydid: 'infused', hasdone: 'infused', isdoing: 'infusing' },
+            ingest: { todo: 'ingest', nowdoes: 'ingests', yesterdaydid: 'ingested', hasdone: 'ingested', isdoing: 'ingesting' },
+            inhabit: {
+                todo: 'inhabit',
+                nowdoes: 'inhabits',
+                yesterdaydid: 'inhabited',
+                hasdone: 'inhabited',
+                isdoing: 'inhabiting',
+            },
+            inhale: { todo: 'inhale', nowdoes: 'inhales', yesterdaydid: 'inhaled', hasdone: 'inhaled', isdoing: 'inhaling' },
+            inherit: {
+                todo: 'inherit',
+                nowdoes: 'inherits',
+                yesterdaydid: 'inherited',
+                hasdone: 'inherited',
+                isdoing: 'inheriting',
+            },
+            initiate: {
+                todo: 'initiate',
+                nowdoes: 'initiates',
+                yesterdaydid: 'initiated',
+                hasdone: 'initiated',
+                isdoing: 'initiating',
+            },
+            inject: { todo: 'inject', nowdoes: 'injects', yesterdaydid: 'injected', hasdone: 'injected', isdoing: 'injecting' },
+            injure: { todo: 'injure', nowdoes: 'injures', yesterdaydid: 'injured', hasdone: 'injured', isdoing: 'injuring' },
+            inlay: { todo: 'inlay', nowdoes: 'inlays', yesterdaydid: 'inlaid', hasdone: 'inlaid', isdoing: 'inlaying' },
+            innovate: {
+                todo: 'innovate',
+                nowdoes: 'innovates',
+                yesterdaydid: 'innovated',
+                hasdone: 'innovated',
+                isdoing: 'innovating',
+            },
+            input: { todo: 'input', nowdoes: 'inputs', yesterdaydid: 'input', hasdone: 'input', isdoing: 'inputting' },
+            inquire: {
+                todo: 'inquire',
+                nowdoes: 'inquires',
+                yesterdaydid: 'inquired',
+                hasdone: 'inquired',
+                isdoing: 'inquiring',
+            },
+            inscribe: {
+                todo: 'inscribe',
+                nowdoes: 'inscribes',
+                yesterdaydid: 'inscribed',
+                hasdone: 'inscribed',
+                isdoing: 'inscribing',
+            },
+            insert: { todo: 'insert', nowdoes: 'inserts', yesterdaydid: 'inserted', hasdone: 'inserted', isdoing: 'inserting' },
+            inspect: {
+                todo: 'inspect',
+                nowdoes: 'inspects',
+                yesterdaydid: 'inspected',
+                hasdone: 'inspected',
+                isdoing: 'inspecting',
+            },
+            inspire: {
+                todo: 'inspire',
+                nowdoes: 'inspires',
+                yesterdaydid: 'inspired',
+                hasdone: 'inspired',
+                isdoing: 'inspiring',
+            },
+            install: {
+                todo: 'install',
+                nowdoes: 'installs',
+                yesterdaydid: 'installed',
+                hasdone: 'installed',
+                isdoing: 'installing',
+            },
+            insult: { todo: 'insult', nowdoes: 'insults', yesterdaydid: 'insulted', hasdone: 'insulted', isdoing: 'insulting' },
+            insure: { todo: 'insure', nowdoes: 'insures', yesterdaydid: 'insured', hasdone: 'insured', isdoing: 'insuring' },
+            integrate: {
+                todo: 'integrate',
+                nowdoes: 'integrates',
+                yesterdaydid: 'integrated',
+                hasdone: 'integrated',
+                isdoing: 'integrating',
+            },
+            introduce: {
+                todo: 'introduce',
+                nowdoes: 'introduces',
+                yesterdaydid: 'introduced',
+                hasdone: 'introduced',
+                isdoing: 'introducing',
+            },
+            invent: { todo: 'invent', nowdoes: 'invents', yesterdaydid: 'invented', hasdone: 'invented', isdoing: 'inventing' },
+            invite: { todo: 'invite', nowdoes: 'invites', yesterdaydid: 'invited', hasdone: 'invited', isdoing: 'inviting' },
+            join: { todo: 'join', nowdoes: 'joins', yesterdaydid: 'joined', hasdone: 'joined', isdoing: 'joining' },
+            jump: { todo: 'jump', nowdoes: 'jumps', yesterdaydid: 'jumped', hasdone: 'jumped', isdoing: 'jumping' },
+            justify: {
+                todo: 'justify',
+                nowdoes: 'justifies',
+                yesterdaydid: 'justified',
+                hasdone: 'justified',
+                isdoing: 'justifying',
+            },
+            keep: { todo: 'keep', nowdoes: 'keeps', yesterdaydid: 'kept', hasdone: 'kept', isdoing: 'keeping' },
+            kick: { todo: 'kick', nowdoes: 'kicks', yesterdaydid: 'kicked', hasdone: 'kicked', isdoing: 'kicking' },
+            kid: { todo: 'kid', nowdoes: 'kids', yesterdaydid: 'kidded', hasdone: 'kidded', isdoing: 'kidding' },
+            kill: { todo: 'kill', nowdoes: 'kills', yesterdaydid: 'killed', hasdone: 'killed', isdoing: 'killing' },
+            kiss: { todo: 'kiss', nowdoes: 'kisses', yesterdaydid: 'kissed', hasdone: 'kissed', isdoing: 'kissing' },
+            kneel: { todo: 'kneel', nowdoes: 'kneels', yesterdaydid: 'knelt', hasdone: 'knelt', isdoing: 'kneeling' },
+            knit: { todo: 'knit', nowdoes: 'knits', yesterdaydid: 'knit', hasdone: 'knit', isdoing: 'knitting' },
+            knock: { todo: 'knock', nowdoes: 'knocks', yesterdaydid: 'knocked', hasdone: 'knocked', isdoing: 'knocking' },
+            know: { todo: 'know', nowdoes: 'knows', yesterdaydid: 'knew', hasdone: 'known', isdoing: 'knowing' },
+            lade: { todo: 'lade', nowdoes: 'lades', yesterdaydid: 'laded', hasdone: 'laden', isdoing: 'lading' },
+            land: { todo: 'land', nowdoes: 'lands', yesterdaydid: 'landed', hasdone: 'landed', isdoing: 'landing' },
+            last: { todo: 'last', nowdoes: 'lasts', yesterdaydid: 'lasted', hasdone: 'lasted', isdoing: 'lasting' },
+            latch: { todo: 'latch', nowdoes: 'latches', yesterdaydid: 'latched', hasdone: 'latched', isdoing: 'latching' },
+            laugh: { todo: 'laugh', nowdoes: 'laughs', yesterdaydid: 'laughed', hasdone: 'laughed', isdoing: 'laughing' },
+            lay: { todo: 'lay', nowdoes: 'lays', yesterdaydid: 'laid', hasdone: 'laid', isdoing: 'laying' },
+            lead: { todo: 'lead', nowdoes: 'leads', yesterdaydid: 'led', hasdone: 'led', isdoing: 'leading' },
+            leak: { todo: 'leak', nowdoes: 'leaks', yesterdaydid: 'leaked', hasdone: 'leaked', isdoing: 'leaking' },
+            lean: { todo: 'lean', nowdoes: 'leans', yesterdaydid: 'leant', hasdone: 'leant', isdoing: 'leaning' },
+            leap: { todo: 'leap', nowdoes: 'leaps', yesterdaydid: 'leapt', hasdone: 'leapt', isdoing: 'leaping' },
+            learn: { todo: 'learn', nowdoes: 'learns', yesterdaydid: 'learnt', hasdone: 'learnt', isdoing: 'learning' },
+            leave: { todo: 'leave', nowdoes: 'leaves', yesterdaydid: 'left', hasdone: 'left', isdoing: 'leaving' },
+            leer: { todo: 'leer', nowdoes: 'leers', yesterdaydid: 'leered', hasdone: 'leered', isdoing: 'leering' },
+            lend: { todo: 'lend', nowdoes: 'lends', yesterdaydid: 'lent', hasdone: 'lent', isdoing: 'lending' },
+            let: { todo: 'let', nowdoes: 'lets', yesterdaydid: 'let', hasdone: 'let', isdoing: 'letting' },
+            lick: { todo: 'lick', nowdoes: 'licks', yesterdaydid: 'licked', hasdone: 'licked', isdoing: 'licking' },
+            lie: { todo: 'lie', nowdoes: 'lies', yesterdaydid: 'lay', hasdone: 'lain', isdoing: 'lying' },
+            /*'lie' : {todo : 'lie', nowdoes : 'lies', yesterdaydid : 'lied', hasdone : 'lied', isdoing : 'lying'},*/
+            lift: { todo: 'lift', nowdoes: 'lifts', yesterdaydid: 'lifted', hasdone: 'lifted', isdoing: 'lifting' },
+            light: { todo: 'light', nowdoes: 'lights', yesterdaydid: 'lit', hasdone: 'lit', isdoing: 'lighting' },
+            like: { todo: 'like', nowdoes: 'likes', yesterdaydid: 'liked', hasdone: 'liked', isdoing: 'liking' },
+            limp: { todo: 'limp', nowdoes: 'limps', yesterdaydid: 'limped', hasdone: 'limped', isdoing: 'limping' },
+            listen: { todo: 'listen', nowdoes: 'listens', yesterdaydid: 'listened', hasdone: 'listened', isdoing: 'listening' },
+            live: { todo: 'live', nowdoes: 'lives', yesterdaydid: 'lived', hasdone: 'lived', isdoing: 'living' },
+            look: { todo: 'look', nowdoes: 'looks', yesterdaydid: 'looked', hasdone: 'looked', isdoing: 'looking' },
+            lose: { todo: 'lose', nowdoes: 'loses', yesterdaydid: 'lost', hasdone: 'lost', isdoing: 'losing' },
+            love: { todo: 'love', nowdoes: 'loves', yesterdaydid: 'loved', hasdone: 'loved', isdoing: 'loving' },
+            magnify: {
+                todo: 'magnify',
+                nowdoes: 'magnifies',
+                yesterdaydid: 'magnified',
+                hasdone: 'magnified',
+                isdoing: 'magnifying',
+            },
+            maintain: {
+                todo: 'maintain',
+                nowdoes: 'maintains',
+                yesterdaydid: 'maintained',
+                hasdone: 'maintained',
+                isdoing: 'maintaining',
+            },
+            make: { todo: 'make', nowdoes: 'makes', yesterdaydid: 'made', hasdone: 'made', isdoing: 'making' },
+            manage: { todo: 'manage', nowdoes: 'manages', yesterdaydid: 'managed', hasdone: 'managed', isdoing: 'managing' },
+            march: { todo: 'march', nowdoes: 'marches', yesterdaydid: 'marched', hasdone: 'marched', isdoing: 'marching' },
+            mark: { todo: 'mark', nowdoes: 'marks', yesterdaydid: 'marked', hasdone: 'marked', isdoing: 'marking' },
+            marry: { todo: 'marry', nowdoes: 'marries', yesterdaydid: 'married', hasdone: 'married', isdoing: 'marrying' },
+            mash: { todo: 'mash', nowdoes: 'mashes', yesterdaydid: 'mashed', hasdone: 'mashed', isdoing: 'mashing' },
+            match: { todo: 'match', nowdoes: 'matches', yesterdaydid: 'matched', hasdone: 'matched', isdoing: 'matching' },
+            matter: { todo: 'matter', nowdoes: 'matters', yesterdaydid: 'mattered', hasdone: 'mattered', isdoing: 'mattering' },
+            mean: { todo: 'mean', nowdoes: 'means', yesterdaydid: 'meant', hasdone: 'meant', isdoing: 'meaning' },
+            measure: {
+                todo: 'measure',
+                nowdoes: 'measures',
+                yesterdaydid: 'measured',
+                hasdone: 'measured',
+                isdoing: 'measuring',
+            },
+            meet: { todo: 'meet', nowdoes: 'meets', yesterdaydid: 'met', hasdone: 'met', isdoing: 'meeting' },
+            melt: { todo: 'melt', nowdoes: 'melts', yesterdaydid: 'melted', hasdone: 'melted', isdoing: 'melting' },
+            merge: { todo: 'merge', nowdoes: 'merges', yesterdaydid: 'merged', hasdone: 'merged', isdoing: 'merging' },
+            mew: { todo: 'mew', nowdoes: 'mews', yesterdaydid: 'mewed', hasdone: 'mewed', isdoing: 'mewing' },
+            migrate: {
+                todo: 'migrate',
+                nowdoes: 'migrates',
+                yesterdaydid: 'migrated',
+                hasdone: 'migrated',
+                isdoing: 'migrating',
+            },
+            milk: { todo: 'milk', nowdoes: 'milks', yesterdaydid: 'milked', hasdone: 'milked', isdoing: 'milking' },
+            mind: { todo: 'mind', nowdoes: 'minds', yesterdaydid: 'minded', hasdone: 'minded', isdoing: 'minding' },
+            mislead: { todo: 'mislead', nowdoes: 'misleads', yesterdaydid: 'misled', hasdone: 'misled', isdoing: 'misleading' },
+            miss: { todo: 'miss', nowdoes: 'misses', yesterdaydid: 'missed', hasdone: 'missed', isdoing: 'missing' },
+            mistake: { todo: 'mistake', nowdoes: 'mistakes', yesterdaydid: 'mistook', hasdone: 'mistaken', isdoing: 'mistaking' },
+            misuse: { todo: 'misuse', nowdoes: 'misuses', yesterdaydid: 'misused', hasdone: 'misused', isdoing: 'misusing' },
+            mix: { todo: 'mix', nowdoes: 'mixes', yesterdaydid: 'mixed', hasdone: 'mixed', isdoing: 'mixing' },
+            moan: { todo: 'moan', nowdoes: 'moans', yesterdaydid: 'moaned', hasdone: 'moaned', isdoing: 'moaning' },
+            modify: { todo: 'modify', nowdoes: 'modifies', yesterdaydid: 'modified', hasdone: 'modified', isdoing: 'modifying' },
+            moo: { todo: 'moo', nowdoes: 'moos', yesterdaydid: 'mooed', hasdone: 'mooed', isdoing: 'mooing' },
+            motivate: {
+                todo: 'motivate',
+                nowdoes: 'motivates',
+                yesterdaydid: 'motivated',
+                hasdone: 'motivated',
+                isdoing: 'motivating',
+            },
+            mould: { todo: 'mould', nowdoes: 'moulds', yesterdaydid: 'moulded', hasdone: 'moulded', isdoing: 'moulding' },
+            moult: { todo: 'moult', nowdoes: 'moults', yesterdaydid: 'moulted', hasdone: 'moulted', isdoing: 'moulting' },
+            move: { todo: 'move', nowdoes: 'moves', yesterdaydid: 'moved', hasdone: 'moved', isdoing: 'moving' },
+            mow: { todo: 'mow', nowdoes: 'mows', yesterdaydid: 'mowed', hasdone: 'mown', isdoing: 'mowing' },
+            multiply: {
+                todo: 'multiply',
+                nowdoes: 'multiplies',
+                yesterdaydid: 'multiplied',
+                hasdone: 'multiplied',
+                isdoing: 'multiplying',
+            },
+            murmur: { todo: 'murmur', nowdoes: 'murmurs', yesterdaydid: 'murmured', hasdone: 'murmured', isdoing: 'murmuring' },
+            nail: { todo: 'nail', nowdoes: 'nails', yesterdaydid: 'nailed', hasdone: 'nailed', isdoing: 'nailing' },
+            nap: { todo: 'nap', nowdoes: 'naps', yesterdaydid: 'napped', hasdone: 'napped', isdoing: 'napping' },
+            need: { todo: 'need', nowdoes: 'needs', yesterdaydid: 'needed', hasdone: 'needed', isdoing: 'needing' },
+            neglect: {
+                todo: 'neglect',
+                nowdoes: 'neglects',
+                yesterdaydid: 'neglected',
+                hasdone: 'neglected',
+                isdoing: 'neglecting',
+            },
+            nip: { todo: 'nip', nowdoes: 'nips', yesterdaydid: 'nipped', hasdone: 'nipped', isdoing: 'nipping' },
+            nod: { todo: 'nod', nowdoes: 'nods', yesterdaydid: 'nodded', hasdone: 'nodded', isdoing: 'nodding' },
+            note: { todo: 'note', nowdoes: 'notes', yesterdaydid: 'noted', hasdone: 'noted', isdoing: 'noting' },
+            notice: { todo: 'notice', nowdoes: 'notices', yesterdaydid: 'noticed', hasdone: 'noticed', isdoing: 'noticing' },
+            notify: { todo: 'notify', nowdoes: 'notifies', yesterdaydid: 'notified', hasdone: 'notified', isdoing: 'notifying' },
+            nourish: {
+                todo: 'nourish',
+                nowdoes: 'nourishes',
+                yesterdaydid: 'nourished',
+                hasdone: 'nourished',
+                isdoing: 'nourishing',
+            },
+            nurse: { todo: 'nurse', nowdoes: 'nurses', yesterdaydid: 'nursed', hasdone: 'nursed', isdoing: 'nursing' },
+            obey: { todo: 'obey', nowdoes: 'obeys', yesterdaydid: 'obeyed', hasdone: 'obeyed', isdoing: 'obeying' },
+            oblige: { todo: 'oblige', nowdoes: 'obliges', yesterdaydid: 'obliged', hasdone: 'obliged', isdoing: 'obliging' },
+            observe: {
+                todo: 'observe',
+                nowdoes: 'observes',
+                yesterdaydid: 'observed',
+                hasdone: 'observed',
+                isdoing: 'observing',
+            },
+            obstruct: {
+                todo: 'obstruct',
+                nowdoes: 'obstructs',
+                yesterdaydid: 'obstructed',
+                hasdone: 'obstructed',
+                isdoing: 'obstructing',
+            },
+            obtain: { todo: 'obtain', nowdoes: 'obtains', yesterdaydid: 'obtained', hasdone: 'obtained', isdoing: 'obtaining' },
+            occupy: { todo: 'occupy', nowdoes: 'occupies', yesterdaydid: 'occupied', hasdone: 'occupied', isdoing: 'occupying' },
+            occur: { todo: 'occur', nowdoes: 'occurs', yesterdaydid: 'occurred', hasdone: 'occurred', isdoing: 'occurring' },
+            offer: { todo: 'offer', nowdoes: 'offers', yesterdaydid: 'offered', hasdone: 'offered', isdoing: 'offering' },
+            offset: { todo: 'offset', nowdoes: 'offsets', yesterdaydid: 'offset', hasdone: 'offset', isdoing: 'offsetting' },
+            omit: { todo: 'omit', nowdoes: 'omits', yesterdaydid: 'omitted', hasdone: 'omitted', isdoing: 'omitting' },
+            ooze: { todo: 'ooze', nowdoes: 'oozes', yesterdaydid: 'oozed', hasdone: 'oozed', isdoing: 'oozing' },
+            open: { todo: 'open', nowdoes: 'opens', yesterdaydid: 'opened', hasdone: 'opened', isdoing: 'opening' },
+            operate: {
+                todo: 'operate',
+                nowdoes: 'operates',
+                yesterdaydid: 'operated',
+                hasdone: 'operated',
+                isdoing: 'operating',
+            },
+            opine: { todo: 'opine', nowdoes: 'opines', yesterdaydid: 'opined', hasdone: 'opined', isdoing: 'opining' },
+            oppress: {
+                todo: 'oppress',
+                nowdoes: 'oppresses',
+                yesterdaydid: 'oppressed',
+                hasdone: 'oppressed',
+                isdoing: 'oppressing',
+            },
+            opt: { todo: 'opt', nowdoes: 'opts', yesterdaydid: 'opted', hasdone: 'opted', isdoing: 'opting' },
+            optimize: {
+                todo: 'optimize',
+                nowdoes: 'optimizes',
+                yesterdaydid: 'optimized',
+                hasdone: 'optimized',
+                isdoing: 'optimizing',
+            },
+            order: { todo: 'order', nowdoes: 'orders', yesterdaydid: 'ordered', hasdone: 'ordered', isdoing: 'ordering' },
+            organize: {
+                todo: 'organize',
+                nowdoes: 'organizes',
+                yesterdaydid: 'organized',
+                hasdone: 'organized',
+                isdoing: 'organizing',
+            },
+            originate: {
+                todo: 'originate',
+                nowdoes: 'originates',
+                yesterdaydid: 'originated',
+                hasdone: 'originated',
+                isdoing: 'originating',
+            },
+            output: { todo: 'output', nowdoes: 'outputs', yesterdaydid: 'output', hasdone: 'output', isdoing: 'outputting' },
+            overflow: {
+                todo: 'overflow',
+                nowdoes: 'overflows',
+                yesterdaydid: 'overflowed',
+                hasdone: 'overflowed',
+                isdoing: 'overflowing',
+            },
+            overtake: {
+                todo: 'overtake',
+                nowdoes: 'overtakes',
+                yesterdaydid: 'overtook',
+                hasdone: 'overtaken',
+                isdoing: 'overtaking',
+            },
+            owe: { todo: 'owe', nowdoes: 'owes', yesterdaydid: 'owed', hasdone: 'owed', isdoing: 'owing' },
+            own: { todo: 'own', nowdoes: 'owns', yesterdaydid: 'owned', hasdone: 'owned', isdoing: 'owning' },
+            pacify: { todo: 'pacify', nowdoes: 'pacifies', yesterdaydid: 'pacified', hasdone: 'pacified', isdoing: 'pacifying' },
+            paint: { todo: 'paint', nowdoes: 'paints', yesterdaydid: 'painted', hasdone: 'painted', isdoing: 'painting' },
+            pardon: { todo: 'pardon', nowdoes: 'pardons', yesterdaydid: 'pardoned', hasdone: 'pardoned', isdoing: 'pardoning' },
+            part: { todo: 'part', nowdoes: 'parts', yesterdaydid: 'parted', hasdone: 'parted', isdoing: 'parting' },
+            partake: { todo: 'partake', nowdoes: 'partakes', yesterdaydid: 'partook', hasdone: 'partaken', isdoing: 'partaking' },
+            participate: {
+                todo: 'participate',
+                nowdoes: 'participates',
+                yesterdaydid: 'participated',
+                hasdone: 'participated',
+                isdoing: 'participating',
+            },
+            pass: { todo: 'pass', nowdoes: 'passes', yesterdaydid: 'passed', hasdone: 'passed', isdoing: 'passing' },
+            paste: { todo: 'paste', nowdoes: 'pastes', yesterdaydid: 'pasted', hasdone: 'pasted', isdoing: 'pasting' },
+            pat: { todo: 'pat', nowdoes: 'pats', yesterdaydid: 'patted', hasdone: 'patted', isdoing: 'patting' },
+            patch: { todo: 'patch', nowdoes: 'patches', yesterdaydid: 'patched', hasdone: 'patched', isdoing: 'patching' },
+            pause: { todo: 'pause', nowdoes: 'pauses', yesterdaydid: 'paused', hasdone: 'paused', isdoing: 'pausing' },
+            pay: { todo: 'pay', nowdoes: 'pays', yesterdaydid: 'paid', hasdone: 'paid', isdoing: 'paying' },
+            peep: { todo: 'peep', nowdoes: 'peeps', yesterdaydid: 'peeped', hasdone: 'peeped', isdoing: 'peeping' },
+            perish: { todo: 'perish', nowdoes: 'perishes', yesterdaydid: 'perished', hasdone: 'perished', isdoing: 'perishing' },
+            permit: {
+                todo: 'permit',
+                nowdoes: 'permits',
+                yesterdaydid: 'permitted',
+                hasdone: 'permitted',
+                isdoing: 'permitting',
+            },
+            persuade: {
+                todo: 'persuade',
+                nowdoes: 'persuades',
+                yesterdaydid: 'persuaded',
+                hasdone: 'persuaded',
+                isdoing: 'persuading',
+            },
+            phone: { todo: 'phone', nowdoes: 'phones', yesterdaydid: 'phoned', hasdone: 'phoned', isdoing: 'phoning' },
+            place: { todo: 'place', nowdoes: 'places', yesterdaydid: 'placed', hasdone: 'placed', isdoing: 'placing' },
+            plan: { todo: 'plan', nowdoes: 'plans', yesterdaydid: 'planned', hasdone: 'planned', isdoing: 'planning' },
+            play: { todo: 'play', nowdoes: 'plays', yesterdaydid: 'played', hasdone: 'played', isdoing: 'playing' },
+            plead: { todo: 'plead', nowdoes: 'pleads', yesterdaydid: 'pled', hasdone: 'pled', isdoing: 'pleading' },
+            please: { todo: 'please', nowdoes: 'pleases', yesterdaydid: 'pleased', hasdone: 'pleased', isdoing: 'pleasing' },
+            plod: { todo: 'plod', nowdoes: 'plods', yesterdaydid: 'plodded', hasdone: 'plodded', isdoing: 'plodding' },
+            plot: { todo: 'plot', nowdoes: 'plots', yesterdaydid: 'plotted', hasdone: 'plotted', isdoing: 'plotting' },
+            pluck: { todo: 'pluck', nowdoes: 'plucks', yesterdaydid: 'plucked', hasdone: 'plucked', isdoing: 'plucking' },
+            ply: { todo: 'ply', nowdoes: 'plies', yesterdaydid: 'plied', hasdone: 'plied', isdoing: 'plying' },
+            point: { todo: 'point', nowdoes: 'points', yesterdaydid: 'pointed', hasdone: 'pointed', isdoing: 'pointing' },
+            polish: { todo: 'polish', nowdoes: 'polishes', yesterdaydid: 'polished', hasdone: 'polished', isdoing: 'polishing' },
+            pollute: {
+                todo: 'pollute',
+                nowdoes: 'pollutes',
+                yesterdaydid: 'polluted',
+                hasdone: 'polluted',
+                isdoing: 'polluting',
+            },
+            ponder: { todo: 'ponder', nowdoes: 'ponders', yesterdaydid: 'pondered', hasdone: 'pondered', isdoing: 'pondering' },
+            pour: { todo: 'pour', nowdoes: 'pours', yesterdaydid: 'poured', hasdone: 'poured', isdoing: 'pouring' },
+            pout: { todo: 'pout', nowdoes: 'pouts', yesterdaydid: 'pouted', hasdone: 'pouted', isdoing: 'pouting' },
+            practise: {
+                todo: 'practise',
+                nowdoes: 'practises',
+                yesterdaydid: 'practised',
+                hasdone: 'practised',
+                isdoing: 'practising',
+            },
+            praise: { todo: 'praise', nowdoes: 'praises', yesterdaydid: 'praised', hasdone: 'praised', isdoing: 'praising' },
+            pray: { todo: 'pray', nowdoes: 'prays', yesterdaydid: 'prayed', hasdone: 'prayed', isdoing: 'praying' },
+            preach: { todo: 'preach', nowdoes: 'preaches', yesterdaydid: 'preached', hasdone: 'preached', isdoing: 'preaching' },
+            prefer: {
+                todo: 'prefer',
+                nowdoes: 'prefers',
+                yesterdaydid: 'preferred',
+                hasdone: 'preferred',
+                isdoing: 'preferring',
+            },
+            prepare: {
+                todo: 'prepare',
+                nowdoes: 'prepares',
+                yesterdaydid: 'prepared',
+                hasdone: 'prepared',
+                isdoing: 'preparing',
+            },
+            prescribe: {
+                todo: 'prescribe',
+                nowdoes: 'prescribes',
+                yesterdaydid: 'prescribed',
+                hasdone: 'prescribed',
+                isdoing: 'prescribing',
+            },
+            present: {
+                todo: 'present',
+                nowdoes: 'presents',
+                yesterdaydid: 'presented',
+                hasdone: 'presented',
+                isdoing: 'presenting',
+            },
+            preserve: {
+                todo: 'preserve',
+                nowdoes: 'preserves',
+                yesterdaydid: 'preserved',
+                hasdone: 'preserved',
+                isdoing: 'preserving',
+            },
+            preset: { todo: 'preset', nowdoes: 'presets', yesterdaydid: 'preset', hasdone: 'preset', isdoing: 'presetting' },
+            preside: {
+                todo: 'preside',
+                nowdoes: 'presides',
+                yesterdaydid: 'presided',
+                hasdone: 'presided',
+                isdoing: 'presiding',
+            },
+            press: { todo: 'press', nowdoes: 'presses', yesterdaydid: 'pressed', hasdone: 'pressed', isdoing: 'pressing' },
+            pretend: {
+                todo: 'pretend',
+                nowdoes: 'pretends',
+                yesterdaydid: 'pretended',
+                hasdone: 'pretended',
+                isdoing: 'pretending',
+            },
+            prevent: {
+                todo: 'prevent',
+                nowdoes: 'prevents',
+                yesterdaydid: 'prevented',
+                hasdone: 'prevented',
+                isdoing: 'preventing',
+            },
+            print: { todo: 'print', nowdoes: 'prints', yesterdaydid: 'printed', hasdone: 'printed', isdoing: 'printing' },
+            proceed: {
+                todo: 'proceed',
+                nowdoes: 'proceeds',
+                yesterdaydid: 'proceeded',
+                hasdone: 'proceeded',
+                isdoing: 'proceeding',
+            },
+            produce: {
+                todo: 'produce',
+                nowdoes: 'produces',
+                yesterdaydid: 'produced',
+                hasdone: 'produced',
+                isdoing: 'producing',
+            },
+            progress: {
+                todo: 'progress',
+                nowdoes: 'progresses',
+                yesterdaydid: 'progressed',
+                hasdone: 'progressed',
+                isdoing: 'progressing',
+            },
+            prohibit: {
+                todo: 'prohibit',
+                nowdoes: 'prohibits',
+                yesterdaydid: 'prohibited',
+                hasdone: 'prohibited',
+                isdoing: 'prohibiting',
+            },
+            promise: {
+                todo: 'promise',
+                nowdoes: 'promises',
+                yesterdaydid: 'promised',
+                hasdone: 'promised',
+                isdoing: 'promising',
+            },
+            propose: {
+                todo: 'propose',
+                nowdoes: 'proposes',
+                yesterdaydid: 'proposed',
+                hasdone: 'proposed',
+                isdoing: 'proposing',
+            },
+            prosecute: {
+                todo: 'prosecute',
+                nowdoes: 'prosecutes',
+                yesterdaydid: 'prosecuted',
+                hasdone: 'prosecuted',
+                isdoing: 'prosecuting',
+            },
+            protect: {
+                todo: 'protect',
+                nowdoes: 'protects',
+                yesterdaydid: 'protected',
+                hasdone: 'protected',
+                isdoing: 'protecting',
+            },
+            prove: { todo: 'prove', nowdoes: 'proves', yesterdaydid: 'proved', hasdone: 'proved', isdoing: 'proving' },
+            provide: {
+                todo: 'provide',
+                nowdoes: 'provides',
+                yesterdaydid: 'provided',
+                hasdone: 'provided',
+                isdoing: 'providing',
+            },
+            pull: { todo: 'pull', nowdoes: 'pulls', yesterdaydid: 'pulled', hasdone: 'pulled', isdoing: 'pulling' },
+            punish: { todo: 'punish', nowdoes: 'punishes', yesterdaydid: 'punished', hasdone: 'punished', isdoing: 'punishing' },
+            purify: { todo: 'purify', nowdoes: 'purifies', yesterdaydid: 'purified', hasdone: 'purified', isdoing: 'purifying' },
+            push: { todo: 'push', nowdoes: 'pushes', yesterdaydid: 'pushed', hasdone: 'pushed', isdoing: 'pushing' },
+            put: { todo: 'put', nowdoes: 'puts', yesterdaydid: 'put', hasdone: 'put', isdoing: 'putting' },
+            qualify: {
+                todo: 'qualify',
+                nowdoes: 'qualifies',
+                yesterdaydid: 'qualified',
+                hasdone: 'qualified',
+                isdoing: 'qualifying',
+            },
+            quarrel: {
+                todo: 'quarrel',
+                nowdoes: 'quarrels',
+                yesterdaydid: 'quarrelled',
+                hasdone: 'quarrelled',
+                isdoing: 'quarrelling',
+            },
+            question: {
+                todo: 'question',
+                nowdoes: 'questions',
+                yesterdaydid: 'questioned',
+                hasdone: 'questioned',
+                isdoing: 'questioning',
+            },
+            quit: { todo: 'quit', nowdoes: 'quits', yesterdaydid: 'quit', hasdone: 'quit', isdoing: 'quitting' },
+            race: { todo: 'race', nowdoes: 'races', yesterdaydid: 'raced', hasdone: 'raced', isdoing: 'racing' },
+            rain: { todo: 'rain', nowdoes: 'rains', yesterdaydid: 'rained', hasdone: 'rained', isdoing: 'raining' },
+            rattle: { todo: 'rattle', nowdoes: 'rattles', yesterdaydid: 'rattled', hasdone: 'rattled', isdoing: 'rattling' },
+            reach: { todo: 'reach', nowdoes: 'reaches', yesterdaydid: 'reached', hasdone: 'reached', isdoing: 'reaching' },
+            read: { todo: 'read', nowdoes: 'reads', yesterdaydid: 'read', hasdone: 'read', isdoing: 'reading' },
+            realize: {
+                todo: 'realize',
+                nowdoes: 'realizes',
+                yesterdaydid: 'realized',
+                hasdone: 'realized',
+                isdoing: 'realizing',
+            },
+            rebuild: { todo: 'rebuild', nowdoes: 'rebuilds', yesterdaydid: 'rebuilt', hasdone: 'rebuilt', isdoing: 'rebuilding' },
+            recall: { todo: 'recall', nowdoes: 'recalls', yesterdaydid: 'recalled', hasdone: 'recalled', isdoing: 'recalling' },
+            recast: { todo: 'recast', nowdoes: 'recasts', yesterdaydid: 'recast', hasdone: 'recast', isdoing: 'recasting' },
+            receive: {
+                todo: 'receive',
+                nowdoes: 'receives',
+                yesterdaydid: 'received',
+                hasdone: 'received',
+                isdoing: 'receiving',
+            },
+            recite: { todo: 'recite', nowdoes: 'recites', yesterdaydid: 'recited', hasdone: 'recited', isdoing: 'reciting' },
+            recognize: {
+                todo: 'recognize',
+                nowdoes: 'recognizes',
+                yesterdaydid: 'recognized',
+                hasdone: 'recognized',
+                isdoing: 'recognizing',
+            },
+            recollect: {
+                todo: 'recollect',
+                nowdoes: 'recollects',
+                yesterdaydid: 'recollected',
+                hasdone: 'recollected',
+                isdoing: 'recollecting',
+            },
+            recur: { todo: 'recur', nowdoes: 'recurs', yesterdaydid: 'recurred', hasdone: 'recurred', isdoing: 'recurring' },
+            redo: { todo: 'redo', nowdoes: 'redoes', yesterdaydid: 'redid', hasdone: 'redone', isdoing: 'redoing' },
+            reduce: { todo: 'reduce', nowdoes: 'reduces', yesterdaydid: 'reduced', hasdone: 'reduced', isdoing: 'reducing' },
+            refer: { todo: 'refer', nowdoes: 'refers', yesterdaydid: 'referred', hasdone: 'referred', isdoing: 'referring' },
+            reflect: {
+                todo: 'reflect',
+                nowdoes: 'reflects',
+                yesterdaydid: 'reflected',
+                hasdone: 'reflected',
+                isdoing: 'reflecting',
+            },
+            refuse: { todo: 'refuse', nowdoes: 'refuses', yesterdaydid: 'refused', hasdone: 'refused', isdoing: 'refusing' },
+            regard: { todo: 'regard', nowdoes: 'regards', yesterdaydid: 'regarded', hasdone: 'regarded', isdoing: 'regarding' },
+            regret: {
+                todo: 'regret',
+                nowdoes: 'regrets',
+                yesterdaydid: 'regretted',
+                hasdone: 'regretted',
+                isdoing: 'regretting',
+            },
+            relate: { todo: 'relate', nowdoes: 'relates', yesterdaydid: 'related', hasdone: 'related', isdoing: 'relating' },
+            relax: { todo: 'relax', nowdoes: 'relaxes', yesterdaydid: 'relaxed', hasdone: 'relaxed', isdoing: 'relaxing' },
+            rely: { todo: 'rely', nowdoes: 'relies', yesterdaydid: 'relied', hasdone: 'relied', isdoing: 'relying' },
+            remain: { todo: 'remain', nowdoes: 'remains', yesterdaydid: 'remained', hasdone: 'remained', isdoing: 'remaining' },
+            remake: { todo: 'remake', nowdoes: 'remakes', yesterdaydid: 'remade', hasdone: 'remade', isdoing: 'remaking' },
+            remove: { todo: 'remove', nowdoes: 'removes', yesterdaydid: 'removed', hasdone: 'removed', isdoing: 'removing' },
+            rend: { todo: 'rend', nowdoes: 'rends', yesterdaydid: 'rent', hasdone: 'rent', isdoing: 'rending' },
+            renew: { todo: 'renew', nowdoes: 'renews', yesterdaydid: 'renewed', hasdone: 'renewed', isdoing: 'renewing' },
+            renounce: {
+                todo: 'renounce',
+                nowdoes: 'renounces',
+                yesterdaydid: 'renounced',
+                hasdone: 'renounced',
+                isdoing: 'renouncing',
+            },
+            repair: { todo: 'repair', nowdoes: 'repairs', yesterdaydid: 'repaired', hasdone: 'repaired', isdoing: 'repairing' },
+            repeat: { todo: 'repeat', nowdoes: 'repeats', yesterdaydid: 'repeated', hasdone: 'repeated', isdoing: 'repeating' },
+            replace: {
+                todo: 'replace',
+                nowdoes: 'replaces',
+                yesterdaydid: 'replaced',
+                hasdone: 'replaced',
+                isdoing: 'replacing',
+            },
+            reply: { todo: 'reply', nowdoes: 'replies', yesterdaydid: 'replied', hasdone: 'replied', isdoing: 'replying' },
+            report: { todo: 'report', nowdoes: 'reports', yesterdaydid: 'reported', hasdone: 'reported', isdoing: 'reporting' },
+            request: {
+                todo: 'request',
+                nowdoes: 'requests',
+                yesterdaydid: 'requested',
+                hasdone: 'requested',
+                isdoing: 'requesting',
+            },
+            resell: { todo: 'resell', nowdoes: 'resells', yesterdaydid: 'resold', hasdone: 'resold', isdoing: 'reselling' },
+            resemble: {
+                todo: 'resemble',
+                nowdoes: 'resembles',
+                yesterdaydid: 'resembled',
+                hasdone: 'resembled',
+                isdoing: 'resembling',
+            },
+            reset: { todo: 'reset', nowdoes: 'resets', yesterdaydid: 'reset', hasdone: 'reset', isdoing: 'resetting' },
+            resist: { todo: 'resist', nowdoes: 'resists', yesterdaydid: 'resisted', hasdone: 'resisted', isdoing: 'resisting' },
+            resolve: {
+                todo: 'resolve',
+                nowdoes: 'resolves',
+                yesterdaydid: 'resolved',
+                hasdone: 'resolved',
+                isdoing: 'resolving',
+            },
+            respect: {
+                todo: 'respect',
+                nowdoes: 'respects',
+                yesterdaydid: 'respected',
+                hasdone: 'respected',
+                isdoing: 'respecting',
+            },
+            rest: { todo: 'rest', nowdoes: 'rests', yesterdaydid: 'rested', hasdone: 'rested', isdoing: 'resting' },
+            restrain: {
+                todo: 'restrain',
+                nowdoes: 'restrains',
+                yesterdaydid: 'restrained',
+                hasdone: 'restrained',
+                isdoing: 'restraining',
+            },
+            retain: { todo: 'retain', nowdoes: 'retains', yesterdaydid: 'retained', hasdone: 'retained', isdoing: 'retaining' },
+            retch: { todo: 'retch', nowdoes: 'retches', yesterdaydid: 'retched', hasdone: 'retched', isdoing: 'retching' },
+            retire: { todo: 'retire', nowdoes: 'retires', yesterdaydid: 'retired', hasdone: 'retired', isdoing: 'retiring' },
+            return: { todo: 'return', nowdoes: 'returns', yesterdaydid: 'returned', hasdone: 'returned', isdoing: 'returning' },
+            reuse: { todo: 'reuse', nowdoes: 'reuses', yesterdaydid: 'reused', hasdone: 'reused', isdoing: 'reusing' },
+            review: { todo: 'review', nowdoes: 'reviews', yesterdaydid: 'reviewed', hasdone: 'reviewed', isdoing: 'reviewing' },
+            rewind: { todo: 'rewind', nowdoes: 'rewinds', yesterdaydid: 'rewound', hasdone: 'rewound', isdoing: 'rewinding' },
+            rid: { todo: 'rid', nowdoes: 'rids', yesterdaydid: 'rid', hasdone: 'rid', isdoing: 'ridding' },
+            ride: { todo: 'ride', nowdoes: 'rides', yesterdaydid: 'rode', hasdone: 'ridden', isdoing: 'riding' },
+            ring: { todo: 'ring', nowdoes: 'rings', yesterdaydid: 'rang', hasdone: 'rung', isdoing: 'ringing' },
+            rise: { todo: 'rise', nowdoes: 'rises', yesterdaydid: 'rose', hasdone: 'risen', isdoing: 'rising' },
+            roar: { todo: 'roar', nowdoes: 'roars', yesterdaydid: 'roared', hasdone: 'roared', isdoing: 'roaring' },
+            rob: { todo: 'rob', nowdoes: 'robs', yesterdaydid: 'robbed', hasdone: 'robbed', isdoing: 'robbing' },
+            roll: { todo: 'roll', nowdoes: 'rolls', yesterdaydid: 'rolled', hasdone: 'rolled', isdoing: 'rolling' },
+            rot: { todo: 'rot', nowdoes: 'rots', yesterdaydid: 'rotted', hasdone: 'rotted', isdoing: 'rotting' },
+            rub: { todo: 'rub', nowdoes: 'rubs', yesterdaydid: 'rubbed', hasdone: 'rubbed', isdoing: 'rubbing' },
+            rule: { todo: 'rule', nowdoes: 'rules', yesterdaydid: 'ruled', hasdone: 'ruled', isdoing: 'ruling' },
+            run: { todo: 'run', nowdoes: 'runs', yesterdaydid: 'ran', hasdone: 'run', isdoing: 'running' },
+            rush: { todo: 'rush', nowdoes: 'rushes', yesterdaydid: 'rushed', hasdone: 'rushed', isdoing: 'rushing' },
+            sabotage: {
+                todo: 'sabotage',
+                nowdoes: 'sabotages',
+                yesterdaydid: 'sabotaged',
+                hasdone: 'sabotaged',
+                isdoing: 'sabotaging',
+            },
+            sack: { todo: 'sack', nowdoes: 'sacks', yesterdaydid: 'sacked', hasdone: 'sacked', isdoing: 'sacking' },
+            sacrifice: {
+                todo: 'sacrifice',
+                nowdoes: 'sacrifices',
+                yesterdaydid: 'sacrificed',
+                hasdone: 'sacrificed',
+                isdoing: 'sacrificing',
+            },
+            sadden: { todo: 'sadden', nowdoes: 'saddens', yesterdaydid: 'saddened', hasdone: 'saddened', isdoing: 'saddening' },
+            saddle: { todo: 'saddle', nowdoes: 'saddles', yesterdaydid: 'saddled', hasdone: 'saddled', isdoing: 'saddling' },
+            sag: { todo: 'sag', nowdoes: 'sags', yesterdaydid: 'sagged', hasdone: 'sagged', isdoing: 'sagging' },
+            sail: { todo: 'sail', nowdoes: 'sails', yesterdaydid: 'sailed', hasdone: 'sailed', isdoing: 'sailing' },
+            sally: { todo: 'sally', nowdoes: 'sallies', yesterdaydid: 'sallied', hasdone: 'sallied', isdoing: 'sallying' },
+            salute: { todo: 'salute', nowdoes: 'salutes', yesterdaydid: 'saluted', hasdone: 'saluted', isdoing: 'saluting' },
+            salvage: {
+                todo: 'salvage',
+                nowdoes: 'salvages',
+                yesterdaydid: 'salvaged',
+                hasdone: 'salvaged',
+                isdoing: 'salvaging',
+            },
+            salve: { todo: 'salve', nowdoes: 'salves', yesterdaydid: 'salved', hasdone: 'salved', isdoing: 'salving' },
+            sample: { todo: 'sample', nowdoes: 'samples', yesterdaydid: 'sampled', hasdone: 'sampled', isdoing: 'sampling' },
+            sanctify: {
+                todo: 'sanctify',
+                nowdoes: 'sanctifies',
+                yesterdaydid: 'sanctified',
+                hasdone: 'sanctified',
+                isdoing: 'sanctifying',
+            },
+            sanction: {
+                todo: 'sanction',
+                nowdoes: 'sanctions',
+                yesterdaydid: 'sanctioned',
+                hasdone: 'sanctioned',
+                isdoing: 'sanctioning',
+            },
+            sap: { todo: 'sap', nowdoes: 'saps', yesterdaydid: 'sapped', hasdone: 'sapped', isdoing: 'sapping' },
+            saponify: {
+                todo: 'saponify',
+                nowdoes: 'saponifies',
+                yesterdaydid: 'saponified',
+                hasdone: 'saponified',
+                isdoing: 'saponifying',
+            },
+            sash: { todo: 'sash', nowdoes: 'sashes', yesterdaydid: 'sashed', hasdone: 'sashed', isdoing: 'sashing' },
+            sashay: { todo: 'sashay', nowdoes: 'sashays', yesterdaydid: 'sashayed', hasdone: 'sashayed', isdoing: 'sashaying' },
+            sass: { todo: 'sass', nowdoes: 'sasses', yesterdaydid: 'sassed', hasdone: 'sassed', isdoing: 'sassing' },
+            sate: { todo: 'sate', nowdoes: 'sates', yesterdaydid: 'sated', hasdone: 'sated', isdoing: 'sating' },
+            satiate: {
+                todo: 'satiate',
+                nowdoes: 'satiates',
+                yesterdaydid: 'satiated',
+                hasdone: 'satiated',
+                isdoing: 'satiating',
+            },
+            satirise: {
+                todo: 'satirise',
+                nowdoes: 'satirises',
+                yesterdaydid: 'satirised',
+                hasdone: 'satirised',
+                isdoing: 'satirising',
+            },
+            satisfy: {
+                todo: 'satisfy',
+                nowdoes: 'satisfies',
+                yesterdaydid: 'satisfied',
+                hasdone: 'satisfied',
+                isdoing: 'satisfying',
+            },
+            saturate: {
+                todo: 'saturate',
+                nowdoes: 'saturates',
+                yesterdaydid: 'saturated',
+                hasdone: 'saturated',
+                isdoing: 'saturating',
+            },
+            saunter: {
+                todo: 'saunter',
+                nowdoes: 'saunters',
+                yesterdaydid: 'sauntered',
+                hasdone: 'sauntered',
+                isdoing: 'sauntering',
+            },
+            save: { todo: 'save', nowdoes: 'saves', yesterdaydid: 'saved', hasdone: 'saved', isdoing: 'saving' },
+            savor: { todo: 'savor', nowdoes: 'savors', yesterdaydid: 'savored', hasdone: 'savored', isdoing: 'savoring' },
+            savvy: { todo: 'savvy', nowdoes: 'savvies', yesterdaydid: 'savvied', hasdone: 'savvied', isdoing: 'savvying' },
+            saw: { todo: 'saw', nowdoes: 'saws', yesterdaydid: 'sawed', hasdone: 'sawn', isdoing: 'sawing' },
+            say: { todo: 'say', nowdoes: 'says', yesterdaydid: 'said', hasdone: 'said', isdoing: 'saying' },
+            scab: { todo: 'scab', nowdoes: 'scabs', yesterdaydid: 'scabbed', hasdone: 'scabbed', isdoing: 'scabbing' },
+            scabble: {
+                todo: 'scabble',
+                nowdoes: 'scabbles',
+                yesterdaydid: 'scabbled',
+                hasdone: 'scabbled',
+                isdoing: 'scabbling',
+            },
+            scald: { todo: 'scald', nowdoes: 'scalds', yesterdaydid: 'scalded', hasdone: 'scalded', isdoing: 'scalding' },
+            scale: { todo: 'scale', nowdoes: 'scales', yesterdaydid: 'scaled', hasdone: 'scaled', isdoing: 'scaling' },
+            scam: { todo: 'scam', nowdoes: 'scams', yesterdaydid: 'scammed', hasdone: 'scammed', isdoing: 'scamming' },
+            scan: { todo: 'scan', nowdoes: 'scans', yesterdaydid: 'scanned', hasdone: 'scanned', isdoing: 'scanning' },
+            scant: { todo: 'scant', nowdoes: 'scants', yesterdaydid: 'scanted', hasdone: 'scanted', isdoing: 'scanting' },
+            scar: { todo: 'scar', nowdoes: 'scars', yesterdaydid: 'scarred', hasdone: 'scarred', isdoing: 'scarring' },
+            scare: { todo: 'scare', nowdoes: 'scares', yesterdaydid: 'scared', hasdone: 'scared', isdoing: 'scaring' },
+            scarify: {
+                todo: 'scarify',
+                nowdoes: 'scarifies',
+                yesterdaydid: 'scarified',
+                hasdone: 'scarified',
+                isdoing: 'scarifying',
+            },
+            scarp: { todo: 'scarp', nowdoes: 'scarps', yesterdaydid: 'scarped', hasdone: 'scarped', isdoing: 'scarping' },
+            scat: { todo: 'scat', nowdoes: 'scats', yesterdaydid: 'scatted', hasdone: 'scatted', isdoing: 'scatting' },
+            scatter: {
+                todo: 'scatter',
+                nowdoes: 'scatters',
+                yesterdaydid: 'scattered',
+                hasdone: 'scattered',
+                isdoing: 'scattering',
+            },
+            scold: { todo: 'scold', nowdoes: 'scolds', yesterdaydid: 'scolded', hasdone: 'scolded', isdoing: 'scolding' },
+            scorch: { todo: 'scorch', nowdoes: 'scorches', yesterdaydid: 'scorched', hasdone: 'scorched', isdoing: 'scorching' },
+            scowl: { todo: 'scowl', nowdoes: 'scowls', yesterdaydid: 'scowled', hasdone: 'scowled', isdoing: 'scowling' },
+            scrawl: { todo: 'scrawl', nowdoes: 'scrawls', yesterdaydid: 'scrawled', hasdone: 'scrawled', isdoing: 'scrawling' },
+            scream: { todo: 'scream', nowdoes: 'screams', yesterdaydid: 'screamed', hasdone: 'screamed', isdoing: 'screaming' },
+            screw: { todo: 'screw', nowdoes: 'screws', yesterdaydid: 'screwed', hasdone: 'screwed', isdoing: 'screwing' },
+            scrub: { todo: 'scrub', nowdoes: 'scrubs', yesterdaydid: 'scrubbed', hasdone: 'scrubbed', isdoing: 'scrubbing' },
+            search: { todo: 'search', nowdoes: 'searches', yesterdaydid: 'searched', hasdone: 'searched', isdoing: 'searching' },
+            seat: { todo: 'seat', nowdoes: 'seats', yesterdaydid: 'seated', hasdone: 'seated', isdoing: 'seating' },
+            secure: { todo: 'secure', nowdoes: 'secures', yesterdaydid: 'secured', hasdone: 'secured', isdoing: 'securing' },
+            see: { todo: 'see', nowdoes: 'sees', yesterdaydid: 'saw', hasdone: 'seen', isdoing: 'seeing' },
+            seek: { todo: 'seek', nowdoes: 'seeks', yesterdaydid: 'sought', hasdone: 'sought', isdoing: 'seeking' },
+            seem: { todo: 'seem', nowdoes: 'seems', yesterdaydid: 'seemed', hasdone: 'seemed', isdoing: 'seeming' },
+            seize: { todo: 'seize', nowdoes: 'seizes', yesterdaydid: 'seized', hasdone: 'seized', isdoing: 'seizing' },
+            select: { todo: 'select', nowdoes: 'selects', yesterdaydid: 'selected', hasdone: 'selected', isdoing: 'selecting' },
+            sell: { todo: 'sell', nowdoes: 'sells', yesterdaydid: 'sold', hasdone: 'sold', isdoing: 'selling' },
+            send: { todo: 'send', nowdoes: 'sends', yesterdaydid: 'sent', hasdone: 'sent', isdoing: 'sending' },
+            sentence: {
+                todo: 'sentence',
+                nowdoes: 'sentences',
+                yesterdaydid: 'sentenced',
+                hasdone: 'sentenced',
+                isdoing: 'sentencing',
+            },
+            separate: {
+                todo: 'separate',
+                nowdoes: 'separates',
+                yesterdaydid: 'separated',
+                hasdone: 'separated',
+                isdoing: 'separating',
+            },
+            set: { todo: 'set', nowdoes: 'sets', yesterdaydid: 'set', hasdone: 'set', isdoing: 'setting' },
+            sever: { todo: 'sever', nowdoes: 'severs', yesterdaydid: 'severed', hasdone: 'severed', isdoing: 'severing' },
+            sew: { todo: 'sew', nowdoes: 'sews', yesterdaydid: 'sewed', hasdone: 'sewn', isdoing: 'sewing' },
+            shake: { todo: 'shake', nowdoes: 'shakes', yesterdaydid: 'shook', hasdone: 'shaken', isdoing: 'shaking' },
+            shape: { todo: 'shape', nowdoes: 'shapes', yesterdaydid: 'shaped', hasdone: 'shaped', isdoing: 'shaping' },
+            share: { todo: 'share', nowdoes: 'shares', yesterdaydid: 'shared', hasdone: 'shared', isdoing: 'sharing' },
+            shatter: {
+                todo: 'shatter',
+                nowdoes: 'shatters',
+                yesterdaydid: 'shattered',
+                hasdone: 'shattered',
+                isdoing: 'shattering',
+            },
+            shave: { todo: 'shave', nowdoes: 'shaves', yesterdaydid: 'shove', hasdone: 'shaven', isdoing: 'shaving' },
+            shear: { todo: 'shear', nowdoes: 'shears', yesterdaydid: 'shore', hasdone: 'shorn', isdoing: 'shearing' },
+            shed: { todo: 'shed', nowdoes: 'sheds', yesterdaydid: 'shed', hasdone: 'shed', isdoing: 'shedding' },
+            shine: { todo: 'shine', nowdoes: 'shines', yesterdaydid: 'shone', hasdone: 'shone', isdoing: 'shining' },
+            shirk: { todo: 'shirk', nowdoes: 'shirks', yesterdaydid: 'shirked', hasdone: 'shirked', isdoing: 'shirking' },
+            shit: { todo: 'shit', nowdoes: 'shits', yesterdaydid: 'shit', hasdone: 'shit', isdoing: 'shitting' },
+            shiver: { todo: 'shiver', nowdoes: 'shivers', yesterdaydid: 'shivered', hasdone: 'shivered', isdoing: 'shivering' },
+            shock: { todo: 'shock', nowdoes: 'shocks', yesterdaydid: 'shocked', hasdone: 'shocked', isdoing: 'shocking' },
+            shoe: { todo: 'shoe', nowdoes: 'shoes', yesterdaydid: 'shod', hasdone: 'shod', isdoing: 'shoeing' },
+            shoot: { todo: 'shoot', nowdoes: 'shoots', yesterdaydid: 'shot', hasdone: 'shot', isdoing: 'shooting' },
+            shorten: {
+                todo: 'shorten',
+                nowdoes: 'shortens',
+                yesterdaydid: 'shortened',
+                hasdone: 'shortened',
+                isdoing: 'shortening',
+            },
+            shout: { todo: 'shout', nowdoes: 'shouts', yesterdaydid: 'shouted', hasdone: 'shouted', isdoing: 'shouting' },
+            show: { todo: 'show', nowdoes: 'shows', yesterdaydid: 'showed', hasdone: 'shown', isdoing: 'showing' },
+            shrink: { todo: 'shrink', nowdoes: 'shrinks', yesterdaydid: 'shrank', hasdone: 'shrunk', isdoing: 'shrinking' },
+            shun: { todo: 'shun', nowdoes: 'shuns', yesterdaydid: 'shunned', hasdone: 'shunned', isdoing: 'shunning' },
+            shut: { todo: 'shut', nowdoes: 'shuts', yesterdaydid: 'shut', hasdone: 'shut', isdoing: 'shutting' },
+            sight: { todo: 'sight', nowdoes: 'sights', yesterdaydid: 'sighted', hasdone: 'sighted', isdoing: 'sighting' },
+            signal: {
+                todo: 'signal',
+                nowdoes: 'signals',
+                yesterdaydid: 'signalled',
+                hasdone: 'signalled',
+                isdoing: 'signalling',
+            },
+            signify: {
+                todo: 'signify',
+                nowdoes: 'signifies',
+                yesterdaydid: 'signified',
+                hasdone: 'signified',
+                isdoing: 'signifying',
+            },
+            sing: { todo: 'sing', nowdoes: 'sings', yesterdaydid: 'sang', hasdone: 'sung', isdoing: 'singing' },
+            sink: { todo: 'sink', nowdoes: 'sinks', yesterdaydid: 'sank', hasdone: 'sunk', isdoing: 'sinking' },
+            sip: { todo: 'sip', nowdoes: 'sips', yesterdaydid: 'sipped', hasdone: 'sipped', isdoing: 'sipping' },
+            sit: { todo: 'sit', nowdoes: 'sits', yesterdaydid: 'sat', hasdone: 'sat', isdoing: 'sitting' },
+            ski: { todo: 'ski', nowdoes: 'skis', yesterdaydid: 'skied', hasdone: 'skied', isdoing: 'skiing' },
+            skid: { todo: 'skid', nowdoes: 'skids', yesterdaydid: 'skidded', hasdone: 'skidded', isdoing: 'skidding' },
+            slam: { todo: 'slam', nowdoes: 'slams', yesterdaydid: 'slammed', hasdone: 'slammed', isdoing: 'slamming' },
+            slay: { todo: 'slay', nowdoes: 'slays', yesterdaydid: 'slew', hasdone: 'slain', isdoing: 'slaying' },
+            sleep: { todo: 'sleep', nowdoes: 'sleeps', yesterdaydid: 'slept', hasdone: 'slept', isdoing: 'sleeping' },
+            slide: { todo: 'slide', nowdoes: 'slides', yesterdaydid: 'slid', hasdone: 'slid/slide', isdoing: 'sliding' },
+            slim: { todo: 'slim', nowdoes: 'slims', yesterdaydid: 'slimmed', hasdone: 'slimmed', isdoing: 'slimming' },
+            sling: { todo: 'sling', nowdoes: 'slings', yesterdaydid: 'slung', hasdone: 'slung', isdoing: 'slinging' },
+            slink: { todo: 'slink', nowdoes: 'slinks', yesterdaydid: 'slunk', hasdone: 'slunk', isdoing: 'slinking' },
+            slip: { todo: 'slip', nowdoes: 'slips', yesterdaydid: 'slipped', hasdone: 'slipped', isdoing: 'slipping' },
+            slit: { todo: 'slit', nowdoes: 'slits', yesterdaydid: 'slit', hasdone: 'slit', isdoing: 'slitting' },
+            smash: { todo: 'smash', nowdoes: 'smashes', yesterdaydid: 'smashed', hasdone: 'smashed', isdoing: 'smashing' },
+            smell: { todo: 'smell', nowdoes: 'smells', yesterdaydid: 'smelt', hasdone: 'smelt', isdoing: 'smelling' },
+            smile: { todo: 'smile', nowdoes: 'smiles', yesterdaydid: 'smiled', hasdone: 'smiled', isdoing: 'smiling' },
+            smite: { todo: 'smite', nowdoes: 'smites', yesterdaydid: 'smote', hasdone: 'smitten', isdoing: 'smiting' },
+            smooth: { todo: 'smooth', nowdoes: 'smoothes', yesterdaydid: 'smoothed', hasdone: 'smoothed', isdoing: 'smoothing' },
+            smother: {
+                todo: 'smother',
+                nowdoes: 'smothers',
+                yesterdaydid: 'smothered',
+                hasdone: 'smothered',
+                isdoing: 'smothering',
+            },
+            snap: { todo: 'snap', nowdoes: 'snaps', yesterdaydid: 'snapped', hasdone: 'snapped', isdoing: 'snapping' },
+            snatch: { todo: 'snatch', nowdoes: 'snatches', yesterdaydid: 'snatched', hasdone: 'snatched', isdoing: 'snatching' },
+            sneak: { todo: 'sneak', nowdoes: 'sneaks', yesterdaydid: 'snuck', hasdone: 'snuck', isdoing: 'sneaking' },
+            sneeze: { todo: 'sneeze', nowdoes: 'sneezes', yesterdaydid: 'sneezed', hasdone: 'sneezed', isdoing: 'sneezing' },
+            sniff: { todo: 'sniff', nowdoes: 'sniffs', yesterdaydid: 'sniffed', hasdone: 'sniffed', isdoing: 'sniffing' },
+            soar: { todo: 'soar', nowdoes: 'soars', yesterdaydid: 'soared', hasdone: 'soared', isdoing: 'soaring' },
+            sob: { todo: 'sob', nowdoes: 'sobs', yesterdaydid: 'sobbed', hasdone: 'sobbed', isdoing: 'sobbing' },
+            solicit: {
+                todo: 'solicit',
+                nowdoes: 'solicits',
+                yesterdaydid: 'solicited',
+                hasdone: 'solicited',
+                isdoing: 'soliciting',
+            },
+            solve: { todo: 'solve', nowdoes: 'solves', yesterdaydid: 'solved', hasdone: 'solved', isdoing: 'solving' },
+            soothe: { todo: 'soothe', nowdoes: 'soothes', yesterdaydid: 'soothed', hasdone: 'soothed', isdoing: 'soothing' },
+            sort: { todo: 'sort', nowdoes: 'sorts', yesterdaydid: 'sorted', hasdone: 'sorted', isdoing: 'sorting' },
+            sow: { todo: 'sow', nowdoes: 'sows', yesterdaydid: 'sowed', hasdone: 'sowed', isdoing: 'sowing' },
+            sparkle: {
+                todo: 'sparkle',
+                nowdoes: 'sparkles',
+                yesterdaydid: 'sparkled',
+                hasdone: 'sparkled',
+                isdoing: 'sparkling',
+            },
+            speak: { todo: 'speak', nowdoes: 'speaks', yesterdaydid: 'spoke', hasdone: 'spoken', isdoing: 'speaking' },
+            speed: { todo: 'speed', nowdoes: 'speeds', yesterdaydid: 'sped', hasdone: 'sped', isdoing: 'speeding' },
+            spell: { todo: 'spell', nowdoes: 'spells', yesterdaydid: 'spelt', hasdone: 'spelt', isdoing: 'spelling' },
+            spend: { todo: 'spend', nowdoes: 'spends', yesterdaydid: 'spent', hasdone: 'spent', isdoing: 'spending' },
+            spill: { todo: 'spill', nowdoes: 'spills', yesterdaydid: 'spilt', hasdone: 'spilt', isdoing: 'spilling' },
+            spin: { todo: 'spin', nowdoes: 'spins', yesterdaydid: 'span/spun', hasdone: 'spun', isdoing: 'spinning' },
+            spit: { todo: 'spit', nowdoes: 'spits', yesterdaydid: 'spat/spit', hasdone: 'spat/spit', isdoing: 'spitting' },
+            split: { todo: 'split', nowdoes: 'splits', yesterdaydid: 'split', hasdone: 'split', isdoing: 'splitting' },
+            spoil: { todo: 'spoil', nowdoes: 'spoils', yesterdaydid: 'spoilt', hasdone: 'spoilt', isdoing: 'spoiling' },
+            spray: { todo: 'spray', nowdoes: 'sprays', yesterdaydid: 'sprayed', hasdone: 'sprayed', isdoing: 'spraying' },
+            spread: { todo: 'spread', nowdoes: 'spreads', yesterdaydid: 'spread', hasdone: 'spread', isdoing: 'spreading' },
+            spring: { todo: 'spring', nowdoes: 'springs', yesterdaydid: 'sprang', hasdone: 'sprung', isdoing: 'springing' },
+            sprout: { todo: 'sprout', nowdoes: 'sprouts', yesterdaydid: 'sprouted', hasdone: 'sprouted', isdoing: 'sprouting' },
+            squeeze: {
+                todo: 'squeeze',
+                nowdoes: 'squeezes',
+                yesterdaydid: 'squeezed',
+                hasdone: 'squeezed',
+                isdoing: 'squeezing',
+            },
+            stand: { todo: 'stand', nowdoes: 'stands', yesterdaydid: 'stood', hasdone: 'stood', isdoing: 'standing' },
+            stare: { todo: 'stare', nowdoes: 'stares', yesterdaydid: 'stared', hasdone: 'stared', isdoing: 'staring' },
+            start: { todo: 'start', nowdoes: 'starts', yesterdaydid: 'started', hasdone: 'started', isdoing: 'starting' },
+            state: { todo: 'state', nowdoes: 'states', yesterdaydid: 'stated', hasdone: 'stated', isdoing: 'stating' },
+            stay: { todo: 'stay', nowdoes: 'stays', yesterdaydid: 'stayed', hasdone: 'stayed', isdoing: 'staying' },
+            steal: { todo: 'steal', nowdoes: 'steals', yesterdaydid: 'stole', hasdone: 'stolen', isdoing: 'stealing' },
+            steep: { todo: 'steep', nowdoes: 'steeps', yesterdaydid: 'steeped', hasdone: 'steeped', isdoing: 'steeping' },
+            stem: { todo: 'stem', nowdoes: 'stems', yesterdaydid: 'stemmed', hasdone: 'stemmed', isdoing: 'stemming' },
+            step: { todo: 'step', nowdoes: 'steps', yesterdaydid: 'stepped', hasdone: 'stepped', isdoing: 'stepping' },
+            sterilize: {
+                todo: 'sterilize',
+                nowdoes: 'sterilizes',
+                yesterdaydid: 'sterilized',
+                hasdone: 'sterilized',
+                isdoing: 'sterilizing',
+            },
+            stick: { todo: 'stick', nowdoes: 'sticks', yesterdaydid: 'stuck', hasdone: 'stuck', isdoing: 'sticking' },
+            stimulate: {
+                todo: 'stimulate',
+                nowdoes: 'stimulates',
+                yesterdaydid: 'stimulated',
+                hasdone: 'stimulated',
+                isdoing: 'stimulating',
+            },
+            sting: { todo: 'sting', nowdoes: 'stings', yesterdaydid: 'stung', hasdone: 'stung', isdoing: 'stinging' },
+            stink: { todo: 'stink', nowdoes: 'stinks', yesterdaydid: 'stank', hasdone: 'stunk', isdoing: 'stinking' },
+            stir: { todo: 'stir', nowdoes: 'stirs', yesterdaydid: 'stirred', hasdone: 'stirred', isdoing: 'stirring' },
+            stitch: { todo: 'stitch', nowdoes: 'stitches', yesterdaydid: 'stitched', hasdone: 'stitched', isdoing: 'stitching' },
+            stoop: { todo: 'stoop', nowdoes: 'stoops', yesterdaydid: 'stooped', hasdone: 'stooped', isdoing: 'stooping' },
+            stop: { todo: 'stop', nowdoes: 'stops', yesterdaydid: 'stopped', hasdone: 'stopped', isdoing: 'stopping' },
+            store: { todo: 'store', nowdoes: 'stores', yesterdaydid: 'stored', hasdone: 'stored', isdoing: 'storing' },
+            strain: { todo: 'strain', nowdoes: 'strains', yesterdaydid: 'strained', hasdone: 'strained', isdoing: 'straining' },
+            stray: { todo: 'stray', nowdoes: 'strays', yesterdaydid: 'strayed', hasdone: 'strayed', isdoing: 'straying' },
+            stress: { todo: 'stress', nowdoes: 'stresses', yesterdaydid: 'stressed', hasdone: 'stressed', isdoing: 'stressing' },
+            stretch: {
+                todo: 'stretch',
+                nowdoes: 'stretches',
+                yesterdaydid: 'stretched',
+                hasdone: 'stretched',
+                isdoing: 'stretching',
+            },
+            strew: { todo: 'strew', nowdoes: 'strews', yesterdaydid: 'strewed', hasdone: 'strewn', isdoing: 'strewing' },
+            stride: { todo: 'stride', nowdoes: 'strides', yesterdaydid: 'strode', hasdone: 'stridden', isdoing: 'striding' },
+            strike: {
+                todo: 'strike',
+                nowdoes: 'strikes',
+                yesterdaydid: 'struck',
+                hasdone: 'struck/stricken',
+                isdoing: 'striking',
+            },
+            string: { todo: 'string', nowdoes: 'strings', yesterdaydid: 'strung', hasdone: 'strung', isdoing: 'stringing' },
+            strive: { todo: 'strive', nowdoes: 'strives', yesterdaydid: 'strove', hasdone: 'striven', isdoing: 'striving' },
+            study: { todo: 'study', nowdoes: 'studies', yesterdaydid: 'studied', hasdone: 'studied', isdoing: 'studying' },
+            submit: {
+                todo: 'submit',
+                nowdoes: 'submits',
+                yesterdaydid: 'submitted',
+                hasdone: 'submitted',
+                isdoing: 'submitting',
+            },
+            subscribe: {
+                todo: 'subscribe',
+                nowdoes: 'subscribes',
+                yesterdaydid: 'subscribed',
+                hasdone: 'subscribed',
+                isdoing: 'subscribing',
+            },
+            subtract: {
+                todo: 'subtract',
+                nowdoes: 'subtracts',
+                yesterdaydid: 'subtracted',
+                hasdone: 'subtracted',
+                isdoing: 'subtracting',
+            },
+            succeed: {
+                todo: 'succeed',
+                nowdoes: 'succeeds',
+                yesterdaydid: 'succeeded',
+                hasdone: 'succeeded',
+                isdoing: 'succeeding',
+            },
+            suck: { todo: 'suck', nowdoes: 'sucks', yesterdaydid: 'sucked', hasdone: 'sucked', isdoing: 'sucking' },
+            suffer: { todo: 'suffer', nowdoes: 'suffers', yesterdaydid: 'suffered', hasdone: 'suffered', isdoing: 'suffering' },
+            suggest: {
+                todo: 'suggest',
+                nowdoes: 'suggests',
+                yesterdaydid: 'suggested',
+                hasdone: 'suggested',
+                isdoing: 'suggesting',
+            },
+            summon: { todo: 'summon', nowdoes: 'summons', yesterdaydid: 'summoned', hasdone: 'summoned', isdoing: 'summoning' },
+            supply: { todo: 'supply', nowdoes: 'supplies', yesterdaydid: 'supplied', hasdone: 'supplied', isdoing: 'supplying' },
+            support: {
+                todo: 'support',
+                nowdoes: 'supports',
+                yesterdaydid: 'supported',
+                hasdone: 'supported',
+                isdoing: 'supporting',
+            },
+            suppose: {
+                todo: 'suppose',
+                nowdoes: 'supposes',
+                yesterdaydid: 'supposed',
+                hasdone: 'supposed',
+                isdoing: 'supposing',
+            },
+            surge: { todo: 'surge', nowdoes: 'surges', yesterdaydid: 'surged', hasdone: 'surged', isdoing: 'surging' },
+            surmise: {
+                todo: 'surmise',
+                nowdoes: 'surmises',
+                yesterdaydid: 'surmised',
+                hasdone: 'surmised',
+                isdoing: 'surmising',
+            },
+            surpass: {
+                todo: 'surpass',
+                nowdoes: 'surpasses',
+                yesterdaydid: 'surpassed',
+                hasdone: 'surpassed',
+                isdoing: 'surpassing',
+            },
+            surround: {
+                todo: 'surround',
+                nowdoes: 'surrounds',
+                yesterdaydid: 'surrounded',
+                hasdone: 'surrounded',
+                isdoing: 'surrounding',
+            },
+            survey: { todo: 'survey', nowdoes: 'surveys', yesterdaydid: 'surveyed', hasdone: 'surveyed', isdoing: 'surveying' },
+            survive: {
+                todo: 'survive',
+                nowdoes: 'survives',
+                yesterdaydid: 'survived',
+                hasdone: 'survived',
+                isdoing: 'surviving',
+            },
+            swallow: {
+                todo: 'swallow',
+                nowdoes: 'swallows',
+                yesterdaydid: 'swallowed',
+                hasdone: 'swallowed',
+                isdoing: 'swallowing',
+            },
+            sway: { todo: 'sway', nowdoes: 'sways', yesterdaydid: 'swayed', hasdone: 'swayed', isdoing: 'swaying' },
+            swear: { todo: 'swear', nowdoes: 'swears', yesterdaydid: 'swore', hasdone: 'sworn', isdoing: 'swearing' },
+            sweat: { todo: 'sweat', nowdoes: 'sweats', yesterdaydid: 'sweat', hasdone: 'sweat', isdoing: 'sweating' },
+            sweep: { todo: 'sweep', nowdoes: 'sweeps', yesterdaydid: 'swept', hasdone: 'swept', isdoing: 'sweeping' },
+            swell: { todo: 'swell', nowdoes: 'swells', yesterdaydid: 'swelled', hasdone: 'swollen', isdoing: 'swelling' },
+            swim: { todo: 'swim', nowdoes: 'swims', yesterdaydid: 'swam', hasdone: 'swum', isdoing: 'swimming' },
+            swing: { todo: 'swing', nowdoes: 'swings', yesterdaydid: 'swung', hasdone: 'swung', isdoing: 'swinging' },
+            swot: { todo: 'swot', nowdoes: 'swots', yesterdaydid: 'swotted', hasdone: 'swotted', isdoing: 'swotting' },
+            take: { todo: 'take', nowdoes: 'takes', yesterdaydid: 'took', hasdone: 'taken', isdoing: 'taking' },
+            talk: { todo: 'talk', nowdoes: 'talks', yesterdaydid: 'talked', hasdone: 'talked', isdoing: 'talking' },
+            tap: { todo: 'tap', nowdoes: 'taps', yesterdaydid: 'tapped', hasdone: 'tapped', isdoing: 'tapping' },
+            taste: { todo: 'taste', nowdoes: 'tastes', yesterdaydid: 'tasted', hasdone: 'tasted', isdoing: 'tasting' },
+            tax: { todo: 'tax', nowdoes: 'taxes', yesterdaydid: 'taxed', hasdone: 'taxed', isdoing: 'taxing' },
+            teach: { todo: 'teach', nowdoes: 'teaches', yesterdaydid: 'taught', hasdone: 'taught', isdoing: 'teaching' },
+            tear: { todo: 'tear', nowdoes: 'tears', yesterdaydid: 'tore', hasdone: 'torn', isdoing: 'tearing' },
+            tee: { todo: 'tee', nowdoes: 'tees', yesterdaydid: 'teed', hasdone: 'teed', isdoing: 'teeing' },
+            tell: { todo: 'tell', nowdoes: 'tells', yesterdaydid: 'told', hasdone: 'told', isdoing: 'telling' },
+            tempt: { todo: 'tempt', nowdoes: 'tempts', yesterdaydid: 'tempted', hasdone: 'tempted', isdoing: 'tempting' },
+            tend: { todo: 'tend', nowdoes: 'tends', yesterdaydid: 'tended', hasdone: 'tended', isdoing: 'tending' },
+            terminate: {
+                todo: 'terminate',
+                nowdoes: 'terminates',
+                yesterdaydid: 'terminated',
+                hasdone: 'terminated',
+                isdoing: 'terminating',
+            },
+            terrify: {
+                todo: 'terrify',
+                nowdoes: 'terrifies',
+                yesterdaydid: 'terrified',
+                hasdone: 'terrified',
+                isdoing: 'terrifying',
+            },
+            test: { todo: 'test', nowdoes: 'tests', yesterdaydid: 'tested', hasdone: 'tested', isdoing: 'testing' },
+            thank: { todo: 'thank', nowdoes: 'thanks', yesterdaydid: 'thanked', hasdone: 'thanked', isdoing: 'thanking' },
+            think: { todo: 'think', nowdoes: 'thinks', yesterdaydid: 'thought', hasdone: 'thought', isdoing: 'thinking' },
+            thrive: { todo: 'thrive', nowdoes: 'thrives', yesterdaydid: 'throve', hasdone: 'thriven', isdoing: 'thriving' },
+            throw: { todo: 'throw', nowdoes: 'throws', yesterdaydid: 'threw', hasdone: 'thrown', isdoing: 'throwing' },
+            thrust: { todo: 'thrust', nowdoes: 'thrusts', yesterdaydid: 'thrust', hasdone: 'thrust', isdoing: 'thrusting' },
+            thump: { todo: 'thump', nowdoes: 'thumps', yesterdaydid: 'thumped', hasdone: 'thumped', isdoing: 'thumping' },
+            tie: { todo: 'tie', nowdoes: 'ties', yesterdaydid: 'tied', hasdone: 'tied', isdoing: 'tying' },
+            tire: { todo: 'tire', nowdoes: 'tires', yesterdaydid: 'tired', hasdone: 'tired', isdoing: 'tiring' },
+            toss: { todo: 'toss', nowdoes: 'tosses', yesterdaydid: 'tossed', hasdone: 'tossed', isdoing: 'tossing' },
+            touch: { todo: 'touch', nowdoes: 'touches', yesterdaydid: 'touched', hasdone: 'touched', isdoing: 'touching' },
+            train: { todo: 'train', nowdoes: 'trains', yesterdaydid: 'trained', hasdone: 'trained', isdoing: 'training' },
+            trample: {
+                todo: 'trample',
+                nowdoes: 'tramples',
+                yesterdaydid: 'trampled',
+                hasdone: 'trampled',
+                isdoing: 'trampling',
+            },
+            transfer: {
+                todo: 'transfer',
+                nowdoes: 'transfers',
+                yesterdaydid: 'transferred',
+                hasdone: 'transferred',
+                isdoing: 'transferring',
+            },
+            transform: {
+                todo: 'transform',
+                nowdoes: 'transforms',
+                yesterdaydid: 'transformed',
+                hasdone: 'transformed',
+                isdoing: 'transforming',
+            },
+            translate: {
+                todo: 'translate',
+                nowdoes: 'translates',
+                yesterdaydid: 'translated',
+                hasdone: 'translated',
+                isdoing: 'translating',
+            },
+            trap: { todo: 'trap', nowdoes: 'traps', yesterdaydid: 'trapped', hasdone: 'trapped', isdoing: 'trapping' },
+            travel: {
+                todo: 'travel',
+                nowdoes: 'travels',
+                yesterdaydid: 'travelled',
+                hasdone: 'travelled',
+                isdoing: 'travelling',
+            },
+            tread: { todo: 'tread', nowdoes: 'treads', yesterdaydid: 'trod', hasdone: 'trodden', isdoing: 'treading' },
+            treasure: {
+                todo: 'treasure',
+                nowdoes: 'treasures',
+                yesterdaydid: 'treasured',
+                hasdone: 'treasured',
+                isdoing: 'treasuring',
+            },
+            treat: { todo: 'treat', nowdoes: 'treats', yesterdaydid: 'treated', hasdone: 'treated', isdoing: 'treating' },
+            tree: { todo: 'tree', nowdoes: 'trees', yesterdaydid: 'treed', hasdone: 'treed', isdoing: 'treeing' },
+            tremble: {
+                todo: 'tremble',
+                nowdoes: 'trembles',
+                yesterdaydid: 'trembled',
+                hasdone: 'trembled',
+                isdoing: 'trembling',
+            },
+            triumph: {
+                todo: 'triumph',
+                nowdoes: 'triumphs',
+                yesterdaydid: 'triumphed',
+                hasdone: 'triumphed',
+                isdoing: 'triumphing',
+            },
+            trust: { todo: 'trust', nowdoes: 'trusts', yesterdaydid: 'trusted', hasdone: 'trusted', isdoing: 'trusting' },
+            try: { todo: 'try', nowdoes: 'tries', yesterdaydid: 'tried', hasdone: 'tried', isdoing: 'trying' },
+            turn: { todo: 'turn', nowdoes: 'turns', yesterdaydid: 'turned', hasdone: 'turned', isdoing: 'turning' },
+            type: { todo: 'type', nowdoes: 'types', yesterdaydid: 'typed', hasdone: 'typed', isdoing: 'typing' },
+            typeset: {
+                todo: 'typeset',
+                nowdoes: 'typesets',
+                yesterdaydid: 'typeset',
+                hasdone: 'typeset',
+                isdoing: 'typesetting',
+            },
+            understand: {
+                todo: 'understand',
+                nowdoes: 'understands',
+                yesterdaydid: 'understood',
+                hasdone: 'understood',
+                isdoing: 'understanding',
+            },
+            undo: { todo: 'undo', nowdoes: 'undoes', yesterdaydid: 'undid', hasdone: 'undone', isdoing: 'undoing' },
+            uproot: { todo: 'uproot', nowdoes: 'uproots', yesterdaydid: 'uprooted', hasdone: 'uprooted', isdoing: 'uprooting' },
+            upset: { todo: 'upset', nowdoes: 'upsets', yesterdaydid: 'upset', hasdone: 'upset', isdoing: 'upsetting' },
+            urge: { todo: 'urge', nowdoes: 'urges', yesterdaydid: 'urged', hasdone: 'urged', isdoing: 'urging' },
+            use: { todo: 'use', nowdoes: 'uses', yesterdaydid: 'used', hasdone: 'used', isdoing: 'using' },
+            utter: { todo: 'utter', nowdoes: 'utters', yesterdaydid: 'uttered', hasdone: 'uttered', isdoing: 'uttering' },
+            value: { todo: 'value', nowdoes: 'values', yesterdaydid: 'valued', hasdone: 'valued', isdoing: 'valuing' },
+            vanish: { todo: 'vanish', nowdoes: 'vanishes', yesterdaydid: 'vanished', hasdone: 'vanished', isdoing: 'vanishing' },
+            vary: { todo: 'vary', nowdoes: 'varies', yesterdaydid: 'varied', hasdone: 'varied', isdoing: 'varying' },
+            verify: { todo: 'verify', nowdoes: 'verifies', yesterdaydid: 'verified', hasdone: 'verified', isdoing: 'verifying' },
+            vex: { todo: 'vex', nowdoes: 'vexes', yesterdaydid: 'vexed', hasdone: 'vexed', isdoing: 'vexing' },
+            vie: { todo: 'vie', nowdoes: 'vies', yesterdaydid: 'vied', hasdone: 'vied', isdoing: 'vying' },
+            view: { todo: 'view', nowdoes: 'views', yesterdaydid: 'viewed', hasdone: 'viewed', isdoing: 'viewing' },
+            violate: {
+                todo: 'violate',
+                nowdoes: 'violates',
+                yesterdaydid: 'violated',
+                hasdone: 'violated',
+                isdoing: 'violating',
+            },
+            vomit: { todo: 'vomit', nowdoes: 'vomits', yesterdaydid: 'vomited', hasdone: 'vomited', isdoing: 'vomiting' },
+            wake: { todo: 'wake', nowdoes: 'wakes', yesterdaydid: 'woke', hasdone: 'woken', isdoing: 'waking' },
+            walk: { todo: 'walk', nowdoes: 'walks', yesterdaydid: 'walked', hasdone: 'walked', isdoing: 'walking' },
+            wander: { todo: 'wander', nowdoes: 'wanders', yesterdaydid: 'wandered', hasdone: 'wandered', isdoing: 'wandering' },
+            want: { todo: 'want', nowdoes: 'wants', yesterdaydid: 'wanted', hasdone: 'wanted', isdoing: 'wanting' },
+            warn: { todo: 'warn', nowdoes: 'warns', yesterdaydid: 'warned', hasdone: 'warned', isdoing: 'warning' },
+            waste: { todo: 'waste', nowdoes: 'wastes', yesterdaydid: 'wasted', hasdone: 'wasted', isdoing: 'wasting' },
+            watch: { todo: 'watch', nowdoes: 'watches', yesterdaydid: 'watched', hasdone: 'watched', isdoing: 'watching' },
+            water: { todo: 'water', nowdoes: 'waters', yesterdaydid: 'watered', hasdone: 'watered', isdoing: 'watering' },
+            wave: { todo: 'wave', nowdoes: 'waves', yesterdaydid: 'waved', hasdone: 'waved', isdoing: 'waving' },
+            wax: { todo: 'wax', nowdoes: 'waxes', yesterdaydid: 'waxed', hasdone: 'waxed', isdoing: 'waxing' },
+            waylay: { todo: 'waylay', nowdoes: 'waylays', yesterdaydid: 'waylaid', hasdone: 'waylaid', isdoing: 'waylaying' },
+            wear: { todo: 'wear', nowdoes: 'wears', yesterdaydid: 'wore', hasdone: 'worn', isdoing: 'wearing' },
+            weave: { todo: 'weave', nowdoes: 'weaves', yesterdaydid: 'wove', hasdone: 'woven', isdoing: 'weaving' },
+            wed: { todo: 'wed', nowdoes: 'weds', yesterdaydid: 'wed', hasdone: 'wed', isdoing: 'wedding' },
+            weep: { todo: 'weep', nowdoes: 'weeps', yesterdaydid: 'wept', hasdone: 'wept', isdoing: 'weeping' },
+            weigh: { todo: 'weigh', nowdoes: 'weighs', yesterdaydid: 'weighed', hasdone: 'weighed', isdoing: 'weighing' },
+            welcome: {
+                todo: 'welcome',
+                nowdoes: 'welcomes',
+                yesterdaydid: 'welcomed',
+                hasdone: 'welcomed',
+                isdoing: 'welcoming',
+            },
+            wend: { todo: 'wend', nowdoes: 'wends', yesterdaydid: 'went', hasdone: 'went', isdoing: 'wending' },
+            wet: { todo: 'wet', nowdoes: 'wets', yesterdaydid: 'wet', hasdone: 'wet', isdoing: 'wetting' },
+            whip: { todo: 'whip', nowdoes: 'whips', yesterdaydid: 'whipped', hasdone: 'whipped', isdoing: 'whipping' },
+            whisper: {
+                todo: 'whisper',
+                nowdoes: 'whispers',
+                yesterdaydid: 'whispered',
+                hasdone: 'whispered',
+                isdoing: 'whispering',
+            },
+            win: { todo: 'win', nowdoes: 'wins', yesterdaydid: 'won', hasdone: 'won', isdoing: 'winning' },
+            wind: { todo: 'wind', nowdoes: 'winds', yesterdaydid: 'wound', hasdone: 'wound', isdoing: 'winding' },
+            wish: { todo: 'wish', nowdoes: 'wishes', yesterdaydid: 'wished', hasdone: 'wished', isdoing: 'wishing' },
+            withdraw: {
+                todo: 'withdraw',
+                nowdoes: 'withdraws',
+                yesterdaydid: 'withdrew',
+                hasdone: 'withdrawn',
+                isdoing: 'withdrawing',
+            },
+            work: { todo: 'work', nowdoes: 'works', yesterdaydid: 'worked', hasdone: 'worked', isdoing: 'working' },
+            worry: { todo: 'worry', nowdoes: 'worries', yesterdaydid: 'worried', hasdone: 'worried', isdoing: 'worrying' },
+            worship: {
+                todo: 'worship',
+                nowdoes: 'worships',
+                yesterdaydid: 'worshipped',
+                hasdone: 'worshipped',
+                isdoing: 'worshipping',
+            },
+            wring: { todo: 'wring', nowdoes: 'wrings', yesterdaydid: 'wrung', hasdone: 'wrung', isdoing: 'wringing' },
+            write: { todo: 'write', nowdoes: 'writes', yesterdaydid: 'wrote', hasdone: 'written', isdoing: 'writing' },
+            yawn: { todo: 'yawn', nowdoes: 'yawns', yesterdaydid: 'yawned', hasdone: 'yawned', isdoing: 'yawning' },
+            yell: { todo: 'yell', nowdoes: 'yells', yesterdaydid: 'yelled', hasdone: 'yelled', isdoing: 'yelling' },
+            yield: { todo: 'yield', nowdoes: 'yields', yesterdaydid: 'yielded', hasdone: 'yielded', isdoing: 'yielding' },
+            zinc: { todo: 'zinc', nowdoes: 'zincs', yesterdaydid: 'zincked', hasdone: 'zincked', isdoing: 'zincking' },
+            zoom: { todo: 'zoom', nowdoes: 'zooms', yesterdaydid: 'zoomed', hasdone: 'zoomed', isdoing: 'zooming' },
         },
-        ADJECTIVES : {
-          'good' : {
-            positive : 'good',
-            comparative : 'better',
-            superlative : 'best'
-          },
-          'bad' : {
-            positive : 'bad',
-            comparative : 'worse',
-            superlative : 'worst'
-          },
-          'much' : {
-            positive : 'much',
-            comparative : 'more',
-            superlative : 'most'
-          },
-            'abandoned': {
+        ADJECTIVES: {
+            good: {
+                positive: 'good',
+                comparative: 'better',
+                superlative: 'best',
+            },
+            bad: {
+                positive: 'bad',
+                comparative: 'worse',
+                superlative: 'worst',
+            },
+            much: {
+                positive: 'much',
+                comparative: 'more',
+                superlative: 'most',
+            },
+            abandoned: {
                 positive: 'abandoned',
                 comparative: 'more abandoned',
-                superlative: 'most abandoned'
+                superlative: 'most abandoned',
             },
-            'able': {
+            able: {
                 positive: 'able',
                 comparative: 'abler',
-                superlative: 'ablest'
+                superlative: 'ablest',
             },
-            'absolute': {
+            absolute: {
                 positive: 'absolute',
                 comparative: 'more absolute',
-                superlative: 'most absolute'
+                superlative: 'most absolute',
             },
-            'academic': {
+            academic: {
                 positive: 'academic',
                 comparative: 'more academic',
-                superlative: 'most academic'
+                superlative: 'most academic',
             },
-            'acceptable': {
+            acceptable: {
                 positive: 'acceptable',
                 comparative: 'more acceptable',
-                superlative: 'most acceptable'
+                superlative: 'most acceptable',
             },
-            'acclaimed': {
+            acclaimed: {
                 positive: 'acclaimed',
                 comparative: 'more acclaimed',
-                superlative: 'most acclaimed'
+                superlative: 'most acclaimed',
             },
-            'accomplished': {
+            accomplished: {
                 positive: 'accomplished',
                 comparative: 'more accomplished',
-                superlative: 'most accomplished'
+                superlative: 'most accomplished',
             },
-            'accurate': {
+            accurate: {
                 positive: 'accurate',
                 comparative: 'more accurate',
-                superlative: 'most accurate'
+                superlative: 'most accurate',
             },
-            'aching': {
+            aching: {
                 positive: 'aching',
                 comparative: 'more aching',
-                superlative: 'most aching'
+                superlative: 'most aching',
             },
-            'acidic': {
+            acidic: {
                 positive: 'acidic',
                 comparative: 'more acidic',
-                superlative: 'most acidic'
+                superlative: 'most acidic',
             },
-            'acrobatic': {
+            acrobatic: {
                 positive: 'acrobatic',
                 comparative: 'more acrobatic',
-                superlative: 'most acrobatic'
+                superlative: 'most acrobatic',
             },
-            'active': {
+            active: {
                 positive: 'active',
                 comparative: 'more active',
-                superlative: 'most active'
+                superlative: 'most active',
             },
-            'actual': {
+            actual: {
                 positive: 'actual',
                 comparative: 'actual',
-                superlative: 'actual'
+                superlative: 'actual',
             },
-            'adept': {
+            adept: {
                 positive: 'adept',
                 comparative: 'more adept',
-                superlative: 'most adept'
+                superlative: 'most adept',
             },
-            'admirable': {
+            admirable: {
                 positive: 'admirable',
                 comparative: 'more admirable',
-                superlative: 'most admirable'
+                superlative: 'most admirable',
             },
-            'admired': {
+            admired: {
                 positive: 'admired',
                 comparative: 'more admired',
-                superlative: 'most admired'
+                superlative: 'most admired',
             },
-            'adolescent': {
+            adolescent: {
                 positive: 'adolescent',
                 comparative: 'adolescent',
-                superlative: 'adolescent'
+                superlative: 'adolescent',
             },
-            'adorable': {
+            adorable: {
                 positive: 'adorable',
                 comparative: 'more adorable',
-                superlative: 'most adorable'
+                superlative: 'most adorable',
             },
-            'advanced': {
+            advanced: {
                 positive: 'advanced',
                 comparative: 'more advanced',
-                superlative: 'most advanced'
+                superlative: 'most advanced',
             },
-            'adventurous': {
+            adventurous: {
                 positive: 'adventurous',
                 comparative: 'more adventurous',
-                superlative: 'most adventurous'
+                superlative: 'most adventurous',
             },
-            'affectionate': {
+            affectionate: {
                 positive: 'affectionate',
                 comparative: 'more affectionate',
-                superlative: 'most affectionate'
+                superlative: 'most affectionate',
             },
-            'afraid': {
+            afraid: {
                 positive: 'afraid',
                 comparative: 'more afraid',
-                superlative: 'most afraid'
+                superlative: 'most afraid',
             },
-            'aged': {
+            aged: {
                 positive: 'aged',
                 comparative: 'more aged',
-                superlative: 'most aged'
+                superlative: 'most aged',
             },
-            'aggressive': {
+            aggressive: {
                 positive: 'aggressive',
                 comparative: 'more aggressive',
-                superlative: 'most aggressive'
+                superlative: 'most aggressive',
             },
-            'agile': {
+            agile: {
                 positive: 'agile',
                 comparative: 'more agile',
-                superlative: 'most agile'
+                superlative: 'most agile',
             },
-            'agitated': {
+            agitated: {
                 positive: 'agitated',
                 comparative: 'more agitated',
-                superlative: 'most agitated'
+                superlative: 'most agitated',
             },
-            'agonizing': {
+            agonizing: {
                 positive: 'agonizing',
                 comparative: 'more agonizing',
-                superlative: 'most agonizing'
+                superlative: 'most agonizing',
             },
-            'agreeable': {
+            agreeable: {
                 positive: 'agreeable',
                 comparative: 'more agreeable',
-                superlative: 'most agreeable'
+                superlative: 'most agreeable',
             },
-            'ajar': {
+            ajar: {
                 positive: 'ajar',
                 comparative: 'more ajar',
-                superlative: 'most ajar'
+                superlative: 'most ajar',
             },
-            'alarmed': {
+            alarmed: {
                 positive: 'alarmed',
                 comparative: 'alarmed',
-                superlative: 'alarmed'
+                superlative: 'alarmed',
             },
-            'alarming': {
+            alarming: {
                 positive: 'alarming',
                 comparative: 'more alarming',
-                superlative: 'most alarming'
+                superlative: 'most alarming',
             },
-            'alert': {
+            alert: {
                 positive: 'alert',
                 comparative: 'more alert',
-                superlative: 'most alert'
+                superlative: 'most alert',
             },
-            'alienated': {
+            alienated: {
                 positive: 'alienated',
                 comparative: 'more alienated',
-                superlative: 'most alienated'
+                superlative: 'most alienated',
             },
-            'alive': {
+            alive: {
                 positive: 'alive',
                 comparative: 'more alive',
-                superlative: 'most alive'
+                superlative: 'most alive',
             },
-            'altruistic': {
+            altruistic: {
                 positive: 'altruistic',
                 comparative: 'more altruistic',
-                superlative: 'most altruistic'
+                superlative: 'most altruistic',
             },
-            'amazing': {
+            amazing: {
                 positive: 'amazing',
                 comparative: 'more amazing',
-                superlative: 'most amazing'
+                superlative: 'most amazing',
             },
-            'ambitious': {
+            ambitious: {
                 positive: 'ambitious',
                 comparative: 'more ambitious',
-                superlative: 'most ambitious'
+                superlative: 'most ambitious',
             },
-            'ample': {
+            ample: {
                 positive: 'ample',
                 comparative: 'ampler',
-                superlative: 'amplest'
+                superlative: 'amplest',
             },
-            'amused': {
+            amused: {
                 positive: 'amused',
                 comparative: 'more amused',
-                superlative: 'most amused'
+                superlative: 'most amused',
             },
-            'amusing': {
+            amusing: {
                 positive: 'amusing',
                 comparative: 'more amusing',
-                superlative: 'most amusing'
+                superlative: 'most amusing',
             },
-            'anchored': {
+            anchored: {
                 positive: 'anchored',
                 comparative: 'anchored',
-                superlative: 'anchored'
+                superlative: 'anchored',
             },
-            'ancient': {
+            ancient: {
                 positive: 'ancient',
                 comparative: 'more ancient',
-                superlative: 'most ancient'
+                superlative: 'most ancient',
             },
-            'angelic': {
+            angelic: {
                 positive: 'angelic',
                 comparative: 'more angelic',
-                superlative: 'most angelic'
+                superlative: 'most angelic',
             },
-            'angry': {
+            angry: {
                 positive: 'angry',
                 comparative: 'angrier',
-                superlative: 'angriest'
+                superlative: 'angriest',
             },
-            'anguished': {
+            anguished: {
                 positive: 'anguished',
                 comparative: 'more anguished',
-                superlative: 'most anguished'
+                superlative: 'most anguished',
             },
-            'animated': {
+            animated: {
                 positive: 'animated',
                 comparative: 'more animated',
-                superlative: 'most animated'
+                superlative: 'most animated',
             },
-            'annual': {
+            annual: {
                 positive: 'annual',
                 comparative: 'annual',
-                superlative: 'annual'
+                superlative: 'annual',
             },
-            'antique': {
+            antique: {
                 positive: 'antique',
                 comparative: 'antiquer',
-                superlative: 'antiquest'
+                superlative: 'antiquest',
             },
-            'anxious': {
+            anxious: {
                 positive: 'anxious',
                 comparative: 'more anxious',
-                superlative: 'most anxious'
+                superlative: 'most anxious',
             },
-            'apprehensive': {
+            apprehensive: {
                 positive: 'apprehensive',
                 comparative: 'more apprehensive',
-                superlative: 'most apprehensive'
+                superlative: 'most apprehensive',
             },
-            'appropriate': {
+            appropriate: {
                 positive: 'appropriate',
                 comparative: 'more appropriate',
-                superlative: 'most appropriate'
+                superlative: 'most appropriate',
             },
-            'apt': {
+            apt: {
                 positive: 'apt',
                 comparative: 'more apt',
-                superlative: 'most apt'
+                superlative: 'most apt',
             },
-            'arctic': {
+            arctic: {
                 positive: 'arctic',
                 comparative: 'more arctic',
-                superlative: 'most arctic'
+                superlative: 'most arctic',
             },
-            'arid': {
+            arid: {
                 positive: 'arid',
                 comparative: 'more arid',
-                superlative: 'most arid'
+                superlative: 'most arid',
             },
-            'aromatic': {
+            aromatic: {
                 positive: 'aromatic',
                 comparative: 'more aromatic',
-                superlative: 'most aromatic'
+                superlative: 'most aromatic',
             },
-            'artistic': {
+            artistic: {
                 positive: 'artistic',
                 comparative: 'more artistic',
-                superlative: 'most artistic'
+                superlative: 'most artistic',
             },
-            'ashamed': {
+            ashamed: {
                 positive: 'ashamed',
                 comparative: 'more ashamed',
-                superlative: 'most ashamed'
+                superlative: 'most ashamed',
             },
-            'assured': {
+            assured: {
                 positive: 'assured',
                 comparative: 'more assured',
-                superlative: 'most assured'
+                superlative: 'most assured',
             },
-            'astonishing': {
+            astonishing: {
                 positive: 'astonishing',
                 comparative: 'more astonishing',
-                superlative: 'most astonishing'
+                superlative: 'most astonishing',
             },
-            'athletic': {
+            athletic: {
                 positive: 'athletic',
                 comparative: 'more athletic',
-                superlative: 'most athletic'
+                superlative: 'most athletic',
             },
-            'attached': {
+            attached: {
                 positive: 'attached',
                 comparative: 'more attached',
-                superlative: 'most attached'
+                superlative: 'most attached',
             },
-            'attentive': {
+            attentive: {
                 positive: 'attentive',
                 comparative: 'more attentive',
-                superlative: 'most attentive'
+                superlative: 'most attentive',
             },
-            'attractive': {
+            attractive: {
                 positive: 'attractive',
                 comparative: 'more attractive',
-                superlative: 'most attractive'
+                superlative: 'most attractive',
             },
-            'austere': {
+            austere: {
                 positive: 'austere',
                 comparative: 'more austere',
-                superlative: 'most austere'
+                superlative: 'most austere',
             },
-            'authentic': {
+            authentic: {
                 positive: 'authentic',
                 comparative: 'more authentic',
-                superlative: 'most authentic'
+                superlative: 'most authentic',
             },
-            'authorized': {
+            authorized: {
                 positive: 'authorized',
                 comparative: 'authorized',
-                superlative: 'authorized'
+                superlative: 'authorized',
             },
-            'automatic': {
+            automatic: {
                 positive: 'automatic',
                 comparative: 'automatic',
-                superlative: 'automatic'
+                superlative: 'automatic',
             },
-            'aware': {
+            aware: {
                 positive: 'aware',
                 comparative: 'more aware',
-                superlative: 'most aware'
+                superlative: 'most aware',
             },
-            'avaricious': {
+            avaricious: {
                 positive: 'avaricious',
                 comparative: 'more avaricious',
-                superlative: 'most avaricious'
+                superlative: 'most avaricious',
             },
-            'average': {
+            average: {
                 positive: 'average',
                 comparative: 'more average',
-                superlative: 'most average'
+                superlative: 'most average',
             },
-            'awesome': {
+            awesome: {
                 positive: 'awesome',
                 comparative: 'more awesome',
-                superlative: 'most awesome'
+                superlative: 'most awesome',
             },
-            'awful': {
+            awful: {
                 positive: 'awful',
                 comparative: 'more awful',
-                superlative: 'most awful'
+                superlative: 'most awful',
             },
-            'awkward': {
+            awkward: {
                 positive: 'awkward',
                 comparative: 'more awkward',
-                superlative: 'most awkward'
+                superlative: 'most awkward',
             },
-            'babyish': {
+            babyish: {
                 positive: 'babyish',
                 comparative: 'more babyish',
-                superlative: 'most babyish'
+                superlative: 'most babyish',
             },
-            'back': {
+            back: {
                 positive: 'back',
                 comparative: 'more back',
-                superlative: 'most back'
+                superlative: 'most back',
             },
-            'baggy': {
+            baggy: {
                 positive: 'baggy',
                 comparative: 'baggier',
-                superlative: 'baggiest'
+                superlative: 'baggiest',
             },
-            'bare': {
+            bare: {
                 positive: 'bare',
                 comparative: 'barer',
-                superlative: 'barest'
+                superlative: 'barest',
             },
-            'barren': {
+            barren: {
                 positive: 'barren',
                 comparative: 'more barren',
-                superlative: 'most barren'
+                superlative: 'most barren',
             },
-            'basic': {
+            basic: {
                 positive: 'basic',
                 comparative: 'more basic',
-                superlative: 'most basic'
+                superlative: 'most basic',
             },
-            'beautiful': {
+            beautiful: {
                 positive: 'beautiful',
                 comparative: 'more beautiful',
-                superlative: 'most beautiful'
+                superlative: 'most beautiful',
             },
-            'belated': {
+            belated: {
                 positive: 'belated',
                 comparative: 'more belated',
-                superlative: 'most belated'
+                superlative: 'most belated',
             },
-            'beloved': {
+            beloved: {
                 positive: 'beloved',
                 comparative: 'more beloved',
-                superlative: 'most beloved'
+                superlative: 'most beloved',
             },
-            'beneficial': {
+            beneficial: {
                 positive: 'beneficial',
                 comparative: 'more beneficial',
-                superlative: 'most beneficial'
+                superlative: 'most beneficial',
             },
-            'bewitched': {
+            bewitched: {
                 positive: 'bewitched',
                 comparative: 'more bewitched',
-                superlative: 'most bewitched'
+                superlative: 'most bewitched',
             },
-            'big': {
+            big: {
                 positive: 'big',
                 comparative: 'bigger',
-                superlative: 'biggest'
+                superlative: 'biggest',
             },
             'big-hearted': {
                 positive: 'big-hearted',
                 comparative: 'more big-hearted',
-                superlative: 'most big-hearted'
+                superlative: 'most big-hearted',
             },
-            'biodegradable': {
+            biodegradable: {
                 positive: 'biodegradable',
                 comparative: 'more biodegradable',
-                superlative: 'most biodegradable'
+                superlative: 'most biodegradable',
             },
             'bite-sized': {
                 positive: 'bite-sized',
                 comparative: 'bite-sized',
-                superlative: 'bite-sized'
+                superlative: 'bite-sized',
             },
-            'bitter': {
+            bitter: {
                 positive: 'bitter',
                 comparative: 'bitterer',
-                superlative: 'bitterest'
+                superlative: 'bitterest',
             },
-            'black': {
+            black: {
                 positive: 'black',
                 comparative: 'blacker',
-                superlative: 'blackest'
+                superlative: 'blackest',
             },
             'black-and-white': {
                 positive: 'black-and-white',
                 comparative: 'black-and-white',
-                superlative: 'black-and-white'
+                superlative: 'black-and-white',
             },
-            'bland': {
+            bland: {
                 positive: 'bland',
                 comparative: 'blander',
-                superlative: 'blandest'
+                superlative: 'blandest',
             },
-            'blank': {
+            blank: {
                 positive: 'blank',
                 comparative: 'more blank',
-                superlative: 'most blank'
+                superlative: 'most blank',
             },
-            'bleak': {
+            bleak: {
                 positive: 'bleak',
                 comparative: 'bleaker',
-                superlative: 'bleakest'
+                superlative: 'bleakest',
             },
-            'blind': {
+            blind: {
                 positive: 'blind',
                 comparative: 'blinder',
-                superlative: 'blindest'
+                superlative: 'blindest',
             },
-            'blissful': {
+            blissful: {
                 positive: 'blissful',
                 comparative: 'more blissful',
-                superlative: 'most blissful'
+                superlative: 'most blissful',
             },
-            'blond': {
+            blond: {
                 positive: 'blond',
                 comparative: 'blonder',
-                superlative: 'blondest'
+                superlative: 'blondest',
             },
-            'bloody': {
+            bloody: {
                 positive: 'bloody',
                 comparative: 'bloodier',
-                superlative: 'bloodiest'
+                superlative: 'bloodiest',
             },
-            'blue': {
+            blue: {
                 positive: 'blue',
                 comparative: 'bluer',
-                superlative: 'bluest'
+                superlative: 'bluest',
             },
-            'blushing': {
+            blushing: {
                 positive: 'blushing',
                 comparative: 'more blushing',
-                superlative: 'most blushing'
+                superlative: 'most blushing',
             },
-            'bogus': {
+            bogus: {
                 positive: 'bogus',
                 comparative: 'more bogus',
-                superlative: 'most bogus'
+                superlative: 'most bogus',
             },
-            'boiling': {
+            boiling: {
                 positive: 'boiling',
                 comparative: 'more boiling',
-                superlative: 'most boiling'
+                superlative: 'most boiling',
             },
-            'bold': {
+            bold: {
                 positive: 'bold',
                 comparative: 'bolder',
-                superlative: 'boldest'
+                superlative: 'boldest',
             },
-            'bony': {
+            bony: {
                 positive: 'bony',
                 comparative: 'bonier',
-                superlative: 'boniest'
+                superlative: 'boniest',
             },
-            'boring': {
+            boring: {
                 positive: 'boring',
                 comparative: 'more boring',
-                superlative: 'most boring'
+                superlative: 'most boring',
             },
-            'bossy': {
+            bossy: {
                 positive: 'bossy',
                 comparative: 'bossier',
-                superlative: 'bossiest'
+                superlative: 'bossiest',
             },
-            'bouncy': {
+            bouncy: {
                 positive: 'bouncy',
                 comparative: 'bouncier',
-                superlative: 'bounciest'
+                superlative: 'bounciest',
             },
-            'bountiful': {
+            bountiful: {
                 positive: 'bountiful',
                 comparative: 'more bountiful',
-                superlative: 'most bountiful'
+                superlative: 'most bountiful',
             },
-            'brave': {
+            brave: {
                 positive: 'brave',
                 comparative: 'braver',
-                superlative: 'bravest'
+                superlative: 'bravest',
             },
-            'breakable': {
+            breakable: {
                 positive: 'breakable',
                 comparative: 'more breakable',
-                superlative: 'most breakable'
+                superlative: 'most breakable',
             },
-            'brief': {
+            brief: {
                 positive: 'brief',
                 comparative: 'briefer',
-                superlative: 'briefest'
+                superlative: 'briefest',
             },
-            'bright': {
+            bright: {
                 positive: 'bright',
                 comparative: 'brighter',
-                superlative: 'brightest'
+                superlative: 'brightest',
             },
-            'brilliant': {
+            brilliant: {
                 positive: 'brilliant',
                 comparative: 'more brilliant',
-                superlative: 'most brilliant'
+                superlative: 'most brilliant',
             },
-            'brisk': {
+            brisk: {
                 positive: 'brisk',
                 comparative: 'more brisk',
-                superlative: 'most brisk'
+                superlative: 'most brisk',
             },
-            'broad': {
+            broad: {
                 positive: 'broad',
                 comparative: 'broader',
-                superlative: 'broadest'
+                superlative: 'broadest',
             },
-            'broken': {
+            broken: {
                 positive: 'broken',
                 comparative: 'more broken',
-                superlative: 'most broken'
+                superlative: 'most broken',
             },
-            'bronze': {
+            bronze: {
                 positive: 'bronze',
                 comparative: 'more bronze',
-                superlative: 'most bronze'
+                superlative: 'most bronze',
             },
-            'brown': {
+            brown: {
                 positive: 'brown',
                 comparative: 'more brown',
-                superlative: 'most brown'
+                superlative: 'most brown',
             },
-            'bubbly': {
+            bubbly: {
                 positive: 'bubbly',
                 comparative: 'bubblier',
-                superlative: 'bubbliest'
+                superlative: 'bubbliest',
             },
-            'bulky': {
+            bulky: {
                 positive: 'bulky',
                 comparative: 'bulkier',
-                superlative: 'bulkiest'
+                superlative: 'bulkiest',
             },
-            'bumpy': {
+            bumpy: {
                 positive: 'bumpy',
                 comparative: 'bumpier',
-                superlative: 'bumpiest'
+                superlative: 'bumpiest',
             },
-            'buoyant': {
+            buoyant: {
                 positive: 'buoyant',
                 comparative: 'more buoyant',
-                superlative: 'most buoyant'
+                superlative: 'most buoyant',
             },
-            'burdensome': {
+            burdensome: {
                 positive: 'burdensome',
                 comparative: 'more burdensome',
-                superlative: 'most burdensome'
+                superlative: 'most burdensome',
             },
-            'burly': {
+            burly: {
                 positive: 'burly',
                 comparative: 'burlier',
-                superlative: 'burliest'
+                superlative: 'burliest',
             },
-            'bustling': {
+            bustling: {
                 positive: 'bustling',
                 comparative: 'more bustling',
-                superlative: 'most bustling'
+                superlative: 'most bustling',
             },
-            'busy': {
+            busy: {
                 positive: 'busy',
                 comparative: 'busier',
-                superlative: 'busiest'
+                superlative: 'busiest',
             },
-            'buttery': {
+            buttery: {
                 positive: 'buttery',
                 comparative: 'butterier',
-                superlative: 'butteriest'
+                superlative: 'butteriest',
             },
-            'calculating': {
+            calculating: {
                 positive: 'calculating',
                 comparative: 'more calculating',
-                superlative: 'most calculating'
+                superlative: 'most calculating',
             },
-            'calm': {
+            calm: {
                 positive: 'calm',
                 comparative: 'calmer',
-                superlative: 'calmest'
+                superlative: 'calmest',
             },
-            'candid': {
+            candid: {
                 positive: 'candid',
                 comparative: 'candider',
-                superlative: 'candidest'
+                superlative: 'candidest',
             },
-            'canine': {
+            canine: {
                 positive: 'canine',
                 comparative: 'canine',
-                superlative: 'canine'
+                superlative: 'canine',
             },
-            'capital': {
+            capital: {
                 positive: 'capital',
                 comparative: 'capital',
-                superlative: 'capital'
+                superlative: 'capital',
             },
-            'carefree': {
+            carefree: {
                 positive: 'carefree',
                 comparative: 'more carefree',
-                superlative: 'most carefree'
+                superlative: 'most carefree',
             },
-            'careful': {
+            careful: {
                 positive: 'careful',
                 comparative: 'more careful',
-                superlative: 'most careful'
+                superlative: 'most careful',
             },
-            'careless': {
+            careless: {
                 positive: 'careless',
                 comparative: 'more careless',
-                superlative: 'most careless'
+                superlative: 'most careless',
             },
-            'caring': {
+            caring: {
                 positive: 'caring',
                 comparative: 'more caring',
-                superlative: 'most caring'
+                superlative: 'most caring',
             },
-            'cautious': {
+            cautious: {
                 positive: 'cautious',
                 comparative: 'more cautious',
-                superlative: 'most cautious'
+                superlative: 'most cautious',
             },
-            'cavernous': {
+            cavernous: {
                 positive: 'cavernous',
                 comparative: 'more cavernous',
-                superlative: 'most cavernous'
+                superlative: 'most cavernous',
             },
-            'celebrated': {
+            celebrated: {
                 positive: 'celebrated',
                 comparative: 'more celebrated',
-                superlative: 'most celebrated'
+                superlative: 'most celebrated',
             },
-            'charming': {
+            charming: {
                 positive: 'charming',
                 comparative: 'more charming',
-                superlative: 'most charming'
+                superlative: 'most charming',
             },
-            'cheap': {
+            cheap: {
                 positive: 'cheap',
                 comparative: 'cheaper',
-                superlative: 'cheapest'
+                superlative: 'cheapest',
             },
-            'cheerful': {
+            cheerful: {
                 positive: 'cheerful',
                 comparative: 'more cheerful',
-                superlative: 'most cheerful'
+                superlative: 'most cheerful',
             },
-            'cheery': {
+            cheery: {
                 positive: 'cheery',
                 comparative: 'cheerier',
-                superlative: 'cheeriest'
+                superlative: 'cheeriest',
             },
-            'chewy': {
+            chewy: {
                 positive: 'chewy',
                 comparative: 'chewier',
-                superlative: 'chewiest'
+                superlative: 'chewiest',
             },
-            'chief': {
+            chief: {
                 positive: 'chief',
                 comparative: 'chief',
-                superlative: 'chief'
+                superlative: 'chief',
             },
-            'chilly': {
+            chilly: {
                 positive: 'chilly',
                 comparative: 'chillier',
-                superlative: 'chilliest'
+                superlative: 'chilliest',
             },
-            'chubby': {
+            chubby: {
                 positive: 'chubby',
                 comparative: 'chubbier',
-                superlative: 'chubbiest'
+                superlative: 'chubbiest',
             },
-            'circular': {
+            circular: {
                 positive: 'circular',
                 comparative: 'more circular',
-                superlative: 'most circular'
+                superlative: 'most circular',
             },
-            'classic': {
+            classic: {
                 positive: 'classic',
                 comparative: 'more classic',
-                superlative: 'most classic'
+                superlative: 'most classic',
             },
-            'classy': {
+            classy: {
                 positive: 'classy',
                 comparative: 'classier',
-                superlative: 'classiest'
+                superlative: 'classiest',
             },
-            'clean': {
+            clean: {
                 positive: 'clean',
                 comparative: 'cleaner',
-                superlative: 'cleanest'
+                superlative: 'cleanest',
             },
-            'clear': {
+            clear: {
                 positive: 'clear',
                 comparative: 'clearer',
-                superlative: 'clearest'
+                superlative: 'clearest',
             },
             'clear-cut': {
                 positive: 'clear-cut',
                 comparative: 'more clear-cut',
-                superlative: 'most clear-cut'
+                superlative: 'most clear-cut',
             },
-            'clever': {
+            clever: {
                 positive: 'clever',
                 comparative: 'cleverer',
-                superlative: 'cleverest'
+                superlative: 'cleverest',
             },
-            'close': {
+            close: {
                 positive: 'close',
                 comparative: 'closer',
-                superlative: 'closest'
+                superlative: 'closest',
             },
-            'closed': {
+            closed: {
                 positive: 'closed',
                 comparative: 'closed',
-                superlative: 'closed'
+                superlative: 'closed',
             },
-            'cloudy': {
+            cloudy: {
                 positive: 'cloudy',
                 comparative: 'cloudier',
-                superlative: 'cloudiest'
+                superlative: 'cloudiest',
             },
-            'clueless': {
+            clueless: {
                 positive: 'clueless',
                 comparative: 'more clueless',
-                superlative: 'most clueless'
+                superlative: 'most clueless',
             },
-            'clumsy': {
+            clumsy: {
                 positive: 'clumsy',
                 comparative: 'clumsier',
-                superlative: 'clumsiest'
+                superlative: 'clumsiest',
             },
-            'cluttered': {
+            cluttered: {
                 positive: 'cluttered',
                 comparative: 'more cluttered',
-                superlative: 'most cluttered'
+                superlative: 'most cluttered',
             },
-            'coarse': {
+            coarse: {
                 positive: 'coarse',
                 comparative: 'coarser',
-                superlative: 'coarsest'
+                superlative: 'coarsest',
             },
-            'cold': {
+            cold: {
                 positive: 'cold',
                 comparative: 'colder',
-                superlative: 'coldest'
+                superlative: 'coldest',
             },
-            'colorful': {
+            colorful: {
                 positive: 'colorful',
                 comparative: 'more colorful',
-                superlative: 'most colorful'
+                superlative: 'most colorful',
             },
-            'colorless': {
+            colorless: {
                 positive: 'colorless',
                 comparative: 'more colorless',
-                superlative: 'most colorless'
+                superlative: 'most colorless',
             },
-            'colossal': {
+            colossal: {
                 positive: 'colossal',
                 comparative: 'more colossal',
-                superlative: 'most colossal'
+                superlative: 'most colossal',
             },
-            'comfortable': {
+            comfortable: {
                 positive: 'comfortable',
                 comparative: 'more comfortable',
-                superlative: 'most comfortable'
+                superlative: 'most comfortable',
             },
-            'common': {
+            common: {
                 positive: 'common',
                 comparative: 'more common',
-                superlative: 'most common'
+                superlative: 'most common',
             },
-            'compassionate': {
+            compassionate: {
                 positive: 'compassionate',
                 comparative: 'more compassionate',
-                superlative: 'most compassionate'
+                superlative: 'most compassionate',
             },
-            'competent': {
+            competent: {
                 positive: 'competent',
                 comparative: 'more competent',
-                superlative: 'most competent'
+                superlative: 'most competent',
             },
-            'complete': {
+            complete: {
                 positive: 'complete',
                 comparative: 'more complete',
-                superlative: 'most complete'
+                superlative: 'most complete',
             },
-            'complex': {
+            complex: {
                 positive: 'complex',
                 comparative: 'more complex',
-                superlative: 'most complex'
+                superlative: 'most complex',
             },
-            'complicated': {
+            complicated: {
                 positive: 'complicated',
                 comparative: 'more complicated',
-                superlative: 'most complicated'
+                superlative: 'most complicated',
             },
-            'composed': {
+            composed: {
                 positive: 'composed',
                 comparative: 'more composed',
-                superlative: 'most composed'
+                superlative: 'most composed',
             },
-            'concerned': {
+            concerned: {
                 positive: 'concerned',
                 comparative: 'more concerned',
-                superlative: 'most concerned'
+                superlative: 'most concerned',
             },
-            'concrete': {
+            concrete: {
                 positive: 'concrete',
                 comparative: 'more concrete',
-                superlative: 'most concrete'
+                superlative: 'most concrete',
             },
-            'confused': {
+            confused: {
                 positive: 'confused',
                 comparative: 'more confused',
-                superlative: 'most confused'
+                superlative: 'most confused',
             },
-            'conscious': {
+            conscious: {
                 positive: 'conscious',
                 comparative: 'more conscious',
-                superlative: 'most conscious'
+                superlative: 'most conscious',
             },
-            'considerate': {
+            considerate: {
                 positive: 'considerate',
                 comparative: 'more considerate',
-                superlative: 'most considerate'
+                superlative: 'most considerate',
             },
-            'constant': {
+            constant: {
                 positive: 'constant',
                 comparative: 'more constant',
-                superlative: 'most constant'
+                superlative: 'most constant',
             },
-            'content': {
+            content: {
                 positive: 'content',
                 comparative: 'more content',
-                superlative: 'most content'
+                superlative: 'most content',
             },
-            'conventional': {
+            conventional: {
                 positive: 'conventional',
                 comparative: 'more conventional',
-                superlative: 'most conventional'
+                superlative: 'most conventional',
             },
-            'cooked': {
+            cooked: {
                 positive: 'cooked',
                 comparative: 'more cooked',
-                superlative: 'most cooked'
+                superlative: 'most cooked',
             },
-            'cool': {
+            cool: {
                 positive: 'cool',
                 comparative: 'cooler',
-                superlative: 'coolest'
+                superlative: 'coolest',
             },
-            'cooperative': {
+            cooperative: {
                 positive: 'cooperative',
                 comparative: 'more cooperative',
-                superlative: 'most cooperative'
+                superlative: 'most cooperative',
             },
-            'coordinated': {
+            coordinated: {
                 positive: 'coordinated',
                 comparative: 'more coordinated',
-                superlative: 'most coordinated'
+                superlative: 'most coordinated',
             },
-            'corny': {
+            corny: {
                 positive: 'corny',
                 comparative: 'cornier',
-                superlative: 'corniest'
+                superlative: 'corniest',
             },
-            'corrupt': {
+            corrupt: {
                 positive: 'corrupt',
                 comparative: 'more corrupt',
-                superlative: 'most corrupt'
+                superlative: 'most corrupt',
             },
-            'costly': {
+            costly: {
                 positive: 'costly',
                 comparative: 'costlier',
-                superlative: 'costliest'
+                superlative: 'costliest',
             },
-            'courageous': {
+            courageous: {
                 positive: 'courageous',
                 comparative: 'more courageous',
-                superlative: 'most courageous'
+                superlative: 'most courageous',
             },
-            'courteous': {
+            courteous: {
                 positive: 'courteous',
                 comparative: 'more courteous',
-                superlative: 'most courteous'
+                superlative: 'most courteous',
             },
-            'crafty': {
+            crafty: {
                 positive: 'crafty',
                 comparative: 'craftier',
-                superlative: 'craftiest'
+                superlative: 'craftiest',
             },
-            'crazy': {
+            crazy: {
                 positive: 'crazy',
                 comparative: 'crazier',
-                superlative: 'craziest'
+                superlative: 'craziest',
             },
-            'creamy': {
+            creamy: {
                 positive: 'creamy',
                 comparative: 'creamier',
-                superlative: 'creamiest'
+                superlative: 'creamiest',
             },
-            'creative': {
+            creative: {
                 positive: 'creative',
                 comparative: 'more creative',
-                superlative: 'most creative'
+                superlative: 'most creative',
             },
-            'creepy': {
+            creepy: {
                 positive: 'creepy',
                 comparative: 'creepier',
-                superlative: 'creepiest'
+                superlative: 'creepiest',
             },
-            'criminal': {
+            criminal: {
                 positive: 'criminal',
                 comparative: 'more criminal',
-                superlative: 'most criminal'
+                superlative: 'most criminal',
             },
-            'crispy': {
+            crispy: {
                 positive: 'crispy',
                 comparative: 'crispier',
-                superlative: 'crispiest'
+                superlative: 'crispiest',
             },
-            'critical': {
+            critical: {
                 positive: 'critical',
                 comparative: 'more critical',
-                superlative: 'most critical'
+                superlative: 'most critical',
             },
-            'crooked': {
+            crooked: {
                 positive: 'crooked',
                 comparative: 'more crooked',
-                superlative: 'most crooked'
+                superlative: 'most crooked',
             },
-            'crowded': {
+            crowded: {
                 positive: 'crowded',
                 comparative: 'more crowded',
-                superlative: 'most crowded'
+                superlative: 'most crowded',
             },
-            'cruel': {
+            cruel: {
                 positive: 'cruel',
                 comparative: 'crueller',
-                superlative: 'cruellest'
+                superlative: 'cruellest',
             },
-            'crunchy': {
+            crunchy: {
                 positive: 'crunchy',
                 comparative: 'crunchier',
-                superlative: 'crunchiest'
+                superlative: 'crunchiest',
             },
-            'crushing': {
+            crushing: {
                 positive: 'crushing',
                 comparative: 'more crushing',
-                superlative: 'most crushing'
+                superlative: 'most crushing',
             },
-            'cuddly': {
+            cuddly: {
                 positive: 'cuddly',
                 comparative: 'cuddlier',
-                superlative: 'cuddliest'
+                superlative: 'cuddliest',
             },
-            'cultivated': {
+            cultivated: {
                 positive: 'cultivated',
                 comparative: 'more cultivated',
-                superlative: 'most cultivated'
+                superlative: 'most cultivated',
             },
-            'cultured': {
+            cultured: {
                 positive: 'cultured',
                 comparative: 'more cultured',
-                superlative: 'most cultured'
+                superlative: 'most cultured',
             },
-            'cumbersome': {
+            cumbersome: {
                 positive: 'cumbersome',
                 comparative: 'more cumbersome',
-                superlative: 'most cumbersome'
+                superlative: 'most cumbersome',
             },
-            'curly': {
+            curly: {
                 positive: 'curly',
                 comparative: 'curly',
-                superlative: 'curliest'
+                superlative: 'curliest',
             },
-            'curvy': {
+            curvy: {
                 positive: 'curvy',
                 comparative: 'curvier',
-                superlative: 'curviest'
+                superlative: 'curviest',
             },
-            'cute': {
+            cute: {
                 positive: 'cute',
                 comparative: 'cuter',
-                superlative: 'cutest'
+                superlative: 'cutest',
             },
-            'cylindrical': {
+            cylindrical: {
                 positive: 'cylindrical',
                 comparative: 'more cylindrical',
-                superlative: 'most cylindrical'
+                superlative: 'most cylindrical',
             },
-            'damaged': {
+            damaged: {
                 positive: 'damaged',
                 comparative: 'more damaged',
-                superlative: 'most damaged'
+                superlative: 'most damaged',
             },
-            'damp': {
+            damp: {
                 positive: 'damp',
                 comparative: 'damper',
-                superlative: 'dampest'
+                superlative: 'dampest',
             },
-            'dangerous': {
+            dangerous: {
                 positive: 'dangerous',
                 comparative: 'more dangerous',
-                superlative: 'most dangerous'
+                superlative: 'most dangerous',
             },
-            'dapper': {
+            dapper: {
                 positive: 'dapper',
                 comparative: 'dapperer',
-                superlative: 'dapperest'
+                superlative: 'dapperest',
             },
-            'daring': {
+            daring: {
                 positive: 'daring',
                 comparative: 'more daring',
-                superlative: 'most daring'
+                superlative: 'most daring',
             },
-            'dark': {
+            dark: {
                 positive: 'dark',
                 comparative: 'darker',
-                superlative: 'darkest'
+                superlative: 'darkest',
             },
-            'darling': {
+            darling: {
                 positive: 'darling',
                 comparative: 'darlinger',
-                superlative: 'darlingest'
+                superlative: 'darlingest',
             },
-            'dazzling': {
+            dazzling: {
                 positive: 'dazzling',
                 comparative: 'more dazzling',
-                superlative: 'most dazzling'
+                superlative: 'most dazzling',
             },
-            'dead': {
+            dead: {
                 positive: 'dead',
                 comparative: '',
-                superlative: ''
+                superlative: '',
             },
-            'deadly': {
+            deadly: {
                 positive: 'deadly',
                 comparative: 'deadlier',
-                superlative: 'deadliest'
+                superlative: 'deadliest',
             },
-            'deafening': {
+            deafening: {
                 positive: 'deafening',
                 comparative: 'more deafening',
-                superlative: 'most deafening'
+                superlative: 'most deafening',
             },
-            'dear': {
+            dear: {
                 positive: 'dear',
                 comparative: 'dearer',
-                superlative: 'dearest'
+                superlative: 'dearest',
             },
-            'decent': {
+            decent: {
                 positive: 'decent',
                 comparative: 'more decent',
-                superlative: 'most decent'
+                superlative: 'most decent',
             },
-            'decimal': {
+            decimal: {
                 positive: 'decimal',
                 comparative: 'decimal',
-                superlative: 'decimal'
+                superlative: 'decimal',
             },
-            'decisive': {
+            decisive: {
                 positive: 'decisive',
                 comparative: 'more decisive',
-                superlative: 'most decisive'
+                superlative: 'most decisive',
             },
-            'deep': {
+            deep: {
                 positive: 'deep',
                 comparative: 'deeper',
-                superlative: 'deepest'
+                superlative: 'deepest',
             },
-            'defenseless': {
+            defenseless: {
                 positive: 'defenseless',
                 comparative: 'more defenseless',
-                superlative: 'most defenseless'
+                superlative: 'most defenseless',
             },
-            'defensive': {
+            defensive: {
                 positive: 'defensive',
                 comparative: 'more defensive',
-                superlative: 'most defensive'
+                superlative: 'most defensive',
             },
-            'defiant': {
+            defiant: {
                 positive: 'defiant',
                 comparative: 'more defiant',
-                superlative: 'most defiant'
+                superlative: 'most defiant',
             },
-            'deficient': {
+            deficient: {
                 positive: 'deficient',
                 comparative: 'more deficient',
-                superlative: 'most deficient'
+                superlative: 'most deficient',
             },
-            'definite': {
+            definite: {
                 positive: 'definite',
                 comparative: 'more definite',
-                superlative: 'most definite'
+                superlative: 'most definite',
             },
-            'delectable': {
+            delectable: {
                 positive: 'delectable',
                 comparative: 'more delectable',
-                superlative: 'most delectable'
+                superlative: 'most delectable',
             },
-            'delicious': {
+            delicious: {
                 positive: 'delicious',
                 comparative: 'more delicious',
-                superlative: 'most delicious'
+                superlative: 'most delicious',
             },
-            'delightful': {
+            delightful: {
                 positive: 'delightful',
                 comparative: 'more delightful',
-                superlative: 'most delightful'
+                superlative: 'most delightful',
             },
-            'delirious': {
+            delirious: {
                 positive: 'delirious',
                 comparative: 'more delirious',
-                superlative: 'most delirious'
+                superlative: 'most delirious',
             },
-            'demanding': {
+            demanding: {
                 positive: 'demanding',
                 comparative: 'more demanding',
-                superlative: 'most demanding'
+                superlative: 'most demanding',
             },
-            'dense': {
+            dense: {
                 positive: 'dense',
                 comparative: 'denser',
-                superlative: 'densest'
+                superlative: 'densest',
             },
-            'dental': {
+            dental: {
                 positive: 'dental',
                 comparative: 'more dental',
-                superlative: 'most dental'
+                superlative: 'most dental',
             },
-            'dependable': {
+            dependable: {
                 positive: 'dependable',
                 comparative: 'more dependable',
-                superlative: 'most dependable'
+                superlative: 'most dependable',
             },
-            'dependent': {
+            dependent: {
                 positive: 'dependent',
                 comparative: 'more dependent',
-                superlative: 'most dependent'
+                superlative: 'most dependent',
             },
-            'descriptive': {
+            descriptive: {
                 positive: 'descriptive',
                 comparative: 'more descriptive',
-                superlative: 'most descriptive'
+                superlative: 'most descriptive',
             },
-            'deserted': {
+            deserted: {
                 positive: 'deserted',
                 comparative: 'more deserted',
-                superlative: 'most deserted'
+                superlative: 'most deserted',
             },
-            'detailed': {
+            detailed: {
                 positive: 'detailed',
                 comparative: 'more detailed',
-                superlative: 'most detailed'
+                superlative: 'most detailed',
             },
-            'determined': {
+            determined: {
                 positive: 'determined',
                 comparative: 'more determined',
-                superlative: 'most determined'
+                superlative: 'most determined',
             },
-            'devoted': {
+            devoted: {
                 positive: 'devoted',
                 comparative: 'more devoted',
-                superlative: 'most devoted'
+                superlative: 'most devoted',
             },
-            'different': {
+            different: {
                 positive: 'different',
                 comparative: 'more different',
-                superlative: 'most different'
+                superlative: 'most different',
             },
-            'difficult': {
+            difficult: {
                 positive: 'difficult',
                 comparative: 'more difficult',
-                superlative: 'most difficult'
+                superlative: 'most difficult',
             },
-            'digital': {
+            digital: {
                 positive: 'digital',
                 comparative: 'digital',
-                superlative: 'digital'
+                superlative: 'digital',
             },
-            'diligent': {
+            diligent: {
                 positive: 'diligent',
                 comparative: 'more diligent',
-                superlative: 'most diligent'
+                superlative: 'most diligent',
             },
-            'dim': {
+            dim: {
                 positive: 'dim',
                 comparative: 'dimmer',
-                superlative: 'dimmest'
+                superlative: 'dimmest',
             },
-            'dimpled': {
+            dimpled: {
                 positive: 'dimpled',
                 comparative: 'more dimpled',
-                superlative: 'most dimpled'
+                superlative: 'most dimpled',
             },
-            'dimwitted': {
+            dimwitted: {
                 positive: 'dimwitted',
                 comparative: 'more dimwitted',
-                superlative: 'most dimwitted'
+                superlative: 'most dimwitted',
             },
-            'direct': {
+            direct: {
                 positive: 'direct',
                 comparative: 'directer',
-                superlative: 'directest'
+                superlative: 'directest',
             },
-            'dirty': {
+            dirty: {
                 positive: 'dirty',
                 comparative: 'dirtier',
-                superlative: 'dirtiest'
+                superlative: 'dirtiest',
             },
-            'disastrous': {
+            disastrous: {
                 positive: 'disastrous',
                 comparative: 'more disastrous',
-                superlative: 'most disastrous'
+                superlative: 'most disastrous',
             },
-            'discrete': {
+            discrete: {
                 positive: 'discrete',
                 comparative: 'more discrete',
-                superlative: 'most discrete'
+                superlative: 'most discrete',
             },
-            'disgusting': {
+            disgusting: {
                 positive: 'disgusting',
                 comparative: 'more disgusting',
-                superlative: 'most disgusting'
+                superlative: 'most disgusting',
             },
-            'dishonest': {
+            dishonest: {
                 positive: 'dishonest',
                 comparative: 'more dishonest',
-                superlative: 'most dishonest'
+                superlative: 'most dishonest',
             },
-            'disloyal': {
+            disloyal: {
                 positive: 'disloyal',
                 comparative: 'more disloyal',
-                superlative: 'most disloyal'
+                superlative: 'most disloyal',
             },
-            'dismal': {
+            dismal: {
                 positive: 'dismal',
                 comparative: 'more dismal',
-                superlative: 'most dismal'
+                superlative: 'most dismal',
             },
-            'distant': {
+            distant: {
                 positive: 'distant',
                 comparative: 'more distant',
-                superlative: 'most distant'
+                superlative: 'most distant',
             },
-            'distinct': {
+            distinct: {
                 positive: 'distinct',
                 comparative: 'more distinct',
-                superlative: 'most distinct'
+                superlative: 'most distinct',
             },
-            'distorted': {
+            distorted: {
                 positive: 'distorted',
                 comparative: 'more distorted',
-                superlative: 'most distorted'
+                superlative: 'most distorted',
             },
-            'dizzy': {
+            dizzy: {
                 positive: 'dizzy',
                 comparative: 'dizzier',
-                superlative: 'dizziest'
+                superlative: 'dizziest',
             },
-            'dopey': {
+            dopey: {
                 positive: 'dopey',
                 comparative: 'more dopey',
-                superlative: 'most dopey'
+                superlative: 'most dopey',
             },
-            'doting': {
+            doting: {
                 positive: 'doting',
                 comparative: 'more doting',
-                superlative: 'most doting'
+                superlative: 'most doting',
             },
-            'double': {
+            double: {
                 positive: 'double',
                 comparative: 'double',
-                superlative: 'double'
+                superlative: 'double',
             },
-            'downright': {
+            downright: {
                 positive: 'downright',
                 comparative: 'more downright',
-                superlative: 'most downright'
+                superlative: 'most downright',
             },
-            'drab': {
+            drab: {
                 positive: 'drab',
                 comparative: 'drabber',
-                superlative: 'drabbest'
+                superlative: 'drabbest',
             },
-            'drafty': {
+            drafty: {
                 positive: 'drafty',
                 comparative: 'more drafty',
-                superlative: 'most drafty'
+                superlative: 'most drafty',
             },
-            'dramatic': {
+            dramatic: {
                 positive: 'dramatic',
                 comparative: 'more dramatic',
-                superlative: 'most dramatic'
+                superlative: 'most dramatic',
             },
-            'dreary': {
+            dreary: {
                 positive: 'dreary',
                 comparative: 'more dreary',
-                superlative: 'most dreary'
+                superlative: 'most dreary',
             },
-            'droopy': {
+            droopy: {
                 positive: 'droopy',
                 comparative: 'droopier',
-                superlative: 'droopiest'
+                superlative: 'droopiest',
             },
-            'dry': {
+            dry: {
                 positive: 'dry',
                 comparative: 'drier',
-                superlative: 'driest'
+                superlative: 'driest',
             },
-            'dual': {
+            dual: {
                 positive: 'dual',
                 comparative: 'dual',
-                superlative: 'dual'
+                superlative: 'dual',
             },
-            'dull': {
+            dull: {
                 positive: 'dull',
                 comparative: 'duller',
-                superlative: 'dullest'
+                superlative: 'dullest',
             },
-            'dumb': {
+            dumb: {
                 positive: 'dumb',
                 comparative: 'dumber',
-                superlative: 'dumbest'
+                superlative: 'dumbest',
             },
-            'dusty': {
+            dusty: {
                 positive: 'dusty',
                 comparative: 'dustier',
-                superlative: 'dustiest'
+                superlative: 'dustiest',
             },
-            'dutiful': {
+            dutiful: {
                 positive: 'dutiful',
                 comparative: 'more dutiful',
-                superlative: 'most dutiful'
+                superlative: 'most dutiful',
             },
-            'eager': {
+            eager: {
                 positive: 'eager',
                 comparative: 'eagerer',
-                superlative: 'eagerest'
+                superlative: 'eagerest',
             },
-            'early': {
+            early: {
                 positive: 'early',
                 comparative: 'earlier',
-                superlative: 'earliest'
+                superlative: 'earliest',
             },
-            'earnest': {
+            earnest: {
                 positive: 'earnest',
                 comparative: 'more earnest',
-                superlative: 'most earnest'
+                superlative: 'most earnest',
             },
-            'easy': {
+            easy: {
                 positive: 'easy',
                 comparative: 'easier',
-                superlative: 'easiest'
+                superlative: 'easiest',
             },
             'easy-going': {
                 positive: 'easy-going',
                 comparative: 'more easy-going',
-                superlative: 'most easy-going'
+                superlative: 'most easy-going',
             },
-            'ecstatic': {
+            ecstatic: {
                 positive: 'ecstatic',
                 comparative: 'more ecstatic',
-                superlative: 'most ecstatic'
+                superlative: 'most ecstatic',
             },
-            'edible': {
+            edible: {
                 positive: 'edible',
                 comparative: 'more edible',
-                superlative: 'most edible'
+                superlative: 'most edible',
             },
-            'educated': {
+            educated: {
                 positive: 'educated',
                 comparative: 'more educated',
-                superlative: 'most educated'
+                superlative: 'most educated',
             },
-            'elaborate': {
+            elaborate: {
                 positive: 'elaborate',
                 comparative: 'more elaborate',
-                superlative: 'most elaborate'
+                superlative: 'most elaborate',
             },
-            'elastic': {
+            elastic: {
                 positive: 'elastic',
                 comparative: 'more elastic',
-                superlative: 'most elastic'
+                superlative: 'most elastic',
             },
-            'elated': {
+            elated: {
                 positive: 'elated',
                 comparative: 'more elated',
-                superlative: 'most elated'
+                superlative: 'most elated',
             },
-            'elderly': {
+            elderly: {
                 positive: 'elderly',
                 comparative: 'elderly',
-                superlative: 'elderly'
+                superlative: 'elderly',
             },
-            'electric': {
+            electric: {
                 positive: 'electric',
                 comparative: 'electric',
-                superlative: 'electric'
+                superlative: 'electric',
             },
-            'elegant': {
+            elegant: {
                 positive: 'elegant',
                 comparative: 'more elegant',
-                superlative: 'most elegant'
+                superlative: 'most elegant',
             },
-            'elementary': {
+            elementary: {
                 positive: 'elementary',
                 comparative: 'more elementary',
-                superlative: 'most elementary'
+                superlative: 'most elementary',
             },
-            'elliptical': {
+            elliptical: {
                 positive: 'elliptical',
                 comparative: 'more elliptical',
-                superlative: 'most elliptical'
+                superlative: 'most elliptical',
             },
-            'embarrassed': {
+            embarrassed: {
                 positive: 'embarrassed',
                 comparative: 'more embarrassed',
-                superlative: 'most embarrassed'
+                superlative: 'most embarrassed',
             },
-            'embellished': {
+            embellished: {
                 positive: 'embellished',
                 comparative: 'more embellished',
-                superlative: 'most embellished'
+                superlative: 'most embellished',
             },
-            'eminent': {
+            eminent: {
                 positive: 'eminent',
                 comparative: 'more eminent',
-                superlative: 'most eminent'
+                superlative: 'most eminent',
             },
-            'emotional': {
+            emotional: {
                 positive: 'emotional',
                 comparative: 'more emotional',
-                superlative: 'most emotional'
+                superlative: 'most emotional',
             },
-            'empty': {
+            empty: {
                 positive: 'empty',
                 comparative: 'emptier',
-                superlative: 'emptiest'
+                superlative: 'emptiest',
             },
-            'enchanted': {
+            enchanted: {
                 positive: 'enchanted',
                 comparative: 'more enchanted',
-                superlative: 'most enchanted'
+                superlative: 'most enchanted',
             },
-            'enchanting': {
+            enchanting: {
                 positive: 'enchanting',
                 comparative: 'more enchanting',
-                superlative: 'most enchanting'
+                superlative: 'most enchanting',
             },
-            'energetic': {
+            energetic: {
                 positive: 'energetic',
                 comparative: 'more energetic',
-                superlative: 'most energetic'
+                superlative: 'most energetic',
             },
-            'enjoyable': {
+            enjoyable: {
                 positive: 'enjoyable',
                 comparative: 'more enjoyable',
-                superlative: 'most enjoyable'
+                superlative: 'most enjoyable',
             },
-            'enlightened': {
+            enlightened: {
                 positive: 'enlightened',
                 comparative: 'more enlightened',
-                superlative: 'most enlightened'
+                superlative: 'most enlightened',
             },
-            'enormous': {
+            enormous: {
                 positive: 'enormous',
                 comparative: 'more enormous',
-                superlative: 'most enormous'
+                superlative: 'most enormous',
             },
-            'enraged': {
+            enraged: {
                 positive: 'enraged',
                 comparative: 'more enraged',
-                superlative: 'most enraged'
+                superlative: 'most enraged',
             },
-            'entire': {
+            entire: {
                 positive: 'entire',
                 comparative: 'entire',
-                superlative: 'entire'
+                superlative: 'entire',
             },
-            'envious': {
+            envious: {
                 positive: 'envious',
                 comparative: 'more envious',
-                superlative: 'most envious'
+                superlative: 'most envious',
             },
-            'equal': {
+            equal: {
                 positive: 'equal',
                 comparative: 'more equal',
-                superlative: 'most equal'
+                superlative: 'most equal',
             },
-            'equatorial': {
+            equatorial: {
                 positive: 'equatorial',
                 comparative: 'more equatorial',
-                superlative: 'most equatorial'
+                superlative: 'most equatorial',
             },
-            'essential': {
+            essential: {
                 positive: 'essential',
                 comparative: 'more essential',
-                superlative: 'most essential'
+                superlative: 'most essential',
             },
-            'esteemed': {
+            esteemed: {
                 positive: 'esteemed',
                 comparative: 'more esteemed',
-                superlative: 'most esteemed'
+                superlative: 'most esteemed',
             },
-            'ethical': {
+            ethical: {
                 positive: 'ethical',
                 comparative: 'more ethical',
-                superlative: 'most ethical'
+                superlative: 'most ethical',
             },
-            'euphoric': {
+            euphoric: {
                 positive: 'euphoric',
                 comparative: 'more euphoric',
-                superlative: 'most euphoric'
+                superlative: 'most euphoric',
             },
-            'even': {
+            even: {
                 positive: 'even',
                 comparative: 'more even',
-                superlative: 'most even'
+                superlative: 'most even',
             },
-            'evergreen': {
+            evergreen: {
                 positive: 'evergreen',
                 comparative: 'evergreen',
-                superlative: 'evergreen'
+                superlative: 'evergreen',
             },
-            'everlasting': {
+            everlasting: {
                 positive: 'everlasting',
                 comparative: 'more everlasting',
-                superlative: 'most everlasting'
+                superlative: 'most everlasting',
             },
-            'evil': {
+            evil: {
                 positive: 'evil',
                 comparative: 'worse',
-                superlative: 'worst'
+                superlative: 'worst',
             },
-            'excellent': {
+            excellent: {
                 positive: 'excellent',
                 comparative: 'more excellent',
-                superlative: 'most excellent'
+                superlative: 'most excellent',
             },
-            'excitable': {
+            excitable: {
                 positive: 'excitable',
                 comparative: 'more excitable',
-                superlative: 'most excitable'
+                superlative: 'most excitable',
             },
-            'excited': {
+            excited: {
                 positive: 'excited',
                 comparative: 'more excited',
-                superlative: 'most excited'
+                superlative: 'most excited',
             },
-            'exciting': {
+            exciting: {
                 positive: 'exciting',
                 comparative: 'more exciting',
-                superlative: 'most exciting'
+                superlative: 'most exciting',
             },
-            'exemplary': {
+            exemplary: {
                 positive: 'exemplary',
                 comparative: 'more exemplary',
-                superlative: 'most exemplary'
+                superlative: 'most exemplary',
             },
-            'exhausted': {
+            exhausted: {
                 positive: 'exhausted',
                 comparative: 'more exhausted',
-                superlative: 'most exhausted'
+                superlative: 'most exhausted',
             },
-            'exotic': {
+            exotic: {
                 positive: 'exotic',
                 comparative: 'more exotic',
-                superlative: 'most exotic'
+                superlative: 'most exotic',
             },
-            'expensive': {
+            expensive: {
                 positive: 'expensive',
                 comparative: 'more expensive',
-                superlative: 'most expensive'
+                superlative: 'most expensive',
             },
-            'experienced': {
+            experienced: {
                 positive: 'experienced',
                 comparative: 'more experienced',
-                superlative: 'most experienced'
+                superlative: 'most experienced',
             },
-            'expert': {
+            expert: {
                 positive: 'expert',
                 comparative: 'more expert',
-                superlative: 'most expert'
+                superlative: 'most expert',
             },
             'extra-large': {
                 positive: 'extra-large',
                 comparative: 'extra-large',
-                superlative: 'extra-large'
+                superlative: 'extra-large',
             },
-            'extraneous': {
+            extraneous: {
                 positive: 'extraneous',
                 comparative: 'extraneous',
-                superlative: 'extraneous'
+                superlative: 'extraneous',
             },
             'extra-small': {
                 positive: 'extra-small',
                 comparative: 'extra-small',
-                superlative: 'extra-small'
+                superlative: 'extra-small',
             },
-            'extroverted': {
+            extroverted: {
                 positive: 'extroverted',
                 comparative: 'extroverted',
-                superlative: 'extroverted'
+                superlative: 'extroverted',
             },
-            'fabulous': {
+            fabulous: {
                 positive: 'fabulous',
                 comparative: 'more fabulous',
-                superlative: 'most fabulous'
+                superlative: 'most fabulous',
             },
-            'faint': {
+            faint: {
                 positive: 'faint',
                 comparative: 'fainter',
-                superlative: 'faintest'
+                superlative: 'faintest',
             },
-            'fair': {
+            fair: {
                 positive: 'fair',
                 comparative: 'fairer',
-                superlative: 'fairest'
+                superlative: 'fairest',
             },
-            'faithful': {
+            faithful: {
                 positive: 'faithful',
                 comparative: 'more faithful',
-                superlative: 'most faithful'
+                superlative: 'most faithful',
             },
-            'fake': {
+            fake: {
                 positive: 'fake',
                 comparative: 'more fake',
-                superlative: 'most fake'
+                superlative: 'most fake',
             },
-            'false': {
+            false: {
                 positive: 'false',
                 comparative: 'falser',
-                superlative: 'falsest'
+                superlative: 'falsest',
             },
-            'familiar': {
+            familiar: {
                 positive: 'familiar',
                 comparative: 'more familiar',
-                superlative: 'most familiar'
+                superlative: 'most familiar',
             },
-            'famous': {
+            famous: {
                 positive: 'famous',
                 comparative: 'more famous',
-                superlative: 'most famous'
+                superlative: 'most famous',
             },
-            'fancy': {
+            fancy: {
                 positive: 'fancy',
                 comparative: 'fancier',
-                superlative: 'fanciest'
+                superlative: 'fanciest',
             },
-            'fantastic': {
+            fantastic: {
                 positive: 'fantastic',
                 comparative: 'more fantastic',
-                superlative: 'most fantastic'
+                superlative: 'most fantastic',
             },
-            'far': {
+            far: {
                 positive: 'far',
                 comparative: 'further (place or time) OR farther (place)',
-                superlative: 'furthest (place or time) OR farthest (place)'
+                superlative: 'furthest (place or time) OR farthest (place)',
             },
-            'faraway': {
+            faraway: {
                 positive: 'faraway',
                 comparative: 'faraway',
-                superlative: 'faraway'
+                superlative: 'faraway',
             },
             'far-flung': {
                 positive: 'far-flung',
                 comparative: 'more far-flung',
-                superlative: 'most far-flung'
+                superlative: 'most far-flung',
             },
             'far-off': {
                 positive: 'far-off',
                 comparative: 'more far-off',
-                superlative: 'most far-off'
+                superlative: 'most far-off',
             },
-            'fast': {
+            fast: {
                 positive: 'fast',
                 comparative: 'faster',
-                superlative: 'fastest'
+                superlative: 'fastest',
             },
-            'fat': {
+            fat: {
                 positive: 'fat',
                 comparative: 'fatter',
-                superlative: 'fattest'
+                superlative: 'fattest',
             },
-            'fatal': {
+            fatal: {
                 positive: 'fatal',
                 comparative: 'fatal',
-                superlative: 'fatal'
+                superlative: 'fatal',
             },
-            'fatherly': {
+            fatherly: {
                 positive: 'fatherly',
                 comparative: 'more fatherly',
-                superlative: 'most fatherly'
+                superlative: 'most fatherly',
             },
-            'favorable': {
+            favorable: {
                 positive: 'favorable',
                 comparative: 'more favorable',
-                superlative: 'most favorable'
+                superlative: 'most favorable',
             },
-            'favorite': {
+            favorite: {
                 positive: 'favorite',
                 comparative: 'more favorite',
-                superlative: 'most favorite'
+                superlative: 'most favorite',
             },
-            'fearful': {
+            fearful: {
                 positive: 'fearful',
                 comparative: 'more fearful',
-                superlative: 'most fearful'
+                superlative: 'most fearful',
             },
-            'fearless': {
+            fearless: {
                 positive: 'fearless',
                 comparative: 'more fearless',
-                superlative: 'most fearless'
+                superlative: 'most fearless',
             },
-            'feisty': {
+            feisty: {
                 positive: 'feisty',
                 comparative: 'more feisty',
-                superlative: 'most feisty'
+                superlative: 'most feisty',
             },
-            'feline': {
+            feline: {
                 positive: 'feline',
                 comparative: 'more feline',
-                superlative: 'most feline'
+                superlative: 'most feline',
             },
-            'female': {
+            female: {
                 positive: 'female',
                 comparative: 'female',
-                superlative: 'female'
+                superlative: 'female',
             },
-            'feminine': {
+            feminine: {
                 positive: 'feminine',
                 comparative: 'more feminine',
-                superlative: 'most feminine'
+                superlative: 'most feminine',
             },
-            'few': {
+            few: {
                 positive: 'few',
                 comparative: 'fewer',
-                superlative: 'fewest'
+                superlative: 'fewest',
             },
-            'fickle': {
+            fickle: {
                 positive: 'fickle',
                 comparative: 'fickler',
-                superlative: 'ficklest'
+                superlative: 'ficklest',
             },
-            'fierce': {
+            fierce: {
                 positive: 'fierce',
                 comparative: 'fiercer',
-                superlative: 'fiercest'
+                superlative: 'fiercest',
             },
-            'filthy': {
+            filthy: {
                 positive: 'filthy',
                 comparative: 'filthier',
-                superlative: 'filthiest'
+                superlative: 'filthiest',
             },
-            'fine': {
+            fine: {
                 positive: 'fine',
                 comparative: 'finer',
-                superlative: 'finest'
+                superlative: 'finest',
             },
-            'finished': {
+            finished: {
                 positive: 'finished',
                 comparative: 'more finished',
-                superlative: 'most finished'
+                superlative: 'most finished',
             },
-            'firm': {
+            firm: {
                 positive: 'firm',
                 comparative: 'firmer',
-                superlative: 'firmest'
+                superlative: 'firmest',
             },
-            'first': {
+            first: {
                 positive: 'first',
                 comparative: 'first',
-                superlative: 'first'
+                superlative: 'first',
             },
-            'firsthand': {
+            firsthand: {
                 positive: 'firsthand',
                 comparative: 'firsthand',
-                superlative: 'firsthand'
+                superlative: 'firsthand',
             },
-            'fit': {
+            fit: {
                 positive: 'fit',
                 comparative: 'fitter',
-                superlative: 'fittest'
+                superlative: 'fittest',
             },
-            'fitting': {
+            fitting: {
                 positive: 'fitting',
                 comparative: 'more fitting',
-                superlative: 'most fitting'
+                superlative: 'most fitting',
             },
-            'fixed': {
+            fixed: {
                 positive: 'fixed',
                 comparative: 'more fixed',
-                superlative: 'most fixed'
+                superlative: 'most fixed',
             },
-            'flaky': {
+            flaky: {
                 positive: 'flaky',
                 comparative: 'flakier',
-                superlative: 'flakiest'
+                superlative: 'flakiest',
             },
-            'flamboyant': {
+            flamboyant: {
                 positive: 'flamboyant',
                 comparative: 'more flamboyant',
-                superlative: 'most flamboyant'
+                superlative: 'most flamboyant',
             },
-            'flashy': {
+            flashy: {
                 positive: 'flashy',
                 comparative: 'flashier',
-                superlative: 'flashiest'
+                superlative: 'flashiest',
             },
-            'flat': {
+            flat: {
                 positive: 'flat',
                 comparative: 'flatter',
-                superlative: 'flattest'
+                superlative: 'flattest',
             },
-            'flawed': {
+            flawed: {
                 positive: 'flawed',
                 comparative: 'more flawed',
-                superlative: 'most flawed'
+                superlative: 'most flawed',
             },
-            'flawless': {
+            flawless: {
                 positive: 'flawless',
                 comparative: 'more flawless',
-                superlative: 'most flawless'
+                superlative: 'most flawless',
             },
-            'flimsy': {
+            flimsy: {
                 positive: 'flimsy',
                 comparative: 'more flimsy',
-                superlative: 'most flimsy'
+                superlative: 'most flimsy',
             },
-            'flippant': {
+            flippant: {
                 positive: 'flippant',
                 comparative: 'more flippant',
-                superlative: 'most flippant'
+                superlative: 'most flippant',
             },
-            'flowery': {
+            flowery: {
                 positive: 'flowery',
                 comparative: 'more flowery',
-                superlative: 'most flowery'
+                superlative: 'most flowery',
             },
-            'fluffy': {
+            fluffy: {
                 positive: 'fluffy',
                 comparative: 'fluffier',
-                superlative: 'fluffiest'
+                superlative: 'fluffiest',
             },
-            'fluid': {
+            fluid: {
                 positive: 'fluid',
                 comparative: 'more fluid',
-                superlative: 'most fluid'
+                superlative: 'most fluid',
             },
-            'flustered': {
+            flustered: {
                 positive: 'flustered',
                 comparative: 'more flustered',
-                superlative: 'most flustered'
+                superlative: 'most flustered',
             },
-            'focused': {
+            focused: {
                 positive: 'focused',
                 comparative: 'more focused',
-                superlative: 'most focused'
+                superlative: 'most focused',
             },
-            'fond': {
+            fond: {
                 positive: 'fond',
                 comparative: 'fonder',
-                superlative: 'fondest'
+                superlative: 'fondest',
             },
-            'foolhardy': {
+            foolhardy: {
                 positive: 'foolhardy',
                 comparative: 'foolhardier',
-                superlative: 'follhardiest'
+                superlative: 'follhardiest',
             },
-            'foolish': {
+            foolish: {
                 positive: 'foolish',
                 comparative: 'more foolish',
-                superlative: 'most foolish'
+                superlative: 'most foolish',
             },
-            'forceful': {
+            forceful: {
                 positive: 'forceful',
                 comparative: 'more forceful',
-                superlative: 'most forceful'
+                superlative: 'most forceful',
             },
-            'fore': {
+            fore: {
                 positive: 'fore',
                 comparative: 'former',
-                superlative: 'first'
+                superlative: 'first',
             },
             // 'fore': {
             //     positive: 'fore',
             //     comparative: 'former',
             //     superlative: 'formost'
             // },
-            'forgetful': {
+            forgetful: {
                 positive: 'forgetful',
                 comparative: 'more forgetful',
-                superlative: 'most forgetful'
+                superlative: 'most forgetful',
             },
-            'forked': {
+            forked: {
                 positive: 'forked',
                 comparative: 'more forked',
-                superlative: 'most forked'
+                superlative: 'most forked',
             },
-            'formal': {
+            formal: {
                 positive: 'formal',
                 comparative: 'more formal',
-                superlative: 'most formal'
+                superlative: 'most formal',
             },
-            'forsaken': {
+            forsaken: {
                 positive: 'forsaken',
                 comparative: 'more forsaken',
-                superlative: 'most forsaken'
+                superlative: 'most forsaken',
             },
-            'forthright': {
+            forthright: {
                 positive: 'forthright',
                 comparative: 'more forthright',
-                superlative: 'most forthright'
+                superlative: 'most forthright',
             },
-            'fortunate': {
+            fortunate: {
                 positive: 'fortunate',
                 comparative: 'more fortunate',
-                superlative: 'most fortunate'
+                superlative: 'most fortunate',
             },
-            'fragrant': {
+            fragrant: {
                 positive: 'fragrant',
                 comparative: 'more fragrant',
-                superlative: 'most fragrant'
+                superlative: 'most fragrant',
             },
-            'frail': {
+            frail: {
                 positive: 'frail',
                 comparative: 'frailer',
-                superlative: 'frailest'
+                superlative: 'frailest',
             },
-            'frank': {
+            frank: {
                 positive: 'frank',
                 comparative: 'franker',
-                superlative: 'frankest'
+                superlative: 'frankest',
             },
-            'frayed': {
+            frayed: {
                 positive: 'frayed',
                 comparative: 'more frayed',
-                superlative: 'most frayed'
+                superlative: 'most frayed',
             },
-            'free': {
+            free: {
                 positive: 'free',
                 comparative: 'freer',
-                superlative: 'freest'
+                superlative: 'freest',
             },
-            'french': {
+            french: {
                 positive: 'french',
                 comparative: 'more french',
-                superlative: 'most french'
+                superlative: 'most french',
             },
-            'frequent': {
+            frequent: {
                 positive: 'frequent',
                 comparative: 'more frequent',
-                superlative: 'most frequent'
+                superlative: 'most frequent',
             },
-            'fresh': {
+            fresh: {
                 positive: 'fresh',
                 comparative: 'fresher',
-                superlative: 'freshest'
+                superlative: 'freshest',
             },
-            'friendly': {
+            friendly: {
                 positive: 'friendly',
                 comparative: 'friendlier',
-                superlative: 'friendliest'
+                superlative: 'friendliest',
             },
-            'frightened': {
+            frightened: {
                 positive: 'frightened',
                 comparative: 'more frightened',
-                superlative: 'most frightened'
+                superlative: 'most frightened',
             },
-            'frightening': {
+            frightening: {
                 positive: 'frightening',
                 comparative: 'more frightening',
-                superlative: 'most frightening'
+                superlative: 'most frightening',
             },
-            'frigid': {
+            frigid: {
                 positive: 'frigid',
                 comparative: 'more frigid',
-                superlative: 'most frigid'
+                superlative: 'most frigid',
             },
-            'frilly': {
+            frilly: {
                 positive: 'frilly',
                 comparative: 'frillier',
-                superlative: 'frilliest'
+                superlative: 'frilliest',
             },
-            'frivolous': {
+            frivolous: {
                 positive: 'frivolous',
                 comparative: 'more frivolous',
-                superlative: 'most frivolous'
+                superlative: 'most frivolous',
             },
-            'frizzy': {
+            frizzy: {
                 positive: 'frizzy',
                 comparative: 'frizzier',
-                superlative: 'frizziest'
+                superlative: 'frizziest',
             },
-            'front': {
+            front: {
                 positive: 'front',
                 comparative: 'further front',
-                superlative: 'furthest front'
+                superlative: 'furthest front',
             },
-            'frosty': {
+            frosty: {
                 positive: 'frosty',
                 comparative: 'frostier',
-                superlative: 'frostiest'
+                superlative: 'frostiest',
             },
-            'frozen': {
+            frozen: {
                 positive: 'frozen',
                 comparative: 'more frozen',
-                superlative: 'most frozen'
+                superlative: 'most frozen',
             },
-            'frugal': {
+            frugal: {
                 positive: 'frugal',
                 comparative: 'more frugal',
-                superlative: 'most frugal'
+                superlative: 'most frugal',
             },
-            'fruitful': {
+            fruitful: {
                 positive: 'fruitful',
                 comparative: 'more fruitful',
-                superlative: 'most fruitful'
+                superlative: 'most fruitful',
             },
-            'full': {
+            full: {
                 positive: 'full',
                 comparative: 'fuller',
-                superlative: 'fullest'
+                superlative: 'fullest',
             },
-            'functional': {
+            functional: {
                 positive: 'functional',
                 comparative: 'more functional',
-                superlative: 'most functional'
+                superlative: 'most functional',
             },
-            'funny': {
+            funny: {
                 positive: 'funny',
                 comparative: 'funnier',
-                superlative: 'funniest'
+                superlative: 'funniest',
             },
-            'fussy': {
+            fussy: {
                 positive: 'fussy',
                 comparative: 'fussier',
-                superlative: 'fussiest'
+                superlative: 'fussiest',
             },
-            'gargantuan': {
+            gargantuan: {
                 positive: 'gargantuan',
                 comparative: 'more gargantuan',
-                superlative: 'most gargantuan'
+                superlative: 'most gargantuan',
             },
-            'gaseous': {
+            gaseous: {
                 positive: 'gaseous',
                 comparative: 'more gaseous',
-                superlative: 'most gaseous'
+                superlative: 'most gaseous',
             },
-            'general': {
+            general: {
                 positive: 'general',
                 comparative: 'more general',
-                superlative: 'most general'
+                superlative: 'most general',
             },
-            'generous': {
+            generous: {
                 positive: 'generous',
                 comparative: 'more generous',
-                superlative: 'most generous'
+                superlative: 'most generous',
             },
-            'gentle': {
+            gentle: {
                 positive: 'gentle',
                 comparative: 'gentler',
-                superlative: 'gentlest'
+                superlative: 'gentlest',
             },
-            'genuine': {
+            genuine: {
                 positive: 'genuine',
                 comparative: 'more genuine',
-                superlative: 'most genuine'
+                superlative: 'most genuine',
             },
-            'giant': {
+            giant: {
                 positive: 'giant',
                 comparative: 'giant',
-                superlative: 'giant'
+                superlative: 'giant',
             },
-            'giddy': {
+            giddy: {
                 positive: 'giddy',
                 comparative: 'giddier',
-                superlative: 'giddiest'
+                superlative: 'giddiest',
             },
-            'gifted': {
+            gifted: {
                 positive: 'gifted',
                 comparative: 'more gifted',
-                superlative: 'most gifted'
+                superlative: 'most gifted',
             },
-            'gigantic': {
+            gigantic: {
                 positive: 'gigantic',
                 comparative: 'more gigantic',
-                superlative: 'most gigantic'
+                superlative: 'most gigantic',
             },
-            'giving': {
+            giving: {
                 positive: 'giving',
                 comparative: 'more giving',
-                superlative: 'most giving'
+                superlative: 'most giving',
             },
-            'glamorous': {
+            glamorous: {
                 positive: 'glamorous',
                 comparative: 'more glamorous',
-                superlative: 'most glamorous'
+                superlative: 'most glamorous',
             },
-            'glaring': {
+            glaring: {
                 positive: 'glaring',
                 comparative: 'more glaring',
-                superlative: 'most glaring'
+                superlative: 'most glaring',
             },
-            'gleaming': {
+            gleaming: {
                 positive: 'gleaming',
                 comparative: 'more gleaming',
-                superlative: 'most gleaming'
+                superlative: 'most gleaming',
             },
-            'gleeful': {
+            gleeful: {
                 positive: 'gleeful',
                 comparative: 'more gleeful',
-                superlative: 'most gleeful'
+                superlative: 'most gleeful',
             },
-            'glittering': {
+            glittering: {
                 positive: 'glittering',
                 comparative: 'more glittering',
-                superlative: 'most glittering'
+                superlative: 'most glittering',
             },
-            'gloomy': {
+            gloomy: {
                 positive: 'gloomy',
                 comparative: 'gloomier',
-                superlative: 'gloomiest'
+                superlative: 'gloomiest',
             },
-            'glorious': {
+            glorious: {
                 positive: 'glorious',
                 comparative: 'more glorious',
-                superlative: 'most glorious'
+                superlative: 'most glorious',
             },
-            'glossy': {
+            glossy: {
                 positive: 'glossy',
                 comparative: 'glossier',
-                superlative: 'glossiest'
+                superlative: 'glossiest',
             },
-            'glum': {
+            glum: {
                 positive: 'glum',
                 comparative: 'glummer',
-                superlative: 'glummest'
+                superlative: 'glummest',
             },
-            'golden': {
+            golden: {
                 positive: 'golden',
                 comparative: 'more golden',
-                superlative: 'most golden'
+                superlative: 'most golden',
             },
             'good-natured': {
                 positive: 'good-natured',
                 comparative: 'more good-natured',
-                superlative: 'most good-natured'
+                superlative: 'most good-natured',
             },
-            'gorgeous': {
+            gorgeous: {
                 positive: 'gorgeous',
                 comparative: 'more gorgeous',
-                superlative: 'most gorgeous'
+                superlative: 'most gorgeous',
             },
-            'graceful': {
+            graceful: {
                 positive: 'graceful',
                 comparative: 'more graceful',
-                superlative: 'most graceful'
+                superlative: 'most graceful',
             },
-            'gracious': {
+            gracious: {
                 positive: 'gracious',
                 comparative: 'more gracious',
-                superlative: 'most gracious'
+                superlative: 'most gracious',
             },
-            'grand': {
+            grand: {
                 positive: 'grand',
                 comparative: 'grander',
-                superlative: 'grandest'
+                superlative: 'grandest',
             },
-            'grandiose': {
+            grandiose: {
                 positive: 'grandiose',
                 comparative: 'more grandiose',
-                superlative: 'most grandiose'
+                superlative: 'most grandiose',
             },
-            'granular': {
+            granular: {
                 positive: 'granular',
                 comparative: 'more granular',
-                superlative: 'most granular'
+                superlative: 'most granular',
             },
-            'grateful': {
+            grateful: {
                 positive: 'grateful',
                 comparative: 'more grateful',
-                superlative: 'most grateful'
+                superlative: 'most grateful',
             },
-            'grave': {
+            grave: {
                 positive: 'grave',
                 comparative: 'graver',
-                superlative: 'gravest'
+                superlative: 'gravest',
             },
-            'gray': {
+            gray: {
                 positive: 'gray',
                 comparative: 'grayer',
-                superlative: 'grayest'
+                superlative: 'grayest',
             },
-            'greasy': {
+            greasy: {
                 positive: 'greasy',
                 comparative: 'greasier',
-                superlative: 'greasiest'
+                superlative: 'greasiest',
             },
-            'great': {
+            great: {
                 positive: 'great',
                 comparative: 'greater',
-                superlative: 'greatest'
+                superlative: 'greatest',
             },
-            'greedy': {
+            greedy: {
                 positive: 'greedy',
                 comparative: 'greedier',
-                superlative: 'greediest'
+                superlative: 'greediest',
             },
-            'green': {
+            green: {
                 positive: 'green',
                 comparative: 'greener',
-                superlative: 'greenest'
+                superlative: 'greenest',
             },
-            'gregarious': {
+            gregarious: {
                 positive: 'gregarious',
                 comparative: 'more gregarious',
-                superlative: 'most gregarious'
+                superlative: 'most gregarious',
             },
-            'grim': {
+            grim: {
                 positive: 'grim',
                 comparative: 'grimmer',
-                superlative: 'grimmest'
+                superlative: 'grimmest',
             },
-            'grimy': {
+            grimy: {
                 positive: 'grimy',
                 comparative: 'grimier',
-                superlative: 'grimiest'
+                superlative: 'grimiest',
             },
-            'gripping': {
+            gripping: {
                 positive: 'gripping',
                 comparative: 'more gripping',
-                superlative: 'most gripping'
+                superlative: 'most gripping',
             },
-            'grizzled': {
+            grizzled: {
                 positive: 'grizzled',
                 comparative: 'more grizzled',
-                superlative: 'most grizzled'
+                superlative: 'most grizzled',
             },
-            'gross': {
+            gross: {
                 positive: 'gross',
                 comparative: 'grosser',
-                superlative: 'grossest'
+                superlative: 'grossest',
             },
-            'grotesque': {
+            grotesque: {
                 positive: 'grotesque',
                 comparative: 'grotesquer',
-                superlative: 'grotesqest'
+                superlative: 'grotesqest',
             },
-            'grouchy': {
+            grouchy: {
                 positive: 'grouchy',
                 comparative: 'grouchier',
-                superlative: 'grouchiest'
+                superlative: 'grouchiest',
             },
-            'grounded': {
+            grounded: {
                 positive: 'grounded',
                 comparative: 'more grounded',
-                superlative: 'most grounded'
+                superlative: 'most grounded',
             },
-            'growing': {
+            growing: {
                 positive: 'growing',
                 comparative: 'growing',
-                superlative: 'growing'
+                superlative: 'growing',
             },
-            'growling': {
+            growling: {
                 positive: 'growling',
                 comparative: 'growling',
-                superlative: 'growling'
+                superlative: 'growling',
             },
-            'grown': {
+            grown: {
                 positive: 'grown',
                 comparative: 'more grown',
-                superlative: 'most grown'
+                superlative: 'most grown',
             },
-            'grubby': {
+            grubby: {
                 positive: 'grubby',
                 comparative: 'grubbier',
-                superlative: 'grubbiest'
+                superlative: 'grubbiest',
             },
-            'gruesome': {
+            gruesome: {
                 positive: 'gruesome',
                 comparative: 'more gruesome',
-                superlative: 'most gruesome'
+                superlative: 'most gruesome',
             },
-            'grumpy': {
+            grumpy: {
                 positive: 'grumpy',
                 comparative: 'grumpier',
-                superlative: 'grumpiest'
+                superlative: 'grumpiest',
             },
-            'guilty': {
+            guilty: {
                 positive: 'guilty',
                 comparative: 'guilter',
-                superlative: 'guiltiest'
+                superlative: 'guiltiest',
             },
-            'gullible': {
+            gullible: {
                 positive: 'gullible',
                 comparative: 'more gullible',
-                superlative: 'most gullible'
+                superlative: 'most gullible',
             },
-            'gummy': {
+            gummy: {
                 positive: 'gummy',
                 comparative: 'gummier',
-                superlative: 'gummiest'
+                superlative: 'gummiest',
             },
-            'hairy': {
+            hairy: {
                 positive: 'hairy',
                 comparative: 'hairier',
-                superlative: 'hairiest'
+                superlative: 'hairiest',
             },
-            'half': {
+            half: {
                 positive: 'half',
                 comparative: 'half',
-                superlative: 'half'
+                superlative: 'half',
             },
-            'handmade': {
+            handmade: {
                 positive: 'handmade',
                 comparative: 'handmade',
-                superlative: 'handmade'
+                superlative: 'handmade',
             },
-            'handsome': {
+            handsome: {
                 positive: 'handsome',
                 comparative: 'more handsome',
-                superlative: 'most handsome'
+                superlative: 'most handsome',
             },
-            'handy': {
+            handy: {
                 positive: 'handy',
                 comparative: 'handier',
-                superlative: 'handiest'
+                superlative: 'handiest',
             },
-            'happy': {
+            happy: {
                 positive: 'happy',
                 comparative: 'happier',
-                superlative: 'happiest'
+                superlative: 'happiest',
             },
             'happy-go-lucky': {
                 positive: 'happy-go-lucky',
                 comparative: 'more happy-go-lucky',
-                superlative: 'most happy-go-lucky'
+                superlative: 'most happy-go-lucky',
             },
-            'hard': {
+            hard: {
                 positive: 'hard',
                 comparative: 'harder',
-                superlative: 'hardest'
+                superlative: 'hardest',
             },
-            'harmful': {
+            harmful: {
                 positive: 'harmful',
                 comparative: 'more harmful',
-                superlative: 'most harmful'
+                superlative: 'most harmful',
             },
-            'harmless': {
+            harmless: {
                 positive: 'harmless',
                 comparative: 'more harmless',
-                superlative: 'most harmless'
+                superlative: 'most harmless',
             },
-            'harmonious': {
+            harmonious: {
                 positive: 'harmonious',
                 comparative: 'more harmonious',
-                superlative: 'most harmonious'
+                superlative: 'most harmonious',
             },
-            'harsh': {
+            harsh: {
                 positive: 'harsh',
                 comparative: 'harsher',
-                superlative: 'harshest'
+                superlative: 'harshest',
             },
-            'hasty': {
+            hasty: {
                 positive: 'hasty',
                 comparative: 'hastier',
-                superlative: 'hastiest'
+                superlative: 'hastiest',
             },
-            'hateful': {
+            hateful: {
                 positive: 'hateful',
                 comparative: 'more hateful',
-                superlative: 'most hateful'
+                superlative: 'most hateful',
             },
-            'haunting': {
+            haunting: {
                 positive: 'haunting',
                 comparative: 'more haunting',
-                superlative: 'most haunting'
+                superlative: 'most haunting',
             },
-            'healthy': {
+            healthy: {
                 positive: 'healthy',
                 comparative: 'healthier',
-                superlative: 'healthiest'
+                superlative: 'healthiest',
             },
-            'heartfelt': {
+            heartfelt: {
                 positive: 'heartfelt',
                 comparative: 'more heartfelt',
-                superlative: 'most heartfelt'
+                superlative: 'most heartfelt',
             },
-            'hearty': {
+            hearty: {
                 positive: 'hearty',
                 comparative: 'heartier',
-                superlative: 'heartiest'
+                superlative: 'heartiest',
             },
-            'heavenly': {
+            heavenly: {
                 positive: 'heavenly',
                 comparative: 'more heavenly',
-                superlative: 'most heavenly'
+                superlative: 'most heavenly',
             },
-            'heavy': {
+            heavy: {
                 positive: 'heavy',
                 comparative: 'heavier',
-                superlative: 'heaviest'
+                superlative: 'heaviest',
             },
-            'hefty': {
+            hefty: {
                 positive: 'hefty',
                 comparative: 'heftier',
-                superlative: 'heftiest'
+                superlative: 'heftiest',
             },
-            'helpful': {
+            helpful: {
                 positive: 'helpful',
                 comparative: 'more helpful',
-                superlative: 'most helpful'
+                superlative: 'most helpful',
             },
-            'helpless': {
+            helpless: {
                 positive: 'helpless',
                 comparative: 'more helpless',
-                superlative: 'most helpless'
+                superlative: 'most helpless',
             },
-            'hidden': {
+            hidden: {
                 positive: 'hidden',
                 comparative: 'more hidden',
-                superlative: 'most hidden'
+                superlative: 'most hidden',
             },
-            'hideous': {
+            hideous: {
                 positive: 'hideous',
                 comparative: 'more hideous',
-                superlative: 'most hideous'
+                superlative: 'most hideous',
             },
-            'high': {
+            high: {
                 positive: 'high',
                 comparative: 'higher',
-                superlative: 'highest'
+                superlative: 'highest',
             },
             'high-level': {
                 positive: 'high-level',
                 comparative: 'high-level',
-                superlative: 'high-level'
+                superlative: 'high-level',
             },
-            'hilarious': {
+            hilarious: {
                 positive: 'hilarious',
                 comparative: 'more hilarious',
-                superlative: 'most hilarious'
+                superlative: 'most hilarious',
             },
-            'hip': {
+            hip: {
                 positive: 'hip',
                 comparative: 'hipper',
-                superlative: 'hippest'
+                superlative: 'hippest',
             },
-            'hoarse': {
+            hoarse: {
                 positive: 'hoarse',
                 comparative: 'hoarser',
-                superlative: 'hoarsest'
+                superlative: 'hoarsest',
             },
-            'hollow': {
+            hollow: {
                 positive: 'hollow',
                 comparative: 'hollower',
-                superlative: 'hollowest'
+                superlative: 'hollowest',
             },
-            'homely': {
+            homely: {
                 positive: 'homely',
                 comparative: 'more homely',
-                superlative: 'most homely'
+                superlative: 'most homely',
             },
-            'honest': {
+            honest: {
                 positive: 'honest',
                 comparative: 'more honest',
-                superlative: 'most honest'
+                superlative: 'most honest',
             },
-            'honorable': {
+            honorable: {
                 positive: 'honorable',
                 comparative: 'more honorable',
-                superlative: 'most honorable'
+                superlative: 'most honorable',
             },
-            'honored': {
+            honored: {
                 positive: 'honored',
                 comparative: 'more honored',
-                superlative: 'most honored'
+                superlative: 'most honored',
             },
-            'hopeful': {
+            hopeful: {
                 positive: 'hopeful',
                 comparative: 'more hopeful',
-                superlative: 'most hopeful'
+                superlative: 'most hopeful',
             },
-            'horrible': {
+            horrible: {
                 positive: 'horrible',
                 comparative: 'more horrible',
-                superlative: 'most horrible'
+                superlative: 'most horrible',
             },
-            'hospitable': {
+            hospitable: {
                 positive: 'hospitable',
                 comparative: 'more hospitable',
-                superlative: 'most hospitable'
+                superlative: 'most hospitable',
             },
-            'hot': {
+            hot: {
                 positive: 'hot',
                 comparative: 'hotter',
-                superlative: 'hottest'
+                superlative: 'hottest',
             },
-            'huge': {
+            huge: {
                 positive: 'huge',
                 comparative: 'huger',
-                superlative: 'hugest'
+                superlative: 'hugest',
             },
-            'humble': {
+            humble: {
                 positive: 'humble',
                 comparative: 'humbler',
-                superlative: 'humblest'
+                superlative: 'humblest',
             },
-            'humiliating': {
+            humiliating: {
                 positive: 'humiliating',
                 comparative: 'more humiliating',
-                superlative: 'most humiliating'
+                superlative: 'most humiliating',
             },
-            'humongous': {
+            humongous: {
                 positive: 'humongous',
                 comparative: 'more humongous',
-                superlative: 'most humongous'
+                superlative: 'most humongous',
             },
-            'hungry': {
+            hungry: {
                 positive: 'hungry',
                 comparative: 'hungrier',
-                superlative: 'hungriest'
+                superlative: 'hungriest',
             },
-            'hurtful': {
+            hurtful: {
                 positive: 'hurtful',
                 comparative: 'more hurtful',
-                superlative: 'most hurtful'
+                superlative: 'most hurtful',
             },
-            'husky': {
+            husky: {
                 positive: 'husky',
                 comparative: 'huskier',
-                superlative: 'huskiest'
+                superlative: 'huskiest',
             },
-            'icky': {
+            icky: {
                 positive: 'icky',
                 comparative: 'ickier',
-                superlative: 'ickiest'
+                superlative: 'ickiest',
             },
-            'icy': {
+            icy: {
                 positive: 'icy',
                 comparative: 'icier',
-                superlative: 'iciest'
+                superlative: 'iciest',
             },
-            'ideal': {
+            ideal: {
                 positive: 'ideal',
                 comparative: 'more ideal',
-                superlative: 'most ideal'
+                superlative: 'most ideal',
             },
-            'idealistic': {
+            idealistic: {
                 positive: 'idealistic',
                 comparative: 'more idealistic',
-                superlative: 'most idealistic'
+                superlative: 'most idealistic',
             },
-            'identical': {
+            identical: {
                 positive: 'identical',
                 comparative: 'more identical',
-                superlative: 'most identical'
+                superlative: 'most identical',
             },
-            'idiotic': {
+            idiotic: {
                 positive: 'idiotic',
                 comparative: 'more idiotic',
-                superlative: 'most idiotic'
+                superlative: 'most idiotic',
             },
-            'idle': {
+            idle: {
                 positive: 'idle',
                 comparative: 'more idle',
-                superlative: 'most idle'
+                superlative: 'most idle',
             },
-            'ignorant': {
+            ignorant: {
                 positive: 'ignorant',
                 comparative: 'more ignorant',
-                superlative: 'most ignorant'
+                superlative: 'most ignorant',
             },
-            'ill': {
+            ill: {
                 positive: 'ill',
                 comparative: 'worse',
-                superlative: 'worst'
+                superlative: 'worst',
             },
-            'illegal': {
+            illegal: {
                 positive: 'illegal',
                 comparative: 'more illegal',
-                superlative: 'most illegal'
+                superlative: 'most illegal',
             },
             'ill-fated': {
                 positive: 'ill-fated',
                 comparative: 'more ill-fated',
-                superlative: 'most ill-fated'
+                superlative: 'most ill-fated',
             },
             'ill-informed': {
                 positive: 'ill-informed',
                 comparative: 'more ill-informed',
-                superlative: 'most ill-informed'
+                superlative: 'most ill-informed',
             },
-            'illiterate': {
+            illiterate: {
                 positive: 'illiterate',
                 comparative: 'more illiterate',
-                superlative: 'most illiterate'
+                superlative: 'most illiterate',
             },
-            'illustrious': {
+            illustrious: {
                 positive: 'illustrious',
                 comparative: 'more illustrious',
-                superlative: 'most illustrious'
+                superlative: 'most illustrious',
             },
-            'imaginary': {
+            imaginary: {
                 positive: 'imaginary',
                 comparative: 'more imaginary',
-                superlative: 'most imaginary'
+                superlative: 'most imaginary',
             },
-            'imaginative': {
+            imaginative: {
                 positive: 'imaginative',
                 comparative: 'more imaginative',
-                superlative: 'most imaginative'
+                superlative: 'most imaginative',
             },
-            'immaculate': {
+            immaculate: {
                 positive: 'immaculate',
                 comparative: 'more immaculate',
-                superlative: 'most immaculate'
+                superlative: 'most immaculate',
             },
-            'immaterial': {
+            immaterial: {
                 positive: 'immaterial',
                 comparative: 'more immaterial',
-                superlative: 'most immaterial'
+                superlative: 'most immaterial',
             },
-            'immediate': {
+            immediate: {
                 positive: 'immediate',
                 comparative: 'more immediate',
-                superlative: 'most immediate'
+                superlative: 'most immediate',
             },
-            'immense': {
+            immense: {
                 positive: 'immense',
                 comparative: 'immenser',
-                superlative: 'immensest'
+                superlative: 'immensest',
             },
-            'impartial': {
+            impartial: {
                 positive: 'impartial',
                 comparative: 'more impartial',
-                superlative: 'most impartial'
+                superlative: 'most impartial',
             },
-            'impassioned': {
+            impassioned: {
                 positive: 'impassioned',
                 comparative: 'more impassioned',
-                superlative: 'most impassioned'
+                superlative: 'most impassioned',
             },
-            'impeccable': {
+            impeccable: {
                 positive: 'impeccable',
                 comparative: 'more impeccable',
-                superlative: 'most impeccable'
+                superlative: 'most impeccable',
             },
-            'imperfect': {
+            imperfect: {
                 positive: 'imperfect',
                 comparative: 'more imperfect',
-                superlative: 'most imperfect'
+                superlative: 'most imperfect',
             },
-            'imperturbable': {
+            imperturbable: {
                 positive: 'imperturbable',
                 comparative: 'more imperturbable',
-                superlative: 'most imperturbable'
+                superlative: 'most imperturbable',
             },
-            'impish': {
+            impish: {
                 positive: 'impish',
                 comparative: 'more impish',
-                superlative: 'most impish'
+                superlative: 'most impish',
             },
-            'impolite': {
+            impolite: {
                 positive: 'impolite',
                 comparative: 'impoliter',
-                superlative: 'impolitest'
+                superlative: 'impolitest',
             },
-            'important': {
+            important: {
                 positive: 'important',
                 comparative: 'more important',
-                superlative: 'most important'
+                superlative: 'most important',
             },
-            'impossible': {
+            impossible: {
                 positive: 'impossible',
                 comparative: 'more impossible',
-                superlative: 'most impossible'
+                superlative: 'most impossible',
             },
-            'impractical': {
+            impractical: {
                 positive: 'impractical',
                 comparative: 'more impractical',
-                superlative: 'most impractical'
+                superlative: 'most impractical',
             },
-            'impressionable': {
+            impressionable: {
                 positive: 'impressionable',
                 comparative: 'more impressionable',
-                superlative: 'most impressionable'
+                superlative: 'most impressionable',
             },
-            'impressive': {
+            impressive: {
                 positive: 'impressive',
                 comparative: 'more impressive',
-                superlative: 'most impressive'
+                superlative: 'most impressive',
             },
-            'improbable': {
+            improbable: {
                 positive: 'improbable',
                 comparative: 'more improbable',
-                superlative: 'most improbable'
+                superlative: 'most improbable',
             },
-            'impure': {
+            impure: {
                 positive: 'impure',
                 comparative: 'more impure',
-                superlative: 'most impure'
+                superlative: 'most impure',
             },
-            'in': {
+            in: {
                 positive: 'in',
                 comparative: 'inner',
-                superlative: 'innermost'
+                superlative: 'innermost',
             },
-            'inborn': {
+            inborn: {
                 positive: 'inborn',
                 comparative: 'inborn',
-                superlative: 'inborn'
+                superlative: 'inborn',
             },
-            'incomparable': {
+            incomparable: {
                 positive: 'incomparable',
                 comparative: 'more incomparable',
-                superlative: 'most incomparable'
+                superlative: 'most incomparable',
             },
-            'incompatible': {
+            incompatible: {
                 positive: 'incompatible',
                 comparative: 'more incompatible',
-                superlative: 'most incompatible'
+                superlative: 'most incompatible',
             },
-            'incomplete': {
+            incomplete: {
                 positive: 'incomplete',
                 comparative: 'more incomplete',
-                superlative: 'most incomplete'
+                superlative: 'most incomplete',
             },
-            'inconsequential': {
+            inconsequential: {
                 positive: 'inconsequential',
                 comparative: 'more inconsequential',
-                superlative: 'most inconsequential'
+                superlative: 'most inconsequential',
             },
-            'incredible': {
+            incredible: {
                 positive: 'incredible',
                 comparative: 'more incredible',
-                superlative: 'most incredible'
+                superlative: 'most incredible',
             },
-            'indelible': {
+            indelible: {
                 positive: 'indelible',
                 comparative: 'more indelible',
-                superlative: 'most indelible'
+                superlative: 'most indelible',
             },
-            'indolent': {
+            indolent: {
                 positive: 'indolent',
                 comparative: 'more indolent',
-                superlative: 'most indolent'
+                superlative: 'most indolent',
             },
-            'inexperienced': {
+            inexperienced: {
                 positive: 'inexperienced',
                 comparative: 'more inexperienced',
-                superlative: 'most inexperienced'
+                superlative: 'most inexperienced',
             },
-            'infamous': {
+            infamous: {
                 positive: 'infamous',
                 comparative: 'more infamous',
-                superlative: 'most infamous'
+                superlative: 'most infamous',
             },
-            'infantile': {
+            infantile: {
                 positive: 'infantile',
                 comparative: 'more infantile',
-                superlative: 'most infantile'
+                superlative: 'most infantile',
             },
-            'infatuated': {
+            infatuated: {
                 positive: 'infatuated',
                 comparative: 'more infatuated',
-                superlative: 'most infatuated'
+                superlative: 'most infatuated',
             },
-            'inferior': {
+            inferior: {
                 positive: 'inferior',
                 comparative: 'inferior',
-                superlative: 'inferior'
+                superlative: 'inferior',
             },
-            'infinite': {
+            infinite: {
                 positive: 'infinite',
                 comparative: 'more infinite',
-                superlative: 'most infinite'
+                superlative: 'most infinite',
             },
-            'informal': {
+            informal: {
                 positive: 'informal',
                 comparative: 'more informal',
-                superlative: 'most informal'
+                superlative: 'most informal',
             },
-            'innocent': {
+            innocent: {
                 positive: 'innocent',
                 comparative: 'more innocent',
-                superlative: 'most innocent'
+                superlative: 'most innocent',
             },
-            'insecure': {
+            insecure: {
                 positive: 'insecure',
                 comparative: 'more insecure',
-                superlative: 'most insecure'
+                superlative: 'most insecure',
             },
-            'insidious': {
+            insidious: {
                 positive: 'insidious',
                 comparative: 'more insidious',
-                superlative: 'most insidious'
+                superlative: 'most insidious',
             },
-            'insignificant': {
+            insignificant: {
                 positive: 'insignificant',
                 comparative: 'more insignificant',
-                superlative: 'most insignificant'
+                superlative: 'most insignificant',
             },
-            'insistent': {
+            insistent: {
                 positive: 'insistent',
                 comparative: 'more insistent',
-                superlative: 'most insistent'
+                superlative: 'most insistent',
             },
-            'instructive': {
+            instructive: {
                 positive: 'instructive',
                 comparative: 'more instructive',
-                superlative: 'most instructive'
+                superlative: 'most instructive',
             },
-            'insubstantial': {
+            insubstantial: {
                 positive: 'insubstantial',
                 comparative: 'more insubstantial',
-                superlative: 'most insubstantial'
+                superlative: 'most insubstantial',
             },
-            'intelligent': {
+            intelligent: {
                 positive: 'intelligent',
                 comparative: 'more intelligent',
-                superlative: 'most intelligent'
+                superlative: 'most intelligent',
             },
-            'intent': {
+            intent: {
                 positive: 'intent',
                 comparative: 'more intent',
-                superlative: 'most intent'
+                superlative: 'most intent',
             },
-            'intentional': {
+            intentional: {
                 positive: 'intentional',
                 comparative: 'more intentional',
-                superlative: 'most intentional'
+                superlative: 'most intentional',
             },
-            'interesting': {
+            interesting: {
                 positive: 'interesting',
                 comparative: 'more interesting',
-                superlative: 'most interesting'
+                superlative: 'most interesting',
             },
-            'internal': {
+            internal: {
                 positive: 'internal',
                 comparative: 'more internal',
-                superlative: 'most internal'
+                superlative: 'most internal',
             },
-            'international': {
+            international: {
                 positive: 'international',
                 comparative: 'more international',
-                superlative: 'most international'
+                superlative: 'most international',
             },
-            'intrepid': {
+            intrepid: {
                 positive: 'intrepid',
                 comparative: 'more intrepid',
-                superlative: 'most intrepid'
+                superlative: 'most intrepid',
             },
-            'ironclad': {
+            ironclad: {
                 positive: 'ironclad',
                 comparative: 'ironclad',
-                superlative: 'ironclad'
+                superlative: 'ironclad',
             },
-            'irresponsible': {
+            irresponsible: {
                 positive: 'irresponsible',
                 comparative: 'more irresponsible',
-                superlative: 'most irresponsible'
+                superlative: 'most irresponsible',
             },
-            'irritating': {
+            irritating: {
                 positive: 'irritating',
                 comparative: 'more irritating',
-                superlative: 'most irritating'
+                superlative: 'most irritating',
             },
-            'itchy': {
+            itchy: {
                 positive: 'itchy',
                 comparative: 'itchier',
-                superlative: 'itchiest'
+                superlative: 'itchiest',
             },
-            'jaded': {
+            jaded: {
                 positive: 'jaded',
                 comparative: 'more jaded',
-                superlative: 'most jaded'
+                superlative: 'most jaded',
             },
-            'jagged': {
+            jagged: {
                 positive: 'jagged',
                 comparative: 'jaggeder',
-                superlative: 'jaggedest'
+                superlative: 'jaggedest',
             },
-            'jaunty': {
+            jaunty: {
                 positive: 'jaunty',
                 comparative: 'jauntier',
-                superlative: 'jauntiest'
+                superlative: 'jauntiest',
             },
-            'jealous': {
+            jealous: {
                 positive: 'jealous',
                 comparative: 'more jealous',
-                superlative: 'most jealous'
+                superlative: 'most jealous',
             },
-            'jittery': {
+            jittery: {
                 positive: 'jittery',
                 comparative: 'jitterier',
-                superlative: 'jitteriest'
+                superlative: 'jitteriest',
             },
-            'joint': {
+            joint: {
                 positive: 'joint',
                 comparative: 'joint',
-                superlative: 'joint'
+                superlative: 'joint',
             },
-            'jolly': {
+            jolly: {
                 positive: 'jolly',
                 comparative: 'jollier',
-                superlative: 'jolliest'
+                superlative: 'jolliest',
             },
-            'jovial': {
+            jovial: {
                 positive: 'jovial',
                 comparative: 'more jovial',
-                superlative: 'most jovial'
+                superlative: 'most jovial',
             },
-            'joyful': {
+            joyful: {
                 positive: 'joyful',
                 comparative: 'more joyful',
-                superlative: 'most joyful'
+                superlative: 'most joyful',
             },
-            'joyous': {
+            joyous: {
                 positive: 'joyous',
                 comparative: 'more joyous',
-                superlative: 'most joyous'
+                superlative: 'most joyous',
             },
-            'jubilant': {
+            jubilant: {
                 positive: 'jubilant',
                 comparative: 'more jubilant',
-                superlative: 'most jubilant'
+                superlative: 'most jubilant',
             },
-            'judicious': {
+            judicious: {
                 positive: 'judicious',
                 comparative: 'more judicious',
-                superlative: 'most judicious'
+                superlative: 'most judicious',
             },
-            'juicy': {
+            juicy: {
                 positive: 'juicy',
                 comparative: 'juicier',
-                superlative: 'juiciest'
+                superlative: 'juiciest',
             },
-            'jumbo': {
+            jumbo: {
                 positive: 'jumbo',
                 comparative: 'jumbo',
-                superlative: 'jumbo'
+                superlative: 'jumbo',
             },
-            'jumpy': {
+            jumpy: {
                 positive: 'jumpy',
                 comparative: 'jumpier',
-                superlative: 'jumpiest'
+                superlative: 'jumpiest',
             },
-            'junior': {
+            junior: {
                 positive: 'junior',
                 comparative: 'junior',
-                superlative: 'junior'
+                superlative: 'junior',
             },
-            'juvenile': {
+            juvenile: {
                 positive: 'juvenile',
                 comparative: 'more juvenile',
-                superlative: 'most juvenile'
+                superlative: 'most juvenile',
             },
-            'kaleidoscopic': {
+            kaleidoscopic: {
                 positive: 'kaleidoscopic',
                 comparative: 'more kaleidoscopic',
-                superlative: 'most kaleidoscopic'
+                superlative: 'most kaleidoscopic',
             },
-            'keen': {
+            keen: {
                 positive: 'keen',
                 comparative: 'more keen',
-                superlative: 'most keen'
+                superlative: 'most keen',
             },
-            'key': {
+            key: {
                 positive: 'key',
                 comparative: 'more key',
-                superlative: 'most key'
+                superlative: 'most key',
             },
-            'kind': {
+            kind: {
                 positive: 'kind',
                 comparative: 'kinder',
-                superlative: 'kindest'
+                superlative: 'kindest',
             },
-            'kindhearted': {
+            kindhearted: {
                 positive: 'kindhearted',
                 comparative: 'more kindhearted',
-                superlative: 'most kindhearted'
+                superlative: 'most kindhearted',
             },
-            'kindly': {
+            kindly: {
                 positive: 'kindly',
                 comparative: 'kindler',
-                superlative: 'kindliest'
+                superlative: 'kindliest',
             },
-            'klutzy': {
+            klutzy: {
                 positive: 'klutzy',
                 comparative: 'klutzier',
-                superlative: 'klutziest'
+                superlative: 'klutziest',
             },
-            'knobby': {
+            knobby: {
                 positive: 'knobby',
                 comparative: 'knobbier',
-                superlative: 'knobbiest'
+                superlative: 'knobbiest',
             },
-            'knotty': {
+            knotty: {
                 positive: 'knotty',
                 comparative: 'more knotty',
-                superlative: 'most knotty'
+                superlative: 'most knotty',
             },
-            'knowing': {
+            knowing: {
                 positive: 'knowing',
                 comparative: 'more knowing',
-                superlative: 'most knowing'
+                superlative: 'most knowing',
             },
-            'knowledgeable': {
+            knowledgeable: {
                 positive: 'knowledgeable',
                 comparative: 'more knowledgeable',
-                superlative: 'most knowledgeable'
+                superlative: 'most knowledgeable',
             },
-            'known': {
+            known: {
                 positive: 'known',
                 comparative: 'better known',
-                superlative: 'best known'
+                superlative: 'best known',
             },
-            'kooky': {
+            kooky: {
                 positive: 'kooky',
                 comparative: 'kookier',
-                superlative: 'kookiest'
+                superlative: 'kookiest',
             },
-            'kosher': {
+            kosher: {
                 positive: 'kosher',
                 comparative: 'more kosher',
-                superlative: 'most kosher'
+                superlative: 'most kosher',
             },
-            'lame': {
+            lame: {
                 positive: 'lame',
                 comparative: 'lamer',
-                superlative: 'lamest'
+                superlative: 'lamest',
             },
-            'lanky': {
+            lanky: {
                 positive: 'lanky',
                 comparative: 'lankier',
-                superlative: 'lankiest'
+                superlative: 'lankiest',
             },
-            'large': {
+            large: {
                 positive: 'large',
                 comparative: 'larger',
-                superlative: 'largest'
+                superlative: 'largest',
             },
-            'last': {
+            last: {
                 positive: 'last',
                 comparative: 'last',
-                superlative: 'last'
+                superlative: 'last',
             },
-            'lasting': {
+            lasting: {
                 positive: 'lasting',
                 comparative: 'more lasting',
-                superlative: 'most lasting'
+                superlative: 'most lasting',
             },
-            'late': {
+            late: {
                 positive: 'late',
                 comparative: 'latter (order) OR later (time)',
-                superlative: 'last (order) OR latest (time)'
+                superlative: 'last (order) OR latest (time)',
             },
-            'lawful': {
+            lawful: {
                 positive: 'lawful',
                 comparative: 'more lawful',
-                superlative: 'most lawful'
+                superlative: 'most lawful',
             },
-            'lavish': {
+            lavish: {
                 positive: 'lavish',
                 comparative: 'more lavish',
-                superlative: 'most lavish'
+                superlative: 'most lavish',
             },
-            'lazy': {
+            lazy: {
                 positive: 'lazy',
                 comparative: 'lazier',
-                superlative: 'laziest'
+                superlative: 'laziest',
             },
-            'leading': {
+            leading: {
                 positive: 'leading',
                 comparative: 'more leading',
-                superlative: 'most leading'
+                superlative: 'most leading',
             },
-            'leafy': {
+            leafy: {
                 positive: 'leafy',
                 comparative: 'leafier',
-                superlative: 'leafiest'
+                superlative: 'leafiest',
             },
-            'lean': {
+            lean: {
                 positive: 'lean',
                 comparative: 'leaner',
-                superlative: 'leaniest'
+                superlative: 'leaniest',
             },
-            'left': {
+            left: {
                 positive: 'left',
                 comparative: 'lefter',
-                superlative: 'leftermost'
+                superlative: 'leftermost',
             },
-            'legal': {
+            legal: {
                 positive: 'legal',
                 comparative: 'more legal',
-                superlative: 'most legal'
+                superlative: 'most legal',
             },
-            'legitimate': {
+            legitimate: {
                 positive: 'legitimate',
                 comparative: 'more legitimate',
-                superlative: 'most legitimate'
+                superlative: 'most legitimate',
             },
-            'light': {
+            light: {
                 positive: 'light',
                 comparative: 'lighter',
-                superlative: 'lightest'
+                superlative: 'lightest',
             },
-            'lighthearted': {
+            lighthearted: {
                 positive: 'lighthearted',
                 comparative: 'more lighthearted',
-                superlative: 'most lighthearted'
+                superlative: 'most lighthearted',
             },
-            'likable': {
+            likable: {
                 positive: 'likable',
                 comparative: 'more likable',
-                superlative: 'most likable'
+                superlative: 'most likable',
             },
-            'likely': {
+            likely: {
                 positive: 'likely',
                 comparative: 'likelier',
-                superlative: 'likeliest'
+                superlative: 'likeliest',
             },
-            'limited': {
+            limited: {
                 positive: 'limited',
                 comparative: 'more limited',
-                superlative: 'most limited'
+                superlative: 'most limited',
             },
-            'limp': {
+            limp: {
                 positive: 'limp',
                 comparative: 'limper',
-                superlative: 'limpest'
+                superlative: 'limpest',
             },
-            'linear': {
+            linear: {
                 positive: 'linear',
                 comparative: 'more linear',
-                superlative: 'most linear'
+                superlative: 'most linear',
             },
-            'lined': {
+            lined: {
                 positive: 'lined',
                 comparative: 'more lined',
-                superlative: 'most lined'
+                superlative: 'most lined',
             },
-            'liquid': {
+            liquid: {
                 positive: 'liquid',
                 comparative: 'more liquid',
-                superlative: 'most liquid'
+                superlative: 'most liquid',
             },
-            'little': {
+            little: {
                 positive: 'little',
                 comparative: 'less (amount) OR littler (size)',
-                superlative: 'least (amount) OR littlest (size)'
+                superlative: 'least (amount) OR littlest (size)',
             },
-            'live': {
+            live: {
                 positive: 'live',
                 comparative: 'live',
-                superlative: 'live'
+                superlative: 'live',
             },
-            'lively': {
+            lively: {
                 positive: 'lively',
                 comparative: 'livelier',
-                superlative: 'liveliest'
+                superlative: 'liveliest',
             },
-            'livid': {
+            livid: {
                 positive: 'livid',
                 comparative: 'more livid',
-                superlative: 'most livid'
+                superlative: 'most livid',
             },
-            'loathsome': {
+            loathsome: {
                 positive: 'loathsome',
                 comparative: 'more loathsome',
-                superlative: 'most loathsome'
+                superlative: 'most loathsome',
             },
-            'lone': {
+            lone: {
                 positive: 'lone',
                 comparative: 'lone',
-                superlative: 'lone'
+                superlative: 'lone',
             },
-            'lonely': {
+            lonely: {
                 positive: 'lonely',
                 comparative: 'lonlier',
-                superlative: 'loneliest'
+                superlative: 'loneliest',
             },
-            'long': {
+            long: {
                 positive: 'long',
                 comparative: 'longer',
-                superlative: 'longest'
+                superlative: 'longest',
             },
             'long-term': {
                 positive: 'long-term',
                 comparative: 'longer-term',
-                superlative: 'longest-term'
+                superlative: 'longest-term',
             },
-            'loose': {
+            loose: {
                 positive: 'loose',
                 comparative: 'looser',
-                superlative: 'loosest'
+                superlative: 'loosest',
             },
-            'lopsided': {
+            lopsided: {
                 positive: 'lopsided',
                 comparative: 'more lopsided',
-                superlative: 'most lopsided'
+                superlative: 'most lopsided',
             },
-            'lost': {
+            lost: {
                 positive: 'lost',
                 comparative: 'more lost',
-                superlative: 'most lost'
+                superlative: 'most lost',
             },
-            'loud': {
+            loud: {
                 positive: 'loud',
                 comparative: 'louder',
-                superlative: 'loudest'
+                superlative: 'loudest',
             },
-            'low': {
+            low: {
                 positive: 'low',
                 comparative: 'lower',
-                superlative: 'lowest'
+                superlative: 'lowest',
             },
-            'lovable': {
+            lovable: {
                 positive: 'lovable',
                 comparative: 'more lovable',
-                superlative: 'most lovable'
+                superlative: 'most lovable',
             },
-            'lovely': {
+            lovely: {
                 positive: 'lovely',
                 comparative: 'lovelier',
-                superlative: 'loveliest'
+                superlative: 'loveliest',
             },
-            'loving': {
+            loving: {
                 positive: 'loving',
                 comparative: 'more loving',
-                superlative: 'most loving'
+                superlative: 'most loving',
             },
-            'loyal': {
+            loyal: {
                 positive: 'loyal',
                 comparative: 'loyaler',
-                superlative: 'loyalest'
+                superlative: 'loyalest',
             },
-            'lucky': {
+            lucky: {
                 positive: 'lucky',
                 comparative: 'luckier',
-                superlative: 'luckiest'
+                superlative: 'luckiest',
             },
-            'lumbering': {
+            lumbering: {
                 positive: 'lumbering',
                 comparative: 'more lumbering',
-                superlative: 'most lumbering'
+                superlative: 'most lumbering',
             },
-            'luminous': {
+            luminous: {
                 positive: 'luminous',
                 comparative: 'more luminous',
-                superlative: 'most luminous'
+                superlative: 'most luminous',
             },
-            'lumpy': {
+            lumpy: {
                 positive: 'lumpy',
                 comparative: 'lumpier',
-                superlative: 'lumpiest'
+                superlative: 'lumpiest',
             },
-            'lustrous': {
+            lustrous: {
                 positive: 'lustrous',
                 comparative: 'more lustrous',
-                superlative: 'most lustrous'
+                superlative: 'most lustrous',
             },
-            'luxurious': {
+            luxurious: {
                 positive: 'luxurious',
                 comparative: 'more luxurious',
-                superlative: 'most luxurious'
+                superlative: 'most luxurious',
             },
-            'mad': {
+            mad: {
                 positive: 'mad',
                 comparative: 'madder',
-                superlative: 'maddest'
+                superlative: 'maddest',
             },
             'made-up': {
                 positive: 'made-up',
                 comparative: 'more made-up',
-                superlative: 'most made-up'
+                superlative: 'most made-up',
             },
-            'magnificent': {
+            magnificent: {
                 positive: 'magnificent',
                 comparative: 'more magnificent',
-                superlative: 'most magnificent'
+                superlative: 'most magnificent',
             },
-            'majestic': {
+            majestic: {
                 positive: 'majestic',
                 comparative: 'more majestic',
-                superlative: 'most majestic'
+                superlative: 'most majestic',
             },
-            'major': {
+            major: {
                 positive: 'major',
                 comparative: 'more major',
-                superlative: 'most major'
+                superlative: 'most major',
             },
-            'male': {
+            male: {
                 positive: 'male',
                 comparative: 'male',
-                superlative: 'male'
+                superlative: 'male',
             },
-            'mammoth': {
+            mammoth: {
                 positive: 'mammoth',
                 comparative: 'more mammoth',
-                superlative: 'most mammoth'
+                superlative: 'most mammoth',
             },
-            'many': {
+            many: {
                 positive: 'many',
                 comparative: 'more',
-                superlative: 'most'
+                superlative: 'most',
             },
-            'married': {
+            married: {
                 positive: 'married',
                 comparative: 'married',
-                superlative: 'married'
+                superlative: 'married',
             },
-            'marvelous': {
+            marvelous: {
                 positive: 'marvelous',
                 comparative: 'more marvelous',
-                superlative: 'most marvelous'
+                superlative: 'most marvelous',
             },
-            'masculine': {
+            masculine: {
                 positive: 'masculine',
                 comparative: 'more masculine',
-                superlative: 'most masculine'
+                superlative: 'most masculine',
             },
-            'massive': {
+            massive: {
                 positive: 'massive',
                 comparative: 'more massive',
-                superlative: 'most massive'
+                superlative: 'most massive',
             },
-            'mature': {
+            mature: {
                 positive: 'mature',
                 comparative: 'maturer',
-                superlative: 'maturest'
+                superlative: 'maturest',
             },
-            'meager': {
+            meager: {
                 positive: 'meager',
                 comparative: 'meagerer',
-                superlative: 'meagerest'
+                superlative: 'meagerest',
             },
-            'mealy': {
+            mealy: {
                 positive: 'mealy',
                 comparative: 'mealier',
-                superlative: 'mealiest'
+                superlative: 'mealiest',
             },
-            'mean': {
+            mean: {
                 positive: 'mean',
                 comparative: 'meaner',
-                superlative: 'meanest'
+                superlative: 'meanest',
             },
-            'measly': {
+            measly: {
                 positive: 'measly',
                 comparative: 'measlier',
-                superlative: 'measliest'
+                superlative: 'measliest',
             },
-            'meaty': {
+            meaty: {
                 positive: 'meaty',
                 comparative: 'meatier',
-                superlative: 'meatiest'
+                superlative: 'meatiest',
             },
-            'medical': {
+            medical: {
                 positive: 'medical',
                 comparative: 'more medical',
-                superlative: 'most medical'
+                superlative: 'most medical',
             },
-            'mediocre': {
+            mediocre: {
                 positive: 'mediocre',
                 comparative: 'more mediocre',
-                superlative: 'most mediocre'
+                superlative: 'most mediocre',
             },
-            'medium': {
+            medium: {
                 positive: 'medium',
                 comparative: 'medium',
-                superlative: 'medium'
+                superlative: 'medium',
             },
-            'meek': {
+            meek: {
                 positive: 'meek',
                 comparative: 'meeker ',
-                superlative: 'meekest'
+                superlative: 'meekest',
             },
-            'mellow': {
+            mellow: {
                 positive: 'mellow',
                 comparative: 'mellower',
-                superlative: 'mellowest'
+                superlative: 'mellowest',
             },
-            'melodic': {
+            melodic: {
                 positive: 'melodic',
                 comparative: 'more melodic',
-                superlative: 'most melodic'
+                superlative: 'most melodic',
             },
-            'memorable': {
+            memorable: {
                 positive: 'memorable',
                 comparative: 'more memorable',
-                superlative: 'most memorable'
+                superlative: 'most memorable',
             },
-            'menacing': {
+            menacing: {
                 positive: 'menacing',
                 comparative: 'more menacing',
-                superlative: 'most menacing'
+                superlative: 'most menacing',
             },
-            'merry': {
+            merry: {
                 positive: 'merry',
                 comparative: 'merrier',
-                superlative: 'merriest'
+                superlative: 'merriest',
             },
-            'messy': {
+            messy: {
                 positive: 'messy',
                 comparative: 'messier',
-                superlative: 'messiest'
+                superlative: 'messiest',
             },
-            'metallic': {
+            metallic: {
                 positive: 'metallic',
                 comparative: 'more metallic',
-                superlative: 'most metallic'
+                superlative: 'most metallic',
             },
-            'mild': {
+            mild: {
                 positive: 'mild',
                 comparative: 'milder',
-                superlative: 'mildest'
+                superlative: 'mildest',
             },
-            'milky': {
+            milky: {
                 positive: 'milky',
                 comparative: 'milkier',
-                superlative: 'milkiest'
+                superlative: 'milkiest',
             },
-            'mindless': {
+            mindless: {
                 positive: 'mindless',
                 comparative: 'more mindless',
-                superlative: 'most mindless'
+                superlative: 'most mindless',
             },
-            'miniature': {
+            miniature: {
                 positive: 'miniature',
                 comparative: 'more miniature',
-                superlative: 'most miniature'
+                superlative: 'most miniature',
             },
-            'minor': {
+            minor: {
                 positive: 'minor',
                 comparative: 'more minor',
-                superlative: 'most minor'
+                superlative: 'most minor',
             },
-            'minty': {
+            minty: {
                 positive: 'minty',
                 comparative: 'mintier',
-                superlative: 'mintiest'
+                superlative: 'mintiest',
             },
-            'miserable': {
+            miserable: {
                 positive: 'miserable',
                 comparative: 'miserabler',
-                superlative: 'miserablest'
+                superlative: 'miserablest',
             },
-            'miserly': {
+            miserly: {
                 positive: 'miserly',
                 comparative: 'more miserly',
-                superlative: 'most miserly'
+                superlative: 'most miserly',
             },
-            'misguided': {
+            misguided: {
                 positive: 'misguided',
                 comparative: 'more misguided',
-                superlative: 'most misguided'
+                superlative: 'most misguided',
             },
-            'misty': {
+            misty: {
                 positive: 'misty',
                 comparative: 'mistier',
-                superlative: 'mistiest'
+                superlative: 'mistiest',
             },
-            'mixed': {
+            mixed: {
                 positive: 'mixed',
                 comparative: 'more mixed',
-                superlative: 'most mixed'
+                superlative: 'most mixed',
             },
-            'modern': {
+            modern: {
                 positive: 'modern',
                 comparative: 'more modern',
-                superlative: 'most modern'
+                superlative: 'most modern',
             },
-            'modest': {
+            modest: {
                 positive: 'modest',
                 comparative: 'more modest',
-                superlative: 'most modest'
+                superlative: 'most modest',
             },
-            'moist': {
+            moist: {
                 positive: 'moist',
                 comparative: 'moister',
-                superlative: 'moistest'
+                superlative: 'moistest',
             },
-            'monstrous': {
+            monstrous: {
                 positive: 'monstrous',
                 comparative: 'more monstrous',
-                superlative: 'most monstrous'
+                superlative: 'most monstrous',
             },
-            'monthly': {
+            monthly: {
                 positive: 'monthly',
                 comparative: 'more monthly',
-                superlative: 'most monthly'
+                superlative: 'most monthly',
             },
-            'monumental': {
+            monumental: {
                 positive: 'monumental',
                 comparative: 'more monumental',
-                superlative: 'most monumental'
+                superlative: 'most monumental',
             },
-            'moral': {
+            moral: {
                 positive: 'moral',
                 comparative: 'more moral',
-                superlative: 'most moral'
+                superlative: 'most moral',
             },
-            'mortified': {
+            mortified: {
                 positive: 'mortified',
                 comparative: 'more mortified',
-                superlative: 'most mortified'
+                superlative: 'most mortified',
             },
-            'motherly': {
+            motherly: {
                 positive: 'motherly',
                 comparative: 'more motherly',
-                superlative: 'most motherly'
+                superlative: 'most motherly',
             },
-            'motionless': {
+            motionless: {
                 positive: 'motionless',
                 comparative: 'motionless',
-                superlative: 'motionless'
+                superlative: 'motionless',
             },
-            'mountainous': {
+            mountainous: {
                 positive: 'mountainous',
                 comparative: 'more mountainous',
-                superlative: 'most mountainous'
+                superlative: 'most mountainous',
             },
-            'muddy': {
+            muddy: {
                 positive: 'muddy',
                 comparative: 'muddier',
-                superlative: 'muddiest'
+                superlative: 'muddiest',
             },
-            'muffled': {
+            muffled: {
                 positive: 'muffled',
                 comparative: 'more muffled',
-                superlative: 'most muffled'
+                superlative: 'most muffled',
             },
-            'multicolored': {
+            multicolored: {
                 positive: 'multicolored',
                 comparative: 'more multicolored',
-                superlative: 'most multicolored'
+                superlative: 'most multicolored',
             },
-            'mundane': {
+            mundane: {
                 positive: 'mundane',
                 comparative: 'mundaner',
-                superlative: 'mundanest'
+                superlative: 'mundanest',
             },
-            'murky': {
+            murky: {
                 positive: 'murky',
                 comparative: 'murkier',
-                superlative: 'murkiest'
+                superlative: 'murkiest',
             },
-            'mushy': {
+            mushy: {
                 positive: 'mushy',
                 comparative: 'mushier',
-                superlative: 'mushiest'
+                superlative: 'mushiest',
             },
-            'musty': {
+            musty: {
                 positive: 'musty',
                 comparative: 'mustier',
-                superlative: 'mustiest'
+                superlative: 'mustiest',
             },
-            'mysterious': {
+            mysterious: {
                 positive: 'mysterious',
                 comparative: 'more mysterious',
-                superlative: 'most mysterious'
+                superlative: 'most mysterious',
             },
-            'naive': {
+            naive: {
                 positive: 'naive',
                 comparative: 'more naive',
-                superlative: 'most naive'
+                superlative: 'most naive',
             },
-            'narrow': {
+            narrow: {
                 positive: 'narrow',
                 comparative: 'narrower',
-                superlative: 'narrowest'
+                superlative: 'narrowest',
             },
-            'nasty': {
+            nasty: {
                 positive: 'nasty',
                 comparative: 'nastier',
-                superlative: 'nastiest'
+                superlative: 'nastiest',
             },
-            'natural': {
+            natural: {
                 positive: 'natural',
                 comparative: 'more natural',
-                superlative: 'most natural'
+                superlative: 'most natural',
             },
-            'naughty': {
+            naughty: {
                 positive: 'naughty',
                 comparative: 'naughtier',
-                superlative: 'naughtiest'
+                superlative: 'naughtiest',
             },
-            'nautical': {
+            nautical: {
                 positive: 'nautical',
                 comparative: 'more nautical',
-                superlative: 'most nautical'
+                superlative: 'most nautical',
             },
-            'near': {
+            near: {
                 positive: 'near',
                 comparative: 'nearer',
-                superlative: 'nearest'
+                superlative: 'nearest',
             },
-            'neat': {
+            neat: {
                 positive: 'neat',
                 comparative: 'neater',
-                superlative: 'neatest'
+                superlative: 'neatest',
             },
-            'necessary': {
+            necessary: {
                 positive: 'necessary',
                 comparative: 'more necessary',
-                superlative: 'most necessary'
+                superlative: 'most necessary',
             },
-            'needy': {
+            needy: {
                 positive: 'needy',
                 comparative: 'needier',
-                superlative: 'neediest'
+                superlative: 'neediest',
             },
-            'negative': {
+            negative: {
                 positive: 'negative',
                 comparative: 'more negative',
-                superlative: 'most negative'
+                superlative: 'most negative',
             },
-            'neglected': {
+            neglected: {
                 positive: 'neglected',
                 comparative: 'more neglected',
-                superlative: 'most neglected'
+                superlative: 'most neglected',
             },
-            'negligible': {
+            negligible: {
                 positive: 'negligible',
                 comparative: 'more negligible',
-                superlative: 'most negligible'
+                superlative: 'most negligible',
             },
-            'neighboring': {
+            neighboring: {
                 positive: 'neighboring',
                 comparative: 'neighboring',
-                superlative: 'neighboring'
+                superlative: 'neighboring',
             },
-            'nervous': {
+            nervous: {
                 positive: 'nervous',
                 comparative: 'more nervous',
-                superlative: 'most nervous'
+                superlative: 'most nervous',
             },
-            'new': {
+            new: {
                 positive: 'new',
                 comparative: 'newest',
-                superlative: 'newest'
+                superlative: 'newest',
             },
-            'next': {
+            next: {
                 positive: 'next',
                 comparative: 'next',
-                superlative: 'next'
+                superlative: 'next',
             },
-            'nice': {
+            nice: {
                 positive: 'nice',
                 comparative: 'nicer',
-                superlative: 'nicest'
+                superlative: 'nicest',
             },
-            'nifty': {
+            nifty: {
                 positive: 'nifty',
                 comparative: 'niftier',
-                superlative: 'niftiest'
+                superlative: 'niftiest',
             },
-            'nigh': {
+            nigh: {
                 positive: 'nigh',
                 comparative: 'nigher',
-                superlative: 'nighest'
+                superlative: 'nighest',
             },
-            'nimble': {
+            nimble: {
                 positive: 'nimble',
                 comparative: 'nimbler',
-                superlative: 'nimblest'
+                superlative: 'nimblest',
             },
-            'nippy': {
+            nippy: {
                 positive: 'nippy',
                 comparative: 'nippier',
-                superlative: 'nippiest'
+                superlative: 'nippiest',
             },
-            'nocturnal': {
+            nocturnal: {
                 positive: 'nocturnal',
                 comparative: 'more nocturnal',
-                superlative: 'most nocturnal'
+                superlative: 'most nocturnal',
             },
-            'noisy': {
+            noisy: {
                 positive: 'noisy',
                 comparative: 'noisier',
-                superlative: 'noisiest'
+                superlative: 'noisiest',
             },
-            'nonstop': {
+            nonstop: {
                 positive: 'nonstop',
                 comparative: 'nonstop',
-                superlative: 'nonstop'
+                superlative: 'nonstop',
             },
-            'normal': {
+            normal: {
                 positive: 'normal',
                 comparative: 'more normal',
-                superlative: 'most normal'
+                superlative: 'most normal',
             },
-            'notable': {
+            notable: {
                 positive: 'notable',
                 comparative: 'more notable',
-                superlative: 'most notable'
+                superlative: 'most notable',
             },
-            'noted': {
+            noted: {
                 positive: 'noted',
                 comparative: 'more noted',
-                superlative: 'most noted'
+                superlative: 'most noted',
             },
-            'noteworthy': {
+            noteworthy: {
                 positive: 'noteworthy',
                 comparative: 'noteworthier',
-                superlative: 'notewortiest'
+                superlative: 'notewortiest',
             },
-            'novel': {
+            novel: {
                 positive: 'novel',
                 comparative: 'more novel',
-                superlative: 'most novel'
+                superlative: 'most novel',
             },
-            'noxious': {
+            noxious: {
                 positive: 'noxious',
                 comparative: 'more noxious',
-                superlative: 'most noxious'
+                superlative: 'most noxious',
             },
-            'numb': {
+            numb: {
                 positive: 'numb',
                 comparative: 'number',
-                superlative: 'numbest'
+                superlative: 'numbest',
             },
-            'nutritious': {
+            nutritious: {
                 positive: 'nutritious',
                 comparative: 'more nutritious',
-                superlative: 'most nutritious'
+                superlative: 'most nutritious',
             },
-            'nutty': {
+            nutty: {
                 positive: 'nutty',
                 comparative: 'nuttier',
-                superlative: 'nuttiest'
+                superlative: 'nuttiest',
             },
-            'obedient': {
+            obedient: {
                 positive: 'obedient',
                 comparative: 'more obedient',
-                superlative: 'most obedient'
+                superlative: 'most obedient',
             },
-            'obese': {
+            obese: {
                 positive: 'obese',
                 comparative: 'more obese',
-                superlative: 'most obese'
+                superlative: 'most obese',
             },
-            'oblong': {
+            oblong: {
                 positive: 'oblong',
                 comparative: 'more oblong',
-                superlative: 'most oblong'
+                superlative: 'most oblong',
             },
-            'obvious': {
+            obvious: {
                 positive: 'obvious',
                 comparative: 'more obvious',
-                superlative: 'most obvious'
+                superlative: 'most obvious',
             },
-            'occasional': {
+            occasional: {
                 positive: 'occasional',
                 comparative: 'occasional',
-                superlative: 'occasional'
+                superlative: 'occasional',
             },
-            'odd': {
+            odd: {
                 positive: 'odd',
                 comparative: 'odder',
-                superlative: 'oddest'
+                superlative: 'oddest',
             },
-            'oddball': {
+            oddball: {
                 positive: 'oddball',
                 comparative: 'oddball',
-                superlative: 'oddball'
+                superlative: 'oddball',
             },
-            'offbeat': {
+            offbeat: {
                 positive: 'offbeat',
                 comparative: 'more offbeat',
-                superlative: 'most offbeat'
+                superlative: 'most offbeat',
             },
-            'offensive': {
+            offensive: {
                 positive: 'offensive',
                 comparative: 'more offensive',
-                superlative: 'most offensive'
+                superlative: 'most offensive',
             },
-            'official': {
+            official: {
                 positive: 'official',
                 comparative: 'more official',
-                superlative: 'most official'
+                superlative: 'most official',
             },
-            'oily': {
+            oily: {
                 positive: 'oily',
                 comparative: 'oilier',
-                superlative: 'oiliest'
+                superlative: 'oiliest',
             },
-            'old': {
+            old: {
                 positive: 'old',
                 comparative: 'older (people or things) OR elder (people)',
-                superlative: 'oldest (people or things) OR eldest (people)'
+                superlative: 'oldest (people or things) OR eldest (people)',
             },
             'old-fashioned': {
                 positive: 'old-fashioned',
                 comparative: 'more old-fashioned',
-                superlative: 'most old-fashioned'
+                superlative: 'most old-fashioned',
             },
-            'only': {
+            only: {
                 positive: 'only',
                 comparative: 'only',
-                superlative: 'only'
+                superlative: 'only',
             },
-            'open': {
+            open: {
                 positive: 'open',
                 comparative: 'more open',
-                superlative: 'most open'
+                superlative: 'most open',
             },
-            'optimal': {
+            optimal: {
                 positive: 'optimal',
                 comparative: 'more optimal',
-                superlative: 'most optimal'
+                superlative: 'most optimal',
             },
-            'optimistic': {
+            optimistic: {
                 positive: 'optimistic',
                 comparative: 'more optimistic',
-                superlative: 'most optimistic'
+                superlative: 'most optimistic',
             },
-            'opulent': {
+            opulent: {
                 positive: 'opulent',
                 comparative: 'more opulent',
-                superlative: 'most opulent'
+                superlative: 'most opulent',
             },
-            'orange': {
+            orange: {
                 positive: 'orange',
                 comparative: 'oranger',
-                superlative: 'orangest'
+                superlative: 'orangest',
             },
-            'orderly': {
+            orderly: {
                 positive: 'orderly',
                 comparative: 'more orderly',
-                superlative: 'most orderly'
+                superlative: 'most orderly',
             },
-            'ordinary': {
+            ordinary: {
                 positive: 'ordinary',
                 comparative: 'more ordinary',
-                superlative: 'most ordinary'
+                superlative: 'most ordinary',
             },
-            'organic': {
+            organic: {
                 positive: 'organic',
                 comparative: 'more organic',
-                superlative: 'most organic'
+                superlative: 'most organic',
             },
-            'original': {
+            original: {
                 positive: 'original',
                 comparative: 'more original',
-                superlative: 'most original'
+                superlative: 'most original',
             },
-            'ornate': {
+            ornate: {
                 positive: 'ornate',
                 comparative: 'more ornate',
-                superlative: 'most ornate'
+                superlative: 'most ornate',
             },
-            'ornery': {
+            ornery: {
                 positive: 'ornery',
                 comparative: 'ornerier',
-                superlative: 'orneriest'
+                superlative: 'orneriest',
             },
-            'other': {
+            other: {
                 positive: 'other',
                 comparative: 'more other',
-                superlative: 'most other'
+                superlative: 'most other',
             },
-            'out': {
+            out: {
                 positive: 'out',
                 comparative: 'outer',
-                superlative: 'outermost'
+                superlative: 'outermost',
             },
-            'outgoing': {
+            outgoing: {
                 positive: 'outgoing',
                 comparative: 'more outgoing',
-                superlative: 'most outgoing'
+                superlative: 'most outgoing',
             },
-            'outlandish': {
+            outlandish: {
                 positive: 'outlandish',
                 comparative: 'more outlandish',
-                superlative: 'most outlandish'
+                superlative: 'most outlandish',
             },
-            'outlying': {
+            outlying: {
                 positive: 'outlying',
                 comparative: 'more outlying',
-                superlative: 'most outlying'
+                superlative: 'most outlying',
             },
-            'outrageous': {
+            outrageous: {
                 positive: 'outrageous',
                 comparative: 'more outrageous',
-                superlative: 'most outrageous'
+                superlative: 'most outrageous',
             },
-            'outstanding': {
+            outstanding: {
                 positive: 'outstanding',
                 comparative: 'more outstanding',
-                superlative: 'most outstanding'
+                superlative: 'most outstanding',
             },
-            'oval': {
+            oval: {
                 positive: 'oval',
                 comparative: 'more oval',
-                superlative: 'most oval'
+                superlative: 'most oval',
             },
-            'overcooked': {
+            overcooked: {
                 positive: 'overcooked',
                 comparative: 'more overcooked',
-                superlative: 'most overcooked'
+                superlative: 'most overcooked',
             },
-            'overdue': {
+            overdue: {
                 positive: 'overdue',
                 comparative: 'more overdue',
-                superlative: 'most overdue'
+                superlative: 'most overdue',
             },
-            'overjoyed': {
+            overjoyed: {
                 positive: 'overjoyed',
                 comparative: 'more overjoyed',
-                superlative: 'most overjoyed'
+                superlative: 'most overjoyed',
             },
-            'overlooked': {
+            overlooked: {
                 positive: 'overlooked',
                 comparative: 'more overlooked',
-                superlative: 'most overlooked'
+                superlative: 'most overlooked',
             },
-            'palatable': {
+            palatable: {
                 positive: 'palatable',
                 comparative: 'more palatable',
-                superlative: 'most palatable'
+                superlative: 'most palatable',
             },
-            'pale': {
+            pale: {
                 positive: 'pale',
                 comparative: 'paler',
-                superlative: 'paleest'
+                superlative: 'paleest',
             },
-            'paltry': {
+            paltry: {
                 positive: 'paltry',
                 comparative: 'paltrier',
-                superlative: 'platriest'
+                superlative: 'platriest',
             },
-            'parallel': {
+            parallel: {
                 positive: 'parallel',
                 comparative: 'parallel',
-                superlative: 'parallel'
+                superlative: 'parallel',
             },
-            'parched': {
+            parched: {
                 positive: 'parched',
                 comparative: 'more parched',
-                superlative: 'most parched'
+                superlative: 'most parched',
             },
-            'partial': {
+            partial: {
                 positive: 'partial',
                 comparative: 'more partial',
-                superlative: 'most partial'
+                superlative: 'most partial',
             },
-            'passionate': {
+            passionate: {
                 positive: 'passionate',
                 comparative: 'more passionate',
-                superlative: 'most passionate'
+                superlative: 'most passionate',
             },
-            'past': {
+            past: {
                 positive: 'past',
                 comparative: 'more past',
-                superlative: 'most past'
+                superlative: 'most past',
             },
-            'peaceful': {
+            peaceful: {
                 positive: 'peaceful',
                 comparative: 'peacefuller',
-                superlative: 'peacefullest'
+                superlative: 'peacefullest',
             },
-            'peppery': {
+            peppery: {
                 positive: 'peppery',
                 comparative: 'pepperier',
-                superlative: 'pepperiest'
+                superlative: 'pepperiest',
             },
-            'perfect': {
+            perfect: {
                 positive: 'perfect',
                 comparative: 'more perfect',
-                superlative: 'most perfect'
+                superlative: 'most perfect',
             },
-            'perfumed': {
+            perfumed: {
                 positive: 'perfumed',
                 comparative: 'more perfumed',
-                superlative: 'most perfumed'
+                superlative: 'most perfumed',
             },
-            'periodic': {
+            periodic: {
                 positive: 'periodic',
                 comparative: 'periodic',
-                superlative: 'periodic'
+                superlative: 'periodic',
             },
-            'perky': {
+            perky: {
                 positive: 'perky',
                 comparative: 'perkier',
-                superlative: 'perkiest'
+                superlative: 'perkiest',
             },
-            'personal': {
+            personal: {
                 positive: 'personal',
                 comparative: 'more personal',
-                superlative: 'most personal'
+                superlative: 'most personal',
             },
-            'pertinent': {
+            pertinent: {
                 positive: 'pertinent',
                 comparative: 'more pertinent',
-                superlative: 'most pertinent'
+                superlative: 'most pertinent',
             },
-            'pesky': {
+            pesky: {
                 positive: 'pesky',
                 comparative: 'peskier',
-                superlative: 'peskiest'
+                superlative: 'peskiest',
             },
-            'pessimistic': {
+            pessimistic: {
                 positive: 'pessimistic',
                 comparative: 'more pessimistic',
-                superlative: 'most pessimistic'
+                superlative: 'most pessimistic',
             },
-            'petty': {
+            petty: {
                 positive: 'petty',
                 comparative: 'pettier',
-                superlative: 'pettiest'
+                superlative: 'pettiest',
             },
-            'phony': {
+            phony: {
                 positive: 'phony',
                 comparative: 'phonier',
-                superlative: 'phoniest'
+                superlative: 'phoniest',
             },
-            'physical': {
+            physical: {
                 positive: 'physical',
                 comparative: 'more physical',
-                superlative: 'most physical'
+                superlative: 'most physical',
             },
-            'piercing': {
+            piercing: {
                 positive: 'piercing',
                 comparative: 'more piercing',
-                superlative: 'most piercing'
+                superlative: 'most piercing',
             },
-            'pink': {
+            pink: {
                 positive: 'pink',
                 comparative: 'pinkier',
-                superlative: 'pinkiest'
+                superlative: 'pinkiest',
             },
-            'pitiful': {
+            pitiful: {
                 positive: 'pitiful',
                 comparative: 'pitifuller',
-                superlative: 'pitifullest'
+                superlative: 'pitifullest',
             },
-            'plain': {
+            plain: {
                 positive: 'plain',
                 comparative: 'plainer',
-                superlative: 'plainest'
+                superlative: 'plainest',
             },
-            'plaintive': {
+            plaintive: {
                 positive: 'plaintive',
                 comparative: 'more plaintive',
-                superlative: 'most plaintive'
+                superlative: 'most plaintive',
             },
-            'plastic': {
+            plastic: {
                 positive: 'plastic',
                 comparative: 'more plastic',
-                superlative: 'most plastic'
+                superlative: 'most plastic',
             },
-            'playful': {
+            playful: {
                 positive: 'playful',
                 comparative: 'more playful',
-                superlative: 'most playful'
+                superlative: 'most playful',
             },
-            'pleasant': {
+            pleasant: {
                 positive: 'pleasant',
                 comparative: 'more pleasant',
-                superlative: 'most pleasant'
+                superlative: 'most pleasant',
             },
-            'pleased': {
+            pleased: {
                 positive: 'pleased',
                 comparative: 'more pleased',
-                superlative: 'most pleased'
+                superlative: 'most pleased',
             },
-            'pleasing': {
+            pleasing: {
                 positive: 'pleasing',
                 comparative: 'more pleasing',
-                superlative: 'most pleasing'
+                superlative: 'most pleasing',
             },
-            'plump': {
+            plump: {
                 positive: 'plump',
                 comparative: 'more plump',
-                superlative: 'most plump'
+                superlative: 'most plump',
             },
-            'plush': {
+            plush: {
                 positive: 'plush',
                 comparative: 'plusher',
-                superlative: 'plushest'
+                superlative: 'plushest',
             },
-            'pointed': {
+            pointed: {
                 positive: 'pointed',
                 comparative: 'more pointed',
-                superlative: 'most pointed'
+                superlative: 'most pointed',
             },
-            'pointless': {
+            pointless: {
                 positive: 'pointless',
                 comparative: 'more pointless',
-                superlative: 'most pointless'
+                superlative: 'most pointless',
             },
-            'poised': {
+            poised: {
                 positive: 'poised',
                 comparative: 'more poised',
-                superlative: 'most poised'
+                superlative: 'most poised',
             },
-            'polished': {
+            polished: {
                 positive: 'polished',
                 comparative: 'more polished',
-                superlative: 'most polished'
+                superlative: 'most polished',
             },
-            'polite': {
+            polite: {
                 positive: 'polite',
                 comparative: 'politer',
-                superlative: 'politest'
+                superlative: 'politest',
             },
-            'political': {
+            political: {
                 positive: 'political',
                 comparative: 'more political',
-                superlative: 'most political'
+                superlative: 'most political',
             },
-            'poor': {
+            poor: {
                 positive: 'poor',
                 comparative: 'poorer',
-                superlative: 'poorest'
+                superlative: 'poorest',
             },
-            'popular': {
+            popular: {
                 positive: 'popular',
                 comparative: 'more popular',
-                superlative: 'most popular'
+                superlative: 'most popular',
             },
-            'portly': {
+            portly: {
                 positive: 'portly',
                 comparative: 'portlier',
-                superlative: 'portliest'
+                superlative: 'portliest',
             },
-            'posh': {
+            posh: {
                 positive: 'posh',
                 comparative: 'posher',
-                superlative: 'poshest'
+                superlative: 'poshest',
             },
-            'positive': {
+            positive: {
                 positive: 'positive',
                 comparative: 'more positive',
-                superlative: 'most positive'
+                superlative: 'most positive',
             },
-            'possible': {
+            possible: {
                 positive: 'possible',
                 comparative: 'more possible',
-                superlative: 'most possible'
+                superlative: 'most possible',
             },
-            'potable': {
+            potable: {
                 positive: 'potable',
                 comparative: 'more potable',
-                superlative: 'most potable'
+                superlative: 'most potable',
             },
-            'powerful': {
+            powerful: {
                 positive: 'powerful',
                 comparative: 'more powerful',
-                superlative: 'most powerful'
+                superlative: 'most powerful',
             },
-            'powerless': {
+            powerless: {
                 positive: 'powerless',
                 comparative: 'more powerless',
-                superlative: 'most powerless'
+                superlative: 'most powerless',
             },
-            'practical': {
+            practical: {
                 positive: 'practical',
                 comparative: 'more practical',
-                superlative: 'most practical'
+                superlative: 'most practical',
             },
-            'precious': {
+            precious: {
                 positive: 'precious',
                 comparative: 'more precious',
-                superlative: 'most precious'
+                superlative: 'most precious',
             },
-            'present': {
+            present: {
                 positive: 'present',
                 comparative: 'more present',
-                superlative: 'most present'
+                superlative: 'most present',
             },
-            'prestigious': {
+            prestigious: {
                 positive: 'prestigious',
                 comparative: 'more prestigious',
-                superlative: 'most prestigious'
+                superlative: 'most prestigious',
             },
-            'pretty': {
+            pretty: {
                 positive: 'pretty',
                 comparative: 'prettier',
-                superlative: 'prettiest'
+                superlative: 'prettiest',
             },
-            'previous': {
+            previous: {
                 positive: 'previous',
                 comparative: 'previous',
-                superlative: 'previous'
+                superlative: 'previous',
             },
-            'pricey': {
+            pricey: {
                 positive: 'pricey',
                 comparative: 'pricier',
-                superlative: 'priciest'
+                superlative: 'priciest',
             },
-            'prickly': {
+            prickly: {
                 positive: 'prickly',
                 comparative: 'pricklier',
-                superlative: 'prickliest'
+                superlative: 'prickliest',
             },
-            'primary': {
+            primary: {
                 positive: 'primary',
                 comparative: 'more primary',
-                superlative: 'most primary'
+                superlative: 'most primary',
             },
-            'prime': {
+            prime: {
                 positive: 'prime',
                 comparative: 'prime',
-                superlative: 'prime'
+                superlative: 'prime',
             },
-            'pristine': {
+            pristine: {
                 positive: 'pristine',
                 comparative: 'more pristine',
-                superlative: 'most pristine'
+                superlative: 'most pristine',
             },
-            'private': {
+            private: {
                 positive: 'private',
                 comparative: 'more private',
-                superlative: 'most private'
+                superlative: 'most private',
             },
-            'prize': {
+            prize: {
                 positive: 'prize',
                 comparative: 'prize',
-                superlative: 'prize'
+                superlative: 'prize',
             },
-            'probable': {
+            probable: {
                 positive: 'probable',
                 comparative: 'more probable',
-                superlative: 'most probable'
+                superlative: 'most probable',
             },
-            'productive': {
+            productive: {
                 positive: 'productive',
                 comparative: 'more productive',
-                superlative: 'most productive'
+                superlative: 'most productive',
             },
-            'profitable': {
+            profitable: {
                 positive: 'profitable',
                 comparative: 'more profitable',
-                superlative: 'most profitable'
+                superlative: 'most profitable',
             },
-            'profuse': {
+            profuse: {
                 positive: 'profuse',
                 comparative: 'more profuse',
-                superlative: 'most profuse'
+                superlative: 'most profuse',
             },
-            'proper': {
+            proper: {
                 positive: 'proper',
                 comparative: 'more proper',
-                superlative: 'most proper'
+                superlative: 'most proper',
             },
-            'prosperous': {
+            prosperous: {
                 positive: 'prosperous',
                 comparative: 'more prosperous',
-                superlative: 'most prosperous'
+                superlative: 'most prosperous',
             },
-            'proud': {
+            proud: {
                 positive: 'proud',
                 comparative: 'prouder',
-                superlative: 'proudest'
+                superlative: 'proudest',
             },
-            'prudent': {
+            prudent: {
                 positive: 'prudent',
                 comparative: 'more prudent',
-                superlative: 'most prudent'
+                superlative: 'most prudent',
             },
-            'punctual': {
+            punctual: {
                 positive: 'punctual',
                 comparative: 'more punctual',
-                superlative: 'most punctual'
+                superlative: 'most punctual',
             },
-            'pungent': {
+            pungent: {
                 positive: 'pungent',
                 comparative: 'more pungent',
-                superlative: 'most pungent'
+                superlative: 'most pungent',
             },
-            'puny': {
+            puny: {
                 positive: 'puny',
                 comparative: 'punier',
-                superlative: 'puniest'
+                superlative: 'puniest',
             },
-            'pure': {
+            pure: {
                 positive: 'pure',
                 comparative: 'purer',
-                superlative: 'purest'
+                superlative: 'purest',
             },
-            'purple': {
+            purple: {
                 positive: 'purple',
                 comparative: 'purpler',
-                superlative: 'purplest'
+                superlative: 'purplest',
             },
-            'pushy': {
+            pushy: {
                 positive: 'pushy',
                 comparative: 'pushier',
-                superlative: 'pushiest'
+                superlative: 'pushiest',
             },
-            'putrid': {
+            putrid: {
                 positive: 'putrid',
                 comparative: 'more putrid',
-                superlative: 'most putrid'
+                superlative: 'most putrid',
             },
-            'puzzled': {
+            puzzled: {
                 positive: 'puzzled',
                 comparative: 'more puzzled',
-                superlative: 'most puzzled'
+                superlative: 'most puzzled',
             },
-            'puzzling': {
+            puzzling: {
                 positive: 'puzzling',
                 comparative: 'more puzzling',
-                superlative: 'most puzzling'
+                superlative: 'most puzzling',
             },
-            'quaint': {
+            quaint: {
                 positive: 'quaint',
                 comparative: 'quantier',
-                superlative: 'quantiest'
+                superlative: 'quantiest',
             },
-            'qualified': {
+            qualified: {
                 positive: 'qualified',
                 comparative: 'more qualified',
-                superlative: 'most qualified'
+                superlative: 'most qualified',
             },
-            'quarrelsome': {
+            quarrelsome: {
                 positive: 'quarrelsome',
                 comparative: 'more quarrelsome',
-                superlative: 'most quarrelsome'
+                superlative: 'most quarrelsome',
             },
-            'quarterly': {
+            quarterly: {
                 positive: 'quarterly',
                 comparative: 'quarterly',
-                superlative: 'quarterly'
+                superlative: 'quarterly',
             },
-            'queasy': {
+            queasy: {
                 positive: 'queasy',
                 comparative: 'queasier',
-                superlative: 'queasiest'
+                superlative: 'queasiest',
             },
-            'querulous': {
+            querulous: {
                 positive: 'querulous',
                 comparative: 'more querulous',
-                superlative: 'most querulous'
+                superlative: 'most querulous',
             },
-            'questionable': {
+            questionable: {
                 positive: 'questionable',
                 comparative: 'more questionable',
-                superlative: 'most questionable'
+                superlative: 'most questionable',
             },
-            'quick': {
+            quick: {
                 positive: 'quick',
                 comparative: 'quicker',
-                superlative: 'quickest'
+                superlative: 'quickest',
             },
             'quick-witted': {
                 positive: 'quick-witted',
                 comparative: 'more quick-witted',
-                superlative: 'most quick-witted'
+                superlative: 'most quick-witted',
             },
-            'quiet': {
+            quiet: {
                 positive: 'quiet',
                 comparative: 'quieter',
-                superlative: 'quietest'
+                superlative: 'quietest',
             },
-            'quintessential': {
+            quintessential: {
                 positive: 'quintessential',
                 comparative: 'more quintessential',
-                superlative: 'most quintessential'
+                superlative: 'most quintessential',
             },
-            'quirky': {
+            quirky: {
                 positive: 'quirky',
                 comparative: 'quirkier',
-                superlative: 'quirkiest'
+                superlative: 'quirkiest',
             },
-            'quixotic': {
+            quixotic: {
                 positive: 'quixotic',
                 comparative: 'more quixotic',
-                superlative: 'most quixotic'
+                superlative: 'most quixotic',
             },
-            'quizzical': {
+            quizzical: {
                 positive: 'quizzical',
                 comparative: 'more quizzical',
-                superlative: 'most quizzical'
+                superlative: 'most quizzical',
             },
-            'radiant': {
+            radiant: {
                 positive: 'radiant',
                 comparative: 'more radiant',
-                superlative: 'most radiant'
+                superlative: 'most radiant',
             },
-            'ragged': {
+            ragged: {
                 positive: 'ragged',
                 comparative: 'more ragged',
-                superlative: 'most ragged'
+                superlative: 'most ragged',
             },
-            'rapid': {
+            rapid: {
                 positive: 'rapid',
                 comparative: 'more rapid',
-                superlative: 'most rapid'
+                superlative: 'most rapid',
             },
-            'rare': {
+            rare: {
                 positive: 'rare',
                 comparative: 'rarer',
-                superlative: 'rarest'
+                superlative: 'rarest',
             },
-            'rash': {
+            rash: {
                 positive: 'rash',
                 comparative: 'rasher',
-                superlative: 'rashest'
+                superlative: 'rashest',
             },
-            'raw': {
+            raw: {
                 positive: 'raw',
                 comparative: 'rawer',
-                superlative: 'rawest'
+                superlative: 'rawest',
             },
-            'ready': {
+            ready: {
                 positive: 'ready',
                 comparative: 'readier',
-                superlative: 'readiest'
+                superlative: 'readiest',
             },
-            'real': {
+            real: {
                 positive: 'real',
                 comparative: 'more real',
-                superlative: 'most real'
+                superlative: 'most real',
             },
-            'realistic': {
+            realistic: {
                 positive: 'realistic',
                 comparative: 'more realistic',
-                superlative: 'most realistic'
+                superlative: 'most realistic',
             },
-            'reasonable': {
+            reasonable: {
                 positive: 'reasonable',
                 comparative: 'more reasonable',
-                superlative: 'most reasonable'
+                superlative: 'most reasonable',
             },
-            'recent': {
+            recent: {
                 positive: 'recent',
                 comparative: 'more recent',
-                superlative: 'most recent'
+                superlative: 'most recent',
             },
-            'reckless': {
+            reckless: {
                 positive: 'reckless',
                 comparative: 'more reckless',
-                superlative: 'most reckless'
+                superlative: 'most reckless',
             },
-            'rectangular': {
+            rectangular: {
                 positive: 'rectangular',
                 comparative: 'rectangular',
-                superlative: 'rectangular'
+                superlative: 'rectangular',
             },
-            'red': {
+            red: {
                 positive: 'red',
                 comparative: 'redder',
-                superlative: 'reddest'
+                superlative: 'reddest',
             },
-            'reflecting': {
+            reflecting: {
                 positive: 'reflecting',
                 comparative: 'more reflecting',
-                superlative: 'most reflecting'
+                superlative: 'most reflecting',
             },
-            'regal': {
+            regal: {
                 positive: 'regal',
                 comparative: 'more regal',
-                superlative: 'most regal'
+                superlative: 'most regal',
             },
-            'regular': {
+            regular: {
                 positive: 'regular',
                 comparative: 'more regular',
-                superlative: 'most regular'
+                superlative: 'most regular',
             },
-            'reliable': {
+            reliable: {
                 positive: 'reliable',
                 comparative: 'more reliable',
-                superlative: 'most reliable'
+                superlative: 'most reliable',
             },
-            'relieved': {
+            relieved: {
                 positive: 'relieved',
                 comparative: 'more relieved',
-                superlative: 'most relieved'
+                superlative: 'most relieved',
             },
-            'remarkable': {
+            remarkable: {
                 positive: 'remarkable',
                 comparative: 'more remarkable',
-                superlative: 'most remarkable'
+                superlative: 'most remarkable',
             },
-            'remorseful': {
+            remorseful: {
                 positive: 'remorseful',
                 comparative: 'more remorseful',
-                superlative: 'most remorseful'
+                superlative: 'most remorseful',
             },
-            'remote': {
+            remote: {
                 positive: 'remote',
                 comparative: 'more remote',
-                superlative: 'most remote'
+                superlative: 'most remote',
             },
-            'repentant': {
+            repentant: {
                 positive: 'repentant',
                 comparative: 'more repentant',
-                superlative: 'most repentant'
+                superlative: 'most repentant',
             },
-            'repulsive': {
+            repulsive: {
                 positive: 'repulsive',
                 comparative: 'more repulsive',
-                superlative: 'most repulsive'
+                superlative: 'most repulsive',
             },
-            'required': {
+            required: {
                 positive: 'required',
                 comparative: 'more required',
-                superlative: 'most required'
+                superlative: 'most required',
             },
-            'respectful': {
+            respectful: {
                 positive: 'respectful',
                 comparative: 'more respectful',
-                superlative: 'most respectful'
+                superlative: 'most respectful',
             },
-            'responsible': {
+            responsible: {
                 positive: 'responsible',
                 comparative: 'more responsible',
-                superlative: 'most responsible'
+                superlative: 'most responsible',
             },
-            'rewarding': {
+            rewarding: {
                 positive: 'rewarding',
                 comparative: 'more rewarding',
-                superlative: 'most rewarding'
+                superlative: 'most rewarding',
             },
-            'revolving': {
+            revolving: {
                 positive: 'revolving',
                 comparative: 'more revolving',
-                superlative: 'most revolving'
+                superlative: 'most revolving',
             },
             'rich ': {
                 positive: 'rich ',
                 comparative: 'richer',
-                superlative: 'richest'
+                superlative: 'richest',
             },
-            'right': {
+            right: {
                 positive: 'right',
                 comparative: 'more right right',
-                superlative: 'rightmost right'
+                superlative: 'rightmost right',
             },
-            'rigid': {
+            rigid: {
                 positive: 'rigid',
                 comparative: 'more rigid',
-                superlative: 'most rigid'
+                superlative: 'most rigid',
             },
-            'ringed': {
+            ringed: {
                 positive: 'ringed',
                 comparative: 'ringed',
-                superlative: 'ringed'
+                superlative: 'ringed',
             },
-            'ripe': {
+            ripe: {
                 positive: 'ripe',
                 comparative: 'riper',
-                superlative: 'ripest'
+                superlative: 'ripest',
             },
-            'risky': {
+            risky: {
                 positive: 'risky',
                 comparative: 'riskier',
-                superlative: 'riskiest'
+                superlative: 'riskiest',
             },
-            'roasted': {
+            roasted: {
                 positive: 'roasted',
                 comparative: 'more roasted',
-                superlative: 'most roasted'
+                superlative: 'most roasted',
             },
-            'robust': {
+            robust: {
                 positive: 'robust',
                 comparative: 'robuster',
-                superlative: 'robustest'
+                superlative: 'robustest',
             },
-            'roomy': {
+            roomy: {
                 positive: 'roomy',
                 comparative: 'roomier',
-                superlative: 'roomiest'
+                superlative: 'roomiest',
             },
-            'rosy': {
+            rosy: {
                 positive: 'rosy',
                 comparative: 'rosier',
-                superlative: 'rosiest'
+                superlative: 'rosiest',
             },
-            'rotating': {
+            rotating: {
                 positive: 'rotating',
                 comparative: 'rotating',
-                superlative: 'rotating'
+                superlative: 'rotating',
             },
-            'rotten': {
+            rotten: {
                 positive: 'rotten',
                 comparative: 'rottener',
-                superlative: 'rottenest'
+                superlative: 'rottenest',
             },
-            'rough': {
+            rough: {
                 positive: 'rough',
                 comparative: 'rougher',
-                superlative: 'roughest'
+                superlative: 'roughest',
             },
-            'round': {
+            round: {
                 positive: 'round',
                 comparative: 'rounder',
-                superlative: 'roundest'
+                superlative: 'roundest',
             },
-            'rowdy': {
+            rowdy: {
                 positive: 'rowdy',
                 comparative: 'rowdier',
-                superlative: 'rowdiest'
+                superlative: 'rowdiest',
             },
-            'royal': {
+            royal: {
                 positive: 'royal',
                 comparative: 'more royal',
-                superlative: 'most royal'
+                superlative: 'most royal',
             },
-            'rubbery': {
+            rubbery: {
                 positive: 'rubbery',
                 comparative: 'rubberier',
-                superlative: 'rubberiest'
+                superlative: 'rubberiest',
             },
-            'ruddy': {
+            ruddy: {
                 positive: 'ruddy',
                 comparative: 'ruddier',
-                superlative: 'rudderiest'
+                superlative: 'rudderiest',
             },
-            'rude': {
+            rude: {
                 positive: 'rude',
                 comparative: 'ruder',
-                superlative: 'rudest'
+                superlative: 'rudest',
             },
-            'rundown': {
+            rundown: {
                 positive: 'rundown',
                 comparative: 'rundown',
-                superlative: 'rundown'
+                superlative: 'rundown',
             },
-            'runny': {
+            runny: {
                 positive: 'runny',
                 comparative: 'runnier',
-                superlative: 'runniest'
+                superlative: 'runniest',
             },
-            'rural': {
+            rural: {
                 positive: 'rural',
                 comparative: 'more rural',
-                superlative: 'most rural'
+                superlative: 'most rural',
             },
-            'rusty': {
+            rusty: {
                 positive: 'rusty',
                 comparative: 'rustier',
-                superlative: 'rustiest'
+                superlative: 'rustiest',
             },
-            'sad': {
+            sad: {
                 positive: 'sad',
                 comparative: 'sadder',
-                superlative: 'saddest'
+                superlative: 'saddest',
             },
-            'safe': {
+            safe: {
                 positive: 'safe',
                 comparative: 'safer',
-                superlative: 'safeest'
+                superlative: 'safeest',
             },
-            'salty': {
+            salty: {
                 positive: 'salty',
                 comparative: 'saltier',
-                superlative: 'saltiest'
+                superlative: 'saltiest',
             },
-            'same': {
+            same: {
                 positive: 'same',
                 comparative: 'same',
-                superlative: 'same'
+                superlative: 'same',
             },
-            'sandy': {
+            sandy: {
                 positive: 'sandy',
                 comparative: 'sandier',
-                superlative: 'sandiest'
+                superlative: 'sandiest',
             },
-            'sane': {
+            sane: {
                 positive: 'sane',
                 comparative: 'saner',
-                superlative: 'sanest'
+                superlative: 'sanest',
             },
-            'sarcastic': {
+            sarcastic: {
                 positive: 'sarcastic',
                 comparative: 'more sarcastic',
-                superlative: 'most sarcastic'
+                superlative: 'most sarcastic',
             },
-            'sardonic': {
+            sardonic: {
                 positive: 'sardonic',
                 comparative: 'more sardonic',
-                superlative: 'most sardonic'
+                superlative: 'most sardonic',
             },
-            'satisfied': {
+            satisfied: {
                 positive: 'satisfied',
                 comparative: 'more satisfied',
-                superlative: 'most satisfied'
+                superlative: 'most satisfied',
             },
-            'scaly': {
+            scaly: {
                 positive: 'scaly',
                 comparative: 'scalier',
-                superlative: 'scaliest'
+                superlative: 'scaliest',
             },
-            'scarce': {
+            scarce: {
                 positive: 'scarce',
                 comparative: 'scarcer',
-                superlative: 'scarcest'
+                superlative: 'scarcest',
             },
-            'scared': {
+            scared: {
                 positive: 'scared',
                 comparative: 'more scared',
-                superlative: 'most scared'
+                superlative: 'most scared',
             },
-            'scary': {
+            scary: {
                 positive: 'scary',
                 comparative: 'scarier',
-                superlative: 'scariest'
+                superlative: 'scariest',
             },
-            'scented': {
+            scented: {
                 positive: 'scented',
                 comparative: 'more scented',
-                superlative: 'most scented'
+                superlative: 'most scented',
             },
-            'scholarly': {
+            scholarly: {
                 positive: 'scholarly',
                 comparative: 'more scholarly',
-                superlative: 'most scholarly'
+                superlative: 'most scholarly',
             },
-            'scientific': {
+            scientific: {
                 positive: 'scientific',
                 comparative: 'more scientific',
-                superlative: 'most scientific'
+                superlative: 'most scientific',
             },
-            'scornful': {
+            scornful: {
                 positive: 'scornful',
                 comparative: 'more scornful',
-                superlative: 'most scornful'
+                superlative: 'most scornful',
             },
-            'scratchy': {
+            scratchy: {
                 positive: 'scratchy',
                 comparative: 'scratchier',
-                superlative: 'scratchiest'
+                superlative: 'scratchiest',
             },
-            'scrawny': {
+            scrawny: {
                 positive: 'scrawny',
                 comparative: 'scrawnier',
-                superlative: 'scrawniest'
+                superlative: 'scrawniest',
             },
-            'second': {
+            second: {
                 positive: 'second',
                 comparative: 'second',
-                superlative: 'second'
+                superlative: 'second',
             },
-            'secondary': {
+            secondary: {
                 positive: 'secondary',
                 comparative: 'more secondary',
-                superlative: 'most secondary'
+                superlative: 'most secondary',
             },
             'second-hand': {
                 positive: 'second-hand',
                 comparative: 'second-hand',
-                superlative: 'second-hand'
+                superlative: 'second-hand',
             },
-            'secret': {
+            secret: {
                 positive: 'secret',
                 comparative: 'more secret',
-                superlative: 'most secret'
+                superlative: 'most secret',
             },
             'self-assured': {
                 positive: 'self-assured',
                 comparative: 'more self-assured',
-                superlative: 'most self-assured'
+                superlative: 'most self-assured',
             },
-            'selfish': {
+            selfish: {
                 positive: 'selfish',
                 comparative: 'more selfish',
-                superlative: 'most selfish'
+                superlative: 'most selfish',
             },
             'self-reliant': {
                 positive: 'self-reliant',
                 comparative: 'more self-reliant',
-                superlative: 'most self-reliant'
+                superlative: 'most self-reliant',
             },
-            'sensible': {
+            sensible: {
                 positive: 'sensible',
                 comparative: 'more sensible',
-                superlative: 'most sensible'
+                superlative: 'most sensible',
             },
-            'sentimental': {
+            sentimental: {
                 positive: 'sentimental',
                 comparative: 'more sentimental',
-                superlative: 'most sentimental'
+                superlative: 'most sentimental',
             },
-            'separate': {
+            separate: {
                 positive: 'separate',
                 comparative: 'separate',
-                superlative: 'separate'
+                superlative: 'separate',
             },
-            'serene': {
+            serene: {
                 positive: 'serene',
                 comparative: 'more serene',
-                superlative: 'most serene'
+                superlative: 'most serene',
             },
-            'serious': {
+            serious: {
                 positive: 'serious',
                 comparative: 'more serious',
-                superlative: 'most serious'
+                superlative: 'most serious',
             },
-            'serpentine': {
+            serpentine: {
                 positive: 'serpentine',
                 comparative: 'more serpentine',
-                superlative: 'most serpentine'
+                superlative: 'most serpentine',
             },
-            'severe': {
+            severe: {
                 positive: 'severe',
                 comparative: 'more severe',
-                superlative: 'most severe'
+                superlative: 'most severe',
             },
-            'shabby': {
+            shabby: {
                 positive: 'shabby',
                 comparative: 'shabbier',
-                superlative: 'shabbiest'
+                superlative: 'shabbiest',
             },
-            'shadowy': {
+            shadowy: {
                 positive: 'shadowy',
                 comparative: 'shadowier',
-                superlative: 'shadowiest'
+                superlative: 'shadowiest',
             },
-            'shady': {
+            shady: {
                 positive: 'shady',
                 comparative: 'shadier',
-                superlative: 'shadiest'
+                superlative: 'shadiest',
             },
-            'shallow': {
+            shallow: {
                 positive: 'shallow',
                 comparative: 'shallower',
-                superlative: 'shallowest'
+                superlative: 'shallowest',
             },
-            'shameful': {
+            shameful: {
                 positive: 'shameful',
                 comparative: 'more shameful',
-                superlative: 'most shameful'
+                superlative: 'most shameful',
             },
-            'shameless': {
+            shameless: {
                 positive: 'shameless',
                 comparative: 'more shameless',
-                superlative: 'most shameless'
+                superlative: 'most shameless',
             },
-            'sharp': {
+            sharp: {
                 positive: 'sharp',
                 comparative: 'sharper',
-                superlative: 'sharpest'
+                superlative: 'sharpest',
             },
-            'shiny': {
+            shiny: {
                 positive: 'shiny',
                 comparative: 'shinier',
-                superlative: 'shiniest'
+                superlative: 'shiniest',
             },
-            'shocked': {
+            shocked: {
                 positive: 'shocked',
                 comparative: 'more shocked',
-                superlative: 'most shocked'
+                superlative: 'most shocked',
             },
-            'shocking': {
+            shocking: {
                 positive: 'shocking',
                 comparative: 'more shocking',
-                superlative: 'most shocking'
+                superlative: 'most shocking',
             },
-            'shoddy': {
+            shoddy: {
                 positive: 'shoddy',
                 comparative: 'shoddier',
-                superlative: 'shoddiest'
+                superlative: 'shoddiest',
             },
-            'short': {
+            short: {
                 positive: 'short',
                 comparative: 'shorter',
-                superlative: 'shortest'
+                superlative: 'shortest',
             },
             'short-term': {
                 positive: 'short-term',
                 comparative: 'shorter-term',
-                superlative: 'shortest-term'
+                superlative: 'shortest-term',
             },
-            'showy': {
+            showy: {
                 positive: 'showy',
                 comparative: 'showier',
-                superlative: 'showiest'
+                superlative: 'showiest',
             },
-            'shrill': {
+            shrill: {
                 positive: 'shrill',
                 comparative: 'shriller',
-                superlative: 'shrillest'
+                superlative: 'shrillest',
             },
-            'shy': {
+            shy: {
                 positive: 'shy',
                 comparative: 'shyer',
-                superlative: 'shyest'
+                superlative: 'shyest',
             },
-            'sick': {
+            sick: {
                 positive: 'sick',
                 comparative: 'sicker',
-                superlative: 'sickest'
+                superlative: 'sickest',
             },
-            'silent': {
+            silent: {
                 positive: 'silent',
                 comparative: 'more silent',
-                superlative: 'most silent'
+                superlative: 'most silent',
             },
-            'silky': {
+            silky: {
                 positive: 'silky',
                 comparative: 'silkier',
-                superlative: 'silkiest'
+                superlative: 'silkiest',
             },
-            'silly': {
+            silly: {
                 positive: 'silly',
                 comparative: 'sillier',
-                superlative: 'silliest'
+                superlative: 'silliest',
             },
-            'silver': {
+            silver: {
                 positive: 'silver',
                 comparative: 'more silver',
-                superlative: 'most silver'
+                superlative: 'most silver',
             },
-            'similar': {
+            similar: {
                 positive: 'similar',
                 comparative: 'more similar',
-                superlative: 'most similar'
+                superlative: 'most similar',
             },
-            'simple': {
+            simple: {
                 positive: 'simple',
                 comparative: 'simpler',
-                superlative: 'simplest'
+                superlative: 'simplest',
             },
-            'simplistic': {
+            simplistic: {
                 positive: 'simplistic',
                 comparative: 'more simplistic',
-                superlative: 'most simplistic'
+                superlative: 'most simplistic',
             },
-            'sincere': {
+            sincere: {
                 positive: 'sincere',
                 comparative: 'sincerer',
-                superlative: 'sincerest'
+                superlative: 'sincerest',
             },
-            'sinful': {
+            sinful: {
                 positive: 'sinful',
                 comparative: 'more sinful',
-                superlative: 'most sinful'
+                superlative: 'most sinful',
             },
-            'single': {
+            single: {
                 positive: 'single',
                 comparative: 'single',
-                superlative: 'single'
+                superlative: 'single',
             },
-            'sizzling': {
+            sizzling: {
                 positive: 'sizzling',
                 comparative: 'more sizzling',
-                superlative: 'most sizzling'
+                superlative: 'most sizzling',
             },
-            'skeletal': {
+            skeletal: {
                 positive: 'skeletal',
                 comparative: 'more skeletal',
-                superlative: 'most skeletal'
+                superlative: 'most skeletal',
             },
-            'skinny': {
+            skinny: {
                 positive: 'skinny',
                 comparative: 'skinnier',
-                superlative: 'skinniest'
+                superlative: 'skinniest',
             },
-            'sleepy': {
+            sleepy: {
                 positive: 'sleepy',
                 comparative: 'sleepier',
-                superlative: 'sleepiest'
+                superlative: 'sleepiest',
             },
-            'slight': {
+            slight: {
                 positive: 'slight',
                 comparative: 'slighter',
-                superlative: 'slightest'
+                superlative: 'slightest',
             },
-            'slim': {
+            slim: {
                 positive: 'slim',
                 comparative: 'slimmer',
-                superlative: 'slimmest'
+                superlative: 'slimmest',
             },
-            'slimy': {
+            slimy: {
                 positive: 'slimy',
                 comparative: 'slimier',
-                superlative: 'slimiest'
+                superlative: 'slimiest',
             },
-            'slippery': {
+            slippery: {
                 positive: 'slippery',
                 comparative: 'slipperier',
-                superlative: 'slipperiest'
+                superlative: 'slipperiest',
             },
-            'slow': {
+            slow: {
                 positive: 'slow',
                 comparative: 'slower',
-                superlative: 'slowest'
+                superlative: 'slowest',
             },
-            'slushy': {
+            slushy: {
                 positive: 'slushy',
                 comparative: 'slushier',
-                superlative: 'slushiest'
+                superlative: 'slushiest',
             },
-            'small': {
+            small: {
                 positive: 'small',
                 comparative: 'smaller',
-                superlative: 'smallest'
+                superlative: 'smallest',
             },
-            'smart': {
+            smart: {
                 positive: 'smart',
                 comparative: 'smarter',
-                superlative: 'smartest'
+                superlative: 'smartest',
             },
-            'smelly': {
+            smelly: {
                 positive: 'smelly',
                 comparative: 'smellier',
-                superlative: 'smelliest'
+                superlative: 'smelliest',
             },
-            'smoggy': {
+            smoggy: {
                 positive: 'smoggy',
                 comparative: 'smoggier',
-                superlative: 'smoggiest'
+                superlative: 'smoggiest',
             },
-            'smoky': {
+            smoky: {
                 positive: 'smoky',
                 comparative: 'smokier',
-                superlative: 'smokiest'
+                superlative: 'smokiest',
             },
-            'smooth': {
+            smooth: {
                 positive: 'smooth',
                 comparative: 'smoother',
-                superlative: 'smoothest'
+                superlative: 'smoothest',
             },
-            'smug': {
+            smug: {
                 positive: 'smug',
                 comparative: 'smugger',
-                superlative: 'smuggest'
+                superlative: 'smuggest',
             },
-            'snappy': {
+            snappy: {
                 positive: 'snappy',
                 comparative: 'snappier',
-                superlative: 'snappiest'
+                superlative: 'snappiest',
             },
-            'snarling': {
+            snarling: {
                 positive: 'snarling',
                 comparative: 'more snarling',
-                superlative: 'most snarling'
+                superlative: 'most snarling',
             },
-            'sneaky': {
+            sneaky: {
                 positive: 'sneaky',
                 comparative: 'sneakier',
-                superlative: 'sneakiest'
+                superlative: 'sneakiest',
             },
-            'snoopy': {
+            snoopy: {
                 positive: 'snoopy',
                 comparative: 'snoopier',
-                superlative: 'snoopiest'
+                superlative: 'snoopiest',
             },
-            'sociable': {
+            sociable: {
                 positive: 'sociable',
                 comparative: 'more sociable',
-                superlative: 'most sociable'
+                superlative: 'most sociable',
             },
-            'soft': {
+            soft: {
                 positive: 'soft',
                 comparative: 'softer',
-                superlative: 'softest'
+                superlative: 'softest',
             },
-            'soggy': {
+            soggy: {
                 positive: 'soggy',
                 comparative: 'soggier',
-                superlative: 'soggiest'
+                superlative: 'soggiest',
             },
-            'solid': {
+            solid: {
                 positive: 'solid',
                 comparative: 'more solid',
-                superlative: 'most solid'
+                superlative: 'most solid',
             },
-            'somber': {
+            somber: {
                 positive: 'somber',
                 comparative: 'somberer',
-                superlative: 'somberest'
+                superlative: 'somberest',
             },
-            'soon': {
+            soon: {
                 positive: 'soon',
                 comparative: 'sooner',
-                superlative: 'soonest'
+                superlative: 'soonest',
             },
-            'sophisticated': {
+            sophisticated: {
                 positive: 'sophisticated',
                 comparative: 'more sophisticated',
-                superlative: 'most sophisticated'
+                superlative: 'most sophisticated',
             },
-            'sore': {
+            sore: {
                 positive: 'sore',
                 comparative: 'sorer',
-                superlative: 'sorest'
+                superlative: 'sorest',
             },
-            'sorrowful': {
+            sorrowful: {
                 positive: 'sorrowful',
                 comparative: 'more sorrowful',
-                superlative: 'most sorrowful'
+                superlative: 'most sorrowful',
             },
-            'sorry': {
+            sorry: {
                 positive: 'sorry',
                 comparative: 'sorrier',
-                superlative: 'sorriest'
+                superlative: 'sorriest',
             },
-            'soulful': {
+            soulful: {
                 positive: 'soulful',
                 comparative: 'more soulful',
-                superlative: 'most soulful'
+                superlative: 'most soulful',
             },
-            'soupy': {
+            soupy: {
                 positive: 'soupy',
                 comparative: 'soupier',
-                superlative: 'soupiest'
+                superlative: 'soupiest',
             },
-            'sour': {
+            sour: {
                 positive: 'sour',
                 comparative: 'sourer',
-                superlative: 'sourest'
+                superlative: 'sourest',
             },
-            'Spanish': {
+            Spanish: {
                 positive: 'Spanish',
                 comparative: 'Spanish',
-                superlative: 'Spanish'
+                superlative: 'Spanish',
             },
-            'sparkling': {
+            sparkling: {
                 positive: 'sparkling',
                 comparative: 'sparkling',
-                superlative: 'sparkling'
+                superlative: 'sparkling',
             },
-            'sparse': {
+            sparse: {
                 positive: 'sparse',
                 comparative: 'sparser',
-                superlative: 'sparsest'
+                superlative: 'sparsest',
             },
-            'specific': {
+            specific: {
                 positive: 'specific',
                 comparative: 'more specific',
-                superlative: 'most specific'
+                superlative: 'most specific',
             },
-            'spectacular': {
+            spectacular: {
                 positive: 'spectacular',
                 comparative: 'more spectacular',
-                superlative: 'most spectacular'
+                superlative: 'most spectacular',
             },
-            'speedy': {
+            speedy: {
                 positive: 'speedy',
                 comparative: 'speedier',
-                superlative: 'speediest'
+                superlative: 'speediest',
             },
-            'spherical': {
+            spherical: {
                 positive: 'spherical',
                 comparative: 'more spherical',
-                superlative: 'most spherical'
+                superlative: 'most spherical',
             },
-            'spicy': {
+            spicy: {
                 positive: 'spicy',
                 comparative: 'spicier',
-                superlative: 'spiciest'
+                superlative: 'spiciest',
             },
-            'spiffy': {
+            spiffy: {
                 positive: 'spiffy',
                 comparative: 'spiffier',
-                superlative: 'spiffiest'
+                superlative: 'spiffiest',
             },
-            'spirited': {
+            spirited: {
                 positive: 'spirited',
                 comparative: 'more spirited',
-                superlative: 'most spirited'
+                superlative: 'most spirited',
             },
-            'spiteful': {
+            spiteful: {
                 positive: 'spiteful',
                 comparative: 'spitefuller',
-                superlative: 'spitefullest'
+                superlative: 'spitefullest',
             },
-            'splendid': {
+            splendid: {
                 positive: 'splendid',
                 comparative: 'more splendid',
-                superlative: 'most splendid'
+                superlative: 'most splendid',
             },
-            'spotless': {
+            spotless: {
                 positive: 'spotless',
                 comparative: 'more spotless',
-                superlative: 'most spotless'
+                superlative: 'most spotless',
             },
-            'spotted': {
+            spotted: {
                 positive: 'spotted',
                 comparative: 'more spotted',
-                superlative: 'most spotted'
+                superlative: 'most spotted',
             },
-            'spry': {
+            spry: {
                 positive: 'spry',
                 comparative: 'sprier/spryer',
-                superlative: 'spriest/spryest'
+                superlative: 'spriest/spryest',
             },
-            'square': {
+            square: {
                 positive: 'square',
                 comparative: 'squarer',
-                superlative: 'squarest'
+                superlative: 'squarest',
             },
-            'squeaky': {
+            squeaky: {
                 positive: 'squeaky',
                 comparative: 'squeakier',
-                superlative: 'squeakiest'
+                superlative: 'squeakiest',
             },
-            'squiggly': {
+            squiggly: {
                 positive: 'squiggly',
                 comparative: 'squigglier',
-                superlative: 'squiggliest'
+                superlative: 'squiggliest',
             },
-            'stable': {
+            stable: {
                 positive: 'stable',
                 comparative: 'more stable',
-                superlative: 'most stable'
+                superlative: 'most stable',
             },
-            'staid': {
+            staid: {
                 positive: 'staid',
                 comparative: 'staider',
-                superlative: 'staidest'
+                superlative: 'staidest',
             },
-            'stained': {
+            stained: {
                 positive: 'stained',
                 comparative: 'more stained',
-                superlative: 'most stained'
+                superlative: 'most stained',
             },
-            'stale': {
+            stale: {
                 positive: 'stale',
                 comparative: 'staler',
-                superlative: 'stalest'
+                superlative: 'stalest',
             },
-            'standard': {
+            standard: {
                 positive: 'standard',
                 comparative: 'more standard',
-                superlative: 'most standard'
+                superlative: 'most standard',
             },
-            'starchy': {
+            starchy: {
                 positive: 'starchy',
                 comparative: 'starchier',
-                superlative: 'starchiest'
+                superlative: 'starchiest',
             },
-            'stark': {
+            stark: {
                 positive: 'stark',
                 comparative: 'starker',
-                superlative: 'starkest'
+                superlative: 'starkest',
             },
-            'starry': {
+            starry: {
                 positive: 'starry',
                 comparative: 'starrier',
-                superlative: 'starriest'
+                superlative: 'starriest',
             },
-            'steel': {
+            steel: {
                 positive: 'steel',
                 comparative: 'steel',
-                superlative: 'steel'
+                superlative: 'steel',
             },
-            'steep': {
+            steep: {
                 positive: 'steep',
                 comparative: 'steeper',
-                superlative: 'steepest'
+                superlative: 'steepest',
             },
-            'sticky': {
+            sticky: {
                 positive: 'sticky',
                 comparative: 'stickier',
-                superlative: 'stickiest'
+                superlative: 'stickiest',
             },
-            'stiff': {
+            stiff: {
                 positive: 'stiff',
                 comparative: 'stiffer',
-                superlative: 'stiffest'
+                superlative: 'stiffest',
             },
-            'stimulating': {
+            stimulating: {
                 positive: 'stimulating',
                 comparative: 'more stimulating',
-                superlative: 'most stimulating'
+                superlative: 'most stimulating',
             },
-            'stingy': {
+            stingy: {
                 positive: 'stingy',
                 comparative: 'stingier',
-                superlative: 'stingiest'
+                superlative: 'stingiest',
             },
-            'stormy': {
+            stormy: {
                 positive: 'stormy',
                 comparative: 'stormier',
-                superlative: 'stormiest'
+                superlative: 'stormiest',
             },
-            'straight': {
+            straight: {
                 positive: 'straight',
                 comparative: 'straighter',
-                superlative: 'straightest'
+                superlative: 'straightest',
             },
-            'strange': {
+            strange: {
                 positive: 'strange',
                 comparative: 'stranger',
-                superlative: 'strangest'
+                superlative: 'strangest',
             },
-            'strict': {
+            strict: {
                 positive: 'strict',
                 comparative: 'stricter',
-                superlative: 'strictest'
+                superlative: 'strictest',
             },
-            'strident': {
+            strident: {
                 positive: 'strident',
                 comparative: 'more strident',
-                superlative: 'most strident'
+                superlative: 'most strident',
             },
-            'striking': {
+            striking: {
                 positive: 'striking',
                 comparative: 'more striking',
-                superlative: 'most striking'
+                superlative: 'most striking',
             },
-            'striped': {
+            striped: {
                 positive: 'striped',
                 comparative: 'striped',
-                superlative: 'striped'
+                superlative: 'striped',
             },
-            'strong': {
+            strong: {
                 positive: 'strong',
                 comparative: 'stronger',
-                superlative: 'strongest'
+                superlative: 'strongest',
             },
-            'studious': {
+            studious: {
                 positive: 'studious',
                 comparative: 'more studious',
-                superlative: 'most studious'
+                superlative: 'most studious',
             },
-            'stunning': {
+            stunning: {
                 positive: 'stunning',
                 comparative: 'more stunning',
-                superlative: 'most stunning'
+                superlative: 'most stunning',
             },
-            'stupendous': {
+            stupendous: {
                 positive: 'stupendous',
                 comparative: 'more stupendous',
-                superlative: 'most stupendous'
+                superlative: 'most stupendous',
             },
-            'stupid': {
+            stupid: {
                 positive: 'stupid',
                 comparative: 'more stupid',
-                superlative: 'most stupid'
+                superlative: 'most stupid',
             },
-            'sturdy': {
+            sturdy: {
                 positive: 'sturdy',
                 comparative: 'sturdier',
-                superlative: 'sturdiest'
+                superlative: 'sturdiest',
             },
-            'stylish': {
+            stylish: {
                 positive: 'stylish',
                 comparative: 'more stylish',
-                superlative: 'most stylish'
+                superlative: 'most stylish',
             },
-            'subdued': {
+            subdued: {
                 positive: 'subdued',
                 comparative: 'more subdued',
-                superlative: 'most subdued'
+                superlative: 'most subdued',
             },
-            'submissive': {
+            submissive: {
                 positive: 'submissive',
                 comparative: 'more submissive',
-                superlative: 'most submissive'
+                superlative: 'most submissive',
             },
-            'substantial': {
+            substantial: {
                 positive: 'substantial',
                 comparative: 'more substantial',
-                superlative: 'most substantial'
+                superlative: 'most substantial',
             },
-            'subtle': {
+            subtle: {
                 positive: 'subtle',
                 comparative: 'more subtle',
-                superlative: 'most subtle'
+                superlative: 'most subtle',
             },
-            'suburban': {
+            suburban: {
                 positive: 'suburban',
                 comparative: 'more suburban',
-                superlative: 'most suburban'
+                superlative: 'most suburban',
             },
-            'sudden': {
+            sudden: {
                 positive: 'sudden',
                 comparative: 'more sudden',
-                superlative: 'most sudden'
+                superlative: 'most sudden',
             },
-            'sugary': {
+            sugary: {
                 positive: 'sugary',
                 comparative: 'sugarier',
-                superlative: 'sugariest'
+                superlative: 'sugariest',
             },
-            'sunny': {
+            sunny: {
                 positive: 'sunny',
                 comparative: 'sunnier',
-                superlative: 'sunniest'
+                superlative: 'sunniest',
             },
-            'super': {
+            super: {
                 positive: 'super',
                 comparative: 'super',
-                superlative: 'super'
+                superlative: 'super',
             },
-            'superb': {
+            superb: {
                 positive: 'superb',
                 comparative: 'superber',
-                superlative: 'superest'
+                superlative: 'superest',
             },
-            'superficial': {
+            superficial: {
                 positive: 'superficial',
                 comparative: 'more superficial',
-                superlative: 'most superficial'
+                superlative: 'most superficial',
             },
-            'superior': {
+            superior: {
                 positive: 'superior',
                 comparative: 'superior',
-                superlative: 'superior'
+                superlative: 'superior',
             },
-            'supportive': {
+            supportive: {
                 positive: 'supportive',
                 comparative: 'more supportive',
-                superlative: 'most supportive'
+                superlative: 'most supportive',
             },
             'sure-footed': {
                 positive: 'sure-footed',
                 comparative: 'more sure-footed',
-                superlative: 'most sure-footed'
+                superlative: 'most sure-footed',
             },
-            'surprised': {
+            surprised: {
                 positive: 'surprised',
                 comparative: 'more surprised',
-                superlative: 'most surprised'
+                superlative: 'most surprised',
             },
-            'suspicious': {
+            suspicious: {
                 positive: 'suspicious',
                 comparative: 'more suspicious',
-                superlative: 'most suspicious'
+                superlative: 'most suspicious',
             },
-            'sweaty': {
+            sweaty: {
                 positive: 'sweaty',
                 comparative: 'sweatier',
-                superlative: 'sweatiest'
+                superlative: 'sweatiest',
             },
-            'sweet': {
+            sweet: {
                 positive: 'sweet',
                 comparative: 'sweeter',
-                superlative: 'sweetest'
+                superlative: 'sweetest',
             },
-            'svelte': {
+            svelte: {
                 positive: 'svelte',
                 comparative: 'svelter',
-                superlative: 'sveltest'
+                superlative: 'sveltest',
             },
-            'sweltering': {
+            sweltering: {
                 positive: 'sweltering',
                 comparative: 'more sweltering',
-                superlative: 'most sweltering'
+                superlative: 'most sweltering',
             },
-            'swift': {
+            swift: {
                 positive: 'swift',
                 comparative: 'swifter',
-                superlative: 'swiftest'
+                superlative: 'swiftest',
             },
-            'sympathetic': {
+            sympathetic: {
                 positive: 'sympathetic',
                 comparative: 'more sympathetic',
-                superlative: 'most sympathetic'
+                superlative: 'most sympathetic',
             },
-            'talkative': {
+            talkative: {
                 positive: 'talkative',
                 comparative: 'more talkative',
-                superlative: 'most talkative'
+                superlative: 'most talkative',
             },
-            'tall': {
+            tall: {
                 positive: 'tall',
                 comparative: 'taller',
-                superlative: 'tallest'
+                superlative: 'tallest',
             },
-            'tame': {
+            tame: {
                 positive: 'tame',
                 comparative: 'tamer',
-                superlative: 'tamest'
+                superlative: 'tamest',
             },
-            'tan': {
+            tan: {
                 positive: 'tan',
                 comparative: 'tanner',
-                superlative: 'tannest'
+                superlative: 'tannest',
             },
-            'tangible': {
+            tangible: {
                 positive: 'tangible',
                 comparative: 'more tangible',
-                superlative: 'most tangible'
+                superlative: 'most tangible',
             },
-            'tart': {
+            tart: {
                 positive: 'tart',
                 comparative: 'tarter',
-                superlative: 'tartest'
+                superlative: 'tartest',
             },
-            'tasty': {
+            tasty: {
                 positive: 'tasty',
                 comparative: 'tastier',
-                superlative: 'tastiest'
+                superlative: 'tastiest',
             },
-            'tattered': {
+            tattered: {
                 positive: 'tattered',
                 comparative: 'tattered',
-                superlative: 'tattered'
+                superlative: 'tattered',
             },
-            'taut': {
+            taut: {
                 positive: 'taut',
                 comparative: 'tauter',
-                superlative: 'tautest'
+                superlative: 'tautest',
             },
-            'tedious': {
+            tedious: {
                 positive: 'tedious',
                 comparative: 'more tedious',
-                superlative: 'most tedious'
+                superlative: 'most tedious',
             },
-            'teeming': {
+            teeming: {
                 positive: 'teeming',
                 comparative: 'more teeming',
-                superlative: 'most teeming'
+                superlative: 'most teeming',
             },
-            'tempting': {
+            tempting: {
                 positive: 'tempting',
                 comparative: 'more tempting',
-                superlative: 'most tempting'
+                superlative: 'most tempting',
             },
-            'tender': {
+            tender: {
                 positive: 'tender',
                 comparative: 'tenderer',
-                superlative: 'tenderest'
+                superlative: 'tenderest',
             },
-            'tense': {
+            tense: {
                 positive: 'tense',
                 comparative: 'tenser',
-                superlative: 'tensest'
+                superlative: 'tensest',
             },
-            'tepid': {
+            tepid: {
                 positive: 'tepid',
                 comparative: 'tepid',
-                superlative: 'tepid'
+                superlative: 'tepid',
             },
-            'terrible': {
+            terrible: {
                 positive: 'terrible',
                 comparative: 'more terrible',
-                superlative: 'most terrible'
+                superlative: 'most terrible',
             },
-            'terrific': {
+            terrific: {
                 positive: 'terrific',
                 comparative: 'more terrific',
-                superlative: 'most terrific'
+                superlative: 'most terrific',
             },
-            'testy': {
+            testy: {
                 positive: 'testy',
                 comparative: 'testier',
-                superlative: 'testiest'
+                superlative: 'testiest',
             },
-            'thankful': {
+            thankful: {
                 positive: 'thankful',
                 comparative: 'more thankful',
-                superlative: 'most thankful'
+                superlative: 'most thankful',
             },
-            'thick': {
+            thick: {
                 positive: 'thick',
                 comparative: 'thicker',
-                superlative: 'thickest'
+                superlative: 'thickest',
             },
-            'thin': {
+            thin: {
                 positive: 'thin',
                 comparative: 'thinner',
-                superlative: 'thinnest'
+                superlative: 'thinnest',
             },
-            'third': {
+            third: {
                 positive: 'third',
                 comparative: 'third',
-                superlative: 'third'
+                superlative: 'third',
             },
-            'thirsty': {
+            thirsty: {
                 positive: 'thirsty',
                 comparative: 'thirstier',
-                superlative: 'thirstiest'
+                superlative: 'thirstiest',
             },
-            'thorny': {
+            thorny: {
                 positive: 'thorny',
                 comparative: 'thornier',
-                superlative: 'thorniest'
+                superlative: 'thorniest',
             },
-            'thorough': {
+            thorough: {
                 positive: 'thorough',
                 comparative: 'more thorough',
-                superlative: 'most thorough'
+                superlative: 'most thorough',
             },
-            'thoughtful': {
+            thoughtful: {
                 positive: 'thoughtful',
                 comparative: 'more thoughtful',
-                superlative: 'most thoughtful'
+                superlative: 'most thoughtful',
             },
-            'threadbare': {
+            threadbare: {
                 positive: 'threadbare',
                 comparative: 'more threadbare',
-                superlative: 'most threadbare'
+                superlative: 'most threadbare',
             },
-            'thrifty': {
+            thrifty: {
                 positive: 'thrifty',
                 comparative: 'thriftier',
-                superlative: 'thriftiest'
+                superlative: 'thriftiest',
             },
-            'thunderous': {
+            thunderous: {
                 positive: 'thunderous',
                 comparative: 'more thunderous',
-                superlative: 'most thunderous'
+                superlative: 'most thunderous',
             },
-            'tidy': {
+            tidy: {
                 positive: 'tidy',
                 comparative: 'tidier',
-                superlative: 'tidiest'
+                superlative: 'tidiest',
             },
-            'tight': {
+            tight: {
                 positive: 'tight',
                 comparative: 'tighter',
-                superlative: 'tighest'
+                superlative: 'tighest',
             },
-            'timely': {
+            timely: {
                 positive: 'timely',
                 comparative: 'timlier',
-                superlative: 'timliest'
+                superlative: 'timliest',
             },
-            'tinted': {
+            tinted: {
                 positive: 'tinted',
                 comparative: 'more tinted',
-                superlative: 'most tinted'
+                superlative: 'most tinted',
             },
-            'tiny': {
+            tiny: {
                 positive: 'tiny',
                 comparative: 'tinier',
-                superlative: 'tiniest'
+                superlative: 'tiniest',
             },
-            'tired': {
+            tired: {
                 positive: 'tired',
                 comparative: 'more tired',
-                superlative: 'most tired'
+                superlative: 'most tired',
             },
-            'total': {
+            total: {
                 positive: 'total',
                 comparative: 'more total',
-                superlative: 'most total'
+                superlative: 'most total',
             },
-            'tough': {
+            tough: {
                 positive: 'tough',
                 comparative: 'tougher',
-                superlative: 'toughest'
+                superlative: 'toughest',
             },
-            'tragic': {
+            tragic: {
                 positive: 'tragic',
                 comparative: 'more tragic',
-                superlative: 'most tragic'
+                superlative: 'most tragic',
             },
-            'trained': {
+            trained: {
                 positive: 'trained',
                 comparative: 'more trained',
-                superlative: 'most trained'
+                superlative: 'most trained',
             },
-            'traumatic': {
+            traumatic: {
                 positive: 'traumatic',
                 comparative: 'more traumatic',
-                superlative: 'most traumatic'
+                superlative: 'most traumatic',
             },
-            'treasured': {
+            treasured: {
                 positive: 'treasured',
                 comparative: 'more treasured',
-                superlative: 'most treasured'
+                superlative: 'most treasured',
             },
-            'tremendous': {
+            tremendous: {
                 positive: 'tremendous',
                 comparative: 'more tremendous',
-                superlative: 'most tremendous'
+                superlative: 'most tremendous',
             },
-            'triangular': {
+            triangular: {
                 positive: 'triangular',
                 comparative: 'more triangular',
-                superlative: 'most triangular'
+                superlative: 'most triangular',
             },
-            'tricky': {
+            tricky: {
                 positive: 'tricky',
                 comparative: 'trickier',
-                superlative: 'trickiest'
+                superlative: 'trickiest',
             },
-            'trifling': {
+            trifling: {
                 positive: 'trifling',
                 comparative: 'more trifling',
-                superlative: 'most trifling'
+                superlative: 'most trifling',
             },
-            'trim': {
+            trim: {
                 positive: 'trim',
                 comparative: 'trimmer',
-                superlative: 'trimmest'
+                superlative: 'trimmest',
             },
-            'trivial': {
+            trivial: {
                 positive: 'trivial',
                 comparative: 'more trivial',
-                superlative: 'most trivial'
+                superlative: 'most trivial',
             },
-            'troubled': {
+            troubled: {
                 positive: 'troubled',
                 comparative: 'more troubled',
-                superlative: 'most troubled'
+                superlative: 'most troubled',
             },
-            'true': {
+            true: {
                 positive: 'true',
                 comparative: 'truer',
-                superlative: 'truest'
+                superlative: 'truest',
             },
-            'trustworthy': {
+            trustworthy: {
                 positive: 'trustworthy',
                 comparative: 'trustworthier',
-                superlative: 'trustworthiest'
+                superlative: 'trustworthiest',
             },
-            'trusty': {
+            trusty: {
                 positive: 'trusty',
                 comparative: 'trustier',
-                superlative: 'trustiest'
+                superlative: 'trustiest',
             },
-            'truthful': {
+            truthful: {
                 positive: 'truthful',
                 comparative: 'more truthful',
-                superlative: 'most truthful'
+                superlative: 'most truthful',
             },
-            'tubby': {
+            tubby: {
                 positive: 'tubby',
                 comparative: 'tubbier',
-                superlative: 'tubbiest'
+                superlative: 'tubbiest',
             },
-            'turbulent': {
+            turbulent: {
                 positive: 'turbulent',
                 comparative: 'more turbulent',
-                superlative: 'most turbulent'
+                superlative: 'most turbulent',
             },
-            'twin': {
+            twin: {
                 positive: 'twin',
                 comparative: 'twin',
-                superlative: 'twin'
+                superlative: 'twin',
             },
-            'ugly': {
+            ugly: {
                 positive: 'ugly',
                 comparative: 'uglier',
-                superlative: 'ugliest'
+                superlative: 'ugliest',
             },
-            'ultimate': {
+            ultimate: {
                 positive: 'ultimate',
                 comparative: 'ultimate',
-                superlative: 'ultimate'
+                superlative: 'ultimate',
             },
-            'unacceptable': {
+            unacceptable: {
                 positive: 'unacceptable',
                 comparative: 'more unacceptable',
-                superlative: 'most unacceptable'
+                superlative: 'most unacceptable',
             },
-            'unaware': {
+            unaware: {
                 positive: 'unaware',
                 comparative: 'more unaware',
-                superlative: 'most unaware'
+                superlative: 'most unaware',
             },
-            'uncomfortable': {
+            uncomfortable: {
                 positive: 'uncomfortable',
                 comparative: 'more uncomfortable',
-                superlative: 'most uncomfortable'
+                superlative: 'most uncomfortable',
             },
-            'uncommon': {
+            uncommon: {
                 positive: 'uncommon',
                 comparative: 'uncommoner',
-                superlative: 'uncommonest'
+                superlative: 'uncommonest',
             },
-            'unconscious': {
+            unconscious: {
                 positive: 'unconscious',
                 comparative: 'more unconscious',
-                superlative: 'most unconscious'
+                superlative: 'most unconscious',
             },
-            'understated': {
+            understated: {
                 positive: 'understated',
                 comparative: 'more understated',
-                superlative: 'most understated'
+                superlative: 'most understated',
             },
-            'unequaled': {
+            unequaled: {
                 positive: 'unequaled',
                 comparative: 'unequaled',
-                superlative: 'unequaled'
+                superlative: 'unequaled',
             },
-            'unequalled': {
+            unequalled: {
                 positive: 'unequalled',
                 comparative: 'unequalled',
-                superlative: 'unequalled'
+                superlative: 'unequalled',
             },
-            'uneven': {
+            uneven: {
                 positive: 'uneven',
                 comparative: 'more uneven',
-                superlative: 'most uneven'
+                superlative: 'most uneven',
             },
-            'unfinished': {
+            unfinished: {
                 positive: 'unfinished',
                 comparative: 'unfinished',
-                superlative: 'unfinished'
+                superlative: 'unfinished',
             },
-            'unfit': {
+            unfit: {
                 positive: 'unfit',
                 comparative: 'unfitter',
-                superlative: 'unfittest'
+                superlative: 'unfittest',
             },
-            'unfolded': {
+            unfolded: {
                 positive: 'unfolded',
                 comparative: 'unfolded',
-                superlative: 'unfolded'
+                superlative: 'unfolded',
             },
-            'unfortunate': {
+            unfortunate: {
                 positive: 'unfortunate',
                 comparative: 'more unfortunate',
-                superlative: 'most unfortunate'
+                superlative: 'most unfortunate',
             },
-            'unhappy': {
+            unhappy: {
                 positive: 'unhappy',
                 comparative: 'unhappier',
-                superlative: 'unhappiest'
+                superlative: 'unhappiest',
             },
-            'unhealthy': {
+            unhealthy: {
                 positive: 'unhealthy',
                 comparative: 'unhealthier',
-                superlative: 'unhealthiest'
+                superlative: 'unhealthiest',
             },
-            'uniform': {
+            uniform: {
                 positive: 'uniform',
                 comparative: 'more uniform',
-                superlative: 'most uniform'
+                superlative: 'most uniform',
             },
-            'unimportant': {
+            unimportant: {
                 positive: 'unimportant',
                 comparative: 'more unimportant',
-                superlative: 'most unimportant'
+                superlative: 'most unimportant',
             },
-            'unique': {
+            unique: {
                 positive: 'unique',
                 comparative: 'more unique',
-                superlative: 'most unique'
+                superlative: 'most unique',
             },
-            'united': {
+            united: {
                 positive: 'united',
                 comparative: 'united',
-                superlative: 'united'
+                superlative: 'united',
             },
-            'unkempt': {
+            unkempt: {
                 positive: 'unkempt',
                 comparative: 'more unkempt',
-                superlative: 'most unkempt'
+                superlative: 'most unkempt',
             },
-            'unknown': {
+            unknown: {
                 positive: 'unknown',
                 comparative: 'more unknown',
-                superlative: 'most unknown'
+                superlative: 'most unknown',
             },
-            'unlawful': {
+            unlawful: {
                 positive: 'unlawful',
                 comparative: 'more unlawful',
-                superlative: 'most unlawful'
+                superlative: 'most unlawful',
             },
-            'unlined': {
+            unlined: {
                 positive: 'unlined',
                 comparative: 'unlined',
-                superlative: 'unlined'
+                superlative: 'unlined',
             },
-            'unlucky': {
+            unlucky: {
                 positive: 'unlucky',
                 comparative: 'unluckier',
-                superlative: 'unluckiest'
+                superlative: 'unluckiest',
             },
-            'unnatural': {
+            unnatural: {
                 positive: 'unnatural',
                 comparative: 'more unnatural',
-                superlative: 'most unnatural'
+                superlative: 'most unnatural',
             },
-            'unpleasant': {
+            unpleasant: {
                 positive: 'unpleasant',
                 comparative: 'more unpleasant',
-                superlative: 'most unpleasant'
+                superlative: 'most unpleasant',
             },
-            'unrealistic': {
+            unrealistic: {
                 positive: 'unrealistic',
                 comparative: 'more unrealistic',
-                superlative: 'most unrealistic'
+                superlative: 'most unrealistic',
             },
-            'unripe': {
+            unripe: {
                 positive: 'unripe',
                 comparative: 'unriper',
-                superlative: 'unripest'
+                superlative: 'unripest',
             },
-            'unruly': {
+            unruly: {
                 positive: 'unruly',
                 comparative: 'unrulier',
-                superlative: 'unruliest'
+                superlative: 'unruliest',
             },
-            'unselfish': {
+            unselfish: {
                 positive: 'unselfish',
                 comparative: 'more unselfish',
-                superlative: 'most unselfish'
+                superlative: 'most unselfish',
             },
-            'unsightly': {
+            unsightly: {
                 positive: 'unsightly',
                 comparative: 'more unsightly',
-                superlative: 'most unsightly'
+                superlative: 'most unsightly',
             },
-            'unsteady': {
+            unsteady: {
                 positive: 'unsteady',
                 comparative: 'unsteadier',
-                superlative: 'unsteadiest'
+                superlative: 'unsteadiest',
             },
-            'unsung': {
+            unsung: {
                 positive: 'unsung',
                 comparative: 'more unsung',
-                superlative: 'most unsung'
+                superlative: 'most unsung',
             },
-            'untidy': {
+            untidy: {
                 positive: 'untidy',
                 comparative: 'untidier',
-                superlative: 'untidiest'
+                superlative: 'untidiest',
             },
-            'untimely': {
+            untimely: {
                 positive: 'untimely',
                 comparative: 'more untimely',
-                superlative: 'most untimely'
+                superlative: 'most untimely',
             },
-            'untried': {
+            untried: {
                 positive: 'untried',
                 comparative: 'untried',
-                superlative: 'untried'
+                superlative: 'untried',
             },
-            'untrue': {
+            untrue: {
                 positive: 'untrue',
                 comparative: 'more untrue',
-                superlative: 'most untrue'
+                superlative: 'most untrue',
             },
-            'unused': {
+            unused: {
                 positive: 'unused',
                 comparative: 'more unused',
-                superlative: 'most unused'
+                superlative: 'most unused',
             },
-            'unusual': {
+            unusual: {
                 positive: 'unusual',
                 comparative: 'more unusual',
-                superlative: 'most unusual'
+                superlative: 'most unusual',
             },
-            'unwelcome': {
+            unwelcome: {
                 positive: 'unwelcome',
                 comparative: 'more unwelcome',
-                superlative: 'most unwelcome'
+                superlative: 'most unwelcome',
             },
-            'unwieldy': {
+            unwieldy: {
                 positive: 'unwieldy',
                 comparative: 'unwieldier',
-                superlative: 'unwieldiest'
+                superlative: 'unwieldiest',
             },
-            'unwilling': {
+            unwilling: {
                 positive: 'unwilling',
                 comparative: 'more unwilling',
-                superlative: 'most unwilling'
+                superlative: 'most unwilling',
             },
-            'unwitting': {
+            unwitting: {
                 positive: 'unwitting',
                 comparative: 'more unwitting',
-                superlative: 'most unwitting'
+                superlative: 'most unwitting',
             },
-            'unwritten': {
+            unwritten: {
                 positive: 'unwritten',
                 comparative: 'unwritten',
-                superlative: 'unwritten'
+                superlative: 'unwritten',
             },
-            'up': {
+            up: {
                 positive: 'up',
                 comparative: 'upper',
-                superlative: 'uppermost'
+                superlative: 'uppermost',
             },
-            'upbeat': {
+            upbeat: {
                 positive: 'upbeat',
                 comparative: 'more upbeat',
-                superlative: 'most upbeat'
+                superlative: 'most upbeat',
             },
-            'upright': {
+            upright: {
                 positive: 'upright',
                 comparative: 'more upright',
-                superlative: 'most upright'
+                superlative: 'most upright',
             },
-            'upset': {
+            upset: {
                 positive: 'upset',
                 comparative: 'more upset',
-                superlative: 'most upset'
+                superlative: 'most upset',
             },
-            'urban': {
+            urban: {
                 positive: 'urban',
                 comparative: 'more urban',
-                superlative: 'most urban'
+                superlative: 'most urban',
             },
-            'usable': {
+            usable: {
                 positive: 'usable',
                 comparative: 'more usable',
-                superlative: 'most usable'
+                superlative: 'most usable',
             },
-            'used': {
+            used: {
                 positive: 'used',
                 comparative: 'more used',
-                superlative: 'most used'
+                superlative: 'most used',
             },
-            'useful': {
+            useful: {
                 positive: 'useful',
                 comparative: 'more useful',
-                superlative: 'most useful'
+                superlative: 'most useful',
             },
-            'useless': {
+            useless: {
                 positive: 'useless',
                 comparative: 'more useless',
-                superlative: 'most useless'
+                superlative: 'most useless',
             },
-            'utilized': {
+            utilized: {
                 positive: 'utilized',
                 comparative: 'utilized',
-                superlative: 'utilized'
+                superlative: 'utilized',
             },
-            'utter': {
+            utter: {
                 positive: 'utter',
                 comparative: 'utter',
-                superlative: 'utter'
+                superlative: 'utter',
             },
-            'vacant': {
+            vacant: {
                 positive: 'vacant',
                 comparative: 'more vacant',
-                superlative: 'most vacant'
+                superlative: 'most vacant',
             },
-            'vague': {
+            vague: {
                 positive: 'vague',
                 comparative: 'vaguer',
-                superlative: 'vaguest'
+                superlative: 'vaguest',
             },
-            'vain': {
+            vain: {
                 positive: 'vain',
                 comparative: 'vainer',
-                superlative: 'vainest'
+                superlative: 'vainest',
             },
-            'valid': {
+            valid: {
                 positive: 'valid',
                 comparative: 'more valid',
-                superlative: 'most valid'
+                superlative: 'most valid',
             },
-            'valuable': {
+            valuable: {
                 positive: 'valuable',
                 comparative: 'more valuable',
-                superlative: 'most valuable'
+                superlative: 'most valuable',
             },
-            'wan': {
+            wan: {
                 positive: 'wan',
                 comparative: 'wanner',
-                superlative: 'wannest'
+                superlative: 'wannest',
             },
-            'vapid': {
+            vapid: {
                 positive: 'vapid',
                 comparative: 'more vapid',
-                superlative: 'most vapid'
+                superlative: 'most vapid',
             },
-            'variable': {
+            variable: {
                 positive: 'variable',
                 comparative: 'more variable',
-                superlative: 'most variable'
+                superlative: 'most variable',
             },
-            'warlike': {
+            warlike: {
                 positive: 'warlike',
                 comparative: 'more warlike',
-                superlative: 'most warlike'
+                superlative: 'most warlike',
             },
-            'warm': {
+            warm: {
                 positive: 'warm',
                 comparative: 'warmer',
-                superlative: 'warmest'
+                superlative: 'warmest',
             },
-            'warmhearted': {
+            warmhearted: {
                 positive: 'warmhearted',
                 comparative: 'more warmhearted',
-                superlative: 'most warmhearted'
+                superlative: 'most warmhearted',
             },
-            'warped': {
+            warped: {
                 positive: 'warped',
                 comparative: 'more warped',
-                superlative: 'most warped'
+                superlative: 'most warped',
             },
-            'wary': {
+            wary: {
                 positive: 'wary',
                 comparative: 'warier',
-                superlative: 'wariest'
+                superlative: 'wariest',
             },
-            'vast': {
+            vast: {
                 positive: 'vast',
                 comparative: 'vaster',
-                superlative: 'vastest'
+                superlative: 'vastest',
             },
-            'wasteful': {
+            wasteful: {
                 positive: 'wasteful',
                 comparative: 'more wasteful',
-                superlative: 'most wasteful'
+                superlative: 'most wasteful',
             },
-            'watchful': {
+            watchful: {
                 positive: 'watchful',
                 comparative: 'more watchful',
-                superlative: 'most watchful'
+                superlative: 'most watchful',
             },
-            'waterlogged': {
+            waterlogged: {
                 positive: 'waterlogged',
                 comparative: 'more waterlogged',
-                superlative: 'most waterlogged'
+                superlative: 'most waterlogged',
             },
-            'watery': {
+            watery: {
                 positive: 'watery',
                 comparative: 'waterier',
-                superlative: 'wateriest'
+                superlative: 'wateriest',
             },
-            'wavy': {
+            wavy: {
                 positive: 'wavy',
                 comparative: 'wavier',
-                superlative: 'waviest'
+                superlative: 'waviest',
             },
-            'weak': {
+            weak: {
                 positive: 'weak',
                 comparative: 'weaker',
-                superlative: 'weakest'
+                superlative: 'weakest',
             },
-            'wealthy': {
+            wealthy: {
                 positive: 'wealthy',
                 comparative: 'wealthy',
-                superlative: 'wealthy'
+                superlative: 'wealthy',
             },
-            'weary': {
+            weary: {
                 positive: 'weary',
                 comparative: 'wearier',
-                superlative: 'weariest'
+                superlative: 'weariest',
             },
-            'webbed': {
+            webbed: {
                 positive: 'webbed',
                 comparative: 'webbed',
-                superlative: 'webbed'
+                superlative: 'webbed',
             },
-            'wee': {
+            wee: {
                 positive: 'wee',
                 comparative: 'weer',
-                superlative: 'weest'
+                superlative: 'weest',
             },
-            'weekly': {
+            weekly: {
                 positive: 'weekly',
                 comparative: 'weekly',
-                superlative: 'weekly'
+                superlative: 'weekly',
             },
-            'weepy': {
+            weepy: {
                 positive: 'weepy',
                 comparative: 'weepier',
-                superlative: 'weepiest'
+                superlative: 'weepiest',
             },
-            'weighty': {
+            weighty: {
                 positive: 'weighty',
                 comparative: 'weightier',
-                superlative: 'weightiest'
+                superlative: 'weightiest',
             },
-            'weird': {
+            weird: {
                 positive: 'weird',
                 comparative: 'weirder',
-                superlative: 'weirdest'
+                superlative: 'weirdest',
             },
-            'welcome': {
+            welcome: {
                 positive: 'welcome',
                 comparative: 'more welcome',
-                superlative: 'most welcome'
+                superlative: 'most welcome',
             },
-            'well': {
+            well: {
                 positive: 'well',
                 comparative: 'better',
-                superlative: 'best'
+                superlative: 'best',
             },
             'well-documented': {
                 positive: 'well-documented',
                 comparative: 'more well-documented',
-                superlative: 'most well-documented'
+                superlative: 'most well-documented',
             },
             'well-groomed': {
                 positive: 'well-groomed',
                 comparative: 'more well-groomed',
-                superlative: 'most well-groomed'
+                superlative: 'most well-groomed',
             },
             'well-informed': {
                 positive: 'well-informed',
                 comparative: 'more well-informed',
-                superlative: 'most well-informed'
+                superlative: 'most well-informed',
             },
             'well-lit': {
                 positive: 'well-lit',
                 comparative: 'more well-lit',
-                superlative: 'most well-lit'
+                superlative: 'most well-lit',
             },
             'well-made': {
                 positive: 'well-made',
                 comparative: 'more well-made',
-                superlative: 'most well-made'
+                superlative: 'most well-made',
             },
             'well-off': {
                 positive: 'well-off',
                 comparative: 'more well-off',
-                superlative: 'most well-off'
+                superlative: 'most well-off',
             },
             'well-to-do': {
                 positive: 'well-to-do',
                 comparative: 'more well-to-do',
-                superlative: 'most well-to-do'
+                superlative: 'most well-to-do',
             },
             'well-worn': {
                 positive: 'well-worn',
                 comparative: 'more well-worn',
-                superlative: 'most well-worn'
+                superlative: 'most well-worn',
             },
-            'velvety': {
+            velvety: {
                 positive: 'velvety',
                 comparative: 'more velvety',
-                superlative: 'most velvety'
+                superlative: 'most velvety',
             },
-            'venerated': {
+            venerated: {
                 positive: 'venerated',
                 comparative: 'more venerated',
-                superlative: 'most venerated'
+                superlative: 'most venerated',
             },
-            'vengeful': {
+            vengeful: {
                 positive: 'vengeful',
                 comparative: 'more vengeful',
-                superlative: 'most vengeful'
+                superlative: 'most vengeful',
             },
-            'verifiable': {
+            verifiable: {
                 positive: 'verifiable',
                 comparative: 'more verifiable',
-                superlative: 'most verifiable'
+                superlative: 'most verifiable',
             },
-            'wet': {
+            wet: {
                 positive: 'wet',
                 comparative: 'wetter',
-                superlative: 'wettest'
+                superlative: 'wettest',
             },
-            'whimsical': {
+            whimsical: {
                 positive: 'whimsical',
                 comparative: 'more whimsical',
-                superlative: 'most whimsical'
+                superlative: 'most whimsical',
             },
-            'whirlwind': {
+            whirlwind: {
                 positive: 'whirlwind',
                 comparative: 'whirlwind',
-                superlative: 'whirlwind'
+                superlative: 'whirlwind',
             },
-            'white': {
+            white: {
                 positive: 'white',
                 comparative: 'whiter',
-                superlative: 'whitest'
+                superlative: 'whitest',
             },
-            'whole': {
+            whole: {
                 positive: 'whole',
                 comparative: 'more whole',
-                superlative: 'most whole'
+                superlative: 'most whole',
             },
-            'whopping': {
+            whopping: {
                 positive: 'whopping',
                 comparative: 'whopping',
-                superlative: 'whopping'
+                superlative: 'whopping',
             },
-            'vibrant': {
+            vibrant: {
                 positive: 'vibrant',
                 comparative: 'more vibrant',
-                superlative: 'most vibrant'
+                superlative: 'most vibrant',
             },
-            'vicious': {
+            vicious: {
                 positive: 'vicious',
                 comparative: 'more vicious',
-                superlative: 'most vicious'
+                superlative: 'most vicious',
             },
-            'wicked': {
+            wicked: {
                 positive: 'wicked',
                 comparative: 'more wicked',
-                superlative: 'most wicked'
+                superlative: 'most wicked',
             },
-            'victorious': {
+            victorious: {
                 positive: 'victorious',
                 comparative: 'more victorious',
-                superlative: 'most victorious'
+                superlative: 'most victorious',
             },
-            'wide': {
+            wide: {
                 positive: 'wide',
                 comparative: 'wider',
-                superlative: 'widest'
+                superlative: 'widest',
             },
             'wide-eyed': {
                 positive: 'wide-eyed',
                 comparative: 'more wide-eyed',
-                superlative: 'most wide-eyed'
+                superlative: 'most wide-eyed',
             },
-            'wiggly': {
+            wiggly: {
                 positive: 'wiggly',
                 comparative: 'wigglier',
-                superlative: 'wiggliest'
+                superlative: 'wiggliest',
             },
-            'vigilant': {
+            vigilant: {
                 positive: 'vigilant',
                 comparative: 'more vigilant',
-                superlative: 'most vigilant'
+                superlative: 'most vigilant',
             },
-            'vigorous': {
+            vigorous: {
                 positive: 'vigorous',
                 comparative: 'more vigorous',
-                superlative: 'most vigorous'
+                superlative: 'most vigorous',
             },
-            'wild': {
+            wild: {
                 positive: 'wild',
                 comparative: 'wilder',
-                superlative: 'wildest'
+                superlative: 'wildest',
             },
-            'villainous': {
+            villainous: {
                 positive: 'villainous',
                 comparative: 'more villainous',
-                superlative: 'most villainous'
+                superlative: 'most villainous',
             },
-            'willing': {
+            willing: {
                 positive: 'willing',
                 comparative: 'more willing',
-                superlative: 'most willing'
+                superlative: 'most willing',
             },
-            'wilted': {
+            wilted: {
                 positive: 'wilted',
                 comparative: 'more wilted',
-                superlative: 'most wilted'
+                superlative: 'most wilted',
             },
-            'winding': {
+            winding: {
                 positive: 'winding',
                 comparative: 'more winding',
-                superlative: 'most winding'
+                superlative: 'most winding',
             },
-            'windy': {
+            windy: {
                 positive: 'windy',
                 comparative: 'windier',
-                superlative: 'windiest'
+                superlative: 'windiest',
             },
-            'winged': {
+            winged: {
                 positive: 'winged',
                 comparative: 'winged',
-                superlative: 'winged'
+                superlative: 'winged',
             },
-            'violent': {
+            violent: {
                 positive: 'violent',
                 comparative: 'more violent',
-                superlative: 'most violent'
+                superlative: 'most violent',
             },
-            'violet': {
+            violet: {
                 positive: 'violet',
                 comparative: 'violeter',
-                superlative: 'violetest'
+                superlative: 'violetest',
             },
-            'virtual': {
+            virtual: {
                 positive: 'virtual',
                 comparative: 'virtual',
-                superlative: 'virtual'
+                superlative: 'virtual',
             },
-            'virtuous': {
+            virtuous: {
                 positive: 'virtuous',
                 comparative: 'more virtuous',
-                superlative: 'most virtuous'
+                superlative: 'most virtuous',
             },
-            'wiry': {
+            wiry: {
                 positive: 'wiry',
                 comparative: 'wirier',
-                superlative: 'wiriest'
+                superlative: 'wiriest',
             },
             'wise�': {
                 positive: 'wise�',
                 comparative: 'wiser',
-                superlative: 'wisest'
+                superlative: 'wisest',
             },
-            'visible': {
+            visible: {
                 positive: 'visible',
                 comparative: 'more visible',
-                superlative: 'most visible'
+                superlative: 'most visible',
             },
-            'vital': {
+            vital: {
                 positive: 'vital',
                 comparative: 'more vital',
-                superlative: 'most vital'
+                superlative: 'most vital',
             },
-            'witty': {
+            witty: {
                 positive: 'witty',
                 comparative: 'wittier',
-                superlative: 'wittiest'
+                superlative: 'wittiest',
             },
-            'vivacious': {
+            vivacious: {
                 positive: 'vivacious',
                 comparative: 'more vivacious',
-                superlative: 'most vivacious'
+                superlative: 'most vivacious',
             },
-            'vivid': {
+            vivid: {
                 positive: 'vivid',
                 comparative: 'vivider',
-                superlative: 'vividest'
+                superlative: 'vividest',
             },
-            'wobbly': {
+            wobbly: {
                 positive: 'wobbly',
                 comparative: 'wobblier',
-                superlative: 'wobbliest'
+                superlative: 'wobbliest',
             },
-            'woeful': {
+            woeful: {
                 positive: 'woeful',
                 comparative: 'woefuller',
-                superlative: 'woefullest'
+                superlative: 'woefullest',
             },
-            'voluminous': {
+            voluminous: {
                 positive: 'voluminous',
                 comparative: 'more voluminous',
-                superlative: 'most voluminous'
+                superlative: 'most voluminous',
             },
-            'wonderful': {
+            wonderful: {
                 positive: 'wonderful',
                 comparative: 'more wonderful',
-                superlative: 'most wonderful'
+                superlative: 'most wonderful',
             },
-            'wooden': {
+            wooden: {
                 positive: 'wooden',
                 comparative: 'more wooden',
-                superlative: 'most wooden'
+                superlative: 'most wooden',
             },
-            'woozy': {
+            woozy: {
                 positive: 'woozy',
                 comparative: 'woozier',
-                superlative: 'wooziest'
+                superlative: 'wooziest',
             },
-            'wordy': {
+            wordy: {
                 positive: 'wordy',
                 comparative: 'wordier',
-                superlative: 'wordiest'
+                superlative: 'wordiest',
             },
-            'worldly': {
+            worldly: {
                 positive: 'worldly',
                 comparative: 'worldlier',
-                superlative: 'worldliest'
+                superlative: 'worldliest',
             },
-            'worn': {
+            worn: {
                 positive: 'worn',
                 comparative: 'more worn',
-                superlative: 'most worn'
+                superlative: 'most worn',
             },
-            'worried': {
+            worried: {
                 positive: 'worried',
                 comparative: 'more worried',
-                superlative: 'most worried'
+                superlative: 'most worried',
             },
-            'worrisome': {
+            worrisome: {
                 positive: 'worrisome',
                 comparative: 'more worrisome',
-                superlative: 'most worrisome'
+                superlative: 'most worrisome',
             },
-            'worthless': {
+            worthless: {
                 positive: 'worthless',
                 comparative: 'more worthless',
-                superlative: 'most worthless'
+                superlative: 'most worthless',
             },
-            'worthwhile': {
+            worthwhile: {
                 positive: 'worthwhile',
                 comparative: 'more worthwhile',
-                superlative: 'most worthwhile'
+                superlative: 'most worthwhile',
             },
-            'worthy': {
+            worthy: {
                 positive: 'worthy',
                 comparative: 'worthier',
-                superlative: 'worthiest'
+                superlative: 'worthiest',
             },
-            'wrathful': {
+            wrathful: {
                 positive: 'wrathful',
                 comparative: 'more wrathful',
-                superlative: 'most wrathful'
+                superlative: 'most wrathful',
             },
-            'wretched': {
+            wretched: {
                 positive: 'wretched',
                 comparative: 'more wretched',
-                superlative: 'most wretched'
+                superlative: 'most wretched',
             },
-            'writhing': {
+            writhing: {
                 positive: 'writhing',
                 comparative: 'more writhing',
-                superlative: 'most writhing'
+                superlative: 'most writhing',
             },
-            'wrong': {
+            wrong: {
                 positive: 'wrong',
                 comparative: 'more wrong',
-                superlative: 'most wrong'
+                superlative: 'most wrong',
             },
-            'wry': {
+            wry: {
                 positive: 'wry',
                 comparative: 'wrier/wryer',
-                superlative: 'wriest/wryest'
+                superlative: 'wriest/wryest',
             },
-            'yawning': {
+            yawning: {
                 positive: 'yawning',
                 comparative: 'more yawning',
-                superlative: 'most yawning'
+                superlative: 'most yawning',
             },
-            'yearly': {
+            yearly: {
                 positive: 'yearly',
                 comparative: 'yearly',
-                superlative: 'yearly'
+                superlative: 'yearly',
             },
-            'yellow': {
+            yellow: {
                 positive: 'yellow',
                 comparative: 'yellower',
-                superlative: 'yellowest'
+                superlative: 'yellowest',
             },
-            'yellowish': {
+            yellowish: {
                 positive: 'yellowish',
                 comparative: 'yellowish',
-                superlative: 'yellowish'
+                superlative: 'yellowish',
             },
-            'young': {
+            young: {
                 positive: 'young',
                 comparative: 'younger',
-                superlative: 'youngest'
+                superlative: 'youngest',
             },
-            'youthful': {
+            youthful: {
                 positive: 'youthful',
                 comparative: 'more youthful',
-                superlative: 'most youthful'
+                superlative: 'most youthful',
             },
-            'yummy': {
+            yummy: {
                 positive: 'yummy',
                 comparative: 'yummier',
-                superlative: 'yummiest'
+                superlative: 'yummiest',
             },
-            'zany': {
+            zany: {
                 positive: 'zany',
                 comparative: 'zanier',
-                superlative: 'zaniest'
+                superlative: 'zaniest',
             },
-            'zealous': {
+            zealous: {
                 positive: 'zealous',
                 comparative: 'more zealous',
-                superlative: 'most zealous'
+                superlative: 'most zealous',
             },
-            'zesty': {
+            zesty: {
                 positive: 'zesty',
                 comparative: 'zestier',
-                superlative: 'zestiest'
+                superlative: 'zestiest',
             },
-            'zigzag': {
+            zigzag: {
                 positive: 'zigzag',
                 comparative: 'more zigzag',
-                superlative: 'most zigzag'
-            }
-        }
-      }
-    };
+                superlative: 'most zigzag',
+            },
+        },
+    },
+};

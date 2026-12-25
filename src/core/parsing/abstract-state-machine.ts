@@ -1,13 +1,12 @@
 import { CONSTANTS } from '../data/constants';
 import * as _ from '../lib/collections';
 
-var loopUntilMeet: any = undefined;
-var nextState: any = undefined;
+let loopUntilMeet: any = undefined;
 
 /**
-     * An abstract state machine. Incapsulates all stuff a state machine needs :
-     * state table, main cycle e.t.c.
-     */
+ * An abstract state machine. Incapsulates all stuff a state machine needs :
+ * state table, main cycle e.t.c.
+ */
 
 export class AbstractStateMachine {
     sequence: any;
@@ -36,12 +35,11 @@ export class AbstractStateMachine {
      * Processing a05 code for convert symbol sequence to raw data of entities by state table
      */
     process() {
-        var bySymbol = _.groupBy(this.stateTable, 'SYMBOL');
-        var relevantToken: any;
-        var line = 0;
+        const bySymbol = _.groupBy(this.stateTable, 'SYMBOL');
+        let relevantToken: any;
+        let line = 0;
 
         _.forEach(this.sequence, (token: any) => {
-
             if (token === 'NEW_LINE') {
                 ++line;
                 return true;
@@ -49,12 +47,12 @@ export class AbstractStateMachine {
 
             relevantToken = token;
 
-            var bySymbolSelect = bySymbol[token];
+            let bySymbolSelect = bySymbol[token];
 
             // incoming token could be a word that match a reserved word
-            var isSymbolStateMismatch = bySymbolSelect && !_.find(bySymbolSelect, 'STATE', this.currentState) && !loopUntilMeet;
+            const isSymbolStateMismatch = bySymbolSelect && !_.find(bySymbolSelect, 'STATE', this.currentState) && !loopUntilMeet;
 
-            if (!bySymbolSelect || this.nextWord || isSymbolStateMismatch) {
+            if (!bySymbolSelect || this.nextWord || isSymbolStateMismatch) {
                 //there is no such symbol in table trying *
                 relevantToken = this.getWordState();
                 //is it a word token, name or something~
@@ -72,8 +70,8 @@ export class AbstractStateMachine {
                 return true;
             }
 
-            var byState = _.groupBy(bySymbolSelect, 'STATE');
-            var match: any = byState[this.currentState];
+            const byState = _.groupBy(bySymbolSelect, 'STATE');
+            let match: any = byState[this.currentState];
 
             if (!match) {
                 console.log(byState);
@@ -81,14 +79,22 @@ export class AbstractStateMachine {
             }
 
             if (match.length > 1) {
-                throw 'Incomming token ' + token + ' and state ' + this.currentState + ' gives few alternatives! Your decision table is wrong!s' + '. Line: ' + line;
+                throw (
+                    'Incomming token ' +
+                    token +
+                    ' and state ' +
+                    this.currentState +
+                    ' gives few alternatives! Your decision table is wrong!s' +
+                    '. Line: ' +
+                    line
+                );
             }
 
             match = match[0];
 
-            loopUntilMeet = match['SKIP-UNTILL'] ;
+            loopUntilMeet = match['SKIP-UNTILL'];
 
-            if ( loopUntilMeet ) {
+            if (loopUntilMeet) {
                 console.log('From token ' + token + ' should skip untill meet : ' + loopUntilMeet);
 
                 return true;
@@ -96,7 +102,7 @@ export class AbstractStateMachine {
 
             this.nextWord = match['NEXT-WORD'];
             this.currentState = match['TOSTATE'];
-            var callback = match['CALLBACK'];
+            const callback = match['CALLBACK'];
 
             if (callback) {
                 callback(this, token);
@@ -129,6 +135,5 @@ export class AbstractStateMachine {
 
     setStateTable(table: any) {
         this.stateTable = table;
-
     }
 }

@@ -1,11 +1,11 @@
 /**
-     *  Class that represents a column in a databas table.
-     *  @name - A name of thecolumn. A string.
-     *  @type - type of this column. Represented by a set of constants (CONSTANTS.DB.TYPE).
-     *  @length - length of the column. Is an integer.
-     *  @isKey - shows if this column is a key or a part of it.
-     *
-     */
+ *  Class that represents a column in a databas table.
+ *  @name - A name of thecolumn. A string.
+ *  @type - type of this column. Represented by a set of constants (CONSTANTS.DB.TYPE).
+ *  @length - length of the column. Is an integer.
+ *  @isKey - shows if this column is a key or a part of it.
+ *
+ */
 
 export class Column {
     name: any;

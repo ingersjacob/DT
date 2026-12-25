@@ -1,6 +1,6 @@
 /**
-     *
-     */
+ *
+ */
 
 export class AbstractLexer {
     sequence: any;
@@ -16,11 +16,10 @@ export class AbstractLexer {
     }
 
     process() {
-        var index = 0;
+        let index = 0;
 
         while (index < this.sequence.length) {
-
-            var char = this.sequence.charAt(index);
+            const char = this.sequence.charAt(index);
             index++;
 
             if (this.isLoop(char)) {
@@ -41,7 +40,6 @@ export class AbstractLexer {
                 this.isInWordMode = false;
                 this.result.push('NEW_LINE');
             }
-
         }
     }
 
@@ -50,11 +48,10 @@ export class AbstractLexer {
      */
     flushBuffer() {
         if (this.buffer.length > 0) {
-            var word = this.buffer.join('');
+            const word = this.buffer.join('');
             this.result.push(word);
             this.buffer = [];
         }
-
     }
 
     isNewLine(char: any) {

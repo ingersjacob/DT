@@ -7,9 +7,9 @@ import { vsprintf } from '../lib/format';
 
 export class RelationshipService {
     initNtoABlockDependOnClassification(adjective: any, noun: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
 
-        var classifications = _.filter(noun.classifications, (c: any) => {
+        const classifications = _.filter(noun.classifications, (c: any) => {
             return c.type === LANGUAGE.ENTITY_CLASSIFICATION.SUBCLASS;
         });
 
@@ -17,18 +17,18 @@ export class RelationshipService {
             return [term1, term2];
         }
 
-        var classification: any, group: any;
-        for (var i = 0; i < classifications.length; i++) {
+        let classification: any, group: any;
+        for (let i = 0; i < classifications.length; i++) {
             classification = classifications[i];
             group = utilsService.findNounToAdjectiveGroupForClass(classification);
 
             if (group !== 2) {
-                group = LANGUAGE.EN.NOUN_TO_ADJECTIVE_RELATIONSHIPS_BLOCK_ONE_GROUP[(group - 1 - (group > 1 ? 1 : 0))];
+                group = LANGUAGE.EN.NOUN_TO_ADJECTIVE_RELATIONSHIPS_BLOCK_ONE_GROUP[group - 1 - (group > 1 ? 1 : 0)];
 
                 if (group) {
                     group.type = LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION;
-                    var args = _.union([group, blockOneSorter, adjective.terms[0], noun.terms[0]]);
-                    var variations = this._variate(...(args as [any]));
+                    const args = _.union([group, blockOneSorter, adjective.terms[0], noun.terms[0]]);
+                    const variations = this._variate(...(args as [any]));
                     list = list.union(Immutable.Set(variations));
                 }
             }
@@ -37,17 +37,17 @@ export class RelationshipService {
     }
 
     initNtoVBlockDependOnClassification(verb: any, noun: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
 
         if (!verb.verbComplement) {
             return list;
         }
 
-        var classifications = _.filter(noun.classifications, (c: any) => {
+        const classifications = _.filter(noun.classifications, (c: any) => {
             return c.type === LANGUAGE.ENTITY_CLASSIFICATION.SUBCLASS;
         });
 
-        var GROUP = LANGUAGE.EN.NOUN_TO_VERB_RELATIONSHIPS_BLOCK_ONE_GROUPS_V1;
+        let GROUP = LANGUAGE.EN.NOUN_TO_VERB_RELATIONSHIPS_BLOCK_ONE_GROUPS_V1;
 
         if (equals(verb.verbComplement.name, LANGUAGE.EN.VERB_PHRASES[1].name)) {
             GROUP = LANGUAGE.EN.NOUN_TO_VERB_RELATIONSHIPS_BLOCK_ONE_GROUPS_V2;
@@ -63,21 +63,20 @@ export class RelationshipService {
             return [term1, term2];
         }
 
-        var classification: any, group: any;
-        for (var i = 0; i < classifications.length; i++) {
+        let classification: any, group: any;
+        for (let i = 0; i < classifications.length; i++) {
             classification = classifications[i];
             group = utilsService.findNounToVerbGroupForClass(classification);
 
-            group = GROUP[(group - 1)];
+            group = GROUP[group - 1];
 
             if (group) {
-
-                var relationship = group.connections;
+                const relationship = group.connections;
                 relationship.type = LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION;
 
-                var args = _.union([relationship, blockOneSorter, verb.terms[0], noun.terms[0]]);
+                const args = _.union([relationship, blockOneSorter, verb.terms[0], noun.terms[0]]);
 
-                var variations = this._variate(...(args as [any]));
+                const variations = this._variate(...(args as [any]));
                 list = list.union(Immutable.Set(variations));
             }
         }
@@ -85,7 +84,7 @@ export class RelationshipService {
     }
 
     initNtoVBlockDependOnSyntax(verb: any, noun: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
         if (verb.prepositions.length === 0) {
             return list;
         }
@@ -94,7 +93,7 @@ export class RelationshipService {
             return list;
         }
 
-        var GROUP: any;
+        let GROUP: any;
         if (verb.verbComplement.name == LANGUAGE.EN.VERB_PHRASES[0].name) {
             GROUP = LANGUAGE.EN.NOUN_TO_VERB_RELATIONSHIPS_BLOCK_TWO_GROUPS_VA;
         }
@@ -105,9 +104,9 @@ export class RelationshipService {
             GROUP = LANGUAGE.EN.NOUN_TO_VERB_RELATIONSHIPS_BLOCK_TWO_GROUPS_VC;
         }
         if (GROUP) {
-            var relationship = GROUP[verb.phrase.name];
+            const relationship = GROUP[verb.phrase.name];
             relationship.type = LANGUAGE.RELATIONSHIP_TYPE.SYNTAX;
-            var args = _.union([relationship, verb.terms[0], noun.terms[0]], verb.prepositions);
+            const args = _.union([relationship, verb.terms[0], noun.terms[0]], verb.prepositions);
             list = list.union(Immutable.Set(this._variateOnGroup(...(args as [any]))));
         }
         return list;
@@ -121,24 +120,27 @@ export class RelationshipService {
      * @returns {*}
      */
     initNtoNBlockDependOnClassification(primaryObject: any, secondaryObject: any, swap: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
         if (!secondaryObject.classifications || secondaryObject.classifications.length === 0) {
             return list;
         }
-        var classifications = _.filter(secondaryObject.classifications, (c: any) => {
+        const classifications = _.filter(secondaryObject.classifications, (c: any) => {
             return c.type === LANGUAGE.ENTITY_CLASSIFICATION.SUBCLASS;
         });
 
-        var classification: any, group: any;
-        for (var i = 0; i < classifications.length; i++) {
+        let classification: any, group: any;
+        for (let i = 0; i < classifications.length; i++) {
             classification = classifications[i];
             group = utilsService.findNounToNounGroupForClass(classification);
-            group = LANGUAGE.EN.NOUN_TO_NOUN_RELATIONSHIPS_BLOCK_ONE_GROUP[(group - 1)];
+            group = LANGUAGE.EN.NOUN_TO_NOUN_RELATIONSHIPS_BLOCK_ONE_GROUP[group - 1];
             if (group) {
                 group.type = LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION;
                 group.swap = swap;
-                var args = _.union([group, this._defaultSorter, primaryObject.terms[0], secondaryObject.terms[0]], primaryObject.prepositions);
-                var variations = this._variate(...(args as [any]));
+                const args = _.union(
+                    [group, this._defaultSorter, primaryObject.terms[0], secondaryObject.terms[0]],
+                    primaryObject.prepositions,
+                );
+                const variations = this._variate(...(args as [any]));
                 list = list.union(Immutable.Set(variations));
             }
         }
@@ -154,16 +156,16 @@ export class RelationshipService {
      * @returns {*}
      */
     initNtoNBlockDependOnSyntax(primaryObject: any, secondaryObject: any, swap: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
         if (primaryObject.prepositions.length === 0) {
             return list;
         }
 
-        var relationship = utilsService.findNounToNounConnectionsForSyntax(primaryObject.phrase);
+        const relationship = utilsService.findNounToNounConnectionsForSyntax(primaryObject.phrase);
         if (relationship) {
             relationship.type = LANGUAGE.RELATIONSHIP_TYPE.SYNTAX;
             relationship.swap = swap;
-            var args = _.union([relationship, primaryObject.terms[0], secondaryObject.terms[0]], primaryObject.prepositions);
+            const args = _.union([relationship, primaryObject.terms[0], secondaryObject.terms[0]], primaryObject.prepositions);
             list = list.union(Immutable.Set(this._variateOnGroup(...(args as [any]))));
         }
         return list;
@@ -176,14 +178,14 @@ export class RelationshipService {
      * @returns {*}
      */
     initRelationshipsDependOnClassification(object: any, subject: any) {
-        var group: any = [];
-        var list: Immutable.Set<any> = Immutable.Set();
+        const group: any = [];
+        let list: Immutable.Set<any> = Immutable.Set();
         group.push({
             a05: LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[0].a05,
             text: LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[0].text,
             sorter: (term1: any, term2: any) => {
                 return [term1, term2];
-            }
+            },
         });
         group.push({
             a05: LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[0].a05,
@@ -191,7 +193,7 @@ export class RelationshipService {
             sorter: (term1: any, term2: any) => {
                 return [term2, term1];
             },
-            swap: true
+            swap: true,
         });
 
         let objectClassifications: any, subjectClassifications: any;
@@ -206,62 +208,71 @@ export class RelationshipService {
             });
         }
 
-        var objectSpecialClassName = this._isSpecialClass(objectClassifications);
-        var subjectSpecialClassName = this._isSpecialClass(subjectClassifications);
+        const objectSpecialClassName = this._isSpecialClass(objectClassifications);
+        const subjectSpecialClassName = this._isSpecialClass(subjectClassifications);
 
         if (objectSpecialClassName) {
-            this._groupingDependOnClassification(group, objectSpecialClassName, LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[1]);
+            this._groupingDependOnClassification(
+                group,
+                objectSpecialClassName,
+                LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[1],
+            );
         }
         if (subjectSpecialClassName) {
-            this._groupingDependOnClassification(group, subjectSpecialClassName, LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[1], true);
+            this._groupingDependOnClassification(
+                group,
+                subjectSpecialClassName,
+                LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[1],
+                true,
+            );
         }
         if (group.length > 0) {
             group.type = LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION_ONLY;
-            var args = _.union([group, null], [{name: object.name}, {name: subject.name}]);
+            const args = _.union([group, null], [{ name: object.name }, { name: subject.name }]);
             list = list.union(Immutable.Set(this._variate(...(args as [any]))));
         }
         return list;
     }
 
     initBlocks(object: any, subject: any) {
-        var list: Immutable.Set<any> = Immutable.Set();
+        let list: Immutable.Set<any> = Immutable.Set();
 
         if (object.isNoun() && subject.isNoun()) {
-            var nncList = this.initNtoNBlockDependOnClassification(object, subject, false);
-            var nncListR = this.initNtoNBlockDependOnClassification(subject, object, true);
-            var nnsList = this.initNtoNBlockDependOnSyntax(object, subject, false);
-            var nnsListR = this.initNtoNBlockDependOnSyntax(subject, object, true);
+            const nncList = this.initNtoNBlockDependOnClassification(object, subject, false);
+            const nncListR = this.initNtoNBlockDependOnClassification(subject, object, true);
+            const nnsList = this.initNtoNBlockDependOnSyntax(object, subject, false);
+            const nnsListR = this.initNtoNBlockDependOnSyntax(subject, object, true);
             list = list.union(nncList);
             list = list.union(nncListR);
             list = list.union(nnsList);
             list = list.union(nnsListR);
         }
 
-        var noun: any = null;
+        let noun: any = null;
         if ((object.isNoun() && subject.isAdjective()) || (object.isAdjective() && subject.isNoun())) {
-            var adjective = object.isAdjective() ? object : subject;
+            const adjective = object.isAdjective() ? object : subject;
             noun = subject.isNoun() ? subject : object;
 
-            var nasList = this.initNtoNBlockDependOnSyntax(adjective, noun, true);
-            var nacList = this.initNtoABlockDependOnClassification(adjective, noun);
+            const nasList = this.initNtoNBlockDependOnSyntax(adjective, noun, true);
+            const nacList = this.initNtoABlockDependOnClassification(adjective, noun);
 
             list = list.union(nasList);
             list = list.union(nacList);
         }
 
         if ((object.isNoun() && subject.isVerb()) || (object.isVerb() && subject.isNoun())) {
-            var verb = object.isVerb() ? object : subject;
+            const verb = object.isVerb() ? object : subject;
             noun = subject.isNoun() ? subject : object;
 
-            var nvcList = this.initNtoVBlockDependOnClassification(verb, noun);
-            var nvsList = this.initNtoVBlockDependOnSyntax(verb, noun);
+            const nvcList = this.initNtoVBlockDependOnClassification(verb, noun);
+            const nvsList = this.initNtoVBlockDependOnSyntax(verb, noun);
 
             list = list.union(nvcList);
             list = list.union(nvsList);
         }
 
-        if (object.isNoun() && subject.isNoun() || object.terms.length == 0 || subject.terms.length == 0) {
-            var nndcList = this.initRelationshipsDependOnClassification(object, subject);
+        if ((object.isNoun() && subject.isNoun()) || object.terms.length == 0 || subject.terms.length == 0) {
+            const nndcList = this.initRelationshipsDependOnClassification(object, subject);
 
             list = list.union(nndcList);
         }
@@ -273,8 +284,8 @@ export class RelationshipService {
         if (!classifications) {
             return null;
         }
-        var clazz = _.find(classifications, (classification: any) => {
-            var rootParent = utilsService.findParentInClassificationTree(classification),
+        const clazz = _.find(classifications, (classification: any) => {
+            const rootParent = utilsService.findParentInClassificationTree(classification),
                 rootParentName = rootParent ? rootParent.name : '';
             return rootParentName === 'identifier' || rootParentName === 'name';
         });
@@ -284,19 +295,19 @@ export class RelationshipService {
 
     _groupingDependOnClassification(group: any, classification: any, referVariant: any, reversed?: any) {
         referVariant.sorter = referVariant.getSorter(reversed);
-        var proposal = LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[3][classification];
+        const proposal = LANGUAGE.EN.RELATIONSHIPS_DEPEND_ON_CLASSIFICATION[3][classification];
         group.push({
             text: proposal.text,
             a05: proposal.a05,
             sorter: proposal.getSorter(reversed),
-            swap: reversed ? !proposal.swap : proposal.swap
+            swap: reversed ? !proposal.swap : proposal.swap,
         });
         group.push({
             text: referVariant.text,
             sorter: referVariant.sorter,
             a05: referVariant.a05,
-            swap: reversed
-        })
+            swap: reversed,
+        });
     }
 
     _variateOnGroup(group: any, ...rest: any[]) {
@@ -305,16 +316,15 @@ export class RelationshipService {
     }
 
     _variate(group: any, defaultSorter?: any, ...argzz: any[]) {
-        var content: any[] = [];
+        const content: any[] = [];
         _.forEach(group, (element: any) => {
-
-            var text = element.text;
-            var textArgs = this._preprocessArgzz(argzz, element);
-            var a05 = element.a05;
-            var sorter = element.sorter;
-            var prepositions = element.prepositions;
-            var swap = element.swap || group.swap;
-            var names = _.pluck(textArgs, 'name');
+            const text = element.text;
+            const textArgs = this._preprocessArgzz(argzz, element);
+            const a05 = element.a05;
+            let sorter = element.sorter;
+            let prepositions = element.prepositions;
+            const swap = element.swap || group.swap;
+            const names = _.pluck(textArgs, 'name');
 
             if (!utilsService.isFunction(sorter)) {
                 sorter = defaultSorter;
@@ -328,23 +338,28 @@ export class RelationshipService {
                 prepositions = prepositions(...names);
             }
 
-            content.push({text: vsprintf(text, sorter(...names)), a05: a05, type: group.type, swap: swap, prepositions: prepositions});
-
+            content.push({
+                text: vsprintf(text, sorter(...names)),
+                a05: a05,
+                type: group.type,
+                swap: swap,
+                prepositions: prepositions,
+            });
         });
 
         return content;
     }
 
     _preprocessArgzz(argzz: any, element: any) {
-        var arr: any[] = [];
-        for (var index = 0; index < argzz.length; index++) {
-            var arg = argzz[index];
+        const arr: any[] = [];
+        for (let index = 0; index < argzz.length; index++) {
+            let arg = argzz[index];
             if (arg.isVerb && arg.isVerb()) {
                 arg = {
-                    name: arg.verbGrammar[element.verbForm]
-                }
+                    name: arg.verbGrammar[element.verbForm],
+                };
             }
-            arr.push(arg)
+            arr.push(arg);
         }
         return arr;
     }

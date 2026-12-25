@@ -4,18 +4,18 @@ import * as _ from '../lib/collections';
 import { equals, isDefined, isUndefined, copy } from '../lib/objects';
 
 //FIXME
-var getClassificationName = (classification: any) => {
-  return classification.getName ? classification.getName() : classification.name;
+const getClassificationName = (classification: any) => {
+    return classification.getName ? classification.getName() : classification.name;
 };
 
 /**
-     * Util class to manage models both for DB and language models.
-     * Contains methods to manage the models, collision detection of
-     * two objects, name of the file to save models to and so on.
-     *
-     *  @selectedTable - holds table that was selected. It is not entity table but a wrapper.
-     *  @relationships - A relation ship is one to one connection between entities with some syntax.
-     */
+ * Util class to manage models both for DB and language models.
+ * Contains methods to manage the models, collision detection of
+ * two objects, name of the file to save models to and so on.
+ *
+ *  @selectedTable - holds table that was selected. It is not entity table but a wrapper.
+ *  @relationships - A relation ship is one to one connection between entities with some syntax.
+ */
 
 export class ModelManager {
     selectedTable: any;
@@ -43,21 +43,20 @@ export class ModelManager {
 
     addEntityToTree(tree: any, classification: any) {
         function addToTree(item: any) {
-              var treeNodeName = getClassificationName(item),
-                  addEntityParentName = getClassificationName(classification.parent);
-              if (treeNodeName === addEntityParentName) {
+            const treeNodeName = getClassificationName(item),
+                addEntityParentName = getClassificationName(classification.parent);
+            if (treeNodeName === addEntityParentName) {
                 if (!item.children) {
-                  item.children = [];
+                    item.children = [];
                 }
-                var duplicate = _.find(item.children, (ch: any) => {
-                  return ch.name === classification.getName() && ch.type === classification.type;
+                const duplicate = _.find(item.children, (ch: any) => {
+                    return ch.name === classification.getName() && ch.type === classification.type;
                 });
 
                 if (!duplicate) {
-                  classification.deadend = true;
-                  item.children.push(classification);
+                    classification.deadend = true;
+                    item.children.push(classification);
                 }
-
             } else {
                 _.forEach(item.children, (element: any) => {
                     addToTree(element);
@@ -69,20 +68,20 @@ export class ModelManager {
     }
 
     addEntitySubclassesToGlobalTree(entity: any) {
-      this.addEntitySubclassesToTree(LANGUAGE.EN.CLASSES[0], entity);
+        this.addEntitySubclassesToTree(LANGUAGE.EN.CLASSES[0], entity);
     }
 
     addEntitySubclassesToTree(tree: any, entity: any) {
-      for(var i = 0; i < entity.classifications.length; i++) {
-        this.addEntityToTree(tree, entity.classifications[i]);
-      }
+        for (let i = 0; i < entity.classifications.length; i++) {
+            this.addEntityToTree(tree, entity.classifications[i]);
+        }
     }
 
     removeEntityFromTree(tree: any, entity: any) {
         function removeFromTree(item: any) {
             if (item.children) {
                 _.remove(item.children, (child: any) => {
-                  return getClassificationName(child) === getClassificationName(entity) && child.deadend;
+                    return getClassificationName(child) === getClassificationName(entity) && child.deadend;
                 });
                 _.forEach(item.children, (element: any) => {
                     removeFromTree(element);
@@ -118,7 +117,7 @@ export class ModelManager {
     }
 
     getReservedClassifications() {
-        return this.reservedClassifications ;
+        return this.reservedClassifications;
     }
 
     getSelectedEntity() {
@@ -131,17 +130,17 @@ export class ModelManager {
 
     removeFromLanguageModel(entity: any) {
         _.remove(this.languageModel, (element: any) => {
-          if(element.entity.name === entity.entity.name) {
-              this.removeDefineClasses(entity);
-              return true;
-          }
+            if (element.entity.name === entity.entity.name) {
+                this.removeDefineClasses(entity);
+                return true;
+            }
         });
     }
 
     removeDefineClasses(entity: any) {
         _.forEach(entity.entity.classifications, (classification: any) => {
-            var parentClass = classification.getParent();
-            if(parentClass) {
+            const parentClass = classification.getParent();
+            if (parentClass) {
                 _.remove(parentClass.children, (classItem: any) => {
                     return classItem.entity === entity.entity;
                 });
@@ -171,17 +170,17 @@ export class ModelManager {
      */
     findLanguageEntityByName(name: any) {
         return _.find(this.languageModel, (lm: any) => {
-            var entityNameRegex = new RegExp('^' + name + '$', 'i');
+            const entityNameRegex = new RegExp('^' + name + '$', 'i');
             return entityNameRegex.test(lm.entity.name);
         });
     }
 
     findLanguageEntityByNameInExistingEntityAndBasicClasses(name: any) {
-        var result = this.findLanguageEntityByName(name);
-        if(isDefined(result)) {
+        const result = this.findLanguageEntityByName(name);
+        if (isDefined(result)) {
             return result;
         }
-        var forbiddenNameList: any[] = ['unit_of_measure_age'];
+        const forbiddenNameList: any[] = ['unit_of_measure_age'];
         function findNodeName(item: any) {
             forbiddenNameList.push(item.name);
             _.forEach(item.children, (element: any) => {
@@ -190,7 +189,7 @@ export class ModelManager {
         }
         findNodeName(LANGUAGE.EN.CLASSES[0]);
         return _.find(forbiddenNameList, (item: any) => {
-            var entityNameRegex = new RegExp('^' + name + '$', 'i');
+            const entityNameRegex = new RegExp('^' + name + '$', 'i');
             return entityNameRegex.test(item);
         });
     }
@@ -243,31 +242,29 @@ export class ModelManager {
     }
 
     ifEntityCollide(ent: any) {
-        var ret = _.find(this.languageModel, (eInModel: any) => {
+        const ret = _.find(this.languageModel, (eInModel: any) => {
             if (ent.entity.name === eInModel.entity.name) {
                 return false;
             }
 
-            var x = ent.self.datum().x;
-            var y = ent.self.datum().y;
-            var width = ent.width;
-            var height = ent.height;
-            return eInModel.isInside({x: x, y: y, width: width, height: height});
-
+            const x = ent.self.datum().x;
+            const y = ent.self.datum().y;
+            const width = ent.width;
+            const height = ent.height;
+            return eInModel.isInside({ x: x, y: y, width: width, height: height });
         });
         return ret;
     }
 
     ifTableCollide(table: any) {
-        var ret = _.find(this.dbModel, (tableInModel: any) => {
+        const ret = _.find(this.dbModel, (tableInModel: any) => {
             if (table.entity.name === tableInModel.entity.name) {
                 return false;
             }
 
-            var x = table.self.datum().x;
-            var y = table.self.datum().y;
+            const x = table.self.datum().x;
+            const y = table.self.datum().y;
             return tableInModel.isInside(x, y);
-
         });
         return ret;
     }
@@ -279,30 +276,27 @@ export class ModelManager {
      *       @deactivate - a flag that shows if we need to deactivate entities that has no match
      */
     activateEntityByName(name: any, isDB: any) {
-        var ret: any[] = [];
-        var target = isDB ? this.dbModel : this.languageModel;
+        const ret: any[] = [];
+        const target = isDB ? this.dbModel : this.languageModel;
 
         _.forEach(target, (table: any) => {
             ret.push(table.entity.name);
         });
 
-        var f = new Fuse(ret);
-        var result = f.search(name);
+        const f = new Fuse(ret);
+        const result = f.search(name);
 
         _.forEach(target, (entity: any, i: any) => {
-
-            var found = _.find(result, (ind: any) => {
+            const found = _.find(result, (ind: any) => {
                 return ind === i;
             });
 
             if (isUndefined(found)) {
                 entity.deactivate();
-
             }
         });
 
         return result;
-
     }
 
     /**
@@ -312,19 +306,18 @@ export class ModelManager {
      *       @deactivate - a flag that shows if we need to deactivate entities that has no match
      */
     activateEntityByNameOrTermName(name: any, isDB: any) {
-        var searchOptions: any = {
+        const searchOptions: any = {
             keys: [],
             threshold: 0,
         };
-        var target = isDB ? this.dbModel : this.languageModel;
+        const target = isDB ? this.dbModel : this.languageModel;
         searchOptions.keys = isDB ? ['entity.name'] : ['entity.name', 'entity.terms.name'];
 
-        var f = new Fuse(target, searchOptions);
-        var result = f.search(name);
+        const f = new Fuse(target, searchOptions);
+        const result = f.search(name);
 
         _.forEach(target, (entity: any) => {
-
-            var found = _.find(result, (item: any) => {
+            const found = _.find(result, (item: any) => {
                 return item === entity;
             });
 
@@ -357,23 +350,25 @@ export class ModelManager {
     }
 
     /**
-    *   Adds new relationship. A relation ship is one to one connection between entities.
-    *   When user drags one entity on another and select some syntax connections between them
-    *   she creates a relationship.
-    */
+     *   Adds new relationship. A relation ship is one to one connection between entities.
+     *   When user drags one entity on another and select some syntax connections between them
+     *   she creates a relationship.
+     */
     addRelationship(objectEntity: any, subjectEntity: any, selections: any) {
-        var relationship: any = {
+        const relationship: any = {
             objectEntity: objectEntity,
             subjectEntity: subjectEntity,
-            selections: selections
+            selections: selections,
         };
         this.relationships.push(relationship);
     }
 
     initRelationships(objectEntity: any, subjectEntity: any, selections: any) {
-        var relationship = _.find(this.relationships, (e: any) => {
-            return e.objectEntity === objectEntity && e.subjectEntity === subjectEntity
-                || e.objectEntity === subjectEntity  && e.subjectEntity === objectEntity;
+        let relationship = _.find(this.relationships, (e: any) => {
+            return (
+                (e.objectEntity === objectEntity && e.subjectEntity === subjectEntity) ||
+                (e.objectEntity === subjectEntity && e.subjectEntity === objectEntity)
+            );
         });
 
         if (relationship) {
@@ -382,7 +377,7 @@ export class ModelManager {
             relationship = {
                 objectEntity: objectEntity,
                 subjectEntity: subjectEntity,
-                selections: selections
+                selections: selections,
             };
             this.relationships.push(relationship);
         }
@@ -390,16 +385,18 @@ export class ModelManager {
     }
 
     /**
-    *   Update relationship selections
-    */
+     *   Update relationship selections
+     */
     updateRelationship(objectEntity: any, subjectEntity: any, selections: any) {
         if (!selections || selections.length === 0) {
             this.removeRelationshipsForConnection(objectEntity, subjectEntity);
             return false;
         }
-        var relationship = _.find(this.relationships, (e: any) => {
-            return e.objectEntity === objectEntity && e.subjectEntity === subjectEntity
-                || e.objectEntity === subjectEntity  && e.subjectEntity === objectEntity;
+        let relationship = _.find(this.relationships, (e: any) => {
+            return (
+                (e.objectEntity === objectEntity && e.subjectEntity === subjectEntity) ||
+                (e.objectEntity === subjectEntity && e.subjectEntity === objectEntity)
+            );
         });
 
         if (relationship) {
@@ -408,7 +405,7 @@ export class ModelManager {
             relationship = {
                 objectEntity: objectEntity,
                 subjectEntity: subjectEntity,
-                selections: selections
+                selections: selections,
             };
             this.relationships.push(relationship);
         }
@@ -416,14 +413,14 @@ export class ModelManager {
     }
 
     findRelationshipsForEntity(entity: any) {
-        var name = entity.name;
+        const name = entity.name;
         return _.filter(this.relationships, (e: any) => {
             return e.objectEntity.name === name || e.subjectEntity.name === name;
         });
     }
 
     removeRelationshipsForEntity(entity: any) {
-        var name = entity.name;
+        const name = entity.name;
         return _.remove(this.relationships, (e: any) => {
             return e.objectEntity.name === name || e.subjectEntity.name === name;
         });
@@ -452,7 +449,7 @@ export class ModelManager {
     }
 
     processDBLink(model: any, link: any, isJoin: any, isInclusion: any) {
-        var fromTable: any, toTable: any;
+        let fromTable: any, toTable: any;
 
         fromTable = _.find(model, (table: any) => {
             return equals(table.entity.name, link.fromTable);
@@ -462,15 +459,15 @@ export class ModelManager {
             return equals(table.entity.name, link.toTable);
         });
 
-        if (isUndefined(fromTable) ||  isUndefined(toTable)) {
-            throw 'Model is corrupted either to or from model not found!'
+        if (isUndefined(fromTable) || isUndefined(toTable)) {
+            throw 'Model is corrupted either to or from model not found!';
         }
 
         fromTable.addConnection(toTable, link.fromColumn, link.toColumn, isJoin, isInclusion, LANGUAGE.DEPENDENCY.SUPERSET);
     }
 
     mapUOMtoProperty(unitOfMeasureEntities: any) {
-        var map: any = {};
+        const map: any = {};
         //0 - currency
         //1 - age (empty)
         //2 - area
@@ -485,21 +482,23 @@ export class ModelManager {
         map['height'] = copy(unitOfMeasureEntities[4].children);
         map['length'] = copy(unitOfMeasureEntities[4].children);
         map['price'] = copy(unitOfMeasureEntities[0].children);
-        map['size'] = [].concat(unitOfMeasureEntities[0].children,
+        map['size'] = [].concat(
+            unitOfMeasureEntities[0].children,
             unitOfMeasureEntities[2].children,
             unitOfMeasureEntities[3].children,
             unitOfMeasureEntities[4].children,
             unitOfMeasureEntities[4].children,
-            unitOfMeasureEntities[6].children);
+            unitOfMeasureEntities[6].children,
+        );
         map['value'] = copy(unitOfMeasureEntities[0].children);
         map['volume'] = copy(unitOfMeasureEntities[5].children);
         map['weight'] = copy(unitOfMeasureEntities[6].children);
         map['width'] = copy(unitOfMeasureEntities[4].children);
         return map;
-      }
+    }
 
     getClassificationName(classification: any) {
-      return classification.getName ? classification.getName() : classification.name;
+        return classification.getName ? classification.getName() : classification.name;
     }
 
     setIndicatedEntity(cmd: any) {
@@ -507,7 +506,7 @@ export class ModelManager {
     }
 
     getIndicatedEntity() {
-      return this.indicatedEntity;
+        return this.indicatedEntity;
     }
 }
 

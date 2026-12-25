@@ -44,15 +44,7 @@ export class DBColumnModelDrawable {
     textElement: any;
     decoration: any;
 
-    constructor(
-        context: any,
-        entity: any,
-        baseWidth: any,
-        baseHeight: any,
-        border: any,
-        columnIndex: any,
-        tableWidth: any
-    ) {
+    constructor(context: any, entity: any, baseWidth: any, baseHeight: any, border: any, columnIndex: any, tableWidth: any) {
         this.context = context;
         this.entity = entity;
         this.tableWidth = tableWidth;
@@ -69,17 +61,33 @@ export class DBColumnModelDrawable {
         this.outX = 0;
         this.outY = 0;
         this.self = undefined;
-        hide(this, 'context', 'entity', 'tableWidth', 'baseWidth', 'baseHeight', 'width', 'height', 'border', 'columnIndex', 'x', 'y', 'inX', 'inY', 'outX', 'outY', 'self');
+        hide(
+            this,
+            'context',
+            'entity',
+            'tableWidth',
+            'baseWidth',
+            'baseHeight',
+            'width',
+            'height',
+            'border',
+            'columnIndex',
+            'x',
+            'y',
+            'inX',
+            'inY',
+            'outX',
+            'outY',
+            'self',
+        );
         this.init();
         this.draw();
         this.decorate();
     }
 
     init() {
-
-        var text = this.context.append('text').text(this.entity.name)
-            .attr('class', 'column-text');
-        var textBox = text.node().getBBox();
+        const text = this.context.append('text').text(this.entity.name).attr('class', 'column-text');
+        const textBox = text.node().getBBox();
 
         this.width = textBox.width + textBox.width * 0.2 > this.baseWidth ? textBox.width + textBox.width * 0.2 : this.baseWidth;
         this.height = this.baseHeight;
@@ -87,9 +95,9 @@ export class DBColumnModelDrawable {
         this.x = this.tableWidth + (this.border / 2) * (this.columnIndex + 1);
         this.y = 0;
 
-        var inOutX = (this.x + this.width / 2);
-        var inY = this.height / 2;
-        var outY = this.height / 2;
+        const inOutX = this.x + this.width / 2;
+        const inY = this.height / 2;
+        const outY = this.height / 2;
 
         this.inX = inOutX;
         this.outX = inOutX;
@@ -97,18 +105,16 @@ export class DBColumnModelDrawable {
         this.outY = outY;
 
         text.remove();
-
-
     }
 
     draw() {
-        var table = this.context.data()[0];
-        var hasConnection = table.findConnectionsForColumn(this.entity.name).length > 0;
+        const table = this.context.data()[0];
+        const hasConnection = table.findConnectionsForColumn(this.entity.name).length > 0;
 
-        this.self = this.context.append('rect')
-            .data([this]);
+        this.self = this.context.append('rect').data([this]);
 
-        this.self.attr('x', (d: any) => {
+        this.self
+            .attr('x', (d: any) => {
                 return d.x;
             })
             .attr('y', (d: any) => {
@@ -124,7 +130,7 @@ export class DBColumnModelDrawable {
             })
             .on('dblclick', (event: any, d: any) => {
                 modelManager.setSelectedColumn(d);
-                var table = this.context.data()[0];
+                const table = this.context.data()[0];
                 modelManager.setSelectedTable(table);
                 this.setActive(event);
                 emit(CONSTANTS.APP.EVENT.COLUMN_INERACTED, { column: d });
@@ -135,7 +141,8 @@ export class DBColumnModelDrawable {
     decorate() {
         const thiz = this;
         this.decoration = this.context.append('svg:foreignObject').data([this]);
-        this.decoration.attr('width', 20)
+        this.decoration
+            .attr('width', 20)
             .attr('height', 20)
             .attr('x', (d: any) => {
                 return d.x + 2;
@@ -150,15 +157,16 @@ export class DBColumnModelDrawable {
             });
 
         this.textElement = this.context.append('text').data([this]);
-        this.textElement.text((d: any) => {
-            return d.entity.name;
-        })
-            .attr('x', function(this: SVGTextElement) {
-                var textBBox = this.getBBox();
+        this.textElement
+            .text((d: any) => {
+                return d.entity.name;
+            })
+            .attr('x', function (this: SVGTextElement) {
+                const textBBox = this.getBBox();
                 return thiz.tableWidth + (thiz.width - textBBox.width) / 2;
             })
-            .attr('y', function(this: SVGTextElement) {
-                var textBBox = this.getBBox();
+            .attr('y', function (this: SVGTextElement) {
+                const textBBox = this.getBBox();
                 return thiz.baseHeight / 2 + textBBox.height / 4;
             })
             .attr('class', 'column-text')
@@ -167,7 +175,7 @@ export class DBColumnModelDrawable {
             })
             .on('dblclick', (event: any, d: any) => {
                 modelManager.setSelectedColumn(d);
-                var table = thiz.context.data()[0];
+                const table = thiz.context.data()[0];
                 modelManager.setSelectedTable(table);
                 thiz.setActive(event);
                 emit(CONSTANTS.APP.EVENT.COLUMN_INERACTED, { column: d });
@@ -196,7 +204,7 @@ export class DBColumnModelDrawable {
     }
 
     setActive(event: any) {
-        var classed = this.self.attr('class').indexOf('active') === -1;
+        const classed = this.self.attr('class').indexOf('active') === -1;
 
         if (classed) {
             d3.selectAll('.column').classed('active', false);

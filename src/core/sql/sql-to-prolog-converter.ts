@@ -2,39 +2,55 @@ import { CONSTANTS } from '../data/constants';
 import * as _ from '../lib/collections';
 import { copy } from '../lib/objects';
 
-var variablesCounter: any = undefined;
-var freeColumnVariables: any = undefined;
-var freeExpressionVariables: any = undefined;
-var freeVariablesNumber: any = undefined;
-var columnNumbersOffset: any = undefined;
-var isNoColumnExpression: any = undefined;
-var corelationPartsNumber: any = undefined;
-var globalVariable: any = undefined;
-var EXPRESSION_REGEX_STRING = '(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*))';
-var EXPRESSION_WITH_CALC_REGEX_STRING = EXPRESSION_REGEX_STRING.substring(0, EXPRESSION_REGEX_STRING.length - 1) + '(\\s*[\\*\\+-:]\\s*\\d+)?)';
-var NOT_BETWEEN_QUOTES_LEFT_PART_STRING = '(?!^(?:"|\')[^\'"]*)\\s*(';
-var NOT_BETWEEN_QUOTES_LEFT_PART_STRING_OBLIGATORY_SPACE = '(?!\\B(?:"|\')[^\'"]*)\\s+(';
-var NOT_BETWEEN_QUOTES_RIGHT_PART_STRING = ')(?![^\'"]*(?:"|\')$)';
-var CORRELATION_REGEX_STRING = '(?!^\'[^\']*)(?:([_a-zA-Z]\\w*)\\.{1}(?:"([^"]*)"|(\\w*))|^\\s*(\\*))(?![^\']*\'$)';
-var ALL_WORD_STRING = '[^\\w]?\\b(ALL)';
-var DISTINCT_WORD_STRING = '[^\\w]?\\b(DISTINCT)';
-var OPERATORS_STRING = '\\s*[+\\-\\*\\/=<>&\\^\\!]\\s*';
-var CHAR_FUNCTION_REGEX = RegExp('char\\(([^,)]*)(?:,\\s?(\\w*))?\\)', 'gi');
-var CORRELATION_REGEX = RegExp(CORRELATION_REGEX_STRING, 'g');
-var MATCH_BETWEEN_QUOTES_REGEX = RegExp('(["\'])(\\\\?.)*?\\1', 'g');
-var COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_STRING = NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:(?:\\s|\\b)(' + CONSTANTS.COLUMN_FUNCTIONS.join(')(?:\\s|\\b)|(?:\\s|\\b)(') + ')' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
-var COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_STRING = NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[^\\w]*' + CONSTANTS.COLUMN_FUNCTIONS.join('\\(|[^\\w]*') + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
-var ALL_WORD_NOT_INSIDE_FUNCTION_STRING = NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:' + ALL_WORD_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
-var DISTINCT_WORD_NOT_INSIDE_FUNCTION_STRING = NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:' + DISTINCT_WORD_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
-var OPERATORS_NOT_INSIDE_FUNCTION_STRING = NOT_BETWEEN_QUOTES_LEFT_PART_STRING + OPERATORS_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
-var NOT_LIKE_REGEX = new RegExp(EXPRESSION_REGEX_STRING + '\\s*(not)?\\s+like\\s+\'([^\']*)\'', 'gi');
-var NOT_IN_REGEX = new RegExp(EXPRESSION_WITH_CALC_REGEX_STRING + '\\s+(not)?\\s*in\\s+\'([^\'])\'\\s+and\\s+\'([^\'])\'', 'gi');
-var NOT_IN_ARRAY_NUMBER_REGEX = new RegExp(EXPRESSION_WITH_CALC_REGEX_STRING + '\\s*(not)?\\s+in\\s+\\(?(\\d+)\\s*((?:,\\s*\\d+(\\.\\d+)?\\s*)*)\\)?', 'gi');
-var NOT_IN_ARRAY_STRING_REGEX = new RegExp(EXPRESSION_WITH_CALC_REGEX_STRING + '\\s*(not)?\\s+in\\s+\\(?\(\'.*\')\\)?', 'gi');
-var NOT_EXISTS_SUBQUERY_REGEX = new RegExp('\\s*(not)?\\s+exists\\s*\\(\\s*(select.*from.*)\\s*\\)', 'gi');
-var COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_REGEX = new RegExp(COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_STRING, 'gi');
-var ALL_WORD_NOT_INSIDE_FUNCTION_REGEX = new RegExp(ALL_WORD_NOT_INSIDE_FUNCTION_STRING, 'gi');
-var DISTINCT_WORD_NOT_INSIDE_FUNCTION_REGEX = new RegExp(DISTINCT_WORD_NOT_INSIDE_FUNCTION_STRING, 'gi');
+let variablesCounter: any = undefined;
+let freeColumnVariables: any = undefined;
+let freeExpressionVariables: any = undefined;
+let freeVariablesNumber: any = undefined;
+let columnNumbersOffset: any = undefined;
+let isNoColumnExpression: any = undefined;
+let corelationPartsNumber: any = undefined;
+let globalVariable: any = undefined;
+const EXPRESSION_REGEX_STRING = '(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*))';
+const EXPRESSION_WITH_CALC_REGEX_STRING =
+    EXPRESSION_REGEX_STRING.substring(0, EXPRESSION_REGEX_STRING.length - 1) + '(\\s*[\\*\\+-:]\\s*\\d+)?)';
+const NOT_BETWEEN_QUOTES_LEFT_PART_STRING = '(?!^(?:"|\')[^\'"]*)\\s*(';
+const NOT_BETWEEN_QUOTES_LEFT_PART_STRING_OBLIGATORY_SPACE = '(?!\\B(?:"|\')[^\'"]*)\\s+(';
+const NOT_BETWEEN_QUOTES_RIGHT_PART_STRING = ')(?![^\'"]*(?:"|\')$)';
+const CORRELATION_REGEX_STRING = "(?!^'[^']*)(?:([_a-zA-Z]\\w*)\\.{1}(?:\"([^\"]*)\"|(\\w*))|^\\s*(\\*))(?![^']*'$)";
+const ALL_WORD_STRING = '[^\\w]?\\b(ALL)';
+const DISTINCT_WORD_STRING = '[^\\w]?\\b(DISTINCT)';
+const OPERATORS_STRING = '\\s*[+\\-\\*\\/=<>&\\^\\!]\\s*';
+const CHAR_FUNCTION_REGEX = RegExp('char\\(([^,)]*)(?:,\\s?(\\w*))?\\)', 'gi');
+const CORRELATION_REGEX = RegExp(CORRELATION_REGEX_STRING, 'g');
+const MATCH_BETWEEN_QUOTES_REGEX = RegExp('(["\'])(\\\\?.)*?\\1', 'g');
+const COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_STRING =
+    NOT_BETWEEN_QUOTES_LEFT_PART_STRING +
+    '?:(?:\\s|\\b)(' +
+    CONSTANTS.COLUMN_FUNCTIONS.join(')(?:\\s|\\b)|(?:\\s|\\b)(') +
+    ')' +
+    NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
+const COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_STRING =
+    NOT_BETWEEN_QUOTES_LEFT_PART_STRING +
+    '?:[^\\w]*' +
+    CONSTANTS.COLUMN_FUNCTIONS.join('\\(|[^\\w]*') +
+    NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
+const ALL_WORD_NOT_INSIDE_FUNCTION_STRING =
+    NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:' + ALL_WORD_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
+const DISTINCT_WORD_NOT_INSIDE_FUNCTION_STRING =
+    NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:' + DISTINCT_WORD_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
+const OPERATORS_NOT_INSIDE_FUNCTION_STRING =
+    NOT_BETWEEN_QUOTES_LEFT_PART_STRING + OPERATORS_STRING + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING;
+const NOT_LIKE_REGEX = new RegExp(EXPRESSION_REGEX_STRING + "\\s*(not)?\\s+like\\s+'([^']*)'", 'gi');
+const NOT_IN_REGEX = new RegExp(EXPRESSION_WITH_CALC_REGEX_STRING + "\\s+(not)?\\s*in\\s+'([^'])'\\s+and\\s+'([^'])'", 'gi');
+const NOT_IN_ARRAY_NUMBER_REGEX = new RegExp(
+    EXPRESSION_WITH_CALC_REGEX_STRING + '\\s*(not)?\\s+in\\s+\\(?(\\d+)\\s*((?:,\\s*\\d+(\\.\\d+)?\\s*)*)\\)?',
+    'gi',
+);
+const NOT_IN_ARRAY_STRING_REGEX = new RegExp(EXPRESSION_WITH_CALC_REGEX_STRING + "\\s*(not)?\\s+in\\s+\\(?\('.*')\\)?", 'gi');
+const NOT_EXISTS_SUBQUERY_REGEX = new RegExp('\\s*(not)?\\s+exists\\s*\\(\\s*(select.*from.*)\\s*\\)', 'gi');
+const COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_REGEX = new RegExp(COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_STRING, 'gi');
+const ALL_WORD_NOT_INSIDE_FUNCTION_REGEX = new RegExp(ALL_WORD_NOT_INSIDE_FUNCTION_STRING, 'gi');
+const DISTINCT_WORD_NOT_INSIDE_FUNCTION_REGEX = new RegExp(DISTINCT_WORD_NOT_INSIDE_FUNCTION_STRING, 'gi');
 
 /**
  * Get expression part from sql string
@@ -42,22 +58,22 @@ var DISTINCT_WORD_NOT_INSIDE_FUNCTION_REGEX = new RegExp(DISTINCT_WORD_NOT_INSID
  * @returns {string}
  */
 function fetchExpressionPart(sql: any) {
-    var sqlLowerCase = sql.toLowerCase();
-    var selectEndsAt = sqlLowerCase.indexOf('select') + 6;
+    const sqlLowerCase = sql.toLowerCase();
+    const selectEndsAt = sqlLowerCase.indexOf('select') + 6;
 
     if (selectEndsAt < 6) {
-        throw 'No select statement presented'
+        throw 'No select statement presented';
     }
 
-    var fromStartsAt = sqlLowerCase.indexOf('from');
+    const fromStartsAt = sqlLowerCase.indexOf('from');
 
     if (fromStartsAt < 0) {
-        throw 'No from statement presented'
+        throw 'No from statement presented';
     }
 
-    var exp = sql.substring(selectEndsAt, fromStartsAt);
+    const exp = sql.substring(selectEndsAt, fromStartsAt);
 
-    if(exp.match(/^\s+\*\s*/g)) {
+    if (exp.match(/^\s+\*\s*/g)) {
         throw 'The select statement can return only a single column or single expression';
     }
 
@@ -70,15 +86,15 @@ function fetchExpressionPart(sql: any) {
  * @returns {string}
  */
 function fetchCorrelationPart(sql: any) {
-    var sqlLowerCase = sql.toLowerCase();
+    const sqlLowerCase = sql.toLowerCase();
 
-    var fromStartsAt = sqlLowerCase.indexOf('from') + 4;
+    const fromStartsAt = sqlLowerCase.indexOf('from') + 4;
 
     if (fromStartsAt < 4) {
-        throw 'No from statement presented'
+        throw 'No from statement presented';
     }
 
-    var whereStartsAt = sqlLowerCase.indexOf('where');
+    let whereStartsAt = sqlLowerCase.indexOf('where');
 
     if (whereStartsAt < 0) {
         whereStartsAt = sqlLowerCase.length;
@@ -93,9 +109,9 @@ function fetchCorrelationPart(sql: any) {
  * @returns {*}
  */
 function fetchSearchConditionPart(sql: any) {
-    var sqlLowerCase = sql.toLowerCase();
+    const sqlLowerCase = sql.toLowerCase();
 
-    var whereStartsAt = sqlLowerCase.indexOf('where') + 5;
+    const whereStartsAt = sqlLowerCase.indexOf('where') + 5;
 
     if (whereStartsAt < 5) {
         return null;
@@ -110,30 +126,28 @@ function fetchSearchConditionPart(sql: any) {
  * @returns {{map: {}, count: number, correlationNameCounter: {}}}
  */
 function fetchColumns(expressionPart: any) {
-
     if (expressionPart.match(/^[^(]*[^'],[^'][^)]*/g)) {
         throw 'The select statement can return only a single column or single expression';
     }
 
-    var columns: any = {};
-    var columnsNumber = 0;
-    var correlationNameCounter: any = {};
-    var match: any;
+    const columns: any = {};
+    let columnsNumber = 0;
+    const correlationNameCounter: any = {};
+    let match: any;
 
     while ((match = CORRELATION_REGEX.exec(expressionPart)) != null) {
-
-        var correlation = match[0];
+        const correlation = match[0];
 
         if (columns[correlation]) {
             continue;
         }
-        var correlationName = match[1];
-        var column = match[2] || match[3];
+        let correlationName = match[1];
+        let column = match[2] || match[3];
 
-        var correlationNameKey = correlationName ? correlationName.toUpperCase() : '';
+        const correlationNameKey = correlationName ? correlationName.toUpperCase() : '';
         correlationNameCounter[correlationNameKey] = (correlationNameCounter[correlationNameKey] || 0) + 1;
 
-        var variable = nextVariable();
+        const variable = nextVariable();
 
         // case for func 'COUNT(*)'
         if (correlation === '*') {
@@ -145,7 +159,7 @@ function fetchColumns(expressionPart: any) {
             variable: variable,
             correlation: correlation,
             correlationName: correlationName,
-            column: column
+            column: column,
         };
 
         columnsNumber++;
@@ -159,18 +173,18 @@ function fetchColumns(expressionPart: any) {
  * @returns {{}}
  */
 function fetchCorrelations(correlationPart: any) {
-    var correlationStructure: any = {};
-    var result = correlationPart.match(/\w*\.{1}\w*\s*\w*/g);
+    const correlationStructure: any = {};
+    const result = correlationPart.match(/\w*\.{1}\w*\s*\w*/g);
 
     if (!result) {
         throw 'There must be at least one db-name.table-name correlation name after FROM clause.';
     }
 
-    for (var i = 0; i < result.length; i++) {
-        var correlation = result[i];
-        var parts = correlation.split(' ');
-        var correlationName = parts[1];
-        var correlationNameKey = correlationName.toUpperCase();
+    for (let i = 0; i < result.length; i++) {
+        const correlation = result[i];
+        let parts = correlation.split(' ');
+        const correlationName = parts[1];
+        const correlationNameKey = correlationName.toUpperCase();
 
         if (correlationStructure[correlationNameKey]) {
             throw 'A correlation name can only point to one table.';
@@ -178,14 +192,14 @@ function fetchCorrelations(correlationPart: any) {
 
         parts = parts[0].split('.');
 
-        var database = parts[0];
-        var table = parts[1];
+        const database = parts[0];
+        const table = parts[1];
 
         correlationStructure[correlationNameKey] = {
             key: correlationNameKey,
             correlationName: correlationName,
             database: database,
-            table: table
+            table: table,
         };
     }
     return correlationStructure;
@@ -200,56 +214,74 @@ function fetchCorrelations(correlationPart: any) {
  * @returns {{}}
  */
 function createPrologCorrelationTable(correlationStructure: any, expressionPart: any, columns: any, correlationNameCounter: any) {
-    var trimmedExpression = expressionPart.trim();
-    var correlationsTable: any = {};
-    var correlationIndex = 0;
+    const trimmedExpression = expressionPart.trim();
+    const correlationsTable: any = {};
+    let correlationIndex = 0;
 
     _.forEach(correlationStructure, (correlationEntry: any) => {
-
         // special case for COUNT(*)
-        var isSpecialCaseForCount = correlationIndex === 0 && trimmedExpression === '*';
+        const isSpecialCaseForCount = correlationIndex === 0 && trimmedExpression === '*';
         // get all correlations from columns by name
-        var correlationByCorrelationName = _.filter(columns, (correlation: any) => {
+        const correlationByCorrelationName = _.filter(columns, (correlation: any) => {
             return correlation.key === correlationEntry.key || (correlation.correlationName === '*' && isSpecialCaseForCount);
         });
 
-        var key = correlationEntry.database + ':' + correlationEntry.table;
+        const key = correlationEntry.database + ':' + correlationEntry.table;
 
         corelationPartsNumber++;
 
         // if no correlations then set simple prolog
         if (!correlationByCorrelationName.length) {
-            correlationsTable[key] = { prolog: ('relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[') };
+            correlationsTable[key] = {
+                prolog: 'relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[',
+            };
             isNoColumnExpression = true;
         }
         // TODO comment what and why
-        else if (correlationByCorrelationName.length === 1 && correlationNameCounter[correlationEntry.key] === 1 && trimmedExpression !== correlationByCorrelationName[0].correlation) {
-
+        else if (
+            correlationByCorrelationName.length === 1 &&
+            correlationNameCounter[correlationEntry.key] === 1 &&
+            trimmedExpression !== correlationByCorrelationName[0].correlation
+        ) {
             var correlationObject = correlationByCorrelationName[0];
-            correlationsTable[key] = { prolog: ('relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[$' + correlationObject.column + '$ = ' + correlationObject.variable) };
-
+            correlationsTable[key] = {
+                prolog:
+                    'relation($' +
+                    correlationEntry.database +
+                    '$,$' +
+                    correlationEntry.table +
+                    '$,[$' +
+                    correlationObject.column +
+                    '$ = ' +
+                    correlationObject.variable,
+            };
         }
         // TODO comment what and why
         else if (correlationByCorrelationName.length === 1 && trimmedExpression === correlationByCorrelationName[0].correlation) {
-
             var correlationObject = correlationByCorrelationName[0];
             columnNumbersOffset = -1;
             correlationsTable[key] = {
                 variable: correlationObject.variable,
                 attachVariable: false, // mark it to add variable name later on
                 // prolog: (correlationObject.variable +',relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[$' + correlationObject.column + '$=' + correlationObject.variable)
-                prolog: ('relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[$' + correlationObject.column + '$ = ' + correlationObject.variable)
+                prolog:
+                    'relation($' +
+                    correlationEntry.database +
+                    '$,$' +
+                    correlationEntry.table +
+                    '$,[$' +
+                    correlationObject.column +
+                    '$ = ' +
+                    correlationObject.variable,
             };
-
         } else if (correlationByCorrelationName.length >= 2) {
-
-            var prolog = 'relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[$';
+            let prolog = 'relation($' + correlationEntry.database + '$,$' + correlationEntry.table + '$,[$';
 
             _.forEach(correlationByCorrelationName, (correlationObject: any) => {
-                prolog += (correlationObject.column + '$ = ' + correlationObject.variable + ',$')
+                prolog += correlationObject.column + '$ = ' + correlationObject.variable + ',$';
             });
 
-            correlationsTable[key] = { prolog: (prolog.substring(0, prolog.length - 2)) };
+            correlationsTable[key] = { prolog: prolog.substring(0, prolog.length - 2) };
         }
 
         correlationIndex++;
@@ -261,41 +293,42 @@ function createPrologCorrelationTable(correlationStructure: any, expressionPart:
 }
 
 function isNoFunctionsNoOperators(expressionPart: any) {
-    var joinedFunctionsKeys = CONSTANTS.FUNCTIONS.concat(CONSTANTS.COLUMN_FUNCTIONS);
-    var counter = countFunctionsOccurrence(expressionPart, joinedFunctionsKeys) + countOperatorsOccurrence(expressionPart, ['\\*', '\\+']);
+    const joinedFunctionsKeys = CONSTANTS.FUNCTIONS.concat(CONSTANTS.COLUMN_FUNCTIONS);
+    const counter =
+        countFunctionsOccurrence(expressionPart, joinedFunctionsKeys) + countOperatorsOccurrence(expressionPart, ['\\*', '\\+']);
     return !counter;
 }
 
 function isNoLabeledDurations(expressionPart: any) {
-    var funcs = CONSTANTS.LABELED_DURATIONS.join('|');
-    var funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING_OBLIGATORY_SPACE + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var match = expressionPart.match(funcRegex);
+    const funcs = CONSTANTS.LABELED_DURATIONS.join('|');
+    const funcRegex = new RegExp(
+        NOT_BETWEEN_QUOTES_LEFT_PART_STRING_OBLIGATORY_SPACE + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING,
+        'gi',
+    );
+    const match = expressionPart.match(funcRegex);
     return !match;
 }
 
-function isContainsColumnFunctions(expressionPart: any) {
-    var counter = countFunctionsOccurrence(expressionPart, CONSTANTS.COLUMN_FUNCTIONS);
-    return !!counter;
-}
-
 function countFunctionsOccurrence(expression: any, functions: any) {
-    var funcs = functions.join('\\(|');
-    var funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var match = expression.match(funcRegex);
+    const funcs = functions.join('\\(|');
+    const funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
+    const match = expression.match(funcRegex);
     return match ? match.length : 0;
 }
 
 function countOperatorsOccurrence(expression: any, operators: any) {
-    var ops = operators.join('|');
-    var funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + ops + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var match = expression.match(funcRegex);
+    const ops = operators.join('|');
+    const funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + ops + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
+    const match = expression.match(funcRegex);
     return match ? match.length : 0;
 }
 
 function functionsToLowerCase(expression: any) {
-    var funcs = CONSTANTS.FUNCTIONS.join('\\(|');
-    var funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    expression = expression.replace(funcRegex, function f(x: any) { return x.toLowerCase() });
+    const funcs = CONSTANTS.FUNCTIONS.join('\\(|');
+    const funcRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + funcs + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
+    expression = expression.replace(funcRegex, function f(x: any) {
+        return x.toLowerCase();
+    });
     return expression;
 }
 
@@ -307,18 +340,23 @@ function functionsToLowerCase(expression: any) {
 function convertLabeledDurations(expression: any) {
     console.log('convertLabeledDurations');
     console.log(expression);
-    var durations = CONSTANTS.LABELED_DURATIONS.join('|');
+    const durations = CONSTANTS.LABELED_DURATIONS.join('|');
 
-    var regexDurationAsLabel = new RegExp('([^()+\\-\\/\\*\\s]+)\\s+(' + durations + ')', 'gi');
-    expression = expression.replace(regexDurationAsLabel, function f(match: any, group1: any, group2: any) { return group2.toLowerCase() + '(' + normalizeOperators(group1) + ')'; });
-
-    var regexDurationAsFunc = new RegExp('(\\(([^()]+)\\))?\\s*(' + durations + ')\\s*(\\(([^()]+)\\))?', 'gi');
-    expression = expression.replace(regexDurationAsFunc, function f(match: any, group1: any, group2: any, group3: any, group4: any, group5: any) {
-        if (group2) {
-            return group3.toLowerCase() + '(' + normalizeOperators(group2) + ')';
-        }
-        return ' ' + group3.toLowerCase() + '(' + normalizeOperators(group5) + ')';
+    const regexDurationAsLabel = new RegExp('([^()+\\-\\/\\*\\s]+)\\s+(' + durations + ')', 'gi');
+    expression = expression.replace(regexDurationAsLabel, function f(match: any, group1: any, group2: any) {
+        return group2.toLowerCase() + '(' + normalizeOperators(group1) + ')';
     });
+
+    const regexDurationAsFunc = new RegExp('(\\(([^()]+)\\))?\\s*(' + durations + ')\\s*(\\(([^()]+)\\))?', 'gi');
+    expression = expression.replace(
+        regexDurationAsFunc,
+        function f(match: any, group1: any, group2: any, group3: any, group4: any, group5: any) {
+            if (group2) {
+                return group3.toLowerCase() + '(' + normalizeOperators(group2) + ')';
+            }
+            return ' ' + group3.toLowerCase() + '(' + normalizeOperators(group5) + ')';
+        },
+    );
     console.log(expression);
     return expression;
 }
@@ -329,17 +367,30 @@ function convertLabeledDurations(expression: any) {
  * @returns {*}
  */
 function convertSpecialRegisters(expression: any) {
-
-    var processor = (match: any, group: any) => {
-        return '\'' + group.toLowerCase() + '\'';
+    const processor = (match: any, group: any) => {
+        return "'" + group.toLowerCase() + "'";
     };
 
-    var userRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](user)[\\s\\)]' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var currentDateRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + 'current date' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var currentTimeRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](current time)[\\s\\)]?' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
-    var currentTimeStampRegex = new RegExp(NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](current timestamp)[\\s\\)]?' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING, 'gi');
+    const userRegex = new RegExp(
+        NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](user)[\\s\\)]' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING,
+        'gi',
+    );
+    const currentDateRegex = new RegExp(
+        NOT_BETWEEN_QUOTES_LEFT_PART_STRING + 'current date' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING,
+        'gi',
+    );
+    const currentTimeRegex = new RegExp(
+        NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](current time)[\\s\\)]?' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING,
+        'gi',
+    );
+    const currentTimeStampRegex = new RegExp(
+        NOT_BETWEEN_QUOTES_LEFT_PART_STRING + '?:[\\s\\(](current timestamp)[\\s\\)]?' + NOT_BETWEEN_QUOTES_RIGHT_PART_STRING,
+        'gi',
+    );
 
-    expression = expression.replace(userRegex, function f(match: any, group: any) { return group.toLowerCase(); });
+    expression = expression.replace(userRegex, function f(match: any, group: any) {
+        return group.toLowerCase();
+    });
     expression = expression.replace(currentDateRegex, processor);
     expression = expression.replace(currentTimeStampRegex, processor);
     expression = expression.replace(currentTimeRegex, processor);
@@ -353,8 +404,8 @@ function convertSpecialRegisters(expression: any) {
  */
 function nextVariable() {
     ++variablesCounter;
-    var hex = (variablesCounter.toString(16));
-    return ('_' + Array(5 - hex.length).join('0') + hex);
+    const hex = variablesCounter.toString(16);
+    return '_' + Array(5 - hex.length).join('0') + hex;
 }
 
 /**
@@ -364,7 +415,6 @@ function nextVariable() {
  * @returns {*}
  */
 function getVariable(correlation: any, columns: any) {
-
     if (columns[correlation]) {
         return columns[correlation].variable;
     }
@@ -374,8 +424,8 @@ function getVariable(correlation: any, columns: any) {
     }
 
     ++variablesCounter;
-    var hex = (variablesCounter.toString(16));
-    var ret = ('_' + Array(5 - hex.length).join('0') + hex);
+    const hex = variablesCounter.toString(16);
+    const ret = '_' + Array(5 - hex.length).join('0') + hex;
 
     // in case when expression definition is not related to columns
     // in(_0010,[3,4,5]) & _0010 = 16*23
@@ -384,16 +434,15 @@ function getVariable(correlation: any, columns: any) {
         return ret;
     }
 
-    var parts = correlation.split('.');
-    var correlationNameKey = parts[0].toUpperCase();
+    const parts = correlation.split('.');
+    const correlationNameKey = parts[0].toUpperCase();
 
     freeColumnVariables[correlation] = {
         key: correlationNameKey,
         variable: ret,
         correlation: correlation,
         correlationName: parts[0],
-        column: parts[1]
-
+        column: parts[1],
     };
 
     return ret;
@@ -407,20 +456,19 @@ function getVariable(correlation: any, columns: any) {
  * @returns {string|undefined}
  */
 function convertSearchCondition(searchCondition: any, columns: any, correlationStructure: any) {
-
     if (!searchCondition) {
         return;
     }
 
     // getting keys of columns
-    var aliases = _.uniq(_.pluck(correlationStructure, 'correlationName'));
-    var notDefinedColumnsKeys = searchCondition.match(new RegExp('((?:' + aliases.join('|') + ')\\.\\w*)', 'gi'));
-    var definedColumnKeys = _.map(_.keys(columns), (key: any) => {
+    const aliases = _.uniq(_.pluck(correlationStructure, 'correlationName'));
+    const notDefinedColumnsKeys = searchCondition.match(new RegExp('((?:' + aliases.join('|') + ')\\.\\w*)', 'gi'));
+    const definedColumnKeys = _.map(_.keys(columns), (key: any) => {
         return key === '*' ? '\\*' : key;
     });
-    var columnKeys = _.union(definedColumnKeys, notDefinedColumnsKeys);
+    const columnKeys = _.union(definedColumnKeys, notDefinedColumnsKeys);
 
-    var paranthes = 1;
+    let paranthes = 1;
 
     // searchCondition start with "not"
     searchCondition = searchCondition.replace(/^\s*(not)\s*/gi, '^ ');
@@ -435,72 +483,119 @@ function convertSearchCondition(searchCondition: any, columns: any, correlationS
     // replace "is not null" to " ^= null"
     searchCondition = searchCondition.replace(/\s+is\s+not\s+null\s*/gi, ' ^= null ');
     // replace "table.column (not) like 'some value' " to "(^)like('somevalue',ari_string($string$))"
-    searchCondition = searchCondition.replace(NOT_LIKE_REGEX, function f(match: any, uncaptured: any, expression: any, not: any, string: any) {
-        not = not ? ' ^ ' : ' ';
-        return not + 'like(' + expression + ',ari_string($' + string + '$))';
-    });
+    searchCondition = searchCondition.replace(
+        NOT_LIKE_REGEX,
+        function f(match: any, uncaptured: any, expression: any, not: any, string: any) {
+            not = not ? ' ^ ' : ' ';
+            return not + 'like(' + expression + ',ari_string($' + string + '$))';
+        },
+    );
 
     // replace "(not) in value1 and value2" to "(^) in('_00000',[ari_string($value1$),ari_string($value2$)]) & _00000"
-    searchCondition = searchCondition.replace(NOT_IN_REGEX, function f(match: any, uncaptured: any, expression: any, not: any, complexExpression: any, string1: any, string2: any) {
-        not = not ? ' ^ ' : ' ';
-        var identification = complexExpression ? getVariable(null, columns) : expression;
-        var definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
-        return not + 'in(' + identification + ',[ari_string($' + string1 + '$),ari_string($' + string2 + '$)]) & ' + definition;
-    });
+    searchCondition = searchCondition.replace(
+        NOT_IN_REGEX,
+        function f(match: any, uncaptured: any, expression: any, not: any, complexExpression: any, string1: any, string2: any) {
+            not = not ? ' ^ ' : ' ';
+            const identification = complexExpression ? getVariable(null, columns) : expression;
+            const definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
+            return (
+                not + 'in(' + identification + ',[ari_string($' + string1 + '$),ari_string($' + string2 + '$)]) & ' + definition
+            );
+        },
+    );
 
     // replace "(not) in number1, number2, ..." to "(^)in(_0000, [number1,number2,number3])"
-    searchCondition = searchCondition.replace(NOT_IN_ARRAY_NUMBER_REGEX, function f(match: any, uncaptured: any, expression: any, complexExpression: any, not: any, firstNumber: any, otherNumbers: any) {
-        not = not ? ' ^ ' : ' ';
-        var identification = complexExpression ? getVariable(null, columns) : expression;
-        var definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
-        otherNumbers = otherNumbers ? (otherNumbers.replace(/\s/g, '')) : '';
-        return not + 'in(' + identification + ',[' + firstNumber + '' + otherNumbers + ']) & ' + definition;
-    });
+    searchCondition = searchCondition.replace(
+        NOT_IN_ARRAY_NUMBER_REGEX,
+        function f(
+            match: any,
+            uncaptured: any,
+            expression: any,
+            complexExpression: any,
+            not: any,
+            firstNumber: any,
+            otherNumbers: any,
+        ) {
+            not = not ? ' ^ ' : ' ';
+            const identification = complexExpression ? getVariable(null, columns) : expression;
+            const definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
+            otherNumbers = otherNumbers ? otherNumbers.replace(/\s/g, '') : '';
+            return not + 'in(' + identification + ',[' + firstNumber + '' + otherNumbers + ']) & ' + definition;
+        },
+    );
 
     // replace "(not) in (string1, string1, ...)" to "(^)in(_0000, [ari_string($string1$),ari_string($string2$),ari_string($string3$)])"
-    searchCondition = searchCondition.replace(NOT_IN_ARRAY_STRING_REGEX, function f(match: any, uncaptured: any, expression: any, complexExpression: any, not: any, strings: any) {
-        not = not ? ' ^ ' : ' ';
-        var identification = complexExpression ? getVariable(null, columns) : expression;
-        var definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
-        strings = replaceStrings(strings);
-        return not + 'in(' + identification + ',[' + strings + ']) & ' + definition;
-    });
+    searchCondition = searchCondition.replace(
+        NOT_IN_ARRAY_STRING_REGEX,
+        function f(match: any, uncaptured: any, expression: any, complexExpression: any, not: any, strings: any) {
+            not = not ? ' ^ ' : ' ';
+            const identification = complexExpression ? getVariable(null, columns) : expression;
+            const definition = complexExpression ? identification + ' = ' + expression + complexExpression : expression;
+            strings = replaceStrings(strings);
+            return not + 'in(' + identification + ',[' + strings + ']) & ' + definition;
+        },
+    );
 
-    var match: any;
+    let match: any;
     // processing not in subquery,
     // by using variable NOT_IN_SUBQUERY_REGEX second iteration missed values in start of string 'NOT X1.COLUMN'
-    while((match = /(?:\(([^)]*)\)|(\w*|\w*\.\w*)(\s*[\*\+-:]\s*\d+)?)\s*(not)?\s+in\s*\(\s*(select.*from.*)\s*\)/gi.exec(searchCondition)) != null) {
+    while (
+        (match = /(?:\(([^)]*)\)|(\w*|\w*\.\w*)(\s*[\*\+-:]\s*\d+)?)\s*(not)?\s+in\s*\(\s*(select.*from.*)\s*\)/gi.exec(
+            searchCondition,
+        )) != null
+    ) {
         var substring = searchCondition.substring(match.index);
         var indexes = getExpressionBetweenBracketsIndexes(substring);
         var subquery = substring.substring(indexes.startIndex, indexes.endIndex);
         var prologSubquery = processQuery(subquery, true);
         var not = match[4] ? ' ^ ' : ' ';
-        var complexExpression = match[3];
-        var expression = match[2];
-        var identification = complexExpression ? expression + complexExpression : expression;
-        searchCondition = searchCondition.substring(0, match.index) + not + 'in(' + identification + ',set(' + prologSubquery + '))' + searchCondition.substring(match.index + indexes.endIndex + 1);
+        const complexExpression = match[3];
+        const expression = match[2];
+        const identification = complexExpression ? expression + complexExpression : expression;
+        searchCondition =
+            searchCondition.substring(0, match.index) +
+            not +
+            'in(' +
+            identification +
+            ',set(' +
+            prologSubquery +
+            '))' +
+            searchCondition.substring(match.index + indexes.endIndex + 1);
     }
 
-    while((match = NOT_EXISTS_SUBQUERY_REGEX.exec(searchCondition)) != null) {
+    while ((match = NOT_EXISTS_SUBQUERY_REGEX.exec(searchCondition)) != null) {
         var substring = searchCondition.substring(match.index);
         var indexes = getExpressionBetweenBracketsIndexes(substring);
         var subquery = substring.substring(indexes.startIndex, indexes.endIndex);
         var prologSubquery = processQuery(subquery, true);
         var not = match[1] ? ' ^ ' : ' ';
         // var identification = getVariable(null, columns);
-        searchCondition = searchCondition.substring(0, match.index) + not + 'exists(' + prologSubquery + ')' + searchCondition.substring(match.index + indexes.endIndex + 1);
+        searchCondition =
+            searchCondition.substring(0, match.index) +
+            not +
+            'exists(' +
+            prologSubquery +
+            ')' +
+            searchCondition.substring(match.index + indexes.endIndex + 1);
     }
 
-    var NOT_BETWEEN_REGEX = new RegExp('(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*)(\\s*([\\*\\+-:])\\s*(\\d+))?)' + '\\s+not between\\s+(\\w+\\.\\w+|\\w+)\\s+and\\s+(\\w+\\.\\w+|\\w+)', 'gi');
+    const NOT_BETWEEN_REGEX = new RegExp(
+        '(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*)(\\s*([\\*\\+-:])\\s*(\\d+))?)' +
+            '\\s+not between\\s+(\\w+\\.\\w+|\\w+)\\s+and\\s+(\\w+\\.\\w+|\\w+)',
+        'gi',
+    );
     searchCondition = searchCondition.replace(NOT_BETWEEN_REGEX, function f() {
-        var variable = arguments[3] ? arguments[2] + arguments[4] + arguments[5] : arguments[2];
+        const variable = arguments[3] ? arguments[2] + arguments[4] + arguments[5] : arguments[2];
         paranthes++;
         return (arguments[1] ? '& ' : '') + variable + ' < ' + arguments[6] + ' ! ' + variable + ' > ' + arguments[7] + ') ';
     });
 
-    var BETWEEN_REGEX = new RegExp('(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*)(\\s*([\\*\\+-:])\\s*(\\d+))?)' + '\\s+between\\s+(\\w+)\\s+and\\s+(\\w+)', 'gi');
+    const BETWEEN_REGEX = new RegExp(
+        '(?:\\(([^)]*)\\)|(\\w*|\\w*\\.\\w*)(\\s*([\\*\\+-:])\\s*(\\d+))?)' + '\\s+between\\s+(\\w+)\\s+and\\s+(\\w+)',
+        'gi',
+    );
     searchCondition = searchCondition.replace(BETWEEN_REGEX, function f(match: any) {
-        var variable = arguments[3] ? arguments[2] + arguments[4] + arguments[5] : arguments[2];
+        const variable = arguments[3] ? arguments[2] + arguments[4] + arguments[5] : arguments[2];
         paranthes++;
         return (arguments[1] ? '& ' : '') + variable + ' >= ' + arguments[6] + ' & ' + variable + ' <= ' + arguments[7] + ') ';
     });
@@ -531,12 +626,15 @@ function convertSearchCondition(searchCondition: any, columns: any, correlationS
     searchCondition = searchCondition.replace('<>', '^=');
 
     if (columnKeys.length) {
-        searchCondition = searchCondition.replace(new RegExp('(' + columnKeys.join('|') + ')', 'gi'), function f(match: any, correlation: any) {
-            return getVariable(correlation, columns);
-        });
+        searchCondition = searchCondition.replace(
+            new RegExp('(' + columnKeys.join('|') + ')', 'gi'),
+            function f(match: any, correlation: any) {
+                return getVariable(correlation, columns);
+            },
+        );
     }
 
-    searchCondition = Array(paranthes).join("(") + searchCondition.trim();
+    searchCondition = Array(paranthes).join('(') + searchCondition.trim();
 
     return replaceStrings(searchCondition);
 }
@@ -552,14 +650,14 @@ function convertSearchCondition(searchCondition: any, columns: any, correlationS
  * @returns {string|*|string}
  */
 function handleUntrackedVariables(expression: any, correlationStructure: any, correlationsTable: any) {
-    var updated = false;
-    var leftExpression = expression.leftExpression;
+    let updated = false;
+    let leftExpression = expression.leftExpression;
 
     _.forEach(freeColumnVariables, (freeVariableObject: any) => {
         freeVariablesNumber++;
-        var correlationObject = correlationStructure[freeVariableObject.key];
+        const correlationObject = correlationStructure[freeVariableObject.key];
 
-        var key = correlationObject.database + ':' + correlationObject.table;
+        const key = correlationObject.database + ':' + correlationObject.table;
 
         if (correlationsTable[key].attachVariable === false) {
             /**
@@ -571,7 +669,7 @@ function handleUntrackedVariables(expression: any, correlationStructure: any, co
             correlationsTable[key].attachVariable = true;
         }
 
-        var value = correlationsTable[key].prolog;
+        let value = correlationsTable[key].prolog;
 
         if (value && value.charAt(value.length - 1) !== '[') {
             value = value + ',';
@@ -581,7 +679,6 @@ function handleUntrackedVariables(expression: any, correlationStructure: any, co
         leftExpression += (leftExpression && !updated ? ',' : '') + 'exist(' + freeVariableObject.variable + ',';
 
         updated = true;
-
     });
 
     // in case when expression definition is not related to columns
@@ -607,7 +704,6 @@ function closeRelationPrologs(correlationsTable: any) {
         object[key].prolog = object[key].prolog + '])';
         result[key] = object[key];
     });
-
 }
 
 /**
@@ -622,12 +718,11 @@ function closeRelationPrologs(correlationsTable: any) {
  * @returns {{}}
  */
 function parseExpression(expressionPart: any, correlationPrologTable: any, columns: any, columnsCount: any) {
-    var expression: any = {};
+    const expression: any = {};
     expressionPart = expressionPart.trim();
 
     if (!expressionPart) {
         throw 'You need to define what to select between the SELECT and FROM clauses';
-
     }
 
     // if expression start with brackets then remove it from expression string
@@ -668,15 +763,17 @@ function parseExpression(expressionPart: any, correlationPrologTable: any, colum
 
         if (expression.rightExpression.trim() === '*') {
             expression.rightExpression = column.variable;
-        }
-        else {
-            console.log('1',expression.rightExpression, ': ', column.correlation);
+        } else {
+            console.log('1', expression.rightExpression, ': ', column.correlation);
             // replace correlations to generated variables
-            expression.rightExpression = expression.rightExpression.replace(new RegExp(column.correlation, 'gi'), column.variable);
-            console.log('2',expression.rightExpression);
+            expression.rightExpression = expression.rightExpression.replace(
+                new RegExp(column.correlation, 'gi'),
+                column.variable,
+            );
+            console.log('2', expression.rightExpression);
             // TODO check whta happened
             expression.rightExpression = normalizeOperators(expression.rightExpression).trim();
-            console.log('3',expression.rightExpression);
+            console.log('3', expression.rightExpression);
         }
     });
 
@@ -701,9 +798,12 @@ function parseExpression(expressionPart: any, correlationPrologTable: any, colum
     console.log(expression.rightExpression);
 
     // 'CHAR' label handle
-    expression.rightExpression = expression.rightExpression.replace(CHAR_FUNCTION_REGEX, function f(match: any, group1: any, group2: any) {
-        return 'char(' + group1 + (group2 ? (',\'' + group2 + '\')') : ',[])');
-    });
+    expression.rightExpression = expression.rightExpression.replace(
+        CHAR_FUNCTION_REGEX,
+        function f(match: any, group1: any, group2: any) {
+            return 'char(' + group1 + (group2 ? ",'" + group2 + "')" : ',[])');
+        },
+    );
     console.log(expression.rightExpression);
 
     // handle label register as 'YEAR', 'MONTH', etc.
@@ -727,8 +827,9 @@ function replaceStrings(string: any) {
         return string;
     }
 
-    return string.replace(/'[^']+'/g, function func(x: any) { return 'ari_string($' + x.substring(1, x.length - 1) + '$)'; }); //strings
-
+    return string.replace(/'[^']+'/g, function func(x: any) {
+        return 'ari_string($' + x.substring(1, x.length - 1) + '$)';
+    }); //strings
 }
 
 /**
@@ -737,11 +838,11 @@ function replaceStrings(string: any) {
  * @returns {{startIndex: number, endIndex: number}}
  */
 function getExpressionBetweenBracketsIndexes(substring: any) {
-    var openBracketCounter = -1;
-    var startIndex = 0;
-    var endIndex = 0;
+    let openBracketCounter = -1;
+    let startIndex = 0;
+    let endIndex = 0;
     _.forEach(substring, (value: any, index: any) => {
-        if(value === '(') {
+        if (value === '(') {
             if (openBracketCounter === -1) {
                 startIndex = index + 1;
             }
@@ -760,8 +861,8 @@ function getExpressionBetweenBracketsIndexes(substring: any) {
     });
     return {
         startIndex: startIndex,
-        endIndex: endIndex
-    }
+        endIndex: endIndex,
+    };
 }
 
 /**
@@ -771,20 +872,20 @@ function getExpressionBetweenBracketsIndexes(substring: any) {
  * @returns {{functions: Array, expression: *}|null}
  */
 function fetchColumnFunctions(expressionPart: any) {
-    var ret: any[] = [];
-    var length = 0;
-    var match: any;
+    const ret: any[] = [];
+    let length = 0;
+    let match: any;
 
-    var COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_REGEX = new RegExp(COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_STRING, 'gi');
+    const COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_REGEX = new RegExp(COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_STRING, 'gi');
     while ((match = COLUMN_FUNCTIONS_NOT_INSIDE_QUOTES_REGEX.exec(expressionPart)) != null) {
-        var funcExpSubstringWithoutEnd = expressionPart.substring(match.index);
+        const funcExpSubstringWithoutEnd = expressionPart.substring(match.index);
 
-        var indexes = getExpressionBetweenBracketsIndexes(funcExpSubstringWithoutEnd);
-        var startIndex = indexes.startIndex;
-        var endIndex = indexes.endIndex;
+        const indexes = getExpressionBetweenBracketsIndexes(funcExpSubstringWithoutEnd);
+        const startIndex = indexes.startIndex;
+        const endIndex = indexes.endIndex;
 
-        var func = match[0].trim();
-        var expression = funcExpSubstringWithoutEnd.substring(startIndex, endIndex);
+        const func = match[0].trim();
+        let expression = funcExpSubstringWithoutEnd.substring(startIndex, endIndex);
 
         if (expression.match(COLUMN_FUNCTIONS_NOT_INSIDE_FUNCTION_REGEX)) {
             throw 'Using column functions inside other column functions is not allowed';
@@ -797,15 +898,16 @@ function fetchColumnFunctions(expressionPart: any) {
             throw 'The COUNT function cannot contain any expression.';
         }
 
-        var variable = nextVariable();
+        const variable = nextVariable();
 
         ret.push({
             func: func,
             variable: variable,
-            expression: expression
+            expression: expression,
         });
         length++;
-        expressionPart = expressionPart.substring(0, match.index + 1) + variable + expressionPart.substring(match.index + endIndex + 1);
+        expressionPart =
+            expressionPart.substring(0, match.index + 1) + variable + expressionPart.substring(match.index + endIndex + 1);
     }
 
     if (!length) return null;
@@ -816,7 +918,7 @@ function fetchColumnFunctions(expressionPart: any) {
 
     return {
         functions: ret,
-        expression: expressionPart
+        expression: expressionPart,
     };
 }
 
@@ -826,24 +928,21 @@ function fetchColumnFunctions(expressionPart: any) {
  * @returns {*|string|{todo, nowdoes, yesterdaydid, hasdone, isdoing}}
  */
 function wrapCorrelationProlog(correlationsTable: any) {
-
     correlationsTable = closeRelationPrologs(correlationsTable);
 
-    var values = _.values(correlationsTable);
+    const values = _.values(correlationsTable);
 
-    var transformed = _.transform(values, (result: any, n: any, key: any, object: any) => {
-        var prolog = object[key].prolog;
+    const transformed = _.transform(values, (result: any, n: any, key: any, object: any) => {
+        let prolog = object[key].prolog;
 
         if (object[key].attachVariable === false) {
-
             prolog = object[key].variable + ',' + prolog;
-
         }
 
         result[key] = prolog;
     });
 
-    var correlationsProlog = transformed.join(' & ');
+    let correlationsProlog = transformed.join(' & ');
 
     if (corelationPartsNumber > 1) {
         correlationsProlog = '(' + correlationsProlog + ')';
@@ -863,7 +962,6 @@ function normalizeOperators(expression: any) {
     });
 
     return expression.replace(new RegExp('\\s+', 'gi'), ' ').trim();
-
 }
 
 /**
@@ -874,27 +972,25 @@ function normalizeOperators(expression: any) {
  * @returns {*}
  */
 function parseColumnFunctions(sql: any, functions: any, expressionPart: any) {
-
     expressionPart = normalizeOperators(expressionPart);
 
     // TODO get substring BETWEEN!!! form and where
-    var sqlAfterFrom = sql.substring(sql.toLowerCase().indexOf('from')); //change to regex
+    const sqlAfterFrom = sql.substring(sql.toLowerCase().indexOf('from')); //change to regex
 
-    var correlationPart = fetchCorrelationPart(sqlAfterFrom);
-    var correlationPartAriString = replaceStrings(correlationPart);
+    const correlationPart = fetchCorrelationPart(sqlAfterFrom);
+    const correlationPartAriString = replaceStrings(correlationPart);
 
-    var searchConditionPart = fetchSearchConditionPart(sql);
+    const searchConditionPart = fetchSearchConditionPart(sql);
 
-    var sqls: any = {};
-    var counter = 0;
-    var prolog = '';
+    const sqls: any = {};
+    let counter = 0;
+    let prolog = '';
 
     // create prolog for each function
     _.forIn(functions, (expressionObject: any) => {
-
-        var func = expressionObject.func;
-        var expression = expressionObject.expression;
-        var variable = expressionObject.variable;
+        const func = expressionObject.func;
+        const expression = expressionObject.expression;
+        const variable = expressionObject.variable;
 
         prolog = createProlog(expression, correlationPartAriString, searchConditionPart);
 
@@ -905,14 +1001,14 @@ function parseColumnFunctions(sql: any, functions: any, expressionPart: any) {
         counter++;
     });
 
-    var isSingleIteration = (counter === 1);
+    const isSingleIteration = counter === 1;
     // special case for single iteration
     if (isSingleIteration) {
         return _.pairs(sqls)[0].join(',');
     }
 
-    var left = 'exist(' + _.keys(sqls).join(',exist(') + ',' + '(' + _.values(sqls).join(' & ') + ')';
-    var variable = nextVariable();
+    const left = 'exist(' + _.keys(sqls).join(',exist(') + ',' + '(' + _.values(sqls).join(' & ') + ')';
+    const variable = nextVariable();
     return variable + ',' + left + ' & ' + variable + ' = ' + expressionPart + Array(counter + 1).join(')');
 }
 
@@ -926,30 +1022,43 @@ function parseColumnFunctions(sql: any, functions: any, expressionPart: any) {
  * @returns {string}
  */
 function compileProlog(columnsNumber: any, expression: any, searchCondition: any, correlationsProlog: any, subquery: any) {
-
-    var newPrologVariable = globalVariable || nextVariable();
-    var leftExpression = expression.leftExpression;
-    var rightExpression = expression.rightExpression;
+    const newPrologVariable = globalVariable || nextVariable();
+    let leftExpression = expression.leftExpression;
+    const rightExpression = expression.rightExpression;
 
     // left expression can be empty if it not defined or is no column expression
-    leftExpression = (leftExpression || isNoColumnExpression) ? (newPrologVariable + ',' + leftExpression) :  '';
+    leftExpression = leftExpression || isNoColumnExpression ? newPrologVariable + ',' + leftExpression : '';
 
     // add & if search condition defined
-    var searchPart = searchCondition ? ' & ' + searchCondition : '';
+    const searchPart = searchCondition ? ' & ' + searchCondition : '';
 
     // condition part can be empty
-    var conditionPart = ((leftExpression && rightExpression && rightExpression !== '*') || isNoColumnExpression) ? newPrologVariable + ' = ' + rightExpression : '';
+    const conditionPart =
+        (leftExpression && rightExpression && rightExpression !== '*') || isNoColumnExpression
+            ? newPrologVariable + ' = ' + rightExpression
+            : '';
 
-    var correlationPlusSearch = correlationsProlog + searchPart;
+    let correlationPlusSearch = correlationsProlog + searchPart;
 
     if (searchPart && conditionPart) {
         correlationPlusSearch = '(' + correlationsProlog + searchPart + ')';
     }
 
     // Fix for tests it('sql subquery to prolog')
-    var isNotSubqueryOrIsSubqueryButBuiltBySimpleWay = !subquery || subquery && !leftExpression;
-    var closeParenthesisCount =  columnsNumber + freeVariablesNumber + freeExpressionVariables.length + (isNotSubqueryOrIsSubqueryButBuiltBySimpleWay ? columnNumbersOffset : 0);
-    return leftExpression + (leftExpression && !isNoColumnExpression ? ',' : '') + correlationPlusSearch + (conditionPart ? ' & ' : '') + conditionPart + (Array(1 + closeParenthesisCount).join(')'));
+    const isNotSubqueryOrIsSubqueryButBuiltBySimpleWay = !subquery || (subquery && !leftExpression);
+    const closeParenthesisCount =
+        columnsNumber +
+        freeVariablesNumber +
+        freeExpressionVariables.length +
+        (isNotSubqueryOrIsSubqueryButBuiltBySimpleWay ? columnNumbersOffset : 0);
+    return (
+        leftExpression +
+        (leftExpression && !isNoColumnExpression ? ',' : '') +
+        correlationPlusSearch +
+        (conditionPart ? ' & ' : '') +
+        conditionPart +
+        Array(1 + closeParenthesisCount).join(')')
+    );
 }
 
 /**
@@ -964,23 +1073,37 @@ function compileProlog(columnsNumber: any, expression: any, searchCondition: any
  * @returns {string}
  */
 function createProlog(expressionPartSql: any, correlationPartSqlAriString: any, searchConditionPartSql: any, isSubquery?: any) {
-
     // PROCESS CORRELATION
-    var columns = fetchColumns(expressionPartSql);
-    var correlationStructure = catchErrorMiddleware(fetchCorrelations, correlationPartSqlAriString, 'Correlation part is not valid');
-    var correlationPrologTable = createPrologCorrelationTable(correlationStructure, expressionPartSql, columns.map, columns.correlationNameCounter);
+    const columns = fetchColumns(expressionPartSql);
+    const correlationStructure = catchErrorMiddleware(
+        fetchCorrelations,
+        correlationPartSqlAriString,
+        'Correlation part is not valid',
+    );
+    const correlationPrologTable = createPrologCorrelationTable(
+        correlationStructure,
+        expressionPartSql,
+        columns.map,
+        columns.correlationNameCounter,
+    );
 
     // PROCESS EXPRESSION
-    var expressions = parseExpression(expressionPartSql, correlationPrologTable, columns.map, columns.count);
+    const expressions = parseExpression(expressionPartSql, correlationPrologTable, columns.map, columns.count);
 
     // PROCESS SEARCH CONDITION
-    var searchCondition = convertSearchCondition(searchConditionPartSql, columns.map, correlationStructure);
+    const searchCondition = convertSearchCondition(searchConditionPartSql, columns.map, correlationStructure);
 
     // PROCESS PROLOG
     // rich expressions variables
-    var leftExpression = handleUntrackedVariables(expressions, correlationStructure, correlationPrologTable);
-    var correlationsProlog = wrapCorrelationProlog(correlationPrologTable);
-    return compileProlog(columns.count, {leftExpression: leftExpression, rightExpression: expressions.rightExpression}, searchCondition, correlationsProlog, isSubquery);
+    const leftExpression = handleUntrackedVariables(expressions, correlationStructure, correlationPrologTable);
+    const correlationsProlog = wrapCorrelationProlog(correlationPrologTable);
+    return compileProlog(
+        columns.count,
+        { leftExpression: leftExpression, rightExpression: expressions.rightExpression },
+        searchCondition,
+        correlationsProlog,
+        isSubquery,
+    );
 }
 
 /**
@@ -988,7 +1111,7 @@ function createProlog(expressionPartSql: any, correlationPartSqlAriString: any, 
  * @returns {{}}
  */
 function resetProcessingGlobalState() {
-    var copyPreviousState: any = {};
+    const copyPreviousState: any = {};
     copyPreviousState.freeColumnVariables = copy(freeColumnVariables);
     copyPreviousState.freeExpressionVariables = copy(freeExpressionVariables);
     copyPreviousState.freeVariablesNumber = copy(freeVariablesNumber);
@@ -1033,12 +1156,11 @@ function catchErrorMiddleware(func: any, sql: any, commonError: any) {
         return func(sql);
     } catch (e: any) {
         if (e.message) {
-            throw commonError
+            throw commonError;
         }
-        throw e
+        throw e;
     }
 }
-
 
 /**
  * Processing query to built a prolog (a05) string
@@ -1047,20 +1169,20 @@ function catchErrorMiddleware(func: any, sql: any, commonError: any) {
  * @returns {string}
  */
 function processQuery(sql: any, isSubquery?: any) {
-    sql = sql.replace(/[\r\n]+/g," ")
+    sql = sql.replace(/[\r\n]+/g, ' ');
     // will work only for 2 level subquery
-    var copyPreviousState = resetProcessingGlobalState();
+    const copyPreviousState = resetProcessingGlobalState();
 
-    var expressionPartSql = catchErrorMiddleware(fetchExpressionPart, sql, 'Expression part is not valid');
-    var searchConditionPartSql = catchErrorMiddleware(fetchSearchConditionPart, sql, 'Search condition is not valid');
-    var correlationPartSql = catchErrorMiddleware(fetchCorrelationPart, sql, 'Correlation part is not valid');
-    var correlationPartSqlAriString = replaceStrings(correlationPartSql);
+    const expressionPartSql = catchErrorMiddleware(fetchExpressionPart, sql, 'Expression part is not valid');
+    const searchConditionPartSql = catchErrorMiddleware(fetchSearchConditionPart, sql, 'Search condition is not valid');
+    const correlationPartSql = catchErrorMiddleware(fetchCorrelationPart, sql, 'Correlation part is not valid');
+    const correlationPartSqlAriString = replaceStrings(correlationPartSql);
 
     // get functions of columns in expression part
-    var expressionPartFunctions = fetchColumnFunctions(expressionPartSql);
+    const expressionPartFunctions = fetchColumnFunctions(expressionPartSql);
 
     // if functions on columns is missing
-    var prolog = '';
+    let prolog = '';
     if (!expressionPartFunctions) {
         prolog = createProlog(expressionPartSql, correlationPartSqlAriString, searchConditionPartSql, isSubquery);
     } else {
@@ -1071,8 +1193,8 @@ function processQuery(sql: any, isSubquery?: any) {
 }
 
 /**
-     * Class to a05 code from sql
-     */
+ * Class to a05 code from sql
+ */
 
 export class SQLToPrologConverter {
     sql: any;
@@ -1132,12 +1254,16 @@ export class SQLToPrologConverter {
     }
 
     process() {
-        var sql = this.sql;
-        var match: any;
-        var index = 0;
-        while((match = MATCH_BETWEEN_QUOTES_REGEX.exec(sql)) != null) {
-            var quotesExp = match[0];
-            sql = sql.substring(0, index) + sql.substring(index, match.index).toUpperCase() + quotesExp + sql.substring(match.index + match[0].length);
+        let sql = this.sql;
+        let match: any;
+        let index = 0;
+        while ((match = MATCH_BETWEEN_QUOTES_REGEX.exec(sql)) != null) {
+            const quotesExp = match[0];
+            sql =
+                sql.substring(0, index) +
+                sql.substring(index, match.index).toUpperCase() +
+                quotesExp +
+                sql.substring(match.index + match[0].length);
             index = match.index + match[0].length;
         }
         if (!index) {

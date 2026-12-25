@@ -5,16 +5,16 @@ import { equals } from '../lib/objects';
 import * as _ from '../lib/collections';
 
 /**
-     *
-     *      @disjoints - array of entities this entity dissjoint with
-     *      @classifications - clasification objects that corresponds to this entity, entity could be connected to different classifications.
-     *      @constituents - composed classification, an array of entities it consist of
-     *      @unitOfMeasure - (asa UOM) is an object in a form of { name : 'dollar', scaleFactor : '1'}
-     *      @verbComplement - is an object that represents selected verbComplement. Valid if the entity is a Verb only.
-     *      @phrase - is an object that represents syntax
-     *      @prepositions - prepositions selected. Will be uesd to generate connectins alternative.
-     *      syntax phrase was selected.
-     */
+ *
+ *      @disjoints - array of entities this entity dissjoint with
+ *      @classifications - clasification objects that corresponds to this entity, entity could be connected to different classifications.
+ *      @constituents - composed classification, an array of entities it consist of
+ *      @unitOfMeasure - (asa UOM) is an object in a form of { name : 'dollar', scaleFactor : '1'}
+ *      @verbComplement - is an object that represents selected verbComplement. Valid if the entity is a Verb only.
+ *      @phrase - is an object that represents syntax
+ *      @prepositions - prepositions selected. Will be uesd to generate connectins alternative.
+ *      syntax phrase was selected.
+ */
 
 export class Entity {
     name: any;
@@ -51,31 +51,30 @@ export class Entity {
 
     setDisjoints(disjoints: any) {
         return objectUtilsService.setHiddenObjectProperty(this, 'disjoints', disjoints);
-
     }
 
     hasNoTerms() {
-        return (!this.terms || this.terms.length == 0);
+        return !this.terms || this.terms.length == 0;
     }
 
     isNoun() {
-        return (this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.NOUN));
+        return this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.NOUN);
     }
 
     isAdjective() {
-        return (this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.ADJECTIVE));
+        return this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.ADJECTIVE);
     }
 
     isVerb() {
-        return (this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.VERB));
+        return this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.VERB);
     }
 
     isProperName() {
-        return (this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.PROPER_NAME));
+        return this.terms.length > 0 && equals(this.terms[0].type, LANGUAGE.WORD_TYPE.PROPER_NAME);
     }
 
     hasSql() {
-        return !!(this.sql)
+        return !!this.sql;
     }
 
     addDisjoint(entity: any) {
@@ -90,7 +89,6 @@ export class Entity {
      *   such classification in the list false will be returned and nothing will be added.
      */
     addClassification(classification: any) {
-
         if (this.isClassifiedAs(classification.type, classification.parent)) {
             return false;
         }
@@ -101,7 +99,7 @@ export class Entity {
     }
 
     isClassifiedAs(type: any, ofParent: any) {
-        var ret = _.find(this.classifications, (c: any) => {
+        const ret = _.find(this.classifications, (c: any) => {
             return c.type === type && ofParent === c.parent;
         });
 
@@ -121,12 +119,11 @@ export class Entity {
     }
 
     getParentClassifications() {
-
-        var map: any = {};
+        const map: any = {};
 
         _.forEach(this.classifications, (classification: any) => {
-            var name = utilsService.getNameFromClassification(classification.parent);
-            var parent = map[name];
+            const name = utilsService.getNameFromClassification(classification.parent);
+            let parent = map[name];
 
             if (!parent) {
                 parent = [null, null];
@@ -139,32 +136,29 @@ export class Entity {
             if (classification.isInstance() && !parent[1]) {
                 parent[1] = classification.parent;
             }
-
         });
 
-        var ret: any = {
-            toWhichIsSubclass : [],
-            toWhichIsInstance : [],
+        const ret: any = {
+            toWhichIsSubclass: [],
+            toWhichIsInstance: [],
         };
 
         _.forEach(_.values(map), (value: any) => {
             if (value[0]) {
-                ret.toWhichIsSubclass.push(value[0])
+                ret.toWhichIsSubclass.push(value[0]);
             }
             if (value[1]) {
-                ret.toWhichIsInstance.push(value[1])
+                ret.toWhichIsInstance.push(value[1]);
             }
-
         });
 
         ret.all = ret.toWhichIsSubclass.concat(ret.toWhichIsInstance);
 
         return ret;
-
     }
 
     removeDisjoint(entity: any) {
-        var index = utilsService.isEntityPresentedInList(this.getDisjoints(), entity);
+        let index = utilsService.isEntityPresentedInList(this.getDisjoints(), entity);
         if (-1 !== index) {
             _.pullAt(this.getDisjoints(), index);
 
@@ -178,9 +172,9 @@ export class Entity {
     }
 
     getSyntaxDescription() {
-        var syntaxDescription = '';
+        let syntaxDescription = '';
         if (this.phrase) {
-            syntaxDescription = this.phrase.text
+            syntaxDescription = this.phrase.text;
         }
         if (this.isVerb() && this.verbComplement) {
             syntaxDescription = this.verbComplement.text;

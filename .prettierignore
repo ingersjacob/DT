@@ -1,0 +1,7 @@
+dist
+docs
+package-lock.json
+src/core/vendor
+tests/fixtures
+tests/reference/*.json
+tests/unit

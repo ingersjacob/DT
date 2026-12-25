@@ -9,37 +9,41 @@ import * as _ from '../core/lib/collections';
 import { equals, hide, isUndefined, isDefined } from '../core/lib/objects';
 
 function restoreConnections(connections: any, isJoin: any) {
-    var model = modelManager.getDBModel();
-    var removeIndexes: any[] = [];
+    const model = modelManager.getDBModel();
+    const removeIndexes: any[] = [];
     _.forEach(connections, (link: any, index: any) => {
         try {
-            var fromTable = _.find(model, (table: any) => {
-                return equals(table.entity.name, link.object.entity.name);
-            }),
+            const fromTable = _.find(model, (table: any) => {
+                    return equals(table.entity.name, link.object.entity.name);
+                }),
                 toTable = _.find(model, (table: any) => {
-                return equals(table.entity.name, link.subject.entity.name);
-            });
+                    return equals(table.entity.name, link.subject.entity.name);
+                });
 
-            if (isUndefined(fromTable) ||  isUndefined(toTable)) {
-                throw 'Model is corrupted either to or from model not found!'
+            if (isUndefined(fromTable) || isUndefined(toTable)) {
+                throw 'Model is corrupted either to or from model not found!';
             }
 
-            var conn = fromTable.addConnection(toTable, link.from.entity.name, link.to.entity.name, isJoin, !isJoin, link.type);
+            const conn = fromTable.addConnection(toTable, link.from.entity.name, link.to.entity.name, isJoin, !isJoin, link.type);
             conn.update();
         } catch (e) {
             removeIndexes.push(index);
         }
     });
 
-    for(var i = 0; i < removeIndexes.length; i++) {
+    for (let i = 0; i < removeIndexes.length; i++) {
         connections.splice(removeIndexes[i], 1);
     }
 }
 
 function addEntityConnection(resource: any, conn: any) {
-    var index = _.findIndex(resource, (res: any) => {
-        return res.from.entity.name == conn.from.entity.name && res.object.entity.name === conn.object.entity.name
-            && res.to.entity.name === conn.to.entity.name && res.subject.entity.name === conn.subject.entity.name
+    const index = _.findIndex(resource, (res: any) => {
+        return (
+            res.from.entity.name == conn.from.entity.name &&
+            res.object.entity.name === conn.object.entity.name &&
+            res.to.entity.name === conn.to.entity.name &&
+            res.subject.entity.name === conn.subject.entity.name
+        );
     });
     if (index === -1) {
         resource.push(conn);
@@ -75,14 +79,13 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
     }
 
     createShape(x: any, y: any, drag: any) {
-        var newg = this.context.append('g');
-        newg.attr('transform', 'translate(' + x + ',' + y + ')')
-            .call(drag);
+        const newg = this.context.append('g');
+        newg.attr('transform', 'translate(' + x + ',' + y + ')').call(drag);
 
-        var text = newg.append('text').text(this.entity.name).attr("font-family", "sans-serif").attr("font-size", "16px");
-        var textBBox = text.node().getBBox();
+        let text = newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '16px');
+        let textBBox = text.node().getBBox();
 
-        var initWidth = textBBox.width + 20 > this.baseWidth ? textBBox.width + 20 : this.baseWidth;
+        const initWidth = textBBox.width + 20 > this.baseWidth ? textBBox.width + 20 : this.baseWidth;
         this.totalWidth = initWidth;
 
         text.remove();
@@ -96,16 +99,15 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
 
         this.drawColumns(newg, this.entity.columns, initWidth, this.baseHeight, 2);
 
-        var self = this;
+        const self = this;
         newg.append('rect')
             .attr('x', 0)
             .attr('y', 0)
             .attr('width', initWidth)
             .attr('height', this.baseHeight)
             .classed('dbtable', true)
-            .on('dblclick', function(this: SVGRectElement, event: any) {
-
-                var currentSelected = modelManager.getSelectedTable();
+            .on('dblclick', function (this: SVGRectElement, event: any) {
+                const currentSelected = modelManager.getSelectedTable();
 
                 d3.select(this).classed('active', !d3.select(this).classed('active'));
 
@@ -119,7 +121,7 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
                 event.stopPropagation();
             });
 
-        text = newg.append('text').text(this.entity.name).attr("font-family", "sans-serif").attr("font-size", "16px");
+        text = newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '16px');
         textBBox = text.node().getBBox();
         text.attr('x', -textBBox.width / 2 + initWidth / 2);
         text.attr('y', this.baseHeight / 2 + textBBox.height / 4);
@@ -133,7 +135,7 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
     }
 
     refresh() {
-        var columns = _.map(this.columns, (c: any) => {
+        const columns = _.map(this.columns, (c: any) => {
             return c.entity;
         });
 
@@ -171,15 +173,17 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
      */
 
     isInside(x: any, y: any) {
+        const thisX = this.self.datum().x;
+        const thisY = this.self.datum().y;
 
-        var thisX = this.self.datum().x;
-        var thisY = this.self.datum().y;
+        const collisionByX =
+            (x >= thisX && x <= thisX + this.totalWidth) ||
+            (x + this.totalWidth >= thisX && x + this.totalWidth <= thisX + this.totalWidth);
 
-        var collisionByX = (x >= thisX && x <= thisX + this.totalWidth) || (x + this.totalWidth >= thisX && x + this.totalWidth <= thisX + this.totalWidth);
-
-        var collisionByY = (y >= thisY && y <= thisY + this.totalHeight) || (y + this.totalHeight >= thisY && y + this.totalHeight <= thisY + this.totalHeight);
+        const collisionByY =
+            (y >= thisY && y <= thisY + this.totalHeight) ||
+            (y + this.totalHeight >= thisY && y + this.totalHeight <= thisY + this.totalHeight);
         return collisionByX && collisionByY;
-
     }
 
     updateConnections() {
@@ -190,7 +194,10 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
 
     findConnectionsForColumn(columnName: any) {
         return _.filter(this.connections, (connection: any) => {
-            return (connection.object === this || connection.subject === this) && (connection.from.entity.name === columnName || connection.to.entity.name === columnName);
+            return (
+                (connection.object === this || connection.subject === this) &&
+                (connection.from.entity.name === columnName || connection.to.entity.name === columnName)
+            );
         });
     }
 
@@ -203,8 +210,13 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
      *   @isInclusion shows if this connection is an inclusion, could be undefined which means that we do not know
      */
     addConnection(subject: any, from: any, to: any, isJoin: any, isInclusion: any, type: any) {
-        var connection = _.find(this.connections, (connection: any) => {
-            return connection.object === this && connection.subject === subject && connection.from.entity.name === from && connection.to.entity.name === to;
+        let connection = _.find(this.connections, (connection: any) => {
+            return (
+                connection.object === this &&
+                connection.subject === subject &&
+                connection.from.entity.name === from &&
+                connection.to.entity.name === to
+            );
         });
 
         if (connection) {
@@ -219,20 +231,20 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
             return connection;
         }
 
-        var fromData = _.find(this.columns, (data: any) => {
+        const fromData = _.find(this.columns, (data: any) => {
             return equals(data.entity.name, from);
         });
 
         if (isUndefined(fromData)) {
-            throw 'FROM : Column ' + from + ' is not found in the table ' + this.entity.name
+            throw 'FROM : Column ' + from + ' is not found in the table ' + this.entity.name;
         }
 
-        var toData = _.find(subject.columns, (data: any) => {
+        const toData = _.find(subject.columns, (data: any) => {
             return equals(data.entity.name, to);
         });
 
         if (isUndefined(toData)) {
-            throw 'TO : Column ' + from + ' is not found in the table ' + this.entity.name
+            throw 'TO : Column ' + from + ' is not found in the table ' + this.entity.name;
         }
 
         connection = new DBTableDrawableLink(this.self, this, subject, fromData, toData, isJoin, isInclusion, false, type);
@@ -257,16 +269,8 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
      *       with flag isReverce set to true to easily recignize such duplicates from
      *       regular connections.
      */
-    addConnectionParent(
-        object: any,
-        fromData: any,
-        toData: any,
-        isJoin: any,
-        isInclusion: any,
-        link: any,
-        type?: any
-    ) {
-        var connection = new DBTableDrawableLink(this.self, object, this, fromData, toData, isJoin, isInclusion, true, type);
+    addConnectionParent(object: any, fromData: any, toData: any, isJoin: any, isInclusion: any, link: any, type?: any) {
+        const connection = new DBTableDrawableLink(this.self, object, this, fromData, toData, isJoin, isInclusion, true, type);
         connection.link = link;
         this.connections.push(connection);
         if (isJoin) {
@@ -283,15 +287,29 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
      *       Will remove connection between two coumns
      */
     removeConnection(subject: any, from?: any, to?: any) {
-        var index = -1;
+        let index = -1;
 
-        var connection = _.find(this.connections, (connection: any, i: any) => {
+        const connection = _.find(this.connections, (connection: any, i: any) => {
             index = i;
-            return connection.object === this && connection.subject === subject && connection.from.entity.name === from && connection.to.entity.name === to;
+            return (
+                connection.object === this &&
+                connection.subject === subject &&
+                connection.from.entity.name === from &&
+                connection.to.entity.name === to
+            );
         });
 
         if (isUndefined(connection)) {
-            throw 'No connection found between tables ' + this.entity.name + ' and ' + subject.entity.name + ' from ' + from + ' to ' + to;
+            throw (
+                'No connection found between tables ' +
+                this.entity.name +
+                ' and ' +
+                subject.entity.name +
+                ' from ' +
+                from +
+                ' to ' +
+                to
+            );
         }
 
         connection.link.remove();
@@ -304,20 +322,33 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
      *       to cleanup links from both sides.
      */
     removeReverceConnection(object: any, from?: any, to?: any) {
-        var index = -1;
+        let index = -1;
 
-        var connection = _.find(this.connections, (connection: any, i: any) => {
+        const connection = _.find(this.connections, (connection: any, i: any) => {
             index = i;
-            return connection.subject === this && connection.object === object && connection.from.entity.name === from && connection.to.entity.name === to;
+            return (
+                connection.subject === this &&
+                connection.object === object &&
+                connection.from.entity.name === from &&
+                connection.to.entity.name === to
+            );
         });
 
         if (isUndefined(connection)) {
-            throw 'No connection found between tables ' + object.entity.name + ' and ' + this.entity.name + ' from ' + from + ' to ' + to;
+            throw (
+                'No connection found between tables ' +
+                object.entity.name +
+                ' and ' +
+                this.entity.name +
+                ' from ' +
+                from +
+                ' to ' +
+                to
+            );
         }
 
         _.pullAt(this.connections, index);
     }
-
 
     deactivate() {
         this.self.classed('active', false);
@@ -326,7 +357,6 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
             if (connection.isReverce) {
                 connection.link.classed('active', false);
             }
-
         });
     }
 
@@ -338,25 +368,25 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
                 connection.link.classed('active', true);
             }
         });
-
     }
 
-    drawColumns(
-        context: any,
-        columns: any,
-        baseWidth: any,
-        baseHeight: any,
-        border: any,
-        startIndex?: any
-    ) {
+    drawColumns(context: any, columns: any, baseWidth: any, baseHeight: any, border: any, startIndex?: any) {
         if (!columns || !columns.length) {
             return;
         }
 
-        var columnIndex = startIndex || 0;
+        let columnIndex = startIndex || 0;
 
         _.forEach(columns, (column: any) => {
-            var columnWrapper = new DBColumnModelDrawable(context, column, baseWidth, baseHeight, border, columnIndex, this.totalWidth);
+            const columnWrapper = new DBColumnModelDrawable(
+                context,
+                column,
+                baseWidth,
+                baseHeight,
+                border,
+                columnIndex,
+                this.totalWidth,
+            );
             this.totalWidth += columnWrapper.width;
             this.columns.push(columnWrapper);
             columnIndex++;
@@ -365,20 +395,20 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
 
     removeColumns(columns: any) {
         if (!columns) return;
-        var connections = this.connections;
+        const connections = this.connections;
 
         _.forEach(this.columns, (columnModel: any) => {
-            var isRemoved = _.find(columns, (c: any) => {
+            const isRemoved = _.find(columns, (c: any) => {
                 return c.name === columnModel.entity.name;
             });
             if (isRemoved) {
-                var objectConnections = _.filter(connections, (conn: any) => {
+                const objectConnections = _.filter(connections, (conn: any) => {
                     return this.entity.name === conn.object.entity.name && conn.from.entity.name === columnModel.entity.name;
                 });
                 _.forEach(objectConnections, (conn: any) => {
                     this.removeConnection(conn.subject, conn.from.entity.name, conn.to.entity.name);
                 });
-                var subjectConnections = _.filter(connections, (conn: any) => {
+                const subjectConnections = _.filter(connections, (conn: any) => {
                     return this.entity.name === conn.subject.entity.name && conn.to.entity.name === columnModel.entity.name;
                 });
                 _.forEach(subjectConnections, (conn: any) => {
@@ -392,12 +422,12 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
         _.forEach(columns, (column: any) => {
             _.remove(this.columns, (columnModel: any) => {
                 return columnModel.entity.name === column.name;
-            })
+            });
         });
     }
 
     remove() {
-        var columns = _.map(this.columns, (c: any) => {
+        const columns = _.map(this.columns, (c: any) => {
             return c.entity;
         });
         this.removeColumns(columns);

@@ -27,7 +27,7 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.isSelected = (element: any) => {
-        var res = _.find(scope.selections, (e: any, i: any) => {
+        const res = _.find(scope.selections, (e: any, i: any) => {
             return equals(element.name, e.name);
         });
 
@@ -54,19 +54,19 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.indexOfElementInSelections = (element: any) => {
-        var index = -1;
-        var nounAdjComparator = (el: any, i: any) => {
-            var ret = (el === element);
-            index += (ret ? i + 1 : 0);
-            return ret ;
-        };
-        var verbComparator = (el: any, i: any) => {
-            var ret = (el.id === element.id);
-            index += (ret ? i + 1 : 0);
+        let index = -1;
+        const nounAdjComparator = (el: any, i: any) => {
+            const ret = el === element;
+            index += ret ? i + 1 : 0;
             return ret;
         };
-        var comparator = verbComparator;
-        if (scope.entity.isNoun() ||  scope.entity.isAdjective()) {
+        const verbComparator = (el: any, i: any) => {
+            const ret = el.id === element.id;
+            index += ret ? i + 1 : 0;
+            return ret;
+        };
+        let comparator = verbComparator;
+        if (scope.entity.isNoun() || scope.entity.isAdjective()) {
             comparator = nounAdjComparator;
         }
         _.find(scope.selections, comparator);
@@ -79,8 +79,14 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.isPhrasesListForVerbShown = () => {
-        return !scope.isSyntaxAdded() && isUndefined(scope.entity.phrase) && scope.entity.isVerb() && isDefined(scope.alternatives)
-            && scope.alternatives !== 0 && isDefined(scope.selectedVerbPhrase);
+        return (
+            !scope.isSyntaxAdded() &&
+            isUndefined(scope.entity.phrase) &&
+            scope.entity.isVerb() &&
+            isDefined(scope.alternatives) &&
+            scope.alternatives !== 0 &&
+            isDefined(scope.selectedVerbPhrase)
+        );
     };
 
     scope.isPhraseCombinationsShown = () => {
@@ -88,7 +94,7 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.isPhrasesListForNounAndAdjShow = () => {
-        return !scope.isSyntaxAdded() && (scope.entity.isAdjective() || scope.entity.isNoun());
+        return !scope.isSyntaxAdded() && (scope.entity.isAdjective() || scope.entity.isNoun());
     };
 
     scope.isVerbPhrasesShown = () => {
@@ -96,33 +102,40 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.isSyntaxAdded = () => {
-        return scope.entity.phrase || scope.entity.isVerb() && scope.entity.verbComplement;
+        return scope.entity.phrase || (scope.entity.isVerb() && scope.entity.verbComplement);
     };
 
     scope.onElementSelected = (element: any) => {
-        var index = -1;
-        var res = _.find(scope.selections, (e: any, i: any) => {
-            var ret = equals(element.name, e.name);
-            index += (ret ? i + 1 : 0);
-            return ;
+        let index = -1;
+        _.find(scope.selections, (e: any, i: any) => {
+            const ret = equals(element.name, e.name);
+            index += ret ? i + 1 : 0;
+            return;
         });
 
         if (index >= 0) {
             _.pullAt(scope.selections, index);
-        } else if (scope.selections.length < scope.alternatives){
+        } else if (scope.selections.length < scope.alternatives) {
             scope.selections.push(element);
         }
-        scope.selectedPhrase =  scope.selections.length === 1 ? scope.selections[0] : undefined;
+        scope.selectedPhrase = scope.selections.length === 1 ? scope.selections[0] : undefined;
     };
 
     scope.isAddPhraseButtonDisabled = () => {
-        return scope.isAddVerbPhraseDisabled() || 
-        ((scope.entity.isAdjective() || scope.entity.isNoun()) && (scope.selections.length === 0 || (scope.selections.length > 1 && !scope.selectedPhrase)));
+        return (
+            scope.isAddVerbPhraseDisabled() ||
+            ((scope.entity.isAdjective() || scope.entity.isNoun()) &&
+                (scope.selections.length === 0 || (scope.selections.length > 1 && !scope.selectedPhrase)))
+        );
     };
 
     scope.isAddVerbPhraseDisabled = () => {
         // last verb phrase don't require selections
-        if (scope.entity.isVerb() && scope.selectedVerbPhrase && scope.selectedVerbPhrase.name === LANGUAGE.EN.VERB_PHRASES[3].name) {
+        if (
+            scope.entity.isVerb() &&
+            scope.selectedVerbPhrase &&
+            scope.selectedVerbPhrase.name === LANGUAGE.EN.VERB_PHRASES[3].name
+        ) {
             return false;
         }
         // disable if no complemental selections
@@ -133,29 +146,58 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.initSyntaxPhrases = () => {
-        var pre = '';
-        var insertedTermNameInPhraseText = false;
+        let pre = '';
+        let insertedTermNameInPhraseText = false;
         if (scope.defaultTerm.type === LANGUAGE.WORD_TYPE.VERB) {
             pre = 'somebody ';
             insertedTermNameInPhraseText = true;
         }
-        var termUsingName = scope.defaultTerm.verbGrammar && scope.defaultTerm.verbGrammar.nowdoes ? scope.defaultTerm.verbGrammar.nowdoes : scope.defaultTerm.name;
-        switch(scope.selections.length) {
+        const termUsingName =
+            scope.defaultTerm.verbGrammar && scope.defaultTerm.verbGrammar.nowdoes
+                ? scope.defaultTerm.verbGrammar.nowdoes
+                : scope.defaultTerm.name;
+        switch (scope.selections.length) {
             case 2: {
-                var names: any[] = [ scope.selections[0].name, scope.selections[1].name],
+                var names: any[] = [scope.selections[0].name, scope.selections[1].name],
                     phrase1: any = {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names))
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(names),
+                            ),
                     },
                     phrase2: any = {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].name,
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].name,
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names)),
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names))
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names),
+                        ),
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(names),
+                            ),
                     };
                 scope.syntaxPhrases = [];
                 if (scope.selectedVerbPhrase) {
@@ -169,56 +211,135 @@ export function createEntitySyntax(entity: any, watches: Watches) {
                 break;
             }
             case 3: {
-                var names: any[] = [ scope.selections[0].name, scope.selections[1].name, scope.selections[2].name] ;
+                var names: any[] = [scope.selections[0].name, scope.selections[1].name, scope.selections[2].name];
                 scope.syntaxPhrases = [
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names))
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(names),
+                            ),
                     },
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names))
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[1].sorter(names),
+                            ),
                     },
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names))
-                    }
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[2].sorter(names),
+                            ),
+                    },
                 ];
                 break;
             }
             case 4: {
-                var names: any[] = [ scope.selections[0].name, scope.selections[1].name, scope.selections[2].name, scope.selections[3].name] ;
+                var names: any[] = [
+                    scope.selections[0].name,
+                    scope.selections[1].name,
+                    scope.selections[2].name,
+                    scope.selections[3].name,
+                ];
                 scope.syntaxPhrases = [
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names))
+                        selectionText: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(names),
+                        ),
                     },
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names))
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[1].sorter(names),
+                            ),
                     },
                     {
-                        name : LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].name,
-                        text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names)),
-                        prepositions : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names)),
+                        name: LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].name,
+                        text: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names),
+                        ),
+                        prepositions: vsprintf(
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template,
+                            LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names),
+                        ),
                         insertedTermNameInPhraseText: insertedTermNameInPhraseText,
-                        selectionText : pre + termUsingName + ' ' + vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names))
-                    }
+                        selectionText:
+                            pre +
+                            termUsingName +
+                            ' ' +
+                            vsprintf(
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].template,
+                                LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[2].sorter(names),
+                            ),
+                    },
                 ];
                 break;
             }
@@ -226,7 +347,6 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.onAddPhrase = () => {
-
         scope.entity.prepositions = scope.selections;
 
         if (scope.entity.isVerb()) {
@@ -235,25 +355,25 @@ export function createEntitySyntax(entity: any, watches: Watches) {
 
         // special case when selected only one phrase
         if (scope.selections.length === 1) {
-            var text = scope.defaultTerm.name + ' ' + scope.selectedPhrase.text;
+            let text = scope.defaultTerm.name + ' ' + scope.selectedPhrase.text;
             if (scope.selectedPhrase.insertedTermNameInPhraseText) {
                 text = scope.selectedPhrase.text;
             }
             scope.entity.phrase = {
-                name : LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].name,
-                text : text,
-                prepositions: scope.selectedPhrase.prepositions
+                name: LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].name,
+                text: text,
+                prepositions: scope.selectedPhrase.prepositions,
                 // text : vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].sorter([scope.selections[0].name]))
             };
             return;
         }
 
-        var phrase: any = null;
+        let phrase: any = null;
         if (scope.selectedPhrase) {
             phrase = {
                 name: scope.selectedPhrase.name,
                 text: scope.defaultTerm.name + ' ' + scope.selectedPhrase.text,
-                prepositions: scope.selectedPhrase.prepositions
+                prepositions: scope.selectedPhrase.prepositions,
             };
             if (scope.selectedPhrase.insertedTermNameInPhraseText) {
                 phrase.text = scope.selectedPhrase.text;
@@ -264,15 +384,21 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     };
 
     scope.onRemoveSyntaxPressed = () => {
-        var isVerb = scope.defaultTerm.type === LANGUAGE.WORD_TYPE.VERB;
-        var relationships = modelManager.findRelationshipsForEntity(scope.entity);
+        const isVerb = scope.defaultTerm.type === LANGUAGE.WORD_TYPE.VERB;
+        const relationships = modelManager.findRelationshipsForEntity(scope.entity);
         _.forEach(relationships, (relationship: any) => {
             if (relationship.selections) {
-                var filteredSelections = _.filter(relationship.selections, (selection: any) => {
-                    return selection.type !== LANGUAGE.RELATIONSHIP_TYPE.SYNTAX
-                        && !(selection.type === LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION && isVerb);
+                const filteredSelections = _.filter(relationship.selections, (selection: any) => {
+                    return (
+                        selection.type !== LANGUAGE.RELATIONSHIP_TYPE.SYNTAX &&
+                        !(selection.type === LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION && isVerb)
+                    );
                 });
-                emit(CONSTANTS.APP.EVENT.CONNECTION_UPDATED, {object: relationship.objectEntity, subject: relationship.subjectEntity, selections: filteredSelections})
+                emit(CONSTANTS.APP.EVENT.CONNECTION_UPDATED, {
+                    object: relationship.objectEntity,
+                    subject: relationship.subjectEntity,
+                    selections: filteredSelections,
+                });
             }
         });
         scope.entity.phrase = undefined;
@@ -287,13 +413,13 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     scope.initListForVerbPhrases = (phrases: any, term: any) => {
         return _.map(phrases, (element: any) => {
             return {
-                name : element.name,
+                name: element.name,
                 code: element.code,
-                text : vsprintf(element.text, ['']),
-                prepositions : vsprintf(element.text, ['']),
-                selectionText : 'somebody ' + scope.setPhraseText(element, term.verbGrammar.nowdoes),
-                alternatives : isDefined(element.alternatives) ? element.alternatives : 0,
-                insertedTermNameInPhraseText: true
+                text: vsprintf(element.text, ['']),
+                prepositions: vsprintf(element.text, ['']),
+                selectionText: 'somebody ' + scope.setPhraseText(element, term.verbGrammar.nowdoes),
+                alternatives: isDefined(element.alternatives) ? element.alternatives : 0,
+                insertedTermNameInPhraseText: true,
             };
         });
     };
@@ -301,30 +427,30 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     scope.initVerbPhrases = (phrases: any, term: any) => {
         return _.map(phrases, (element: any) => {
             return {
-                name : element.name,
-                code : element.code,
-                text : scope.setPhraseText(element, term.verbGrammar.nowdoes),
-                selectionText : scope.setPhraseText(element, term.verbGrammar.nowdoes),
-                alternatives : isDefined(element.alternatives) ? element.alternatives : 0
+                name: element.name,
+                code: element.code,
+                text: scope.setPhraseText(element, term.verbGrammar.nowdoes),
+                selectionText: scope.setPhraseText(element, term.verbGrammar.nowdoes),
+                alternatives: isDefined(element.alternatives) ? element.alternatives : 0,
             };
         });
     };
 
     scope.initListForPhrases = (phrases: any, term: any) => {
         return _.map(phrases, (element: any) => {
-           return {
-               name : element.name,
-               text : scope.setPhraseText(element, term.name),
-               prepositions : vsprintf(element.text, ['']),
-               selectionText : scope.setPhraseText(element, term.name),
-               alternatives : isDefined(element.alternatives) ? element.alternatives : 0,
-               insertedTermNameInPhraseText: true
-           };
+            return {
+                name: element.name,
+                text: scope.setPhraseText(element, term.name),
+                prepositions: vsprintf(element.text, ['']),
+                selectionText: scope.setPhraseText(element, term.name),
+                alternatives: isDefined(element.alternatives) ? element.alternatives : 0,
+                insertedTermNameInPhraseText: true,
+            };
         });
     };
 
     scope.initList = () => {
-        if (isUndefined(scope.entity) || isUndefined(scope.entity.name)){
+        if (isUndefined(scope.entity) || isUndefined(scope.entity.name)) {
             return;
         }
 
@@ -342,7 +468,13 @@ export function createEntitySyntax(entity: any, watches: Watches) {
     scope.initList();
 
     //watches.watch(function(){return scope.entity}, scope.initList, true);
-    watches.watch(() => {return scope.selections}, scope.initSyntaxPhrases, true);
+    watches.watch(
+        () => {
+            return scope.selections;
+        },
+        scope.initSyntaxPhrases,
+        true,
+    );
 
     return scope;
 }

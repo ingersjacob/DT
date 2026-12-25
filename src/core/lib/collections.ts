@@ -126,7 +126,8 @@ export function uniq(list: any[] | null | undefined, property?: string): any[] {
 
 /** Unique values of all array arguments; arguments that are not arrays are ignored. */
 export const union = (...lists: any[]): any[] => uniq(lists.filter(Array.isArray).flat(1));
-export const difference = (list: any[], excluded: any[]): any[] => (list || []).filter((item) => !(excluded || []).includes(item));
+export const difference = (list: any[], excluded: any[]): any[] =>
+    (list || []).filter((item) => !(excluded || []).includes(item));
 export const intersection = (a: any[], b: any[]): any[] => uniq(a).filter((item) => b.includes(item));
 
 export const keys = (object: any): string[] => (object === null || object === undefined ? [] : Object.keys(object));

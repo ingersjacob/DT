@@ -114,7 +114,12 @@ const Hierarchy = ({ tab }: Props) => (
                 onSelect={tab.selectTreeNode}
             />
         </div>
-        <Button kind="success" block disabled={tab.isConfirmClassificationDisabled()} onClick={tab.onConfirmClassificationChanges}>
+        <Button
+            kind="success"
+            block
+            disabled={tab.isConfirmClassificationDisabled()}
+            onClick={tab.onConfirmClassificationChanges}
+        >
             {t('DIRECTIVE_ENTITY_CLASS_CONFIRM_CLASSIFICATION_BUTTON')}
         </Button>
     </>

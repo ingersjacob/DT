@@ -2,9 +2,9 @@ import { LANGUAGE } from '../data/language';
 import { equals } from '../lib/objects';
 
 /**
-     *
-     *
-     */
+ *
+ *
+ */
 
 export class Term {
     name: any;
@@ -29,7 +29,7 @@ export class Term {
             !equals(LANGUAGE.WORD_TYPE.NOUN, type) &&
             !equals(LANGUAGE.WORD_TYPE.ADJECTIVE, type) &&
             !equals(LANGUAGE.WORD_TYPE.PROPER_NAME, type)
-            ) {
+        ) {
             throw 'Can not create a term with type : ' + type;
         }
     }
@@ -61,20 +61,20 @@ export class Term {
     }
 
     getGrammar() {
-      switch (this.type) {
-        case LANGUAGE.WORD_TYPE.NOUN: {
-            return this.nounGrammar;
+        switch (this.type) {
+            case LANGUAGE.WORD_TYPE.NOUN: {
+                return this.nounGrammar;
+            }
+            case LANGUAGE.WORD_TYPE.ADJECTIVE: {
+                return this.adjectiveGrammar;
+            }
+            case LANGUAGE.WORD_TYPE.VERB: {
+                return this.verbGrammar;
+            }
+            default: {
+                throw this.type + ' type is not defined for terms';
+            }
         }
-        case LANGUAGE.WORD_TYPE.ADJECTIVE: {
-            return this.adjectiveGrammar;
-        }
-        case LANGUAGE.WORD_TYPE.VERB: {
-            return this.verbGrammar;
-        }
-        default: {
-            throw this.type + ' type is not defined for terms'
-        }
-      }
     }
 
     isNoun() {
@@ -90,14 +90,14 @@ export class Term {
     }
 
     setCompoundType(type: any) {
-      this.compoundType = type;
+        this.compoundType = type;
     }
 
     addCompoundTerm(term: any) {
-      this.terms.push(term);
+        this.terms.push(term);
     }
 
     isCompoundTerm() {
-      return this.terms.length > 0;
+        return this.terms.length > 0;
     }
 }

@@ -8,7 +8,10 @@ const handlers = new Map<string, Handler[]>();
 export function on(event: string, handler: Handler): () => void {
     handlers.set(event, [...(handlers.get(event) ?? []), handler]);
     return () => {
-        handlers.set(event, (handlers.get(event) ?? []).filter((other) => other !== handler));
+        handlers.set(
+            event,
+            (handlers.get(event) ?? []).filter((other) => other !== handler),
+        );
     };
 }
 

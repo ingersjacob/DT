@@ -50,7 +50,7 @@ export class DBTableDrawableLink {
         isJoin: any,
         isInclusion: any,
         isReverce: any,
-        type: any
+        type: any,
     ) {
         this.context = context;
         this.object = object;
@@ -67,21 +67,37 @@ export class DBTableDrawableLink {
         this.isReverce = isReverce;
         this.type = type;
         // Tables keep their links, and tables are copied and compared. The drawing details must stay out of that.
-        hide(this, 'context', 'object', 'subject', 'from', 'to', 'link', 'x1', 'y1', 'x2', 'y2', 'isJoin', 'isInclusion', 'isReverce', 'type');
+        hide(
+            this,
+            'context',
+            'object',
+            'subject',
+            'from',
+            'to',
+            'link',
+            'x1',
+            'y1',
+            'x2',
+            'y2',
+            'isJoin',
+            'isInclusion',
+            'isReverce',
+            'type',
+        );
         this.init();
         this.draw();
     }
 
     /**
-    *   Updates coordinates of the end of the link-line. The start point do not need to be updated
-    *   as it will be moved with the context.
-    */
+     *   Updates coordinates of the end of the link-line. The start point do not need to be updated
+     *   as it will be moved with the context.
+     */
     update() {
-        var x1 = this.from.outX;
-        var y1 = this.subject.y > this.object.y ? 2 * this.from.outY : 0;
-        var x2 = this.to.inX + this.subject.x - this.object.x;
-        var yAlpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
-        var y2 =  yAlpha + this.subject.y - this.object.y;
+        const x1 = this.from.outX;
+        const y1 = this.subject.y > this.object.y ? 2 * this.from.outY : 0;
+        const x2 = this.to.inX + this.subject.x - this.object.x;
+        const yAlpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
+        const y2 = yAlpha + this.subject.y - this.object.y;
         this.link.attr('x1', x1).attr('y1', y1);
         this.link.attr('x2', x2).attr('y2', y2);
     }
@@ -89,7 +105,7 @@ export class DBTableDrawableLink {
     init() {
         this.x1 = this.from.outX;
         this.y1 = this.subject.y > this.object.y ? 2 * this.from.outY : 0;
-        var y2Alpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
+        const y2Alpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
         this.x2 = this.to.inX + this.subject.x - this.object.x;
         this.y2 = y2Alpha + this.subject.y - this.object.y;
     }
@@ -100,21 +116,21 @@ export class DBTableDrawableLink {
             return;
         }
 
-        var line = this.context
-            .append('line').data([this]);
+        const line = this.context.append('line').data([this]);
 
-        line.attr("x1", (d: any) => {
-                return d.x1;
-            })
-            .attr("y1", (d: any) => {
+        line.attr('x1', (d: any) => {
+            return d.x1;
+        })
+            .attr('y1', (d: any) => {
                 return d.y1;
             })
-            .attr("x2", (d: any) => {
+            .attr('x2', (d: any) => {
                 return d.x2;
             })
-            .attr("y2", (d: any) => {
+            .attr('y2', (d: any) => {
                 return d.y2;
-            }).attr("stroke-width", 4)
+            })
+            .attr('stroke-width', 4)
             .classed('link-line active', true);
 
         line.on('dblclick', () => {

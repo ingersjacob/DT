@@ -5,7 +5,7 @@ import * as _ from '../lib/collections';
 import { formatDate, formatTime, vsprintf } from '../lib/format';
 import { isDefined } from '../lib/objects';
 
-var getNameFromClassification = (classification: any) => {
+const getNameFromClassification = (classification: any) => {
     return classification.getName ? classification.getName() : classification.name;
 };
 
@@ -18,10 +18,9 @@ var getNameFromClassification = (classification: any) => {
  * @param phrase Syntax phrase
  * @returns {*}
  */
-var getVerSyntaxCode = (verbComplement: any, phrase: any) => {
-    var index = !phrase ? 0 : phrase.name.indexOf('+') === -1 ? 1 : 2;
+const getVerSyntaxCode = (verbComplement: any, phrase: any) => {
+    const index = !phrase ? 0 : phrase.name.indexOf('+') === -1 ? 1 : 2;
     return verbComplement.code[index];
-
 };
 
 /**
@@ -29,12 +28,12 @@ var getVerSyntaxCode = (verbComplement: any, phrase: any) => {
  * @param phrase object
  * @returns {*}
  */
-var getPrepositionsCodes = (phrase: any) => {
+const getPrepositionsCodes = (phrase: any) => {
     if (!phrase) {
         return [0, 0, 0, 0];
     }
-    var prepositions = phrase.prepositions;
-    var prepositionsCodes: any[] = [],
+    const prepositions = phrase.prepositions;
+    const prepositionsCodes: any[] = [],
         items = prepositions.split('something');
     _.pull(items, '');
     _.forEach(items, (item: any) => {
@@ -69,7 +68,7 @@ var getPrepositionsCodes = (phrase: any) => {
  */
 function fetchSubclassesToMap(entity: any, list: any) {
     _.forEach(entity.getParentClassifications().toWhichIsSubclass, (classification: any) => {
-        var name = getNameFromClassification(classification);
+        const name = getNameFromClassification(classification);
         list.push(name);
     });
 }
@@ -93,30 +92,33 @@ function findPrepositionByNameHandler(name: any) {
  * @returns {*}
  */
 function createConnectionA05(connection: any, relationship: any, entitiesMap: any) {
-    var object = relationship.objectEntity;
-    var subject = relationship.subjectEntity;
+    const object = relationship.objectEntity;
+    const subject = relationship.subjectEntity;
 
     //primary entity for cases when adjective/verb always first for entities identifier sequence
-    var primaryEntity = object.isNoun() && !subject.isNoun() ? subject : object;
-    var secondEntity = object.isNoun() && !subject.isNoun() ? object : subject;
+    const primaryEntity = object.isNoun() && !subject.isNoun() ? subject : object;
+    const secondEntity = object.isNoun() && !subject.isNoun() ? object : subject;
 
-    var firstId = entitiesMap[primaryEntity.name];
-    var secondId = entitiesMap[secondEntity.name];
+    let firstId = entitiesMap[primaryEntity.name];
+    let secondId = entitiesMap[secondEntity.name];
     if (connection.swap) {
         //case for swap relationship when object depend on object
         firstId = entitiesMap[secondEntity.name];
         secondId = entitiesMap[primaryEntity.name];
     }
 
-    if(connection.type === LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION) {
+    if (connection.type === LANGUAGE.RELATIONSHIP_TYPE.CLASSIFICATION) {
         return [vsprintf(connection.a05, [firstId, secondId])];
     }
-    if(connection.type === LANGUAGE.RELATIONSHIP_TYPE.SYNTAX) {
-        var attributes: any[] = [];
+    if (connection.type === LANGUAGE.RELATIONSHIP_TYPE.SYNTAX) {
+        const attributes: any[] = [];
         if (connection.prepositions) {
-            for (var index = 0; index < connection.prepositions.length; index++) {
-                var preposition = _.find(LANGUAGE.EN.PREPOSITIONS, findPrepositionByNameHandler(connection.prepositions[index]));
-                attributes.push(vsprintf(connection.a05, [preposition.code, firstId, secondId]))
+            for (let index = 0; index < connection.prepositions.length; index++) {
+                const preposition = _.find(
+                    LANGUAGE.EN.PREPOSITIONS,
+                    findPrepositionByNameHandler(connection.prepositions[index]),
+                );
+                attributes.push(vsprintf(connection.a05, [preposition.code, firstId, secondId]));
             }
         }
         return attributes;
@@ -127,10 +129,10 @@ function createConnectionA05(connection: any, relationship: any, entitiesMap: an
 }
 
 /**
-     *      A class that will build a A05 formatted string from the models. The constructor takes following arguments
-     *      @dbModel - a collection of DBTableModelDrawableEntity objects
-     *      @languageModel - a collection of ConceptualModelDrawableEntity objects
-     */
+ *      A class that will build a A05 formatted string from the models. The constructor takes following arguments
+ *      @dbModel - a collection of DBTableModelDrawableEntity objects
+ *      @languageModel - a collection of ConceptualModelDrawableEntity objects
+ */
 
 export class A05Builder {
     dbModel: any;
@@ -148,17 +150,27 @@ export class A05Builder {
      * @returns {string}
      */
     processDBModel() {
-        var result: any[] = [];
+        const result: any[] = [];
 
         _.forEach(this.dbModel, (dbTable: any) => {
             result.push(vsprintf('table($%s$,$%s$).', [dbTable.entity.creator, dbTable.entity.name]));
-            var keys: any[] = [];
+            const keys: any[] = [];
             _.forEach(dbTable.entity.columns, (column: any) => {
-
-                result.push(vsprintf('column($%s$,$%s$,$%s$,colinfo($%s$,$%s$),$%s$,$n$).', [dbTable.entity.creator, dbTable.entity.name, column.name, handleColumnType(column.type), handleColumnLength(column.length), column.caseConversion]));
+                result.push(
+                    vsprintf('column($%s$,$%s$,$%s$,colinfo($%s$,$%s$),$%s$,$n$).', [
+                        dbTable.entity.creator,
+                        dbTable.entity.name,
+                        column.name,
+                        handleColumnType(column.type),
+                        handleColumnLength(column.length),
+                        column.caseConversion,
+                    ]),
+                );
 
                 if (column.excluded) {
-                    result.push(vsprintf('exclude_column($%s$,$%s$,$%s$).', [dbTable.entity.creator, dbTable.entity.name, column.name]));
+                    result.push(
+                        vsprintf('exclude_column($%s$,$%s$,$%s$).', [dbTable.entity.creator, dbTable.entity.name, column.name]),
+                    );
                 }
 
                 if (column.isKey) {
@@ -177,24 +189,49 @@ export class A05Builder {
 
                 if (connection.isJoin) {
                     if (connection.type === LANGUAGE.DEPENDENCY.SUPERSET) {
-                        result.push(vsprintf('join_path($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [connection.subject.entity.creator, connection.subject.entity.name, connection.to.entity.name, connection.object.entity.creator, connection.object.entity.name, connection.from.entity.name]));
+                        result.push(
+                            vsprintf('join_path($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [
+                                connection.subject.entity.creator,
+                                connection.subject.entity.name,
+                                connection.to.entity.name,
+                                connection.object.entity.creator,
+                                connection.object.entity.name,
+                                connection.from.entity.name,
+                            ]),
+                        );
                     }
                     if (connection.type === LANGUAGE.DEPENDENCY.SUBSET) {
-                        result.push(vsprintf('join_path($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [connection.object.entity.creator, connection.object.entity.name, connection.from.entity.name, connection.subject.entity.creator, connection.subject.entity.name, connection.to.entity.name]));
+                        result.push(
+                            vsprintf('join_path($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [
+                                connection.object.entity.creator,
+                                connection.object.entity.name,
+                                connection.from.entity.name,
+                                connection.subject.entity.creator,
+                                connection.subject.entity.name,
+                                connection.to.entity.name,
+                            ]),
+                        );
                     }
-
                 }
                 if (connection.isInclusion) {
-                    result.push(vsprintf('inc_dep($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [connection.subject.entity.creator, connection.subject.entity.name, connection.to.entity.name, connection.object.entity.creator, connection.object.entity.name, connection.from.entity.name]));
+                    result.push(
+                        vsprintf('inc_dep($%s$,$%s$,[$%s$],$%s$,$%s$,[$%s$]).', [
+                            connection.subject.entity.creator,
+                            connection.subject.entity.name,
+                            connection.to.entity.name,
+                            connection.object.entity.creator,
+                            connection.object.entity.name,
+                            connection.from.entity.name,
+                        ]),
+                    );
                 }
             });
-
         });
 
         function handleColumnType(type: any) {
-            var length = type.length;
-            var TOTAL_LENGTH = 8;
-            for (var i = 0; i < TOTAL_LENGTH - length; i++) {
+            const length = type.length;
+            const TOTAL_LENGTH = 8;
+            for (let i = 0; i < TOTAL_LENGTH - length; i++) {
                 type += ' ';
             }
             return type;
@@ -212,17 +249,15 @@ export class A05Builder {
      * @returns {Array}
      */
     processLanguageModel() {
+        let result: any[] = [];
+        let subtypesIntersects: any[] = [];
+        const entitiesMap: any = {};
+        const disjointsMap: any = {};
+        let entityCounter = 0;
+        let termsCounter = 0;
+        let compoundEntityCounter = 0;
 
-        var result: any[] = [];
-        var subtypesIntersects: any[] = [];
-        var entitiesMap: any = {};
-        var disjointsMap: any = {};
-        var intersectsMap: any = {};
-        var entityCounter = 0;
-        var termsCounter = 0;
-        var compoundEntityCounter = 0;
-
-        var terms: any[] = [];
+        const terms: any[] = [];
 
         /**
          * Generating term names
@@ -242,7 +277,7 @@ export class A05Builder {
          * @param entityName
          */
         function processSimpleTerm(term: any, entityName: any) {
-            var processedTerm = processAndReuseTerm(term);
+            const processedTerm = processAndReuseTerm(term);
 
             result.push(vsprintf('image($%s$,$%s$).', [entityName, processedTerm.id]));
         }
@@ -253,7 +288,7 @@ export class A05Builder {
          * @returns {string}
          */
         function processTerm(term: any) {
-            var termName = createNextTermName();
+            const termName = createNextTermName();
             result.push(vsprintf('term($%s$,$%s$).', [termName, term.name]));
             processTermCategoryAndSyntax(term, termName);
             return termName;
@@ -265,21 +300,20 @@ export class A05Builder {
          * @returns {{reused: boolean, id: *}}
          */
         var processAndReuseTerm = (term: any) => {
-            var exist = _.find(terms, (existTerm: any) => {
+            const exist = _.find(terms, (existTerm: any) => {
                 //faster way to avoid $$hashKey property
                 return _.isEqual(_.omit(existTerm.term, ['$$hashKey']), _.omit(term, ['$$hashKey']));
             });
-            var id: any = null;
-            var reused = false;
+            let id: any = null;
+            let reused = false;
             if (!exist) {
                 id = processTerm(term);
-                terms.push({id: id, term: term});
+                terms.push({ id: id, term: term });
             } else {
                 id = exist.id;
                 reused = true;
-
             }
-            return {reused: reused, id: id};
+            return { reused: reused, id: id };
         };
 
         /**
@@ -290,11 +324,11 @@ export class A05Builder {
          * @param term object
          */
         function processCompoundTerm(term: any) {
-            var processedTerm = processAndReuseTerm(term);
+            const processedTerm = processAndReuseTerm(term);
             if (!processedTerm.reused) {
                 entityCounter++;
-                var engineEntityName = 'e' + entityCounter;
-                var compoundEntityName = '___epe' + (compoundEntityCounter === 0 ? '' : compoundEntityCounter - 1);
+                const engineEntityName = 'e' + entityCounter;
+                const compoundEntityName = '___epe' + (compoundEntityCounter === 0 ? '' : compoundEntityCounter - 1);
                 result.push(vsprintf('description($%s$,$%s$).', [engineEntityName, compoundEntityName]));
                 result.push(vsprintf('subtype($%s$,$thing$).', [engineEntityName]));
                 result.push(vsprintf('image($%s$,$%s$).', [engineEntityName, processedTerm.id]));
@@ -311,42 +345,46 @@ export class A05Builder {
         function processTermCategoryAndSyntax(term: any, termName: any) {
             result.push(vsprintf('category($%s$,$%s$).', [termName, term.type]));
             switch (term.type) {
-                case LANGUAGE.WORD_TYPE.NOUN:
-                {
-                    var singular = term.nounGrammar.singular ? term.nounGrammar.singular : '';
-                    var plural = term.nounGrammar.plural ? term.nounGrammar.plural : '';
-                    var he = term.nounGrammar.he ? 'h' : '';
-                    var she = term.nounGrammar.she ? 's' : '';
-                    var it = term.nounGrammar.it ? 'i' : '';
-                    result.push(vsprintf('syntax($%s$,[$%s$,$%s$,$%s$]).', [termName, singular, plural, (he + she + it)]));
+                case LANGUAGE.WORD_TYPE.NOUN: {
+                    const singular = term.nounGrammar.singular ? term.nounGrammar.singular : '';
+                    const plural = term.nounGrammar.plural ? term.nounGrammar.plural : '';
+                    const he = term.nounGrammar.he ? 'h' : '';
+                    const she = term.nounGrammar.she ? 's' : '';
+                    const it = term.nounGrammar.it ? 'i' : '';
+                    result.push(vsprintf('syntax($%s$,[$%s$,$%s$,$%s$]).', [termName, singular, plural, he + she + it]));
                     break;
                 }
-                case LANGUAGE.WORD_TYPE.ADJECTIVE:
-                {
-                    var base = term.adjectiveGrammar.base;
-                    var comparative = term.adjectiveGrammar.comparative;
-                    var superlative = term.adjectiveGrammar.superlative;
+                case LANGUAGE.WORD_TYPE.ADJECTIVE: {
+                    const base = term.adjectiveGrammar.base;
+                    const comparative = term.adjectiveGrammar.comparative;
+                    const superlative = term.adjectiveGrammar.superlative;
 
                     result.push(vsprintf('syntax($%s$,[$%s$,$%s$,$%s$]).', [termName, base, comparative, superlative]));
                     break;
                 }
-                case LANGUAGE.WORD_TYPE.VERB:
-                {
-                    var todo = term.verbGrammar.todo;
-                    var nowdoes = term.verbGrammar.nowdoes;
-                    var yesterdaydid = term.verbGrammar.yesterdaydid;
-                    var hasdone = term.verbGrammar.hasdone;
-                    var isdoing = term.verbGrammar.isdoing;
-                    result.push(vsprintf('syntax($%s$,[$%s$,$%s$,$%s$,$%s$,$%s$]).', [termName, todo, nowdoes, yesterdaydid, hasdone, isdoing]));
+                case LANGUAGE.WORD_TYPE.VERB: {
+                    const todo = term.verbGrammar.todo;
+                    const nowdoes = term.verbGrammar.nowdoes;
+                    const yesterdaydid = term.verbGrammar.yesterdaydid;
+                    const hasdone = term.verbGrammar.hasdone;
+                    const isdoing = term.verbGrammar.isdoing;
+                    result.push(
+                        vsprintf('syntax($%s$,[$%s$,$%s$,$%s$,$%s$,$%s$]).', [
+                            termName,
+                            todo,
+                            nowdoes,
+                            yesterdaydid,
+                            hasdone,
+                            isdoing,
+                        ]),
+                    );
                     break;
                 }
-                case LANGUAGE.WORD_TYPE.PROPER_NAME:
-                {
+                case LANGUAGE.WORD_TYPE.PROPER_NAME: {
                     result.push(vsprintf('syntax($%s$,[$%s$]).', [termName, term.name]));
                     break;
                 }
-                default:
-                {
+                default: {
                     console.log('a05-builder "' + term.type + '" term type is not supported to build term');
                 }
             }
@@ -359,23 +397,22 @@ export class A05Builder {
 
         // mapping entities name to generated a05 entities ids|names
         _.forEach(this.entitiesModel.languageModel, (entityWrapper: any, i: any) => {
-                var entity = entityWrapper.entity;
-                entitiesMap[entity.name] = 'e' + (++entityCounter);
+            const entity = entityWrapper.entity;
+            entitiesMap[entity.name] = 'e' + ++entityCounter;
         });
 
         // generate basic a05 code
         _.forEach(this.entitiesModel.languageModel, (entityWrapper: any, i: any) => {
-            var entity = entityWrapper.entity;
-            var entityName = entitiesMap[entity.name];
+            const entity = entityWrapper.entity;
+            const entityName = entitiesMap[entity.name];
 
             result.push(vsprintf('description($%s$,$%s$).', [entityName, entity.name]));
 
             _.forEach(entity.classifications, (classification: any) => {
-
-                var name = getNameFromClassification(classification.parent);
+                let name = getNameFromClassification(classification.parent);
                 name = entitiesMap[name] ? entitiesMap[name] : name;
 
-                var classificationName = vsprintf('subtype($%s$,$%s$).', [entityName, name]);
+                let classificationName = vsprintf('subtype($%s$,$%s$).', [entityName, name]);
 
                 switch (classification.type) {
                     case LANGUAGE.ENTITY_CLASSIFICATION.SUBCLASS:
@@ -385,8 +422,7 @@ export class A05Builder {
                         break;
                     case LANGUAGE.ENTITY_CLASSIFICATION.COMPOSITE:
                     default:
-                        throw 'Classification ' + name + ' is not supported'
-
+                        throw 'Classification ' + name + ' is not supported';
                 }
 
                 result.push(classificationName);
@@ -394,96 +430,158 @@ export class A05Builder {
 
             // terms processing
             _.forEach(entity.terms, (term: any, j: any) => {
-
                 // compound terms processing
-                if (term.isCompoundTerm())
-                {
-                    var termName: any, compoundTermNames: any[] = [];
+                if (term.isCompoundTerm()) {
+                    let termName: any,
+                        compoundTermNames: any[] = [];
                     // each type of mixin terms has individual processing
                     switch (term.compoundType) {
-                      case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN: {
+                        case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN: {
                             _.forEach(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,adj($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('term($%s$,adj($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]),
+                            );
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$an1$]).', [compoundTermNames[1], termName, compoundTermNames[0]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$an1$]).', [
+                                    compoundTermNames[1],
+                                    termName,
+                                    compoundTermNames[0],
+                                ]),
+                            );
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
-                          break;
-                      }
-                      case LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NOUN: {
+                            break;
+                        }
+                        case LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NOUN: {
                             //second noun should be processed first
                             _.forEachRight(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[1], compoundTermNames[0]]));
+                            result.push(
+                                vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[1], compoundTermNames[0]]),
+                            );
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn1$]).', [compoundTermNames[0], termName, compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn1$]).', [
+                                    compoundTermNames[0],
+                                    termName,
+                                    compoundTermNames[1],
+                                ]),
+                            );
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
                             break;
-                      }
-                      case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NAME: {
+                        }
+                        case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NAME: {
                             _.forEach(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,adj($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('term($%s$,adj($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]),
+                            );
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$an2$])).', [compoundTermNames[0], termName, compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$an2$])).', [
+                                    compoundTermNames[0],
+                                    termName,
+                                    compoundTermNames[1],
+                                ]),
+                            );
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
                             break;
-                      }
-                      case LANGUAGE.COMPOUND_TERM_TYPE.NAME_NOUN: {
+                        }
+                        case LANGUAGE.COMPOUND_TERM_TYPE.NAME_NOUN: {
                             _.forEach(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]),
+                            );
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn2$]).', [compoundTermNames[1], termName, compoundTermNames[0]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn2$]).', [
+                                    compoundTermNames[1],
+                                    termName,
+                                    compoundTermNames[0],
+                                ]),
+                            );
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
                             break;
-                      }
-                      case LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NAME: {
+                        }
+                        case LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NAME: {
                             //second noun should be processed first
                             _.forEachRight(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]));
+                            result.push(
+                                vsprintf('term($%s$,appos($%s$,$%s$)).', [termName, compoundTermNames[0], compoundTermNames[1]]),
+                            );
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn3$]).', [compoundTermNames[1], termName, compoundTermNames[0]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn3$]).', [
+                                    compoundTermNames[1],
+                                    termName,
+                                    compoundTermNames[0],
+                                ]),
+                            );
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
                             break;
-                      }
-                      case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN_NOUN: {
+                        }
+                        case LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN_NOUN: {
                             _.forEach(term.terms, (cTerm: any) => {
-                              compoundTermNames.push(processCompoundTerm(cTerm));
+                                compoundTermNames.push(processCompoundTerm(cTerm));
                             });
-                            var tempTermName = createNextTermName();
+                            const tempTermName = createNextTermName();
                             termName = createNextTermName();
                             result.push(vsprintf('category($%s$,$noun$).', [tempTermName]));
                             result.push(vsprintf('category($%s$,$noun$).', [termName]));
-                            result.push(vsprintf('term($%s$,appos($%s$,$%s$)).', [tempTermName, compoundTermNames[1], compoundTermNames[2]]));
+                            result.push(
+                                vsprintf('term($%s$,appos($%s$,$%s$)).', [
+                                    tempTermName,
+                                    compoundTermNames[1],
+                                    compoundTermNames[2],
+                                ]),
+                            );
                             result.push(vsprintf('term($%s$,adj($%s$,$%s$)).', [termName, compoundTermNames[0], tempTermName]));
                             result.push(vsprintf('cterm($%s$,$%s$).', [termName, term.name]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn1$]).', [compoundTermNames[2], tempTermName, compoundTermNames[1]]));
-                            result.push(vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$ann1$]).', [tempTermName, termName, compoundTermNames[0]]));
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$nn1$]).', [
+                                    compoundTermNames[2],
+                                    tempTermName,
+                                    compoundTermNames[1],
+                                ]),
+                            );
+                            result.push(
+                                vsprintf('dictionary_extension($%s$,$%s$,[$%s$],[$ann1$]).', [
+                                    tempTermName,
+                                    termName,
+                                    compoundTermNames[0],
+                                ]),
+                            );
                             ++entityCounter;
-                            result.push(vsprintf('description($%s$,$%s$).', ['e' + entityCounter, '___epe' + (compoundEntityCounter - 1)]));
+                            result.push(
+                                vsprintf('description($%s$,$%s$).', [
+                                    'e' + entityCounter,
+                                    '___epe' + (compoundEntityCounter - 1),
+                                ]),
+                            );
                             result.push(vsprintf('subtype($%s$,$thing$).', ['e' + entityCounter]));
                             result.push(vsprintf('image($%s$,$%s$).', ['e' + entityCounter, tempTermName]));
                             result.push(vsprintf('image($%s$,$%s$).', [entityName, termName]));
                             compoundEntityCounter++;
                             break;
-                      }
+                        }
                     }
                     return;
                 }
@@ -494,15 +592,22 @@ export class A05Builder {
 
             // if entity has phrase (or special case as verb) set up a05 `frame` code
             if (entity.phrase || entity.verbComplement) {
-                switch (entity.type){
+                switch (entity.type) {
                     case LANGUAGE.WORD_TYPE.NOUN:
                     case LANGUAGE.WORD_TYPE.ADJECTIVE: {
-                        result.push(vsprintf('frame($%s$,[$0$,%s,%s,%s,%s]).', [entityName].concat(getPrepositionsCodes(entity.phrase))));
+                        result.push(
+                            vsprintf('frame($%s$,[$0$,%s,%s,%s,%s]).', [entityName].concat(getPrepositionsCodes(entity.phrase))),
+                        );
                         break;
                     }
                     case LANGUAGE.WORD_TYPE.VERB: {
-                        var verbSyntaxCode = getVerSyntaxCode(entity.verbComplement, entity.phrase);
-                        result.push(vsprintf('frame($%s$,[$%s$,%s,%s,%s,%s]).', [entityName, verbSyntaxCode].concat(getPrepositionsCodes(entity.phrase))));
+                        const verbSyntaxCode = getVerSyntaxCode(entity.verbComplement, entity.phrase);
+                        result.push(
+                            vsprintf(
+                                'frame($%s$,[$%s$,%s,%s,%s,%s]).',
+                                [entityName, verbSyntaxCode].concat(getPrepositionsCodes(entity.phrase)),
+                            ),
+                        );
                         break;
                     }
                 }
@@ -515,17 +620,23 @@ export class A05Builder {
                 result.push(vsprintf('db($%s$,set(%s)).', [entityName, entity.dbcommand]));
             }
             if (entity.unitOfMeasure) {
-                result.push(vsprintf('unit_of_measure($%s$,$%s$,%s).', [entityName, entity.unitOfMeasure.name, entity.unitOfMeasure.scaleFactor]))
+                result.push(
+                    vsprintf('unit_of_measure($%s$,$%s$,%s).', [
+                        entityName,
+                        entity.unitOfMeasure.name,
+                        entity.unitOfMeasure.scaleFactor,
+                    ]),
+                );
             }
         });
 
         // generate constituents and disjoint a05 codes
         _.forEach(this.entitiesModel.languageModel, (entityWrapper: any, i: any) => {
-            var entity = entityWrapper.entity;
+            const entity = entityWrapper.entity;
 
-            var entityName = entitiesMap[entity.name];
+            const entityName = entitiesMap[entity.name];
 
-            var argumetns: any[] = [];
+            const argumetns: any[] = [];
 
             _.forEach(entity.constituents, (constituent: any) => {
                 argumetns.push(entitiesMap[constituent]);
@@ -536,30 +647,28 @@ export class A05Builder {
             }
 
             _.forEach(entity.disjoints, (disjoint: any) => {
-                var sortedDisjoints = [entityName, entitiesMap[disjoint.name]].sort();
-                var sortedDisjointsString = sortedDisjoints.join();
+                const sortedDisjoints = [entityName, entitiesMap[disjoint.name]].sort();
+                const sortedDisjointsString = sortedDisjoints.join();
                 if (!disjointsMap[sortedDisjointsString]) {
                     disjointsMap[sortedDisjointsString] = true;
                     result.push(vsprintf('disjoint($%s$,$%s$).', sortedDisjoints));
                 }
             });
 
-            var classificationsList: any[] = [];
+            const classificationsList: any[] = [];
 
             // fill up classificationsList array by class siblings of entity
             fetchSubclassesToMap(entity, classificationsList);
 
             // searching for intersects entity and disjoints
             _.forEach(entity.disjoints, (disjoint: any) => {
-
-                var disjointClassificationsList: any[] = [];
+                const disjointClassificationsList: any[] = [];
                 fetchSubclassesToMap(disjoint, disjointClassificationsList);
 
                 subtypesIntersects = subtypesIntersects.concat(_.intersection(classificationsList, disjointClassificationsList));
             });
 
             subtypesIntersects = _.uniq(subtypesIntersects);
-
         });
 
         _.forEach(subtypesIntersects, (intersect: any) => {
@@ -569,11 +678,10 @@ export class A05Builder {
         // generate connections a05 codes
         _.forEach(this.entitiesModel.relationships, (relationship: any) => {
             _.forEach(relationship.selections, (connection: any) => {
-                var connectionA05Attributes = createConnectionA05(connection, relationship, entitiesMap);
-                for (var index = 0; index < connectionA05Attributes!.length; index++) {
+                const connectionA05Attributes = createConnectionA05(connection, relationship, entitiesMap);
+                for (let index = 0; index < connectionA05Attributes!.length; index++) {
                     result.push(connectionA05Attributes![index] + '.');
                 }
-
             });
         });
 
@@ -583,33 +691,34 @@ export class A05Builder {
          * @returns {*}
          */
         function sortResult(arr: any) {
-            var tempArr: any[] = [], n: any;
+            let tempArr: any[] = [],
+                n: any;
             // preparing array to sorting
             // change numbers type from string to int
-            for(var i = 0; i < arr.length; i++) {
+            for (var i = 0; i < arr.length; i++) {
                 tempArr[i] = arr[i].match(/(\d+)|(\D+)/g);
-                for(var j = 0; j < tempArr[i].length; j++) {
-                    if(tempArr[i][j].match('^0')) {
+                for (let j = 0; j < tempArr[i].length; j++) {
+                    if (tempArr[i][j].match('^0')) {
                         continue;
                     }
-                    if(!isNaN(n = parseInt(tempArr[i][j]))){
+                    if (!isNaN((n = parseInt(tempArr[i][j])))) {
                         tempArr[i][j] = n;
                     }
                 }
             }
             // sorting by alphabet
             tempArr.sort((a: any, b: any) => {
-                for(var i = 0; i < a.length; i++) {
-                    if(b.length < i || a[i] < b[i]) {
+                for (let i = 0; i < a.length; i++) {
+                    if (b.length < i || a[i] < b[i]) {
                         return -1;
                     }
-                    if(a[i] > b[i]) {
+                    if (a[i] > b[i]) {
                         return 1;
                     }
                 }
                 return 0;
             });
-            for(var i = 0; i < tempArr.length; i++) {
+            for (var i = 0; i < tempArr.length; i++) {
                 arr[i] = tempArr[i].join('');
             }
             return arr;
@@ -618,7 +727,6 @@ export class A05Builder {
         result = sortResult(result).join('\n');
 
         return result;
-
     }
 
     /*
@@ -626,20 +734,20 @@ export class A05Builder {
      *   result field.
      */
     process() {
-        var dateString = formatDate(new Date());
-        var timeString = formatTime(new Date());
+        const dateString = formatDate(new Date());
+        const timeString = formatTime(new Date());
 
-        var result = 'workunit($Customization Tool Work Unit$).\n';
+        let result = 'workunit($Customization Tool Work Unit$).\n';
 
         result += 'version($' + CONSTANTS.APP.VERSION + '$,$' + CONSTANTS.APP.DEFAULT_LANGUAGE + '$).\n';
         result += 'schema($' + modelManager.getFileName() + '$).\n';
 
-        var processedDbModel = this.processDBModel();
+        const processedDbModel = this.processDBModel();
         if (processedDbModel.length > 0) {
             result += processedDbModel;
             result += '\n';
         }
-        var processedLanguageModel = this.processLanguageModel();
+        const processedLanguageModel = this.processLanguageModel();
         if (processedLanguageModel.length > 0) {
             result += processedLanguageModel;
             result += '\n';

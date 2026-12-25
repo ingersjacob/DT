@@ -27,20 +27,16 @@ export abstract class AbstractDrawableEntity {
         this.self = null;
     }
 
-
-
-
     removeAllConnections() {
         _.forEach(this.connections, (connection: any) => {
             connection.link.remove();
-            if(connection.subject.entity !== this.entity) {
-                var subject = connection.subject;
+            if (connection.subject.entity !== this.entity) {
+                const subject = connection.subject;
                 subject.removeReverceConnection(this);
             } else {
-                var object = connection.object;
+                const object = connection.object;
                 object.removeReverceConnection(this);
             }
-
         });
 
         this.connections = [];
@@ -50,9 +46,9 @@ export abstract class AbstractDrawableEntity {
      *       Will remove connection between two entities
      */
     removeConnection(subject: any, ..._columns: any[]) {
-        var index = -1;
+        let index = -1;
 
-        var connection = _.find(this.connections, (connection: any, i: any) => {
+        const connection = _.find(this.connections, (connection: any, i: any) => {
             index = i;
             return connection.object === this && connection.subject === subject;
         });
@@ -71,11 +67,14 @@ export abstract class AbstractDrawableEntity {
      *       to cleanup links from both sides.
      */
     removeReverceConnection(object: any, ..._columns: any[]) {
-        var index = -1;
+        let index = -1;
 
-        var connection = _.find(this.connections, (connection: any, i: any) => {
+        const connection = _.find(this.connections, (connection: any, i: any) => {
             index = i;
-            return (connection.subject === this && connection.object === object) || (connection.object === this && connection.subject === object);
+            return (
+                (connection.subject === this && connection.object === object) ||
+                (connection.object === this && connection.subject === object)
+            );
         });
 
         if (isUndefined(connection)) {
@@ -108,13 +107,13 @@ export abstract class AbstractDrawableEntity {
 
     /** Subclasses call this at the end of their constructor, once their own fields are set. */
     init() {
-        var thiz = this;
-        var drag = d3.drag<SVGGElement, any>().subject((_event, d) => d);
+        const thiz = this;
+        const drag = d3.drag<SVGGElement, any>().subject((_event, d) => d);
 
         this.x = this.opts.x || 100;
         this.y = this.opts.y || 100;
 
-        drag.on('drag', function(event: any, d: any) {
+        drag.on('drag', function (event: any, d: any) {
             d.x = event.x;
             d.y = event.y;
 
@@ -124,10 +123,9 @@ export abstract class AbstractDrawableEntity {
             thiz.updateConnections(event.dx, event.dy);
 
             thiz.lastCollisionWith = thiz.ifCollide();
-
         });
 
-        drag.on('end', function(_event: any, d: any) {
+        drag.on('end', function (_event: any, d: any) {
             if (d.startX === undefined || d.startY === undefined) {
                 return;
             }
@@ -140,7 +138,7 @@ export abstract class AbstractDrawableEntity {
 
                 d.startX = undefined;
                 d.startY = undefined;
-                var lastCollision = thiz.lastCollisionWith;
+                const lastCollision = thiz.lastCollisionWith;
                 thiz.lastCollisionWith = undefined;
                 emit(CONSTANTS.APP.EVENT.ENTITY_DRAGGED_AND_DROPPED, { object: thiz, subject: lastCollision });
             }

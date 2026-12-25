@@ -83,7 +83,9 @@ export class Customizer {
             on(EVENT.DB_TABLE_UPDATED, (tables?: Table[]) => this.onTablesUpdated(tables)),
             on(EVENT.DB_TABLE_INTERACTED, () => this.openTables()),
             on(EVENT.COLUMN_INERACTED, ({ column }: any) => {
-                openDialog('defineColumnInformation', (close) => new DefineColumnInformationDialog(column.entity, close), { small: true });
+                openDialog('defineColumnInformation', (close) => new DefineColumnInformationDialog(column.entity, close), {
+                    small: true,
+                });
             }),
             on(EVENT.DB_COLUMN_UPDATED, () => {
                 modelManager.getSelectedColumn().refresh();
@@ -228,7 +230,9 @@ export class Customizer {
     }
 
     private openEntityDependency(object: Entity, subject: Entity) {
-        openDialog('defineEntityDependency', (close) => new DefineEntityDependencyDialog(object, subject, close), { small: true });
+        openDialog('defineEntityDependency', (close) => new DefineEntityDependencyDialog(object, subject, close), {
+            small: true,
+        });
     }
 
     private currentTables(): Table[] {
@@ -277,7 +281,8 @@ export class Customizer {
                     modelManager.setLanguageModel(
                         _.map(
                             language,
-                            (entity: Entity) => new ConceptualModelDrawableEntity(this.entitiesGroup, this.linksGroup, entity, {}),
+                            (entity: Entity) =>
+                                new ConceptualModelDrawableEntity(this.entitiesGroup, this.linksGroup, entity, {}),
                         ),
                     );
                     _.forEach(language, (entity: Entity) => {
@@ -310,11 +315,14 @@ export class Customizer {
     }
 
     private cleanLanguageModel() {
-        _.forEach(_.map(modelManager.getLanguageModel(), (drawable: any) => drawable.entity), (entity: Entity) => {
-            modelManager.findLanguageEntityByName(entity.name).removeAllConnections();
-            modelManager.removeRelationshipsForEntity(entity);
-            this.removeEntityFromModel(entity);
-        });
+        _.forEach(
+            _.map(modelManager.getLanguageModel(), (drawable: any) => drawable.entity),
+            (entity: Entity) => {
+                modelManager.findLanguageEntityByName(entity.name).removeAllConnections();
+                modelManager.removeRelationshipsForEntity(entity);
+                this.removeEntityFromModel(entity);
+            },
+        );
         this.initModelCanvas();
     }
 
@@ -469,7 +477,9 @@ export class Customizer {
         if (!entity.verbComplement) {
             ports.notifyWarning(t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_SYNTAX_ERROR_MESSAGE'), 'Warning');
         }
-        if (!_.find(entity.classifications, (c: Classification) => utilsService.findParentInClassificationTreeByName(c, 'event'))) {
+        if (
+            !_.find(entity.classifications, (c: Classification) => utilsService.findParentInClassificationTreeByName(c, 'event'))
+        ) {
             ports.notifyWarning(t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_CLASS_EVENT_ERROR_MESSAGE'), 'Warning');
         }
     }
@@ -531,7 +541,10 @@ export class Customizer {
 
         const simulation = d3
             .forceSimulation(model)
-            .force('link', d3.forceLink<any, any>(links).id((drawable) => drawable.entity.name))
+            .force(
+                'link',
+                d3.forceLink<any, any>(links).id((drawable) => drawable.entity.name),
+            )
             .force('charge', d3.forceManyBody().strength(-5))
             .force('collision', d3.forceCollide().radius(80))
             .force('center', d3.forceCenter(this.width / 2, this.height / 2))

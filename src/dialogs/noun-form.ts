@@ -50,67 +50,71 @@ export function createNounForm(source: () => { name: string; grammar: any } | nu
      * @returns {boolean}
      */
     scope.grammar.isValid = () => {
-      return utilsService.isNounValid(scope.grammar);
+        return utilsService.isNounValid(scope.grammar);
     };
 
     //TODO move to language service
     function isSpecialNounEnding(word: any) {
-      if(word.length <= 2) {
-        return false;
-      }
-      //TODO move to language constant
-      var specialEndings: any[] = ['s', 'x', 'z', 'ch', 'sh'];
-      return isEqualEndOfWord(word, specialEndings);
+        if (word.length <= 2) {
+            return false;
+        }
+        //TODO move to language constant
+        const specialEndings: any[] = ['s', 'x', 'z', 'ch', 'sh'];
+        return isEqualEndOfWord(word, specialEndings);
     }
 
     //TODO move to language service
     function isEqualEndOfWord(word: any, endings: any) {
-      for (var i = 0; i < endings.length; i++) {
-        if(word.substring(word.length - endings[i].length) === endings[i]) {
-          return true;
+        for (let i = 0; i < endings.length; i++) {
+            if (word.substring(word.length - endings[i].length) === endings[i]) {
+                return true;
+            }
         }
-      }
-      return false;
+        return false;
     }
 
     function initNounGrammar(name: any) {
-      var irregularPluralNoun = IRREGULAR.EN.NOUNS[name.toLowerCase()];
-      if (irregularPluralNoun) {
-        setNounGrammar({singular: name, plural: irregularPluralNoun});
-        return;
-      }
+        const irregularPluralNoun = IRREGULAR.EN.NOUNS[name.toLowerCase()];
+        if (irregularPluralNoun) {
+            setNounGrammar({ singular: name, plural: irregularPluralNoun });
+            return;
+        }
 
-      if (isSpecialNounEnding(name)) {
-        setNounGrammar({singular: name, plural: name + 'es'});
-        return;
-      }
+        if (isSpecialNounEnding(name)) {
+            setNounGrammar({ singular: name, plural: name + 'es' });
+            return;
+        }
 
-      var isYNounEnding = name[name.length - 1] === 'y';
-      if (isYNounEnding) {
-        setNounGrammar({singular: name, plural: name.substring(0, name.length - 1) + 'ies'});
-        return;
-      }
+        const isYNounEnding = name[name.length - 1] === 'y';
+        if (isYNounEnding) {
+            setNounGrammar({ singular: name, plural: name.substring(0, name.length - 1) + 'ies' });
+            return;
+        }
 
-      !scope.grammar.isValid() && setNounGrammar({singular: name, plural: name + 's'});
+        !scope.grammar.isValid() && setNounGrammar({ singular: name, plural: name + 's' });
     }
 
     function setNounGrammar(states: any) {
-      scope.grammar.singular = states.singular;
-      scope.grammar.plural = states.plural;
+        scope.grammar.singular = states.singular;
+        scope.grammar.plural = states.plural;
     }
 
-    watches.watch(() => {return scope.grammar?.singular}, (newValue: any, oldValue: any) => {
-      if (newValue === oldValue) {
-        return;
-      }
+    watches.watch(
+        () => {
+            return scope.grammar?.singular;
+        },
+        (newValue: any, oldValue: any) => {
+            if (newValue === oldValue) {
+                return;
+            }
 
-      if (!newValue && scope.grammar) {
-        scope.grammar.he = false;
-        scope.grammar.she = false;
-        scope.grammar.it = false;
-      }
-
-    });
+            if (!newValue && scope.grammar) {
+                scope.grammar.he = false;
+                scope.grammar.she = false;
+                scope.grammar.it = false;
+            }
+        },
+    );
 
     //init grammar if is not defined
     !scope.grammar.isValid() && initNounGrammar(scope.name);

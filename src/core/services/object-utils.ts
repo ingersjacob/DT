@@ -1,8 +1,8 @@
 /**
-     * A utility service that make copies of objects and other usefull stuff
-     *
-     *
-     */
+ * A utility service that make copies of objects and other usefull stuff
+ *
+ *
+ */
 
 export class ObjectUtilsService {
     /**
@@ -11,7 +11,7 @@ export class ObjectUtilsService {
      */
 
     getHiddenObjectProperty(object: any, fieldName: any, defautValue?: any) {
-        var ret = object[fieldName];
+        let ret = object[fieldName];
 
         if (!ret) {
             object[fieldName] = defautValue;
@@ -22,28 +22,25 @@ export class ObjectUtilsService {
         Object.defineProperty(object, fieldName, {
             enumerable: false,
             writable: true,
-            configurable: true
-
+            configurable: true,
         });
 
         return ret;
     }
 
     setHiddenObjectProperty(object: any, fieldName: any, value: any) {
-        var ret = object[fieldName];
+        const ret = object[fieldName];
 
         object[fieldName] = value;
 
         Object.defineProperty(object, fieldName, {
             enumerable: false,
             writable: true,
-            configurable: true
-
+            configurable: true,
         });
 
         return ret;
     }
-
 }
 
 export const objectUtilsService = new ObjectUtilsService();

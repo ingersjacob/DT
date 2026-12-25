@@ -46,31 +46,31 @@ export function createVerbForm(source: () => { name: string; grammar: any } | nu
      * @returns {boolean}
      */
     scope.grammar.isValid = () => {
-      return utilsService.isVerbValid(scope.grammar);
+        return utilsService.isVerbValid(scope.grammar);
     };
 
     function initVerbGrammar(name: any) {
-      var irregularVerb = IRREGULAR.EN.VERBS[name.toLowerCase()];
-      if (irregularVerb) {
-        setVerbGrammar(irregularVerb);
-        return;
-      }
+        const irregularVerb = IRREGULAR.EN.VERBS[name.toLowerCase()];
+        if (irregularVerb) {
+            setVerbGrammar(irregularVerb);
+            return;
+        }
 
-      var verbStates: any = {};
-      verbStates.todo = name;
-      verbStates.nowdoes = name + 's';
-      verbStates.yesterdaydid = name + 'ed';
-      verbStates.hasdone = name + 'ed';
-      verbStates.isdoing = name + 'ing';
-      setVerbGrammar(verbStates);
+        const verbStates: any = {};
+        verbStates.todo = name;
+        verbStates.nowdoes = name + 's';
+        verbStates.yesterdaydid = name + 'ed';
+        verbStates.hasdone = name + 'ed';
+        verbStates.isdoing = name + 'ing';
+        setVerbGrammar(verbStates);
     }
 
     function setVerbGrammar(states: any) {
-      scope.grammar.todo = states.todo;
-      scope.grammar.nowdoes = states.nowdoes;
-      scope.grammar.yesterdaydid = states.yesterdaydid;
-      scope.grammar.hasdone = states.hasdone;
-      scope.grammar.isdoing = states.isdoing;
+        scope.grammar.todo = states.todo;
+        scope.grammar.nowdoes = states.nowdoes;
+        scope.grammar.yesterdaydid = states.yesterdaydid;
+        scope.grammar.hasdone = states.hasdone;
+        scope.grammar.isdoing = states.isdoing;
     }
 
     //init grammar if is not defined

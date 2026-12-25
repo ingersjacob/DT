@@ -1,8 +1,8 @@
 /**
-     * A parser to parse an SQL statement into an array of tokens.
-     * It will ignore the psaces but react on wrong SQL grammar.
-     *
-     */
+ * A parser to parse an SQL statement into an array of tokens.
+ * It will ignore the psaces but react on wrong SQL grammar.
+ *
+ */
 
 export class SQLLexer {
     sequence: any;
@@ -16,11 +16,10 @@ export class SQLLexer {
     }
 
     process() {
-        var index = 0;
+        let index = 0;
 
         while (index < this.sequence.length) {
-
-            var char = this.sequence.charAt(index);
+            const char = this.sequence.charAt(index);
             index++;
 
             if (this.isCharToPass(char)) {
@@ -31,17 +30,15 @@ export class SQLLexer {
             } else if (this.isWordChar(char)) {
                 this.buffer.push(char);
             }
-
         }
     }
 
     flushBuffer() {
         if (this.buffer.length > 0) {
-            var word = this.buffer.join('');
+            const word = this.buffer.join('');
             this.result.push(word);
             this.buffer = [];
         }
-
     }
 
     isSpecial(char: any) {

@@ -19,7 +19,12 @@ const freshApi = async () => {
         ModelManager: modelManager,
         UtilsService: utilsService,
         RelationshipService: relationshipService,
-        EntitiesModel: class { constructor(public languageModel: any, public relationships: any) {} },
+        EntitiesModel: class {
+            constructor(
+                public languageModel: any,
+                public relationships: any,
+            ) {}
+        },
         ...(await import('../../src/core/parsing/a05-lexer')),
         ...(await import('../../src/core/parsing/a05-parser')),
         ...(await import('../../src/core/parsing/a05-builder')),

@@ -7,17 +7,17 @@ import * as _ from '../lib/collections';
 import { isDefined, equals, isUndefined, isArray, isObject } from '../lib/objects';
 
 /**
-     * A utility service that make copies of objects and other usefull stuff
-     *
-     *
-     */
+ * A utility service that make copies of objects and other usefull stuff
+ *
+ *
+ */
 
 export class UtilsService {
     _findGroupForClass(clazz: any, group: any) {
         clazz = this.findParentInClassificationTree(clazz);
-        var clazzName = this.getNameFromClassification(clazz);
+        const clazzName = this.getNameFromClassification(clazz);
 
-        var res = _.find(group, (classification: any) => {
+        const res = _.find(group, (classification: any) => {
             return clazzName === this.getNameFromClassification(classification);
         });
 
@@ -32,14 +32,14 @@ export class UtilsService {
      *   Converts model to a A05 string and saves it to a file.
      */
     saveToFile(filename: any) {
-        var dbModel = modelManager.getDBModel();
-        var languageModel = modelManager.getLanguageModel();
-        var entitiesModel = { languageModel, relationships: modelManager.getRelationships() };
-        var builder = new A05Builder(dbModel, entitiesModel);
+        const dbModel = modelManager.getDBModel();
+        const languageModel = modelManager.getLanguageModel();
+        const entitiesModel = { languageModel, relationships: modelManager.getRelationships() };
+        const builder = new A05Builder(dbModel, entitiesModel);
         builder.process();
 
         ports.saveTextFile(filename + '.a05', builder.result);
-}
+    }
 
     isFunction(objectToCheck: any) {
         return isDefined(objectToCheck) && objectToCheck !== null && {}.toString.call(objectToCheck) === '[object Function]';
@@ -54,13 +54,11 @@ export class UtilsService {
     }
 
     getNameFromClassification(classification: any) {
-
         return classification.getName ? classification.getName() : classification.name;
     }
 
     isPredefinedClassification(classification: any) {
         return !this.isFunction(classification.getEntity);
-
     }
 
     shallowCopyTableObjects(src: any, dist: any) {
@@ -68,7 +66,7 @@ export class UtilsService {
         dist.name = src.name;
 
         _.forEach(src.columns, (column: any) => {
-            var c = _.find(dist.columns, (distColumn: any) => {
+            const c = _.find(dist.columns, (distColumn: any) => {
                 return column.name === distColumn.name;
             });
             if (column.hidden !== undefined) {
@@ -87,15 +85,14 @@ export class UtilsService {
                 delete c.type;
             }
         });
-
     }
 
     /**
      *   Return true if current class is presented in the classes list.
      */
     isInClasses(clazz: any) {
-        var searcher = (element: any, aClazz: any) => {
-            var ret = false;
+        const searcher = (element: any, aClazz: any) => {
+            let ret = false;
             if (isDefined(element.children)) {
                 _.forEach(element.children, (el: any) => {
                     ret = searcher(el, aClazz);
@@ -104,31 +101,31 @@ export class UtilsService {
             }
 
             return ret || equals(element.name, aClazz.name);
-
         };
 
-        return searcher(LANGUAGE.EN.CLASSES[0], clazz);;
+        return searcher(LANGUAGE.EN.CLASSES[0], clazz);
     }
 
     filterCompatibleColumnsByType(type: any, columns: any) {
-
-        var intSmallIntDecimalFloatFilter = (column: any) => {
-            var type = column.type.toLowerCase();
-            var ret = (type === CONSTANTS.DB.TYPE.INT ||
+        const intSmallIntDecimalFloatFilter = (column: any) => {
+            const type = column.type.toLowerCase();
+            const ret =
+                type === CONSTANTS.DB.TYPE.INT ||
                 type === CONSTANTS.DB.TYPE.INTEGER ||
                 type === CONSTANTS.DB.TYPE.SMALLINT ||
                 type === CONSTANTS.DB.TYPE.DECIMAL ||
-                type === CONSTANTS.DB.TYPE.FLOAT);
+                type === CONSTANTS.DB.TYPE.FLOAT;
 
             return ret;
         };
-        var charVarcharaDateFilter = (column: any) => {
-            var type = column.type.toLowerCase();
-            var ret = (type === CONSTANTS.DB.TYPE.CHAR ||
+        const charVarcharaDateFilter = (column: any) => {
+            const type = column.type.toLowerCase();
+            const ret =
+                type === CONSTANTS.DB.TYPE.CHAR ||
                 type === CONSTANTS.DB.TYPE.VARCHAR ||
                 type === CONSTANTS.DB.TYPE.TIMESTAMP ||
                 type === CONSTANTS.DB.TYPE.TIME ||
-                type === CONSTANTS.DB.TYPE.DATE);
+                type === CONSTANTS.DB.TYPE.DATE;
 
             return ret;
         };
@@ -173,15 +170,13 @@ export class UtilsService {
         } else {
             delete dist.isKey;
         }
-
     }
 
     shallowCopyTableColumnsHiddenObjects(src: any, dist: any) {
-
         this.sanityCheck(src, dist);
 
         _.forEach(src.columns, (column: any) => {
-            var c = _.find(dist.columns, (distColumn: any) => {
+            const c = _.find(dist.columns, (distColumn: any) => {
                 return column.name === distColumn.name;
             });
 
@@ -191,15 +186,13 @@ export class UtilsService {
                 delete c.hidden;
             }
         });
-
     }
 
     shallowCopyTableColumnsExcludedObjects(src: any, dist: any) {
-
         this.sanityCheck(src, dist);
 
         _.forEach(src.columns, (column: any) => {
-            var c = _.find(dist.columns, (distColumn: any) => {
+            const c = _.find(dist.columns, (distColumn: any) => {
                 return column.name === distColumn.name;
             });
 
@@ -209,17 +202,14 @@ export class UtilsService {
                 delete c.excluded;
             }
         });
-
     }
 
     findNounToNounConnectionsForSyntax(syntax: any) {
-
-        var rel = _.find(LANGUAGE.EN.NOUN_TO_NOUN_RELATIONSHIPS_BLOCK_TWO_GROUPS, (relationship: any) => {
+        const rel = _.find(LANGUAGE.EN.NOUN_TO_NOUN_RELATIONSHIPS_BLOCK_TWO_GROUPS, (relationship: any) => {
             return equals(syntax.name, relationship.name);
         });
 
         return rel.connections;
-
     }
 
     /**
@@ -228,26 +218,24 @@ export class UtilsService {
 
      */
     findParentInClassificationTree(instance: any) {
-        var ret: any = undefined;
-        var search = (node: any) => {
-
+        let ret: any = undefined;
+        const search = (node: any) => {
             if (isUndefined(node.parent)) {
                 ret = node;
                 return;
             }
 
-            search(node.parent)
+            search(node.parent);
         };
 
         search(instance);
 
         return ret;
-
     }
 
     findParentInClassificationTreeByName(instance: any, name: any) {
-        var ret: any = undefined;
-        var search = (node: any) => {
+        let ret: any = undefined;
+        const search = (node: any) => {
             if (node.name === name) {
                 ret = node;
                 return;
@@ -255,22 +243,19 @@ export class UtilsService {
             if (isUndefined(node.parent)) {
                 return;
             }
-            search(node.parent)
+            search(node.parent);
         };
 
         search(instance);
 
         return ret;
-
     }
 
     findNounToAdjectiveGroupForClass(clazz: any) {
-
         return this._findGroupForClass(clazz, LANGUAGE.EN.NOUN_TO_ADJECTIVE_GROUP_CLASSIFICATION);
     }
 
     findNounToVerbGroupForClass(clazz: any) {
-
         return this._findGroupForClass(clazz, LANGUAGE.EN.NOUN_TO_VERB_GROUP_CLASSIFICATION);
     }
 
@@ -283,20 +268,19 @@ export class UtilsService {
             throw 'Columns ot the source and dist does not match.';
         }
 
-        if ((src.columns && dist.columns) && (src.columns.length != dist.columns.length)) {
+        if (src.columns && dist.columns && src.columns.length != dist.columns.length) {
             throw 'Columns ot the source and dist does not match.';
         }
     }
 
     /**
-    * Filter out only entities that are good enough to be constituents, that have sql, are not composite
-    * entities themselfs and not the host entitiy.
-    * @host entitiy that contains other entities.
-    */
+     * Filter out only entities that are good enough to be constituents, that have sql, are not composite
+     * entities themselfs and not the host entitiy.
+     * @host entitiy that contains other entities.
+     */
     filterCandidatesForComposits(host: any) {
-
-        return _.filter(modelManager.extractLanguageModelEntities() , (entity: any) => {
-            return (entity.name !== host.name && entity.sql && entity.constituents.length === 0);
+        return _.filter(modelManager.extractLanguageModelEntities(), (entity: any) => {
+            return entity.name !== host.name && entity.sql && entity.constituents.length === 0;
         });
     }
 
@@ -305,24 +289,23 @@ export class UtilsService {
     }
 
     isEntityPresentedInList(list: any, entity: any) {
-        var idx = - 1;
+        let idx = -1;
 
-        var match = _.find(list, (e: any, i: any) => {
+        const match = _.find(list, (e: any, i: any) => {
             idx = i;
             return this.isEntitiesEqual(e, entity);
         });
 
-        return (!match ? -1 : idx)  ;
+        return !match ? -1 : idx;
     }
 
     /**
-    *   intersect two arrays of entities by name.
-    *
-    */
+     *   intersect two arrays of entities by name.
+     *
+     */
 
     intersectEntitiesByName(list: any, filter: any) {
-
-        var ret: any[] = [];
+        const ret: any[] = [];
 
         _.forEach(list, (listElement: any) => {
             _.forEach(filter, (filterElement: any) => {
@@ -330,7 +313,6 @@ export class UtilsService {
                     ret.push(listElement);
                     return false;
                 }
-
             });
         });
 
@@ -343,32 +325,34 @@ export class UtilsService {
 
     shallowCopy(src: any, dst?: any) {
         if (isArray(src)) {
-          dst = dst || [];
+            dst = dst || [];
 
-          for (var i = 0; i < src.length; i++) {
-            dst[i] = src[i];
-          }
-        } else if (isObject(src)) {
-          dst = dst || {};
-
-          for (var key in src) {
-            if (Object.hasOwn(src, key) && !(key.charAt(0) === '$' && key.charAt(1) === '$')) {
-              dst[key] = src[key];
+            for (let i = 0; i < src.length; i++) {
+                dst[i] = src[i];
             }
-          }
+        } else if (isObject(src)) {
+            dst = dst || {};
+
+            for (const key in src) {
+                if (Object.hasOwn(src, key) && !(key.charAt(0) === '$' && key.charAt(1) === '$')) {
+                    dst[key] = src[key];
+                }
+            }
         }
         return dst || src;
     }
 
     isSubclassOfQuantifiedProperty(classificationName: any) {
-      //TODO check children too
-      return !!_.find(LANGUAGE.EN.CLASSES[0].children[9].children[0].children, (qp: any) => {
-        return qp.name === classificationName;
-      });
+        //TODO check children too
+        return !!_.find(LANGUAGE.EN.CLASSES[0].children[9].children[0].children, (qp: any) => {
+            return qp.name === classificationName;
+        });
     }
 
     isNounValid(grammar: any) {
-        return grammar && !grammar.singular && grammar.plural || grammar.singular && (grammar.he || grammar.she || grammar.it);
+        return (
+            (grammar && !grammar.singular && grammar.plural) || (grammar.singular && (grammar.he || grammar.she || grammar.it))
+        );
     }
 
     isAdjValid(grammar: any) {
@@ -376,8 +360,7 @@ export class UtilsService {
     }
 
     isVerbValid(grammar: any) {
-        return grammar && !!grammar.todo && !!grammar.nowdoes && !!grammar.yesterdaydid
-            && !!grammar.hasdone && !!grammar.isdoing;
+        return grammar && !!grammar.todo && !!grammar.nowdoes && !!grammar.yesterdaydid && !!grammar.hasdone && !!grammar.isdoing;
     }
 
     isGrammarValid(grammar: any, type: any) {

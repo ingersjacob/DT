@@ -12,8 +12,8 @@ import { vsprintf } from '../lib/format';
 import { isUndefined, equals, isDefined } from '../lib/objects';
 
 /**
-     * Class that builds model from state machine raw data result
-     */
+ * Class that builds model from state machine raw data result
+ */
 
 export class ModelBuilder {
     tables: any;
@@ -62,12 +62,11 @@ export class ModelBuilder {
 
         this.result = {
             db: [],
-            language: []
+            language: [],
         };
     }
 
     processLanguage() {
-
         /**
          * Set classification to entity and add entity to classification tree
          * @param entity
@@ -75,8 +74,8 @@ export class ModelBuilder {
          * @param type
          */
         function buidClassificationParentBranch(entity: any, parentId: any, type: any) {
-            var parentEntity = entities[parentId];
-            var parentClassification: any = null;
+            const parentEntity = entities[parentId];
+            let parentClassification: any = null;
 
             if (!parentEntity) {
                 //there is no such parent, lets find it in the classification tree
@@ -86,7 +85,7 @@ export class ModelBuilder {
                     parentClassification.children = [];
                 }
 
-                var classf = new Classification(entity, parentClassification, type, entity.name);
+                const classf = new Classification(entity, parentClassification, type, entity.name);
 
                 parentClassification.children.push(classf);
 
@@ -95,43 +94,18 @@ export class ModelBuilder {
 
             _.forEach(parentEntity.classifications, (classification: any) => {
                 if (!classification.isEntityMySubclass(entity)) {
-
-                    var classf = new Classification(entity, classification, type, entity.name);
+                    const classf = new Classification(entity, classification, type, entity.name);
                     classification.children.push(classf);
                 }
-
             });
-
-        };
+        }
 
         var entities: any = {};
-        var simulateEntitiesIDs: any[] = [];
-        var terms: any = {};
-
-        /**
-         * Search relationship selection by starting a05 code
-         * @param relationships Array of complete relationships list between object and subject
-         * @param key relationship a05 code
-         */
-        function findRelationshipSelection(relationships: any, key: any) {
-            return _.find(relationships, (r: any) => {
-                return r.a05 && r.a05.indexOf(key) !== -1;
-            });
-        }
-
-        /**
-         * Search relationship selections by starting a05 code
-         * @param relationships Array of complete relationships list between object and subject
-         * @param key relationship a05 code
-         */
-        function findRelationshipSelections(relationships: any, key: any) {
-            return _.filter(relationships, (r: any) => {
-                return r.a05 && r.a05.indexOf(key) !== -1;
-            });
-        }
+        const simulateEntitiesIDs: any[] = [];
+        const terms: any = {};
 
         function isSimaulateEntity(id: any) {
-          return simulateEntitiesIDs.indexOf(id) >= 0;
+            return simulateEntitiesIDs.indexOf(id) >= 0;
         }
 
         function createVerbComplement(entity: any, phrase: any) {
@@ -139,7 +113,7 @@ export class ModelBuilder {
                 name: phrase.name,
                 text: vsprintf(phrase.text, [entity.terms[0].name]),
                 code: phrase.code,
-                alternatives: phrase.alternatives
+                alternatives: phrase.alternatives,
             };
         }
 
@@ -152,10 +126,10 @@ export class ModelBuilder {
          * @param frame
          */
         function createPhrase(entity: any, frame: any) {
-            var prepositions: any[] = [];
+            const prepositions: any[] = [];
 
             _.forEach(frame.prepositions, (prepositionCode: any) => {
-                var preposition = _.find(LANGUAGE.EN.PREPOSITIONS, { code: +prepositionCode });
+                const preposition = _.find(LANGUAGE.EN.PREPOSITIONS, { code: +prepositionCode });
                 prepositions.push(preposition?.name);
             });
 
@@ -163,7 +137,10 @@ export class ModelBuilder {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].name,
-                    text: vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].sorter(prepositions))
+                    text: vsprintf(
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].template,
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_ONE[0].sorter(prepositions),
+                    ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
             }
@@ -171,7 +148,10 @@ export class ModelBuilder {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].name,
-                    text: vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(prepositions))
+                    text: vsprintf(
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].template,
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].sorter(prepositions),
+                    ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
             }
@@ -179,7 +159,10 @@ export class ModelBuilder {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].name,
-                    text: vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(prepositions))
+                    text: vsprintf(
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].template,
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].sorter(prepositions),
+                    ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
             }
@@ -187,21 +170,27 @@ export class ModelBuilder {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].name,
-                    text: vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(prepositions))
+                    text: vsprintf(
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].template,
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].sorter(prepositions),
+                    ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
             }
             if (prepositions[0] && prepositions[1] && prepositions[2] && prepositions[3]) {
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].name,
-                    text: vsprintf(LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template, LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(prepositions))
+                    text: vsprintf(
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].template,
+                        LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].sorter(prepositions),
+                    ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
             }
 
             function processPrepositions(prepositions: any) {
                 return _.map(prepositions, (prpst: any) => {
-                    return {name: prpst};
+                    return { name: prpst };
                 });
             }
         }
@@ -228,8 +217,8 @@ export class ModelBuilder {
          * @returns {*}
          */
         function createCompoundTerm(dExt: any, type: any) {
-            var name = terms[dExt.firstTermId].name + ' '  + terms[dExt.dependentTermId].name;
-            var term = new Term(name, LANGUAGE.WORD_TYPE.NOUN);
+            const name = terms[dExt.firstTermId].name + ' ' + terms[dExt.dependentTermId].name;
+            const term = new Term(name, LANGUAGE.WORD_TYPE.NOUN);
             term.compoundType = type;
             term.type = LANGUAGE.WORD_TYPE.NOUN;
             term.addCompoundTerm(terms[dExt.firstTermId]);
@@ -240,54 +229,57 @@ export class ModelBuilder {
         // Creating compound terms by a05 keys
         _.forEach(this.dictionaryExtensions, (dExt: any) => {
             switch (dExt.type) {
-              case 'an1': {
-                terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN);
-                break;
-              }
-              case 'nn1': {
-                terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NOUN);
-                break;
-              }
-              case 'an2': {
-                terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NAME);
-                break;
-              }
-              case 'nn2': {
-                terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NAME_NOUN);
-                break;
-              }
-              case 'nn3': {
-                terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NAME);
-                break;
-              }
-              case 'ann1': {
-                var name = terms[dExt.firstTermId].name + ' '  + terms[dExt.dependentTermId].terms[0].name + ' ' + terms[dExt.dependentTermId].terms[1].name;
-                var term = new Term(name, LANGUAGE.WORD_TYPE.NOUN);
-                term.compoundType = LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN_NOUN;
-                term.type = LANGUAGE.WORD_TYPE.NOUN;
-                term.addCompoundTerm(terms[dExt.firstTermId]);
-                term.addCompoundTerm(terms[dExt.dependentTermId].terms[0]);
-                term.addCompoundTerm(terms[dExt.dependentTermId].terms[1]);
-                terms[dExt.termId] = term;
-                break;
-              }
-              default: {
-                throw 'no dictionary extension type ' + dExt.type + ' found';
-              }
+                case 'an1': {
+                    terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN);
+                    break;
+                }
+                case 'nn1': {
+                    terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NOUN);
+                    break;
+                }
+                case 'an2': {
+                    terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NAME);
+                    break;
+                }
+                case 'nn2': {
+                    terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NAME_NOUN);
+                    break;
+                }
+                case 'nn3': {
+                    terms[dExt.termId] = createCompoundTerm(dExt, LANGUAGE.COMPOUND_TERM_TYPE.NOUN_NAME);
+                    break;
+                }
+                case 'ann1': {
+                    const name =
+                        terms[dExt.firstTermId].name +
+                        ' ' +
+                        terms[dExt.dependentTermId].terms[0].name +
+                        ' ' +
+                        terms[dExt.dependentTermId].terms[1].name;
+                    const term = new Term(name, LANGUAGE.WORD_TYPE.NOUN);
+                    term.compoundType = LANGUAGE.COMPOUND_TERM_TYPE.ADJECTIVE_NOUN_NOUN;
+                    term.type = LANGUAGE.WORD_TYPE.NOUN;
+                    term.addCompoundTerm(terms[dExt.firstTermId]);
+                    term.addCompoundTerm(terms[dExt.dependentTermId].terms[0]);
+                    term.addCompoundTerm(terms[dExt.dependentTermId].terms[1]);
+                    terms[dExt.termId] = term;
+                    break;
+                }
+                default: {
+                    throw 'no dictionary extension type ' + dExt.type + ' found';
+                }
             }
         });
 
         // set up categories to terms
         _.forEach(this.categories, (category: any) => {
-
-            var term = terms[category.termId];
+            const term = terms[category.termId];
 
             if (isUndefined(term)) {
                 throw 'no term with id ' + category.termId + ' found for categories';
             }
 
             term.setType(category.type);
-
         });
 
         // set up terms to linked entities
@@ -297,9 +289,9 @@ export class ModelBuilder {
                 return;
             }
 
-            var entity = entities[image.entityId];
+            const entity = entities[image.entityId];
 
-            var term = terms[image.termId];
+            const term = terms[image.termId];
 
             if (isUndefined(term)) {
                 throw 'no term with id ' + image.termId + ' found for image : ' + image.entityId + ' to ' + image.termId;
@@ -312,34 +304,40 @@ export class ModelBuilder {
                 entity.type = term.type;
             }
             entity.terms.push(term);
-
         });
 
         // creating phrases by preposition a05 keys
         _.forEach(this.facts, (frame: any) => {
-            var entity = entities[frame.entityId];
+            const entity = entities[frame.entityId];
             //noun or adj
-            if (equals(frame.prepositionType, "0")) {
+            if (equals(frame.prepositionType, '0')) {
                 createPhrase(entity, frame);
                 return;
             }
             //verb who
-            if (frame.prepositionType && (frame.prepositionType.indexOf("np") !== -1 || frame.prepositionType.indexOf("ni") !== -1)) {
+            if (
+                frame.prepositionType &&
+                (frame.prepositionType.indexOf('np') !== -1 || frame.prepositionType.indexOf('ni') !== -1)
+            ) {
                 createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[0]);
                 createPhrase(entity, frame);
             }
             //verb whowhat
-            if (frame.prepositionType && frame.prepositionType.indexOf("na") !== -1 && frame.prepositionType.indexOf("naa") === -1) {
+            if (
+                frame.prepositionType &&
+                frame.prepositionType.indexOf('na') !== -1 &&
+                frame.prepositionType.indexOf('naa') === -1
+            ) {
                 createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[1]);
                 createPhrase(entity, frame);
             }
             //verb whowhatwho
-            if (frame.prepositionType && frame.prepositionType.indexOf("nd") !== -1) {
+            if (frame.prepositionType && frame.prepositionType.indexOf('nd') !== -1) {
                 createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[2]);
                 createPhrase(entity, frame);
             }
             //verb whowhatwho
-            if (frame.prepositionType && frame.prepositionType.indexOf("naa") !== -1) {
+            if (frame.prepositionType && frame.prepositionType.indexOf('naa') !== -1) {
                 createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[3]);
                 createPhrase(entity, frame);
             }
@@ -349,10 +347,10 @@ export class ModelBuilder {
         _.forEach(this.subtypes, (subtype: any) => {
             //case when created simulating images for compound terms
             if (isSimaulateEntity(subtype.entityId)) {
-              return;
+                return;
             }
 
-            var entity = entities[subtype.entityId];
+            const entity = entities[subtype.entityId];
 
             if (isUndefined(entity)) {
                 throw 'no entity with id ' + subtype.entityId + ' found for subtype';
@@ -365,9 +363,9 @@ export class ModelBuilder {
         _.forEach(this.instances, (instance: any) => {
             //case when created simulating images for compound terms
             if (isSimaulateEntity(instance.entityId)) {
-              return;
+                return;
             }
-            var entity = entities[instance.entityId];
+            const entity = entities[instance.entityId];
 
             if (isUndefined(entity)) {
                 throw 'no entity with id ' + instance.entityId + ' found for instance';
@@ -389,22 +387,21 @@ export class ModelBuilder {
             ModelManager.addEntityToTree(LANGUAGE.EN.CLASSES[0], entity, classification);
 
             */
-
         });
 
         // add syntax to terms
         _.forEach(this.syntax, (syntax: any) => {
-            var term = terms[syntax.termId];
+            const term = terms[syntax.termId];
 
             if (isUndefined(term)) {
                 throw 'no term with id ' + syntax.termId + ' found for syntax';
             }
 
             if (equals(term.type, LANGUAGE.WORD_TYPE.NOUN)) {
-                var singular = syntax.content[0];
-                var plural = syntax.content[1];
+                const singular = syntax.content[0];
+                const plural = syntax.content[1];
 
-                var he: any, she: any, it: any;
+                let he: any, she: any, it: any;
 
                 if (isDefined(syntax.content[2])) {
                     he = syntax.content[2].indexOf('h') !== -1;
@@ -414,30 +411,28 @@ export class ModelBuilder {
 
                 term.setNounGrammar(singular, plural, he, she, it);
             } else if (equals(term.type, LANGUAGE.WORD_TYPE.VERB)) {
-                var todo = syntax.content[0];
-                var nowdoes = syntax.content[1];
-                var yesterdaydid = syntax.content[2];
-                var hasdone = syntax.content[3];
-                var isdoing = syntax.content[4];
+                const todo = syntax.content[0];
+                const nowdoes = syntax.content[1];
+                const yesterdaydid = syntax.content[2];
+                const hasdone = syntax.content[3];
+                const isdoing = syntax.content[4];
 
                 term.setVerbGrammar(todo, nowdoes, yesterdaydid, hasdone, isdoing);
-
             } else if (equals(term.type, LANGUAGE.WORD_TYPE.ADJECTIVE)) {
-                var base = syntax.content[0];
-                var comparative = syntax.content[1];
-                var superlative = syntax.content[2];
+                const base = syntax.content[0];
+                const comparative = syntax.content[1];
+                const superlative = syntax.content[2];
                 term.setAdjectiveGrammar(base, comparative, superlative);
             } else if (equals(term.type, LANGUAGE.WORD_TYPE.PROPER_NAME)) {
                 //skip
             } else {
-              throw 'Not implemented yet for ' + term.type;
+                throw 'Not implemented yet for ' + term.type;
             }
-
         });
 
         // add sqls to entity and convert sql to dbcommand
         _.forEach(this.sqls, (sql: any) => {
-            var entity = entities[sql.entityId];
+            const entity = entities[sql.entityId];
 
             if (isUndefined(entity)) {
                 throw 'no entity with id ' + sql.entityId + ' found for sql';
@@ -445,7 +440,7 @@ export class ModelBuilder {
 
             entity.sql = sql.sql;
 
-            var converter = new SQLToPrologConverter(sql.sql);
+            const converter = new SQLToPrologConverter(sql.sql);
 
             try {
                 converter.process();
@@ -457,9 +452,9 @@ export class ModelBuilder {
 
         // add constituents to entities
         _.forEach(this.constituents, (constituent: any) => {
-            var entity = entities[constituent.entityId];
+            const entity = entities[constituent.entityId];
             _.forEach(constituent.constituents, (cons: any) => {
-                var contit = entities[cons];
+                const contit = entities[cons];
 
                 if (!contit) {
                     throw 'no constituent with id ' + cons + ' found for entity ' + constituent.entityId;
@@ -472,42 +467,40 @@ export class ModelBuilder {
 
         // add unitsOfMeasure to entities
         _.forEach(this.unitsOfMeasure, (unitOfMeasure: any) => {
-          var entity = entities[unitOfMeasure.entityId];
-          if (isUndefined(entity)) {
-            throw 'no entity with id ' + unitOfMeasure.entityId + ' found for unit of measure';
-          }
+            const entity = entities[unitOfMeasure.entityId];
+            if (isUndefined(entity)) {
+                throw 'no entity with id ' + unitOfMeasure.entityId + ' found for unit of measure';
+            }
 
-          entity.unitOfMeasure = unitOfMeasure.uom;
+            entity.unitOfMeasure = unitOfMeasure.uom;
         });
 
         // add relationships to entities
-        var relationships = this.relationships;
+        const relationships = this.relationships;
         _.forEach(relationships, (rel: any) => {
             if (!rel) {
                 return;
             }
 
-            var object = entities[rel.firstEntityId];
-            var subject = entities[rel.secondEntityId];
-            var list = relationshipService.initBlocks(object, subject).toJS();
-            var selection = _.find(list, (r: any) => {
+            const object = entities[rel.firstEntityId];
+            const subject = entities[rel.secondEntityId];
+            const list = relationshipService.initBlocks(object, subject).toJS();
+            const selection = _.find(list, (r: any) => {
                 return r.a05 && r.a05.indexOf(rel.key) !== -1;
             });
 
             modelManager.initRelationships(object, subject, [selection]);
-
         });
 
         // add disjoints to entities
         _.forEach(this.disjoints, (disjoint: any) => {
-            var entity = entities[disjoint.firstEntityId];
-            var disjointEntity = entities[disjoint.secondEntityId];
+            const entity = entities[disjoint.firstEntityId];
+            const disjointEntity = entities[disjoint.secondEntityId];
 
-            entity.addDisjoint(disjointEntity)
+            entity.addDisjoint(disjointEntity);
         });
 
         this.result.language = _.values(entities);
-
     }
 
     process() {
@@ -519,26 +512,25 @@ export class ModelBuilder {
 
         //processing database model
         _.forEach(this.tables, (t: any) => {
+            const table = new Table(t.name, [], t.creator);
 
-            var table = new Table(t.name, [], t.creator);
-
-            var res = _.filter(this.columns, (column: any) => {
+            const res = _.filter(this.columns, (column: any) => {
                 return t.name === column.table && t.creator === column.creator;
             });
 
             _.forEach(res, (c: any) => {
-                var column = new Column(c.name, c.type.trim(), handleLength(c.length), c.caseConversion);
+                const column = new Column(c.name, c.type.trim(), handleLength(c.length), c.caseConversion);
 
                 _.forEach(this.keys, (key: any) => {
-                    if (key.table === table.name && key.creator === table.creator && key.columns.indexOf(column.name) > -1 ) {
+                    if (key.table === table.name && key.creator === table.creator && key.columns.indexOf(column.name) > -1) {
                         column.isKey = true;
                     }
                 });
 
                 _.forEach(this.excludeColumns, (ec: any) => {
-                   if (ec.table === table.name && ec.creator === table.creator && ec.name === column.name) {
-                       column.excluded = true;
-                   }
+                    if (ec.table === table.name && ec.creator === table.creator && ec.name === column.name) {
+                        column.excluded = true;
+                    }
                 });
 
                 table.columns.push(column);

@@ -23,7 +23,6 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
         this.linkContext = linkContext;
 
         this.init();
-
     }
 
     refresh() {
@@ -33,7 +32,7 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
         this.self.selectAll('.eshp_' + LANGUAGE.WORD_TYPE.ADJECTIVE).attr('visibility', 'hidden');
         this.self.selectAll('.eshp_' + LANGUAGE.WORD_TYPE.PROPER_NAME).attr('visibility', 'hidden');
         this.self.selectAll('.eshp_other').attr('visibility', 'hidden');
-        var thiz = this.entity;
+        const thiz = this.entity;
         this.width = 100;
         this.height = 100;
         if (!thiz.terms || thiz.terms.length === 0) {
@@ -48,20 +47,19 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
         } else if (this.entity.isProperName()) {
             this.self.selectAll('.eshp_' + LANGUAGE.WORD_TYPE.PROPER_NAME).attr('visibility', 'visible');
         } else {
-            throw 'Got term with no type!'
+            throw 'Got term with no type!';
         }
         this.self.select('text').text(thiz.name).attr('x', 0).attr('y', 0).style('text-anchor', 'middle');
     }
 
     createShape(x: any, y: any, drag: any) {
-        var newg = this.context.append('g');
+        const newg = this.context.append('g');
 
         drag.on('start', (_event: any, d: any) => {
             this.onEntitySelected(d);
         });
 
-        newg.attr('transform', 'translate(' + x + ',' + y + ')')
-            .call(drag);
+        newg.attr('transform', 'translate(' + x + ',' + y + ')').call(drag);
 
         newg.data([{ x: x, y: y }]);
 
@@ -114,7 +112,7 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
             event.stopPropagation();
         });
 
-        var text = newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '20px');
+        newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '20px');
 
         // The shape is chosen once the element is in place.
         setTimeout(() => this.refresh());
@@ -127,32 +125,32 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
     }
 
     isInside(external: any) {
-        var x = external.x;
-        var y = external.y;
+        const x = external.x;
+        const y = external.y;
 
-        var width = external.width;
-        var height = external.height;
+        const width = external.width;
+        const height = external.height;
 
-        var thisX = this.self.datum().x;
-        var thisY = this.self.datum().y;
+        const thisX = this.self.datum().x;
+        const thisY = this.self.datum().y;
 
-        var thisWidth = this.width;
-        var thisHeight = this.height;
+        const thisWidth = this.width;
+        const thisHeight = this.height;
 
-        
-        var collisionByX = (x >= thisX && x - width / 2 <= thisX + thisWidth / 2) || (x <= thisX && x + width / 2 >= thisX - thisWidth / 2);
+        const collisionByX =
+            (x >= thisX && x - width / 2 <= thisX + thisWidth / 2) || (x <= thisX && x + width / 2 >= thisX - thisWidth / 2);
 
-        var collisionByY = (y >= thisY && y - height / 2 <= thisY + thisHeight / 2) || (y <= thisY && y + height / 2 >= thisY - thisHeight / 2);
+        const collisionByY =
+            (y >= thisY && y - height / 2 <= thisY + thisHeight / 2) || (y <= thisY && y + height / 2 >= thisY - thisHeight / 2);
 
         return collisionByX && collisionByY;
-
     }
 
     updateConnections() {
         _.forEach(this.connections, (connection: any) => {
-            var object = connection.object;
-            var subject = connection.subject;
-            var link = connection.link;
+            const object = connection.object;
+            const subject = connection.subject;
+            const link = connection.link;
 
             link.attr('x1', object.self.datum().x).attr('y1', object.self.datum().y);
             link.attr('x2', subject.self.datum().x).attr('y2', subject.self.datum().y);
@@ -168,8 +166,7 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
             return;
         }
 
-        var line = this.linkContext
-            .append('line');
+        const line = this.linkContext.append('line');
 
         line.attr('x1', this.self.datum().x)
             .attr('y1', this.self.datum().y)
@@ -179,14 +176,14 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
             .attr('stroke-width', 4);
 
         line.on('dblclick', (event: any) => {
-            emit(CONSTANTS.APP.EVENT.CONNECTION_SELECTED, { object: this, subject: entityWrapper});
+            emit(CONSTANTS.APP.EVENT.CONNECTION_SELECTED, { object: this, subject: entityWrapper });
             event.stopPropagation();
         });
 
         var connection: any = {
             object: this,
             subject: entityWrapper,
-            link: line
+            link: line,
         };
 
         this.connections.push(connection);
@@ -194,21 +191,19 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
     }
 
     addConnectionParent(object: any, link: any) {
-        var connection: any = {
+        const connection: any = {
             object: object,
             subject: this,
             link: link,
-            isReverce: true
+            isReverce: true,
         };
         this.connections.push(connection);
     }
 
-
-
     markSelected(isCreatedManually: any) {
         if (isCreatedManually) {
             this.self.classed('selected', true);
-            var indicatedEntity = modelManager.getIndicatedEntity();
+            const indicatedEntity = modelManager.getIndicatedEntity();
             if (indicatedEntity) {
                 indicatedEntity.self.classed('selected', false);
             }
@@ -216,13 +211,12 @@ export class ConceptualModelDrawableEntity extends AbstractDrawableEntity {
         }
     }
 
-
     onEntitySelected(d: any) {
         d.startX = d.x;
         d.startY = d.y;
-        var indicatedEntity = modelManager.getIndicatedEntity();
+        const indicatedEntity = modelManager.getIndicatedEntity();
 
-        if(this === indicatedEntity) {
+        if (this === indicatedEntity) {
             return;
         }
 

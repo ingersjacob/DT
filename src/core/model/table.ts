@@ -1,9 +1,9 @@
 /**
-     *  Class that represents a table in a database.
-     *  @name - A name of the table. A string.
-     *  @columns - a list of columns, instances of Column class.
-     *
-     */
+ *  Class that represents a table in a database.
+ *  @name - A name of the table. A string.
+ *  @columns - a list of columns, instances of Column class.
+ *
+ */
 
 export class Table {
     name: any;
