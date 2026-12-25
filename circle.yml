@@ -1,8 +1,0 @@
-dependencies:
-  pre:
-    - npm install -g gulp
-
-test:
-  override:
-    - bower install
-    - gulp test

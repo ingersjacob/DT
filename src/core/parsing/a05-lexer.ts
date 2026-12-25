@@ -1,0 +1,57 @@
+import { AbstractLexer } from './abstract-lexer';
+
+/**
+ * Shows if a loop is going on
+ * @type {boolean}
+ */
+var looping = false;
+
+/**
+ * Shows if the loop has iterated for the first time
+ * @type {boolean}
+ */
+var looped = false;
+
+export class A05Lexer extends AbstractLexer {
+    constructor(sequence: any) {
+
+        super(sequence);
+
+    }
+
+    isSpecial(char: any) {
+
+        return char === '(' || char === ')' || char === ',' || char === ';' ||
+               char === '$' || char === '.' || char === '[' || char === ']' ;
+
+    }
+
+    isLoop(char: any) {
+        const tmp = (char === '$') !== looping;
+
+        if (tmp && !looping) {
+            looped = false;
+        }
+
+        return looping = tmp;
+    }
+
+    doLoop(char: any) {
+        if (!looped) {
+            looped = true;
+            this.buffer.push(char);
+            this.flushBuffer();
+        } else {
+            this.buffer.push(char);
+
+        }
+    }
+
+    isSpecialCase(char: any) {
+        return this.isInWordMode && char === '.';
+    }
+
+    doSpecialCase(char: any) {
+        this.buffer.push(char);
+    }
+}
