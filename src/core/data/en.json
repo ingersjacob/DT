@@ -110,6 +110,8 @@
     "DIRECTIVE_ENTITY_SUMMARY_DEFINED_SQL_LABEL": "Defined sql",
 
     "DIRECTIVE_ENTITY_SQL_TITLE": "Verify or change SQL statement",
+    "SAVE_FAILED_TITLE": "Not saved",
+    "SAVE_FAILED_MESSAGE": "The project could not be saved and no file was created. Your changes are still open here.",
     "DIRECTIVE_ENTITY_SQL_SUCCESSFULLY_SAVED_TITLE": "Saved",
     "DIRECTIVE_ENTITY_SQL_SUCCESSFULLY_SAVED": "Successfully finished",
 

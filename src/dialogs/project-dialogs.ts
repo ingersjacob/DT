@@ -51,8 +51,12 @@ export class SaveAsDialog {
     constructor(private close: Close) {}
 
     onSavePressed() {
+        const previous = modelManager.getFileName();
         modelManager.setFileName(this.filename);
-        utilsService.saveToFile(this.filename);
+        if (utilsService.saveToFile(this.filename) === false) {
+            modelManager.setFileName(previous);
+            return;
+        }
         this.close();
     }
 

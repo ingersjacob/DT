@@ -2,6 +2,7 @@ import { ports } from '../ports';
 import { CONSTANTS } from '../data/constants';
 import { modelManager } from './model-manager';
 import { A05Builder } from '../parsing/a05-builder';
+import { t } from '../i18n';
 import { LANGUAGE } from '../data/language';
 import * as _ from '../lib/collections';
 import { isDefined, equals, isUndefined, isArray, isObject } from '../lib/objects';
@@ -29,9 +30,21 @@ export class UtilsService {
     }
 
     /**
-     *   Converts model to a A05 string and saves it to a file.
+     *   Converts model to a A05 string and saves it to a file. Shows a message and returns false if that fails.
      */
-    saveToFile(filename: any) {
+    saveToFile(filename: any): boolean {
+        try {
+            this.writeFile(filename);
+            return true;
+        } catch (error) {
+            console.error(error);
+            const reason = error instanceof Error ? error.message : String(error);
+            ports.notifyError(t('SAVE_FAILED_MESSAGE') + ' (' + reason + ')', t('SAVE_FAILED_TITLE'));
+            return false;
+        }
+    }
+
+    private writeFile(filename: any) {
         const dbModel = modelManager.getDBModel();
         const languageModel = modelManager.getLanguageModel();
         const entitiesModel = { languageModel, relationships: modelManager.getRelationships() };

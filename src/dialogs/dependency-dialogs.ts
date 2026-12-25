@@ -108,6 +108,8 @@ export class DefineDependencyDialog {
 export class DefineEntityDependencyDialog {
     relationships: any[];
     selections: any[] = [];
+    /** Relationships from the file that have no phrase to show. They stay unless the connection is deleted. */
+    private unrecognised: any[];
     isDeleteEnabled: boolean;
     isOkButtonDisabled = false;
 
@@ -118,6 +120,10 @@ export class DefineEntityDependencyDialog {
     ) {
         const existing = modelManager.findRelationshipsForConnection(object, subject);
         this.isDeleteEnabled = existing.length > 0;
+
+        this.unrecognised = existing.flatMap((connection: any) =>
+            (connection.selections ?? []).filter((selection: any) => selection.isUnrecognised),
+        );
 
         this.relationships = relationshipService.initBlocks(object, subject).toJS();
         if (this.relationships.length === 0) {
@@ -130,6 +136,7 @@ export class DefineEntityDependencyDialog {
                 for (const selection of connection.selections ?? []) {
                     if (relationship.text === selection.text) {
                         relationship.selected = true;
+                        relationship.loaded = selection.loaded;
                         this.selections.push(relationship);
                     }
                 }
@@ -152,14 +159,19 @@ export class DefineEntityDependencyDialog {
     }
 
     onOkPressed() {
-        const selections = this.selections.map(({ text, a05, type, swap, prepositions }) => ({
+        const selections = this.selections.map(({ text, a05, type, swap, prepositions, loaded }) => ({
             text,
             a05,
             type,
             swap,
             prepositions,
+            ...(loaded && { loaded }),
         }));
-        emit(CONSTANTS.APP.EVENT.CONNECTION_UPDATED, { object: this.object, subject: this.subject, selections });
+        emit(CONSTANTS.APP.EVENT.CONNECTION_UPDATED, {
+            object: this.object,
+            subject: this.subject,
+            selections: [...selections, ...this.unrecognised],
+        });
         this.close();
     }
 

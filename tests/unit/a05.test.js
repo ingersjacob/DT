@@ -34,7 +34,7 @@
             expect(e1.unitOfMeasure).toBeUndefined();
             expect(e1.terms).toEqual([{name: 'gadget', type: 'noun', nounGrammar: {singular: 'gadget', plural: 'gadgets', he: false, she: false, it: true}, verbGrammar: {}, adjectiveGrammar: {}, terms: [], compoundType: null}]);
             expect(e1.verbComplement).toBeUndefined();
-            expect(e1.phrase).toEqual({name: 'a', text: 'for something'});
+            expect(e1.phrase).toEqual({name: 'a', text: 'for something', prepositions: 'for something'});
             expect(e1.prepositions).toEqual([{name: 'for'}]);
             expect(e1.sql).toBeUndefined();
             expect(e1.type).toEqual('noun');

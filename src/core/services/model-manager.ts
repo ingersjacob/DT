@@ -372,7 +372,15 @@ export class ModelManager {
         });
 
         if (relationship) {
-            relationship.selections = _.uniq(_.union(selections, relationship.selections), 'text');
+            const existing = relationship.selections;
+            relationship.selections = _.uniq(_.union(selections, existing), 'text');
+            // several statements of a file can belong to the same phrase
+            _.forEach(relationship.selections, (selection: any) => {
+                const same = _.find(existing, (other: any) => other !== selection && other?.text === selection?.text);
+                if (same?.loaded) {
+                    selection.loaded = _.union(same.loaded, selection.loaded);
+                }
+            });
         } else {
             relationship = {
                 objectEntity: objectEntity,

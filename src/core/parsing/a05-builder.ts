@@ -20,7 +20,8 @@ const getNameFromClassification = (classification: any) => {
  */
 const getVerSyntaxCode = (verbComplement: any, phrase: any) => {
     const index = !phrase ? 0 : phrase.name.indexOf('+') === -1 ? 1 : 2;
-    return verbComplement.code[index];
+    // not every combination in a file has its own code, so keep the one that was loaded
+    return verbComplement.loadedCode ?? verbComplement.code[index];
 };
 
 /**
@@ -92,6 +93,12 @@ function findPrepositionByNameHandler(name: any) {
  * @returns {*}
  */
 function createConnectionA05(connection: any, relationship: any, entitiesMap: any) {
+    if (connection.loaded) {
+        return _.map(connection.loaded, ({ template, from, to }: any) => {
+            return vsprintf(template, [entitiesMap[from.name], entitiesMap[to.name]]);
+        });
+    }
+
     const object = relationship.objectEntity;
     const subject = relationship.subjectEntity;
 

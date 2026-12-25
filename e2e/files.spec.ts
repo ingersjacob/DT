@@ -36,6 +36,26 @@ test('opens a language model and saves it again unchanged', async ({ app }) => {
     expect(body(content)).toBe(body(MODEL));
 });
 
+test('saves an opened file with phrases and with relationships the app has no phrase for', async ({ app }) => {
+    const added = ['frame($e1$,[$0$,22,0,24,0]).', 'lp(_00D4,$e1$,$e2$).', 'possesses($e2$,$e1$).'];
+    const second = `category($t2$,$noun$).
+description($e2$,$band$).
+image($e2$,$t2$).
+subtype($e2$,$person$).
+syntax($t2$,[$band$,$bands$,$i$]).
+term($t2$,$band$).`;
+    await app.menu('Mode', 'Language');
+    await app.open('music.a05', MODEL.replace('job_step', [second, ...added, 'job_step'].join('\n')));
+
+    // twice, as the saved file must open and save as well
+    for (const name of ['first', 'second']) {
+        const { content } = await app.saveAs(name);
+        for (const line of added) expect(content).toContain(line);
+        await app.open(`${name}.a05`, content);
+        await expect(app.entities).toHaveCount(2);
+    }
+});
+
 test.describe('files that cannot be read', () => {
     test.use({ allowedErrors: [/token|not found/i] });
 

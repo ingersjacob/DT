@@ -72,14 +72,14 @@ describe('modes', () => {
 
 describe('saving', () => {
     it('asks for a name when the project has none', () => {
-        const saveToFile = vi.spyOn(utilsService, 'saveToFile').mockImplementation(() => {});
+        const saveToFile = vi.spyOn(utilsService, 'saveToFile').mockImplementation(() => true);
         customizer.save();
         expect(getDialogs().map((dialog) => dialog.kind)).toEqual(['saveAs']);
         expect(saveToFile).not.toHaveBeenCalled();
     });
 
     it('saves directly when the project has a name', () => {
-        const saveToFile = vi.spyOn(utilsService, 'saveToFile').mockImplementation(() => {});
+        const saveToFile = vi.spyOn(utilsService, 'saveToFile').mockImplementation(() => true);
         modelManager.setFileName('somefile');
         customizer.save();
         expect(getDialogs()).toEqual([]);

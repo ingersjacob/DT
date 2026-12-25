@@ -7,3 +7,6 @@ phrases in order, exported `.a05` text and SQL conversions, including which inpu
 `record.js` is the recorder shared by both. The expected results came from the old app itself (git tag `legacy-angularjs`), so do not
 regenerate them from the new code. If you change behaviour on purpose, such as fixing an item in `KNOWN_ISSUES.md`,
 edit only the affected results.
+
+Changed on purpose so far: `parsed`, `language`, `rel`, `saved` and `savedPatched` of `padded/NMUSIC02`, `padded/TPASEMC` and
+`fixture/RELATIONSHIP_DEPEND_ON_SYNTAX`, when saving opened files was fixed.

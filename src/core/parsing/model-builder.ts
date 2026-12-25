@@ -108,8 +108,9 @@ export class ModelBuilder {
             return simulateEntitiesIDs.indexOf(id) >= 0;
         }
 
-        function createVerbComplement(entity: any, phrase: any) {
+        function createVerbComplement(entity: any, phrase: any, loadedCode: any) {
             entity.verbComplement = {
+                loadedCode,
                 name: phrase.name,
                 text: vsprintf(phrase.text, [entity.terms[0].name]),
                 code: phrase.code,
@@ -143,8 +144,7 @@ export class ModelBuilder {
                     ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
-            }
-            if (prepositions[0] && !prepositions[1] && prepositions[2] && !prepositions[3]) {
+            } else if (prepositions[0] && !prepositions[1] && prepositions[2] && !prepositions[3]) {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[0].name,
@@ -154,8 +154,7 @@ export class ModelBuilder {
                     ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
-            }
-            if (prepositions[0] && prepositions[1] && !prepositions[2] && !prepositions[3]) {
+            } else if (prepositions[0] && prepositions[1] && !prepositions[2] && !prepositions[3]) {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_TWO[1].name,
@@ -165,8 +164,7 @@ export class ModelBuilder {
                     ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
-            }
-            if (prepositions[0] && prepositions[1] && prepositions[2] && !prepositions[3]) {
+            } else if (prepositions[0] && prepositions[1] && prepositions[2] && !prepositions[3]) {
                 _.pull(prepositions, undefined);
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_THREE[0].name,
@@ -176,8 +174,7 @@ export class ModelBuilder {
                     ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
-            }
-            if (prepositions[0] && prepositions[1] && prepositions[2] && prepositions[3]) {
+            } else if (prepositions[0] && prepositions[1] && prepositions[2] && prepositions[3]) {
                 entity.phrase = {
                     name: LANGUAGE.PHRASE_COMBINATIONS.FOR_FOUR[0].name,
                     text: vsprintf(
@@ -186,6 +183,11 @@ export class ModelBuilder {
                     ),
                 };
                 entity.prepositions = processPrepositions(prepositions);
+            }
+
+            // saving reads the prepositions from here
+            if (entity.phrase) {
+                entity.phrase.prepositions = entity.phrase.text;
             }
 
             function processPrepositions(prepositions: any) {
@@ -319,7 +321,7 @@ export class ModelBuilder {
                 frame.prepositionType &&
                 (frame.prepositionType.indexOf('np') !== -1 || frame.prepositionType.indexOf('ni') !== -1)
             ) {
-                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[0]);
+                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[0], frame.prepositionType);
                 createPhrase(entity, frame);
             }
             //verb whowhat
@@ -328,17 +330,17 @@ export class ModelBuilder {
                 frame.prepositionType.indexOf('na') !== -1 &&
                 frame.prepositionType.indexOf('naa') === -1
             ) {
-                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[1]);
+                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[1], frame.prepositionType);
                 createPhrase(entity, frame);
             }
             //verb whowhatwho
             if (frame.prepositionType && frame.prepositionType.indexOf('nd') !== -1) {
-                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[2]);
+                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[2], frame.prepositionType);
                 createPhrase(entity, frame);
             }
             //verb whowhatwho
             if (frame.prepositionType && frame.prepositionType.indexOf('naa') !== -1) {
-                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[3]);
+                createVerbComplement(entity, LANGUAGE.EN.VERB_PHRASES[3], frame.prepositionType);
                 createPhrase(entity, frame);
             }
         });
@@ -475,6 +477,33 @@ export class ModelBuilder {
             entity.unitOfMeasure = unitOfMeasure.uom;
         });
 
+        function hasPreposition(selection: any, code: any) {
+            return (
+                isUndefined(code) ||
+                !!_.find(LANGUAGE.EN.PREPOSITIONS, (preposition: any) => {
+                    return preposition.code === +code && selection.prepositions?.includes(preposition.name);
+                })
+            );
+        }
+
+        /**
+         * Remember the statement exactly as it is in the file, so that saving writes the same one back.
+         * A relationship without a matching phrase is kept too: it is not offered in the dialog, but it is not lost.
+         */
+        function withLoadedStatement(selection: any, rel: any, object: any, subject: any) {
+            const isAttribute = isDefined(rel.prepositionCode);
+            const start = isAttribute ? 'attribute(' + rel.prepositionCode + ',' : rel.key + (rel.key.includes('(') ? ',' : '(');
+            const template = start + '$%s$,$%s$)';
+            return {
+                ...(selection ?? {
+                    text: vsprintf(template, [object.name, subject.name]),
+                    type: isAttribute ? LANGUAGE.RELATIONSHIP_TYPE.SYNTAX : undefined,
+                    isUnrecognised: true,
+                }),
+                loaded: [{ template, from: object, to: subject }],
+            };
+        }
+
         // add relationships to entities
         const relationships = this.relationships;
         _.forEach(relationships, (rel: any) => {
@@ -486,10 +515,10 @@ export class ModelBuilder {
             const subject = entities[rel.secondEntityId];
             const list = relationshipService.initBlocks(object, subject).toJS();
             const selection = _.find(list, (r: any) => {
-                return r.a05 && r.a05.indexOf(rel.key) !== -1;
+                return r.a05 && r.a05.indexOf(rel.key) !== -1 && hasPreposition(r, rel.prepositionCode);
             });
 
-            modelManager.initRelationships(object, subject, [selection]);
+            modelManager.initRelationships(object, subject, [withLoadedStatement(selection, rel, object, subject)]);
         });
 
         // add disjoints to entities

@@ -1235,7 +1235,7 @@ export class A05Parser extends AbstractStateMachine {
             //attribute
             { SYMBOL: A.ATTRIBUTE, STATE: S.INIT, TOSTATE: S.ATTRIBUTE_START, CALLBACK: undefined },
             { SYMBOL: A.LB, STATE: S.ATTRIBUTE_START, TOSTATE: S.ATTRIBUTE_DEF, CALLBACK: undefined },
-            { SYMBOL: A.WORD, STATE: S.ATTRIBUTE_DEF, TOSTATE: S.ATTRIBUTE_DEF_END, CALLBACK: undefined },
+            { SYMBOL: A.WORD, STATE: S.ATTRIBUTE_DEF, TOSTATE: S.ATTRIBUTE_DEF_END, CALLBACK: this.addToBuffer },
             { SYMBOL: A.COMMA, STATE: S.ATTRIBUTE_DEF_END, TOSTATE: S.ATTRIBUTE_REL_F_START, CALLBACK: undefined },
             { SYMBOL: A.DOLLAR, STATE: S.ATTRIBUTE_REL_F_START, TOSTATE: S.ATTRIBUTE_REL_F_DEF, CALLBACK: undefined },
             { SYMBOL: A.WORD, STATE: S.ATTRIBUTE_REL_F_DEF, TOSTATE: S.ATTRIBUTE_REL_F_END, CALLBACK: this.addToBuffer },
@@ -1831,6 +1831,8 @@ export class A05Parser extends AbstractStateMachine {
 
     commitAttribute(thiz: any) {
         addRelationship(thiz, 'attribute');
+        // the preposition was read before the two entities
+        thiz.result.relationships.at(-1).prepositionCode = thiz.buffer.pop();
     }
 
     commitPossesses(thiz: any) {

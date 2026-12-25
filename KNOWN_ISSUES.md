@@ -1,15 +1,16 @@
 # Known issues
 
-These problems come from the old AngularJS app. They were kept on purpose, so that moving to the new version did not change any behaviour.
+These problems come from the old AngularJS app. They were kept on purpose, so that moving to the new version did not change any behaviour, except for those
+under "Fixed".
 Fixing one is a decision about how the app should work. Update `tests/reference/expected.json` where a fix changes the result.
 
 ## Seen in the old app
 
 Most important first.
 
-1. **An opened file often cannot be saved.** If the file has an entity with a syntax phrase, saving stops. The same happens if it has a
-   relationship that the app does not recognise. No file is created and no message is shown; the error is only in the browser console.
-   (`src/core/parsing/a05-builder.ts`: loaded phrases lack `prepositions`, and unknown relationships are stored as `[undefined]`.)
+1. **Connecting two entities in the opposite direction replaces their relationships.** If A and B are already connected and you drag B onto A,
+   the dialog shows nothing as selected. Pressing Ok removes the existing relationships, and the new ones are saved the wrong way round.
+   (`findRelationshipsForConnection` and `updateRelationship` in `src/core/services/model-manager.ts`; checked in the new code only.)
 2. **None of the sample files in `docs/` can be opened.** Data types must be written with exactly eight characters, such as `$INTEGER $`,
    as the app itself writes them. The samples have `$INTEGER$`. A message is shown.
 3. **After correcting the data types, three of the four samples still fail.** `SIMPLE` has a unit of measure with a scale factor the parser does
@@ -33,6 +34,16 @@ These follow from the code, which was ported as it was, but were not tried in th
 - The class `volume` is looked up at the wrong place in the class list (`NAME_TO_CLASS_LOOKUP` in `src/core/data/language.ts`).
 - The error "TO : Column … is not found" can name the wrong column and table.
 - Editing an existing join between tables also marks it as an inclusion.
+
+- A frame with a combination of prepositions that the app cannot show, such as `22,0,24,2`, is dropped when the file is opened and saved.
+
+## Fixed
+
+- **Opened files can be saved.** Files with a syntax phrase, or with a relationship that has no phrase in the app, could not be saved and no message
+  was shown. Relationships from a file are now written back exactly as they were, unless they are changed in the app. Those without a phrase are not
+  listed in the relationship dialog, and stay until the connection is deleted.
+- **If saving fails for another reason, a message is shown** and Save as stays open.
+- **"for something with something" is no longer read as "for / with something"** when a file is opened.
 
 ## What is different from the old app
 
