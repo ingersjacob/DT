@@ -1,0 +1,57 @@
+import { expect, sample, test } from './app';
+
+const MODEL = `workunit($Customization Tool Work Unit$).
+version($1.0$,$English$).
+schema($music$).
+category($t1$,$noun$).
+description($e1$,$singer$).
+image($e1$,$t1$).
+subtype($e1$,$person$).
+syntax($t1$,[$singer$,$singers$,$h$]).
+term($t1$,$singer$).
+job_step(1).
+create($$,$2026-01-02$,$10.20$).
+abstract($$).
+dev_level($11.4$).
+`;
+
+test('opens a database model and saves the same tables', async ({ app }) => {
+    await app.open('NMUSIC02_DB_ONLY.A05', sample('NMUSIC02_DB_ONLY'));
+    await expect(app.page).toHaveTitle('Web Customizer : NMUSIC02_DB_ONLY.A05');
+    const count = await app.tables.count();
+    expect(count).toBeGreaterThan(5);
+
+    const { content } = await app.saveAs('copy');
+    await app.open('copy.a05', content);
+    await expect(app.tables).toHaveCount(count);
+});
+
+test('opens a language model and saves it again unchanged', async ({ app }) => {
+    await app.menu('Mode', 'Language');
+    await app.open('music.a05', MODEL);
+    await expect(app.entities).toHaveText(['singer']);
+
+    const { content } = await app.saveAs('music');
+    const body = (text: string) => text.replace(/^\uFEFF/, '').split('job_step')[0];
+    expect(body(content)).toBe(body(MODEL));
+});
+
+test.describe('files that cannot be read', () => {
+    test.use({ allowedErrors: [/token|not found/i] });
+
+    // Known issues: these must keep failing with a message, not silently.
+    for (const [name, padded] of [
+        ['SIMPLE', false],
+        ['NMUSIC02', false],
+        ['NMUSIC02_DB_ONLY', false],
+        ['TPASEMC', false],
+        ['SIMPLE', true],
+        ['NMUSIC02', true],
+        ['TPASEMC', true],
+    ] as const) {
+        test(`shows why ${name} fails to open${padded ? ' even with padded data types' : ''}`, async ({ app }) => {
+            await app.open(`${name}.A05`, sample(name, { padded }));
+            await expect(app.page.getByRole('status')).not.toBeEmpty();
+        });
+    }
+});

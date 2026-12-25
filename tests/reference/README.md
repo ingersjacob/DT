@@ -1,0 +1,9 @@
+# Comparison with the old app
+
+`expected.json` holds what the old AngularJS app produced for every input in `corpus.json`: tokens, parsed data, the models, relationship
+phrases in order, exported `.a05` text and SQL conversions, including which inputs failed and with what error.
+`reference.test.ts` runs the same steps on the new code, with the clock fixed, and expects identical results.
+
+`record.js` is the recorder shared by both. The expected results came from the old app itself (git tag `legacy-angularjs`), so do not
+regenerate them from the new code. If you change behaviour on purpose, such as fixing an item in `KNOWN_ISSUES.md`,
+edit only the affected results.
