@@ -9,7 +9,7 @@ import { saveTextFile } from './save-text-file';
 
 connectPorts({
     notifyError: (message, title) => showToast('danger', message, title),
-    notifyWarning: (message, title) => showToast('warning', message, title),
+    notifyWarning: (message, title, stay) => showToast('warning', message, title, stay),
     notifySuccess: (message, title) => showToast('success', message, title),
     confirm: confirmDialog,
     saveTextFile,

@@ -1,3 +1,4 @@
+import { t } from '../core/i18n';
 import { getToasts, removeToast } from '../dialogs/toasts';
 
 export const Toasts = () => (
@@ -7,6 +8,7 @@ export const Toasts = () => (
                 <div className="toast-body">
                     {toast.title && <strong className="d-block">{toast.title}</strong>}
                     {toast.message}
+                    {toast.stay && <em className="d-block mt-2">{t('TOAST_CLOSE')}</em>}
                 </div>
             </div>
         ))}

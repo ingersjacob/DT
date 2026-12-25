@@ -56,13 +56,31 @@ term($t2$,$band$).`;
     }
 });
 
+test('opens everything except a connection to a column that does not exist', async ({ app }) => {
+    await app.open('NMUSIC02.A05', sample('NMUSIC02'));
+    const warning = app.page.getByRole('status');
+    await expect(warning).toContainText('PERSONS.CONTACSID – CONTACTS.CONTACTSID: the table PERSONS has no column CONTACSID');
+    const [tables, entities] = [await app.tables.count(), await app.entities.count()];
+    expect(tables).toBeGreaterThan(5);
+    expect(entities).toBeGreaterThan(20);
+
+    await app.page.waitForTimeout(5_500); // other messages are gone by now
+    await warning.getByText('Click to close.').click();
+    await expect(warning).toBeEmpty();
+
+    const { content } = await app.saveAs('copy');
+    await app.open('copy.a05', content);
+    await expect(app.tables).toHaveCount(tables);
+    await expect(app.entities).toHaveCount(entities);
+    await expect(warning).toBeEmpty();
+});
+
 test.describe('files with mistakes in them', () => {
-    test.use({ allowedErrors: [/token|not found|not known/i] });
+    test.use({ allowedErrors: [/no entity|not known/i] });
 
     // See KNOWN_ISSUES.md.
     for (const [name, message] of [
-        ['SIMPLE', '"100" has no match'],
-        ['NMUSIC02', 'is not found in the table CONTACTS'],
+        ['SIMPLE', 'no entity with id address found for instance'],
         ['TPASEMC', 'The data type "VARHCAR" on line 823'],
     ] as const) {
         test(`shows what is wrong with ${name}`, async ({ app }) => {

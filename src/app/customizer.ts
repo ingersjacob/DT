@@ -22,6 +22,7 @@ import { EntityDialog } from '../dialogs/entity-dialog';
 import { NewProjectDialog, OpenFileDialog, SaveAsDialog } from '../dialogs/project-dialogs';
 import { AddColumnsDialog, AddTablesDialog, DefineColumnInformationDialog } from '../dialogs/table-dialogs';
 
+const MAX_PROBLEMS_SHOWN = 8;
 const EVENT = CONSTANTS.APP.EVENT;
 const FIT_MS = 500;
 /** New tables and entities are placed a little further down and right each time. */
@@ -273,7 +274,7 @@ export class Customizer {
             builder.process();
 
             const { db, language } = builder.result;
-            modelManager.createDBConnections(this.initAndDrawDB(db), builder.joins, builder.inclusions);
+            this.showLeftOut(modelManager.createDBConnections(this.initAndDrawDB(db), builder.joins, builder.inclusions));
 
             // The language model is drawn separately, so a problem there does not stop the tables from loading.
             setTimeout(() =>
@@ -295,6 +296,17 @@ export class Customizer {
             console.error(error);
             ports.notifyError(typeof error === 'string' ? error : (error as Error).message, t('CUSTOMIZER_OPEN_ERROR_TITLE'));
         }
+    }
+
+    private showLeftOut(problems: string[]) {
+        if (problems.length === 0) {
+            return;
+        }
+        const shown = problems.slice(0, MAX_PROBLEMS_SHOWN).map((problem) => '• ' + problem);
+        if (problems.length > shown.length) {
+            shown.push(t('OPEN_MORE', { count: problems.length - shown.length }));
+        }
+        ports.notifyWarning([t('OPEN_INCOMPLETE'), ...shown].join('\n'), t('OPEN_INCOMPLETE_TITLE'), true);
     }
 
     private initModelCanvas() {

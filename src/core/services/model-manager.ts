@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import Fuse from '../vendor/fuse';
 import { LANGUAGE } from '../data/language';
 import * as _ from '../lib/collections';
@@ -446,32 +447,44 @@ export class ModelManager {
         });
     }
 
-    createDBConnections(model: any, joins: any, inclusions: any) {
+    /**
+     * Connects the tables of an opened file. A connection to a table or column that does not exist is left out,
+     * so that one mistake does not stop the rest. Returns why connections were left out.
+     */
+    createDBConnections(model: any, joins: any, inclusions: any): string[] {
+        const problems: any[] = [];
         _.forEach(joins, (link: any) => {
-            this.processDBLink(model, link, true, false);
+            problems.push(this.processDBLink(model, link, true, false));
         });
 
         _.forEach(inclusions, (link: any) => {
-            this.processDBLink(model, link, false, true);
+            problems.push(this.processDBLink(model, link, false, true));
         });
+        // the same connection is often in the file twice, as a join and as an inclusion
+        return _.uniq(problems.filter(isDefined));
     }
 
-    processDBLink(model: any, link: any, isJoin: any, isInclusion: any) {
-        let fromTable: any, toTable: any;
+    /** Returns what is wrong when the tables cannot be connected. */
+    processDBLink(model: any, link: any, isJoin: any, isInclusion: any): string | undefined {
+        const findTable = (name: any) => _.find(model, (table: any) => equals(table.entity.name, name));
+        const fromTable = findTable(link.fromTable);
+        const toTable = findTable(link.toTable);
 
-        fromTable = _.find(model, (table: any) => {
-            return equals(table.entity.name, link.fromTable);
-        });
-
-        toTable = _.find(model, (table: any) => {
-            return equals(table.entity.name, link.toTable);
-        });
-
-        if (isUndefined(fromTable) || isUndefined(toTable)) {
-            throw 'Model is corrupted either to or from model not found!';
+        const findProblem = (table: any, name: any, column: any) => {
+            if (isUndefined(table)) {
+                return t('OPEN_NO_TABLE', { table: name });
+            }
+            const found = _.find(table.entity.columns, (other: any) => equals(other.name, column));
+            return isUndefined(found) ? t('OPEN_NO_COLUMN', { table: name, column }) : undefined;
+        };
+        const problem =
+            findProblem(fromTable, link.fromTable, link.fromColumn) ?? findProblem(toTable, link.toTable, link.toColumn);
+        if (problem) {
+            return t('OPEN_LEFT_OUT', { ...link, problem });
         }
 
         fromTable.addConnection(toTable, link.fromColumn, link.toColumn, isJoin, isInclusion, LANGUAGE.DEPENDENCY.SUPERSET);
+        return undefined;
     }
 
     mapUOMtoProperty(unitOfMeasureEntities: any) {

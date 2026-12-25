@@ -50,6 +50,11 @@ textarea.form-control {
     cursor: pointer;
 }
 
+/* a message can be a list, one item per line */
+.toasts .toast-body {
+    white-space: pre-line;
+}
+
 /* ---- Dialogs ---- */
 
 .dialog {

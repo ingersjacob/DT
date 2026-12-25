@@ -12,3 +12,4 @@ Changed on purpose so far: `parsed`, `language`, `rel`, `saved` and `savedPatche
 `fixture/RELATIONSHIP_DEPEND_ON_SYNTAX`, when saving opened files was fixed.
 The results for `CREATE TABLE` statements were removed when New project got its own reader (`src/core/sql/create-table-reader.ts`).
 The samples under `docs/` are compared with their `padded/` versions, since the old app could not open them.
+`padded/SIMPLE` gets further than in the old app, since the scale factor of a unit may be written as `$100$`.

@@ -1096,14 +1096,31 @@ export class A05Parser extends AbstractStateMachine {
                 TOSTATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_START,
                 CALLBACK: undefined,
             },
-            // {'SYMBOL': A.DOLLAR, 'STATE' : S.UNIT_OF_MEASURE_DEFINITION_PRE_SCALE_FACTOR, 'TOSTATE': S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_START, 'CALLBACK' : undefined},
+            // the scale factor may also be written between dollar signs
+            {
+                SYMBOL: A.DOLLAR,
+                STATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_START,
+                TOSTATE: S.UNIT_OF_MEASURE_DEFINITION_PRE_SCALE_FACTOR,
+                CALLBACK: undefined,
+            },
+            {
+                SYMBOL: A.WORD,
+                STATE: S.UNIT_OF_MEASURE_DEFINITION_PRE_SCALE_FACTOR,
+                TOSTATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_DEFINED,
+                CALLBACK: this.addToBuffer,
+            },
+            {
+                SYMBOL: A.DOLLAR,
+                STATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_DEFINED,
+                TOSTATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_END,
+                CALLBACK: undefined,
+            },
             {
                 SYMBOL: A.WORD,
                 STATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_START,
                 TOSTATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_END,
                 CALLBACK: this.addToBuffer,
             },
-            // {'SYMBOL': A.DOLLAR, 'STATE' : S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_DEFINED, 'TOSTATE': S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_END, 'CALLBACK' : undefined},
             {
                 SYMBOL: A.RB,
                 STATE: S.UNIT_OF_MEASURE_DEFINITION_SCALE_FACTOR_END,

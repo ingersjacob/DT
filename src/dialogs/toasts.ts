@@ -5,6 +5,8 @@ export interface Toast {
     kind: 'danger' | 'warning' | 'success';
     title: string;
     message: string;
+    /** Remains until it is clicked. */
+    stay: boolean;
 }
 
 const VISIBLE_MS = 5000;
@@ -20,10 +22,12 @@ export const removeToast = (id: number): void => {
     });
 };
 
-export const showToast = (kind: Toast['kind'], message: unknown, title = ''): void => {
+export const showToast = (kind: Toast['kind'], message: unknown, title = '', stay = false): void => {
     const id = nextId++;
     run(() => {
-        toasts = [...toasts, { id, kind, title, message: String(message ?? '') }];
+        toasts = [...toasts, { id, kind, title, message: String(message ?? ''), stay }];
     });
-    setTimeout(() => removeToast(id), VISIBLE_MS);
+    if (!stay) {
+        setTimeout(() => removeToast(id), VISIBLE_MS);
+    }
 };
