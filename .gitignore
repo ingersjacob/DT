@@ -23,7 +23,6 @@
 # Logs and databases #
 ######################
 *.log
-*.sql
 *.sqlite
 
 
@@ -40,15 +39,14 @@ Thumbs.db
 
 
 node_modules
-bower_components
 .tmp
 .npmrc
 dist
 
 npm-shrinkwrap.json
 coverage
-results
+test-results
+playwright-report
 
-public/
 .idea/
 .firebase/

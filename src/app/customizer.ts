@@ -1,0 +1,548 @@
+import * as d3 from '../canvas/d3';
+import { DBTableModelDrawableEntity } from '../canvas/db-table';
+import { ConceptualModelDrawableEntity } from '../canvas/language-entity';
+import { CONSTANTS } from '../core/data/constants';
+import { LANGUAGE } from '../core/data/language';
+import { on } from '../core/events';
+import { t } from '../core/i18n';
+import * as _ from '../core/lib/collections';
+import type { Classification } from '../core/model/classification';
+import type { Entity } from '../core/model/entity';
+import type { Table } from '../core/model/table';
+import { A05Lexer } from '../core/parsing/a05-lexer';
+import { A05Parser } from '../core/parsing/a05-parser';
+import { ModelBuilder } from '../core/parsing/model-builder';
+import { ports } from '../core/ports';
+import { run } from '../core/runtime';
+import { modelManager } from '../core/services/model-manager';
+import { utilsService } from '../core/services/utils';
+import { DefineDependencyDialog, DefineEntityDependencyDialog, type TableDependency } from '../dialogs/dependency-dialogs';
+import { openDialog } from '../dialogs/dialogs';
+import { EntityDialog } from '../dialogs/entity-dialog';
+import { NewProjectDialog, OpenFileDialog, SaveAsDialog } from '../dialogs/project-dialogs';
+import { AddColumnsDialog, AddTablesDialog, DefineColumnInformationDialog } from '../dialogs/table-dialogs';
+
+const EVENT = CONSTANTS.APP.EVENT;
+const FIT_MS = 500;
+/** New tables and entities are placed a little further down and right each time. */
+const FIRST_POSITION = 100;
+const POSITION_STEP = 10;
+
+/** The two canvases, what the menus do, and how the diagrams follow changes made in the dialogs. */
+export class Customizer {
+    query = '';
+    mode: string = CONSTANTS.APP.DB_MODE;
+
+    private width = 0;
+    private height = 0;
+    private modelCanvas: any;
+    private dbCanvas: any;
+    private entitiesGroup: any;
+    private linksGroup: any;
+    private tablesGroup: any;
+    private zoom: any;
+    private nextEntityPosition = FIRST_POSITION;
+    private nextTablePosition = FIRST_POSITION;
+
+    /** Creates the canvases inside the given elements and starts listening. Returns a function that undoes it. */
+    attach(menu: HTMLElement, modelElement: HTMLElement, dbElement: HTMLElement): () => void {
+        this.modelCanvas = d3.select(modelElement).append('svg');
+        this.dbCanvas = d3.select(dbElement).append('svg');
+
+        const resize = () => {
+            this.width = menu.clientWidth;
+            this.height = window.innerHeight - menu.offsetHeight;
+            this.modelCanvas.attr('width', '100%').attr('height', this.height);
+            this.dbCanvas.attr('width', '100%').attr('height', this.height);
+        };
+        resize();
+        const menuSize = new ResizeObserver(resize);
+        menuSize.observe(menu);
+        window.addEventListener('resize', resize);
+
+        const stopListening = this.listen();
+        this.initModelCanvas();
+        this.initAndDrawDB();
+        this.setTitle();
+
+        return () => {
+            stopListening();
+            menuSize.disconnect();
+            window.removeEventListener('resize', resize);
+            this.modelCanvas.remove();
+            this.dbCanvas.remove();
+        };
+    }
+
+    private listen(): () => void {
+        const stops = [
+            on(EVENT.DB_MODEL_INITIALIZED, (tables: Table[]) => this.startNewProject(tables)),
+            on(EVENT.FILE_READ, (filename: string, content: string) => this.openFile(filename, content)),
+
+            on(EVENT.DB_TABLE_ADDED, (tables?: Table[]) => this.onTablesChanged(tables)),
+            on(EVENT.DB_TABLE_UPDATED, (tables?: Table[]) => this.onTablesUpdated(tables)),
+            on(EVENT.DB_TABLE_INTERACTED, () => this.openTables()),
+            on(EVENT.COLUMN_INERACTED, ({ column }: any) => {
+                openDialog('defineColumnInformation', (close) => new DefineColumnInformationDialog(column.entity, close), { small: true });
+            }),
+            on(EVENT.DB_COLUMN_UPDATED, () => {
+                modelManager.getSelectedColumn().refresh();
+                modelManager.getSelectedTable().refresh();
+            }),
+
+            on(EVENT.ENTITY_SELECTED, ({ object }: any) => modelManager.setSelectedEntity(object.entity)),
+            on(EVENT.ENTITY_INTERACTED, (entity: Entity) => this.openEntity(entity)),
+            on(EVENT.ENTITY_ADDED, () => this.onEntityAdded()),
+            on(EVENT.ENTITY_UPDATED, () => this.onEntityUpdated()),
+            on(EVENT.ENTITY_REMOVED, () => this.onEntityRemoved()),
+
+            on(EVENT.ENTITY_DRAGGED_AND_DROPPED, (dropped: any) => this.onDropped(dropped)),
+            on(EVENT.CONNECTION_SELECTED, ({ object, subject }: any) => {
+                if (this.isModelMode()) {
+                    this.openEntityDependency(object.entity, subject.entity);
+                }
+            }),
+            on(EVENT.COLUMNS_CONNECTED, (dependency: TableDependency) => this.onColumnsConnected(dependency)),
+            // Only sent for language entities.
+            on(EVENT.CONNECTION_UPDATED, (data: any) => this.updateEntityConnection(data)),
+            on(EVENT.CONNECTION_REMOVED, (data: any) => {
+                if (this.isDBMode()) {
+                    const { object, subject } = this.tableDrawables(data);
+                    object.removeConnection(subject, data.from.name, data.to.name);
+                } else {
+                    this.removeEntityConnection(data);
+                }
+            }),
+        ];
+        return () => stops.forEach((stop) => stop());
+    }
+
+    // ---- Modes, search and zoom ----
+
+    isDBMode(): boolean {
+        return this.mode === CONSTANTS.APP.DB_MODE;
+    }
+
+    isModelMode(): boolean {
+        return this.mode === CONSTANTS.APP.MODEL_MODE;
+    }
+
+    switchToModelMode() {
+        this.mode = CONSTANTS.APP.MODEL_MODE;
+    }
+
+    switchToDBMode() {
+        this.mode = CONSTANTS.APP.DB_MODE;
+    }
+
+    /** Highlights what matches the query in the current mode. An empty query shows everything again. */
+    search() {
+        if (this.query === '') {
+            if (this.isDBMode()) {
+                modelManager.activateAllDbEntities();
+            } else {
+                modelManager.activateAllModelEntities();
+                this.setLinksActive(true);
+            }
+            return;
+        }
+
+        modelManager.activateEntityByNameOrTermName(this.query, this.isDBMode());
+        if (this.isModelMode()) {
+            this.setLinksActive(false);
+        }
+    }
+
+    private setLinksActive(active: boolean) {
+        this.linksGroup.classed('active', active);
+    }
+
+    /** Animates the current canvas back to its original position and scale. */
+    zoomFit() {
+        const canvas = this.isDBMode() ? this.dbCanvas : this.modelCanvas;
+        canvas.transition().duration(FIT_MS).call(this.zoom.transform, d3.zoomIdentity);
+    }
+
+    private createZoom() {
+        this.zoom = d3
+            .zoom<SVGSVGElement, unknown>()
+            .scaleExtent([0, 100])
+            .on('zoom', ({ transform }) => {
+                if (this.isModelMode()) {
+                    this.entitiesGroup.attr('transform', transform);
+                    this.linksGroup.attr('transform', transform);
+                } else {
+                    this.tablesGroup.attr('transform', transform);
+                }
+            });
+        return this.zoom;
+    }
+
+    // ---- Menu actions ----
+
+    openNewProject() {
+        openDialog('newProject', (close) => new NewProjectDialog(close));
+    }
+
+    openOpenFile() {
+        openDialog('openFile', (close) => new OpenFileDialog(close));
+    }
+
+    save() {
+        const filename = modelManager.getFileName();
+        if (filename === undefined) {
+            this.openSaveAs();
+        } else {
+            utilsService.saveToFile(filename);
+        }
+    }
+
+    openSaveAs() {
+        openDialog('saveAs', (close) => new SaveAsDialog(close));
+    }
+
+    openAddTables() {
+        if (this.isDBMode()) {
+            this.openTables();
+        }
+    }
+
+    openAddColumns() {
+        if (this.isDBMode()) {
+            openDialog('addColumns', (close) => new AddColumnsDialog(this.currentTables(), close));
+        }
+    }
+
+    openAddEntity() {
+        if (this.isModelMode()) {
+            this.openEntity();
+        }
+    }
+
+    private openTables() {
+        openDialog('addTables', (close, watches) => new AddTablesDialog(this.currentTables(), close, watches));
+    }
+
+    private openEntity(entity?: Entity) {
+        openDialog('entity', (close, watches) => new EntityDialog(entity, close, watches), { closeOnBackdrop: false });
+    }
+
+    private openEntityDependency(object: Entity, subject: Entity) {
+        openDialog('defineEntityDependency', (close) => new DefineEntityDependencyDialog(object, subject, close), { small: true });
+    }
+
+    private currentTables(): Table[] {
+        return _.map(modelManager.getDBModel(), (drawable: any) => drawable.entity);
+    }
+
+    // ---- Opening files and starting projects ----
+
+    private setTitle(filename?: string) {
+        document.title = t('CUSTOMIZER_TITLE') + (filename === undefined ? '' : ' : ' + filename);
+    }
+
+    private startNewProject(tables?: Table[]) {
+        this.initAndDrawDB(tables);
+        this.cleanLanguageModel();
+        modelManager.setFileName(undefined);
+        this.setTitle();
+    }
+
+    private openFile(filename: string, content: string) {
+        this.startNewProject();
+        this.setTitle(filename);
+        modelManager.setFileName(filename.replace(/(.)\.[^.]+$/, '$1'));
+        this.loadModel(content);
+    }
+
+    private loadModel(content: string) {
+        try {
+            if (!content) {
+                throw 'Model is not defined!';
+            }
+
+            const lexer = new A05Lexer(content);
+            lexer.process();
+            const parser = new A05Parser(lexer.result);
+            parser.process();
+            const builder = new ModelBuilder(parser.result);
+            builder.process();
+
+            const { db, language } = builder.result;
+            modelManager.createDBConnections(this.initAndDrawDB(db), builder.joins, builder.inclusions);
+
+            // The language model is drawn separately, so a problem there does not stop the tables from loading.
+            setTimeout(() =>
+                run(() => {
+                    modelManager.setLanguageModel(
+                        _.map(
+                            language,
+                            (entity: Entity) => new ConceptualModelDrawableEntity(this.entitiesGroup, this.linksGroup, entity, {}),
+                        ),
+                    );
+                    _.forEach(language, (entity: Entity) => {
+                        this.processConnections(entity);
+                    });
+                    this.layoutEntities();
+                }),
+            );
+        } catch (error) {
+            console.error(error);
+            ports.notifyError(typeof error === 'string' ? error : (error as Error).message, t('CUSTOMIZER_OPEN_ERROR_TITLE'));
+        }
+    }
+
+    private initModelCanvas() {
+        this.modelCanvas.selectAll('*').remove();
+        this.linksGroup = this.modelCanvas.append('g').attr('id', 'modelLinks').classed('active', true);
+        this.entitiesGroup = this.modelCanvas.append('g');
+        this.modelCanvas.call(this.createZoom());
+    }
+
+    private initAndDrawDB(tables?: Table[]): any[] {
+        this.dbCanvas.selectAll('*').remove();
+        this.tablesGroup = this.dbCanvas.append('g').attr('id', 'dbContext');
+        this.dbCanvas.call(this.createZoom());
+
+        const drawables = this.drawTables(tables);
+        modelManager.setDBModel(drawables);
+        return drawables;
+    }
+
+    private cleanLanguageModel() {
+        _.forEach(_.map(modelManager.getLanguageModel(), (drawable: any) => drawable.entity), (entity: Entity) => {
+            modelManager.findLanguageEntityByName(entity.name).removeAllConnections();
+            modelManager.removeRelationshipsForEntity(entity);
+            this.removeEntityFromModel(entity);
+        });
+        this.initModelCanvas();
+    }
+
+    // ---- Tables ----
+
+    private drawTables(tables?: Table[]): any[] {
+        return _.map(tables, (table: Table) => {
+            const position = { x: this.nextTablePosition, y: this.nextTablePosition };
+            this.nextTablePosition += POSITION_STEP;
+            return new DBTableModelDrawableEntity(this.tablesGroup, table, position);
+        });
+    }
+
+    private tableDrawables(dependency: TableDependency): { object: any; subject: any } {
+        return {
+            object: modelManager.findDBTableEntityByTable(dependency.object),
+            subject: modelManager.findDBTableEntityByTable(dependency.subject),
+        };
+    }
+
+    private onTablesChanged(tables?: Table[]) {
+        if (!tables) {
+            return;
+        }
+        const model = modelManager.getDBModel();
+        const existing = this.currentTables();
+        _.forEach(model, (drawable: any) => {
+            drawable.refresh();
+        });
+        model.push(...this.drawTables(_.difference(tables, existing)));
+
+        const removedNames = _.difference(existing, tables).map((table) => table.name);
+        const isRemoved = (drawable: any) => removedNames.includes(drawable.entity.name);
+        _.filter(model, isRemoved).forEach((drawable: any) => drawable.remove());
+        _.remove(model, isRemoved);
+    }
+
+    private onTablesUpdated(tables?: Table[]) {
+        _.forEach(tables, (table: Table) => {
+            const drawable = modelManager.findDBTableEntityByTable(table);
+            if (drawable) {
+                drawable.refresh();
+            } else {
+                modelManager.getDBModel().push(new DBTableModelDrawableEntity(this.tablesGroup, table, {}));
+            }
+        });
+    }
+
+    private onColumnsConnected(dependency: TableDependency) {
+        const { object, subject } = this.tableDrawables(dependency);
+        const from = dependency.from!.name;
+        const to = dependency.to!.name;
+        try {
+            object.removeConnection(subject, from, to);
+        } catch {
+            // There was no connection yet.
+        }
+        object.addConnection(subject, from, to, dependency.isJoin, dependency.isInclusion, dependency.type);
+        object.refresh();
+    }
+
+    /** Something was dropped on something else, or a link between two tables was double-clicked. */
+    private onDropped({ object, subject, from, to, isJoin, isInclusion, type }: any) {
+        if (this.isDBMode()) {
+            const dependency: TableDependency = {
+                object: object.entity,
+                subject: subject.entity,
+                from: from?.entity,
+                to: to?.entity,
+                isJoin,
+                isInclusion,
+                type: type || LANGUAGE.DEPENDENCY.SUPERSET,
+            };
+            openDialog('defineDependency', (close) => new DefineDependencyDialog(dependency, close), { small: true });
+            return;
+        }
+
+        const problem = this.findConnectionProblem(object.entity, subject.entity);
+        if (problem) {
+            ports.notifyError(problem, 'Error');
+            return;
+        }
+        this.openEntityDependency(object.entity, subject.entity);
+    }
+
+    // ---- Language entities ----
+
+    /** Says why two entities cannot be connected, or returns `undefined` when they can. */
+    findConnectionProblem(object: Entity, subject: Entity): string | undefined {
+        const hasNoTerms = (entity: Entity) => entity.terms.length === 0;
+        const isAdjectiveOrVerb = (entity: Entity) => entity.terms.length > 0 && (entity.isAdjective() || entity.isVerb());
+        const isSubclass = (entity: Entity) =>
+            entity.classifications.some((c: Classification) => c.type === LANGUAGE.ENTITY_CLASSIFICATION.SUBCLASS);
+
+        if ((hasNoTerms(object) && isAdjectiveOrVerb(subject)) || (hasNoTerms(subject) && isAdjectiveOrVerb(object))) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_ERROR_MESSAGE');
+        }
+        if (!isSubclass(object) || !isSubclass(subject)) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_CLASSIFIED_ERROR_MESSAGE');
+        }
+        if (object.isProperName() || subject.isProperName()) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_PROPER_NAME_ERROR_MESSAGE');
+        }
+        if (object.isAdjective() && subject.isAdjective()) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_ADJECTIVES_PAIR_ERROR_MESSAGE');
+        }
+        if (object.isVerb() && subject.isVerb()) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_PAIR_ERROR_MESSAGE');
+        }
+        if ((object.isAdjective() && subject.isVerb()) || (object.isVerb() && subject.isAdjective())) {
+            return t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_ADJ_PAIR_ERROR_MESSAGE');
+        }
+        return undefined;
+    }
+
+    private onEntityAdded() {
+        const entity = modelManager.getSelectedEntity();
+        this.warnAboutVerb(entity);
+        const position = { x: this.nextEntityPosition, y: this.nextEntityPosition };
+        const drawable = new ConceptualModelDrawableEntity(this.entitiesGroup, this.linksGroup, entity, position);
+        this.nextEntityPosition += POSITION_STEP;
+        modelManager.addToLanguageModel(drawable);
+        this.processConnections(entity);
+    }
+
+    private onEntityUpdated() {
+        const entity = modelManager.getSelectedEntity();
+        const drawable = _.find(modelManager.languageModel, (other: any) => other.entity.name === entity.name);
+        this.warnAboutVerb(entity);
+        this.processConnections(entity);
+        drawable.refresh();
+    }
+
+    private onEntityRemoved() {
+        const entity = modelManager.getSelectedEntity();
+        const drawable = modelManager.findLanguageEntityByName(entity.name);
+        modelManager.removeRelationshipsForEntity(entity);
+        drawable.removeAllConnections();
+        this.removeEntityFromModel(entity);
+    }
+
+    private removeEntityFromModel(entity: Entity) {
+        const drawable = modelManager.findLanguageEntityByName(entity.name);
+        modelManager.removeFromLanguageModel(drawable);
+        drawable.remove();
+    }
+
+    private warnAboutVerb(entity: Entity) {
+        if (entity.terms[0]?.type !== LANGUAGE.WORD_TYPE.VERB) {
+            return;
+        }
+        if (!entity.verbComplement) {
+            ports.notifyWarning(t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_SYNTAX_ERROR_MESSAGE'), 'Warning');
+        }
+        if (!_.find(entity.classifications, (c: Classification) => utilsService.findParentInClassificationTreeByName(c, 'event'))) {
+            ports.notifyWarning(t('CUSTOMIZER_ENTITY_RELATIONSHIPS_VERB_CLASS_EVENT_ERROR_MESSAGE'), 'Warning');
+        }
+    }
+
+    /** Draws the lines of one entity again: to its classes, its parts and the entities it has relationships with. */
+    private processConnections(entity: Entity) {
+        const find = (name: string) => modelManager.findLanguageEntityByName(name);
+        const drawable = find(entity.name);
+        drawable.removeAllConnections();
+
+        _.forEach(entity.getParentClassifications().all, (parent: any) => {
+            if (!utilsService.isPredefinedClassification(parent)) {
+                drawable.addConnection(find(parent.getEntity().name));
+            }
+        });
+        _.forEach(entity.classifications, (classification: Classification) => {
+            _.forEach(classification.children, (child: any) => {
+                drawable.addConnection(find(child.getEntity().name));
+            });
+        });
+        _.forEach(entity.constituents, (name: string) => {
+            drawable.addConnection(find(name));
+        });
+        _.forEach(entity.constituentIn, (name: string) => {
+            drawable.addConnection(find(name));
+        });
+        _.forEach(modelManager.findRelationshipsForEntity(entity), (relationship: any) => {
+            find(relationship.objectEntity.name).addConnection(find(relationship.subjectEntity.name));
+        });
+    }
+
+    private updateEntityConnection({ object, subject, selections }: any) {
+        const drawable = modelManager.findLanguageEntityByName(object.name);
+        const other = modelManager.findLanguageEntityByName(subject.name);
+        if (modelManager.updateRelationship(object, subject, selections)) {
+            drawable.addConnection(other);
+        } else {
+            drawable.removeConnection(other);
+        }
+    }
+
+    private removeEntityConnection({ object, subject }: any) {
+        const drawable = modelManager.findLanguageEntityByName(object.name);
+        const other = modelManager.findLanguageEntityByName(subject.name);
+        modelManager.removeRelationshipsForConnection(object, subject);
+        drawable.removeConnection(other);
+    }
+
+    /** Spreads the entities out so that they do not overlap and connected ones are close to each other. */
+    private layoutEntities() {
+        const model: any[] = modelManager.getLanguageModel();
+        const links = model.flatMap((drawable) =>
+            drawable.connections.map((connection: any) => ({
+                source: connection.object.entity.name,
+                target: connection.subject.entity.name,
+            })),
+        );
+        const nodes = this.entitiesGroup.selectAll('.entity');
+
+        const simulation = d3
+            .forceSimulation(model)
+            .force('link', d3.forceLink<any, any>(links).id((drawable) => drawable.entity.name))
+            .force('charge', d3.forceManyBody().strength(-5))
+            .force('collision', d3.forceCollide().radius(80))
+            .force('center', d3.forceCenter(this.width / 2, this.height / 2))
+            .on('tick', () => {
+                nodes.attr('transform', (drawable: any) => {
+                    drawable.updateConnections();
+                    return `translate(${drawable.x},${drawable.y})`;
+                });
+            });
+        simulation.tick(Math.ceil(Math.log(simulation.alphaMin()) / Math.log(1 - simulation.alphaDecay())));
+
+        nodes.data(model);
+    }
+}

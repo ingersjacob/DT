@@ -31,7 +31,7 @@ export class Entity {
     prepositions: any;
     sql: any;
 
-    constructor(name: any, id: any) {
+    constructor(name?: any, id?: any) {
         this.name = name;
         this.id = id;
         this.classifications = [];

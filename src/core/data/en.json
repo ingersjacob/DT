@@ -56,9 +56,11 @@
   "UI_DEFINE_DEPENDENCY_SELECT_COLUMN_LABEL": "Select column",
 
   "UI_DEFINE_ENTITY_DEPENDENCY_TITLE": "Define relationships",
-  "UI_DEFINE_ENTITY_DEPENDENCY_VARIATIONS_WARNING_MESSAGE": "This entities can\\'t propose relationship variations",
+  "UI_DEFINE_ENTITY_DEPENDENCY_VARIATIONS_WARNING_MESSAGE": "This entities can't propose relationship variations",
 
   "UI_MENUS_TOGGLE_NAV_LABEL": "Toggle navigation",
+  "UI_MENUS_MODE_LABEL": "Mode",
+  "UI_FIT_BUTTON": "Fit",
   "UI_MENUS_FILE_LABEL": "File",
   "UI_MENUS_OPEN_LABEL": "Open",
   "UI_MENUS_NEW_LABEL": "New",
@@ -102,6 +104,7 @@
   "DIRECTIVE_ENTITY_SYNTAX_CURRENT_SYNTAX_LABEL": "Current syntax of term",
 
   "DIRECTIVE_ENTITY_SUMMARY_DEFINED_CLASSIFICATION_LABEL": "Defined classifications",
+  "DIRECTIVE_ENTITY_SUMMARY_CONSISTS_OF_LABEL": "Consists of:",
   "DIRECTIVE_ENTITY_SUMMARY_DEFINED_TERMS_LABEL": "Defined terms",
   "DIRECTIVE_ENTITY_SUMMARY_DEFINED_SYNTAX_LABEL": "Defined syntax",
   "DIRECTIVE_ENTITY_SUMMARY_DEFINED_SQL_LABEL": "Defined sql",
