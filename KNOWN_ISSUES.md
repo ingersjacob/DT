@@ -10,7 +10,6 @@ Most important first.
 
 1. **Most mistakes in a file stop it from opening.** A message says what is wrong. This is why two of the four samples in `docs/` do not open:
    `TPASEMC` has the data type `VARHCAR`, and `SIMPLE` has its `instance` statements the wrong way round.
-   The project that was open before is closed even if the new file cannot be opened.
 2. **The first click on a defined term is undone** after two terms have been added. The second click works.
 3. **Deleting a classification with disjoints or a unit of measure takes two presses.** The first, after confirming, removes only the disjoints or
    the unit.
@@ -24,7 +23,6 @@ Most important first.
 
 These follow from the code, which was ported as it was, but were not tried in the old app.
 
-- A file that fails to open while its entities are being read can leave some of them in the list of classes until the page is reloaded.
 - Changes to tables in Add tables may also remain after Cancel.
 - The class `volume` is looked up at the wrong place in the class list (`NAME_TO_CLASS_LOOKUP` in `src/core/data/language.ts`).
 - Editing an existing join between tables also marks it as an inclusion.
@@ -47,6 +45,9 @@ These follow from the code, which was ported as it was, but were not tried in th
   Files are still saved with eight characters. An unknown type is named in the message, with its line.
 - **A connection to a table or column that does not exist no longer stops the rest of a file from opening.** It is left out, and a message
   that stays until it is clicked lists what was left out. Before, only the tables opened, so saving lost all language entities.
+- **A file that cannot be opened no longer affects anything else.** The project that is open stays open and unchanged. Before, it was closed
+  first, some entities of the broken file could stay in the list of classes, and after a file that was cut off no other file could be opened
+  until the page was reloaded.
 - **The scale factor of a unit of measure may be written as `$100$`** as well as `100`.
 - **If saving fails for another reason, a message is shown** and Save as stays open.
 - **"for something with something" is no longer read as "for / with something"** when a file is opened.

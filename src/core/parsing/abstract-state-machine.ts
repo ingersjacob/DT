@@ -40,6 +40,8 @@ export class AbstractStateMachine {
         const bySymbol = _.groupBy(this.stateTable, 'SYMBOL');
         let relevantToken: any;
         this.line = 0;
+        // the previous file may have ended in the middle of something that is skipped
+        loopUntilMeet = undefined;
 
         _.forEach(this.sequence, (token: any) => {
             if (token === 'NEW_LINE') {

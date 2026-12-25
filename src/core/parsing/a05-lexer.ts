@@ -17,6 +17,13 @@ export class A05Lexer extends AbstractLexer {
         super(sequence);
     }
 
+    process() {
+        // the previous file may have ended in the middle of a text
+        looping = false;
+        looped = false;
+        super.process();
+    }
+
     isSpecial(char: any) {
         return (
             char === '(' ||

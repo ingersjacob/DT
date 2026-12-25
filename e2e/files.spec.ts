@@ -84,8 +84,14 @@ test.describe('files with mistakes in them', () => {
         ['TPASEMC', 'The data type "VARHCAR" on line 823'],
     ] as const) {
         test(`shows what is wrong with ${name}`, async ({ app }) => {
+            await app.menu('Mode', 'Language');
+            await app.open('music.a05', MODEL);
+            await expect(app.entities).toHaveText(['singer']);
+
             await app.open(`${name}.A05`, sample(name));
             await expect(app.page.getByRole('status')).toContainText(message);
+            await expect(app.page).toHaveTitle('Web Customizer : music.a05');
+            await expect(app.entities).toHaveText(['singer']);
         });
     }
 });

@@ -9,9 +9,7 @@ import * as _ from '../core/lib/collections';
 import type { Classification } from '../core/model/classification';
 import type { Entity } from '../core/model/entity';
 import type { Table } from '../core/model/table';
-import { A05Lexer } from '../core/parsing/a05-lexer';
-import { A05Parser } from '../core/parsing/a05-parser';
-import { ModelBuilder } from '../core/parsing/model-builder';
+import { readFile } from '../core/parsing/read-file';
 import { ports } from '../core/ports';
 import { run } from '../core/runtime';
 import { modelManager } from '../core/services/model-manager';
@@ -253,40 +251,30 @@ export class Customizer {
         this.setTitle();
     }
 
+    /** Replaces the project by the one in the file. If the file cannot be read, the project stays as it is. */
     private openFile(filename: string, content: string) {
-        this.startNewProject();
-        this.setTitle(filename);
-        modelManager.setFileName(filename.replace(/(.)\.[^.]+$/, '$1'));
-        this.loadModel(content);
-    }
-
-    private loadModel(content: string) {
         try {
-            if (!content) {
-                throw 'Model is not defined!';
-            }
+            const file = readFile(content);
 
-            const lexer = new A05Lexer(content);
-            lexer.process();
-            const parser = new A05Parser(lexer.result);
-            parser.process();
-            const builder = new ModelBuilder(parser.result);
-            builder.process();
+            this.startNewProject();
+            file.use();
+            this.setTitle(filename);
+            modelManager.setFileName(filename.replace(/(.)\.[^.]+$/, '$1'));
 
-            const { db, language } = builder.result;
-            this.showLeftOut(modelManager.createDBConnections(this.initAndDrawDB(db), builder.joins, builder.inclusions));
+            const { tables, entities, joins, inclusions } = file;
+            this.showLeftOut(modelManager.createDBConnections(this.initAndDrawDB(tables), joins, inclusions));
 
             // The language model is drawn separately, so a problem there does not stop the tables from loading.
             setTimeout(() =>
                 run(() => {
                     modelManager.setLanguageModel(
                         _.map(
-                            language,
+                            entities,
                             (entity: Entity) =>
                                 new ConceptualModelDrawableEntity(this.entitiesGroup, this.linksGroup, entity, {}),
                         ),
                     );
-                    _.forEach(language, (entity: Entity) => {
+                    _.forEach(entities, (entity: Entity) => {
                         this.processConnections(entity);
                     });
                     this.layoutEntities();
@@ -294,7 +282,8 @@ export class Customizer {
             );
         } catch (error) {
             console.error(error);
-            ports.notifyError(typeof error === 'string' ? error : (error as Error).message, t('CUSTOMIZER_OPEN_ERROR_TITLE'));
+            const reason = error instanceof Error ? error.message : String(error);
+            ports.notifyError(reason + '\n' + t('OPEN_FAILED'), t('CUSTOMIZER_OPEN_ERROR_TITLE'));
         }
     }
 

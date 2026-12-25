@@ -15,6 +15,9 @@ import { getDialogs } from '../../src/dialogs/dialogs';
 const EVENT = CONSTANTS.APP.EVENT;
 const { NOUN, VERB, ADJECTIVE } = LANGUAGE.WORD_TYPE;
 
+/** The least that can be opened. */
+const EMPTY_FILE = 'job_step(1).\n';
+
 const notifyError = vi.fn();
 let customizer: Customizer;
 let detach: () => void;
@@ -106,7 +109,7 @@ describe('search', () => {
 
 describe('files', () => {
     it('puts the file name in the page title', () => {
-        emit(EVENT.FILE_READ, 'somefile.a05', 'not a model');
+        emit(EVENT.FILE_READ, 'somefile.a05', EMPTY_FILE);
         expect(document.title).toBe('Web Customizer : somefile.a05');
     });
 
@@ -116,13 +119,88 @@ describe('files', () => {
         ['file file      more file.ext', 'file file      more file'],
         ['file', 'file'],
     ])('names the project after %j without its extension', (filename, expected) => {
-        emit(EVENT.FILE_READ, filename, 'not a model');
+        emit(EVENT.FILE_READ, filename, EMPTY_FILE);
         expect(modelManager.getFileName()).toBe(expected);
     });
 
-    it('shows a message when a file cannot be read', () => {
-        emit(EVENT.FILE_READ, 'somefile.a05', '');
-        expect(notifyError).toHaveBeenCalledOnce();
+    describe('that cannot be read', () => {
+        const person = (id: string, name: string) =>
+            [
+                `description($${id}$,$${name}$).`,
+                `category($t${id}$,$noun$).`,
+                `term($t${id}$,$${name}$).`,
+                `syntax($t${id}$,[$${name}$,$${name}s$,$h$]).`,
+                `image($${id}$,$t${id}$).`,
+                `subtype($${id}$,$person$).\n`,
+            ].join('\n');
+        const TABLE = 'table($C$,$T$).\ncolumn($C$,$T$,$N$,colinfo($INTEGER$,$4$),$n$,$n$).\n';
+        const PROJECT = TABLE + person('e1', 'singer') + person('e2', 'band') + 'possesses($e1$,$e2$).\n';
+
+        const open = async (name: string, content: string) => {
+            emit(EVENT.FILE_READ, name, content);
+            await new Promise((resolve) => setTimeout(resolve)); // the entities are drawn a moment later
+        };
+        const save = () => {
+            const saveTextFile = vi.fn();
+            connectPorts({ saveTextFile });
+            utilsService.saveToFile('check');
+            return saveTextFile.mock.calls[0][1].replace(/create\(.*/, '');
+        };
+        /** Everything on the canvases. Positions are left out, as the layout moves for a moment after opening. */
+        const drawn = () => [...document.querySelectorAll('svg *')];
+        const personClasses = () => {
+            const names: string[] = LANGUAGE.EN.NAME_TO_CLASS_LOOKUP.person.children.map((c: any) => c.getName?.() ?? c.name);
+            return names;
+        };
+
+        it.each([
+            ['is empty', ''],
+            ['is something else', 'not a model'],
+            ['is cut off in a text', person('e1', 'singer').slice(0, 14)],
+            // the first person is added to the classes before the mistake is found
+            ['has a mistake in its entities', person('e1', 'singer') + 'subtype($e9$,$person$).\n'],
+            ['has a mistake in its relationships', PROJECT + 'has_parts($e1$,[$e9$]).\n'],
+        ])('keeps the project when the file %s', async (_reason, content) => {
+            await open('mine.a05', PROJECT);
+            const [saved, classes, drawing] = [save(), personClasses(), drawn()];
+            expect(drawing.length).toBeGreaterThan(3);
+            expect(saved).toContain('possesses(');
+            expect(classes).toEqual(expect.arrayContaining(['singer', 'band']));
+
+            await open('broken.a05', content);
+            expect(notifyError).toHaveBeenCalledOnce();
+            expect(notifyError.mock.calls[0][0]).toContain('Your project is unchanged.');
+            expect(document.title).toBe('Web Customizer : mine.a05');
+            expect(modelManager.getFileName()).toBe('mine');
+            const stillDrawn = drawn();
+            expect(stillDrawn).toHaveLength(drawing.length);
+            expect(stillDrawn.every((element, i) => element === drawing[i])).toBe(true);
+            expect(personClasses()).toEqual(classes);
+            expect(save()).toBe(saved);
+
+            // and the next good file opens as usual, replacing the project
+            await open('next.a05', TABLE + person('e1', 'singer'));
+            expect(notifyError).toHaveBeenCalledOnce();
+            expect(personClasses().filter((name) => ['singer', 'band'].includes(name))).toEqual(['singer']);
+            expect(modelManager.getRelationships()).toEqual([]);
+            expect(modelManager.getLanguageModel()).toHaveLength(1);
+        });
+
+        it('opens the next file completely after one that ends in a skipped part', async () => {
+            await open('short.a05', 'version($1.0$');
+            await open('mine.a05', PROJECT);
+            expect(notifyError).not.toHaveBeenCalled();
+            expect(modelManager.getDBModel()).toHaveLength(1);
+            expect(modelManager.getLanguageModel()).toHaveLength(2);
+        });
+
+        it('opens the same file twice with the same result', async () => {
+            await open('mine.a05', PROJECT);
+            const [saved, classes] = [save(), personClasses()];
+            await open('mine.a05', PROJECT);
+            expect(save()).toBe(saved);
+            expect(personClasses()).toEqual(classes);
+        });
     });
 
     it('clears the language model and the title for a new project', () => {

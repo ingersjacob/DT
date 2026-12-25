@@ -128,6 +128,7 @@
     "SQL_LENGTH": "a length",
     "SQL_VALUE": "a value",
     "OPEN_UNKNOWN_TYPE": "The data type \"{{type}}\" on line {{line}} of the file is not known.",
+    "OPEN_FAILED": "The file was not opened. Your project is unchanged.",
     "OPEN_INCOMPLETE_TITLE": "Some connections were left out",
     "OPEN_INCOMPLETE": "These connections in the file have a mistake. Everything else was opened. If you save, the new file will not have them.",
     "OPEN_LEFT_OUT": "{{toTable}}.{{toColumn}} – {{fromTable}}.{{fromColumn}}: {{problem}}",
