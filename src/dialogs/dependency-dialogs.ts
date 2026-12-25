@@ -118,7 +118,16 @@ export class DefineEntityDependencyDialog {
         public subject: Entity,
         private close: Close,
     ) {
-        const existing = modelManager.findRelationshipsForConnection(object, subject);
+        let existing = modelManager.findRelationshipsForConnection(object, subject);
+        if (existing.length === 0) {
+            // Entities can be dragged either way. An existing connection keeps the direction it was made in.
+            existing = modelManager.findRelationshipsForConnection(subject, object);
+            if (existing.length > 0) {
+                [object, subject] = [subject, object];
+                this.object = object;
+                this.subject = subject;
+            }
+        }
         this.isDeleteEnabled = existing.length > 0;
 
         this.unrecognised = existing.flatMap((connection: any) =>

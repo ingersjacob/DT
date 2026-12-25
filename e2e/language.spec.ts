@@ -59,6 +59,18 @@ test('connects a verb and a noun by dragging, and removes an entity', async ({ a
     await expect(app.page.locator('#main-model-canvas line')).toHaveCount(1);
     expect((await app.saveAs('music')).content).toContain('nom($e2$,$e1$).');
 
+    // dragging the other way opens the same connection
+    await app.dragOnto('singer', 'sing');
+    await expect(app.item('Who sings? singer')).toHaveClass(/active/);
+    await app.press('Ok');
+    await expect(app.page.locator('#main-model-canvas line')).toHaveCount(1);
+    expect((await app.saveAs('music')).content).toContain('nom($e2$,$e1$).');
+
+    await app.dragOnto('singer', 'sing');
+    await app.press('Delete');
+    await expect(app.page.locator('#main-model-canvas line')).toHaveCount(0);
+    expect((await app.saveAs('music')).content).not.toContain('nom(');
+
     await app.label('singer').dblclick();
     await app.press('Delete');
     await expect(app.entities).toHaveText(['sing']);

@@ -135,6 +135,33 @@ describe('opening and saving', () => {
 });
 
 describe('the relationship dialog after opening a file', () => {
+    it('shows and keeps the same relationships whichever entity is dragged', () => {
+        const lines = ['lp(_00D4,$e1$,$e2$).', 'possesses($e1$,$e2$).'];
+        const [gadget, phone] = app.open(model(...lines));
+        const dialog = app.dialog(phone, gadget);
+        expect(dialog.isDeleteEnabled).toBe(true);
+        expect(dialog.selections.map(({ text }) => text)).toEqual(['What does the gadget have? phone']);
+        dialog.onElementSelected(dialog.relationships.find(({ text }) => text === 'What does the phone have? gadget'));
+        dialog.onOkPressed();
+
+        const saved = app.save();
+        for (const line of [...lines, 'possesses($e2$,$e1$).']) expect(saved).toContain(line);
+    });
+
+    it('saves a new relationship in the direction that was chosen', () => {
+        const [gadget, phone] = app.open(model());
+        const choose = (dialog: ReturnType<typeof app.dialog>, text: string) => {
+            dialog.onElementSelected(dialog.relationships.find((relationship) => relationship.text === text));
+            dialog.onOkPressed();
+        };
+        choose(app.dialog(phone, gadget), 'What does the gadget have? phone');
+        choose(app.dialog(gadget, phone), 'What does the phone have? gadget');
+
+        const saved = app.save();
+        expect(saved).toContain('possesses($e1$,$e2$).');
+        expect(saved).toContain('possesses($e2$,$e1$).');
+    });
+
     it('keeps relationships it cannot show, and changes only what was clicked', () => {
         const [gadget, phone] = app.open(model('lp(_00D4,$e1$,$e2$).', 'possesses($e1$,$e2$).', 'possesses($e2$,$e1$).'));
         const dialog = app.dialog(gadget, phone);
