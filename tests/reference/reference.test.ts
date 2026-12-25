@@ -32,8 +32,6 @@ const freshApi = async () => {
         ...(await import('../../src/core/model/entity')),
         ...(await import('../../src/core/model/term')),
         ...(await import('../../src/core/model/classification')),
-        ...(await import('../../src/core/sql/sql-lexer')),
-        ...(await import('../../src/core/sql/sql-parser')),
         ...(await import('../../src/core/sql/sql-to-prolog-converter')),
     };
 };
@@ -45,14 +43,14 @@ const run = async (inputs: object, sqls: object) => {
 
 describe('each input on its own', () => {
     it.each(Object.entries(corpus.inputs))('%s', async (name, text) => {
-        const actual = await run({ [name]: text }, { select: [], ddl: [] });
+        const actual = await run({ [name]: text }, { select: [] });
         expect({ model: actual.models[name], search: actual.search[name] }).toEqual((expected.each as any)[name]);
     });
 });
 
 describe('all inputs in one session', async () => {
     const actual = await run(corpus.inputs, corpus.sqls);
-    it.each(['models', 'search', 'relationships', 'sql', 'ddl', 'misc'])('%s', (part) => {
+    it.each(['models', 'search', 'relationships', 'sql', 'misc'])('%s', (part) => {
         expect(actual[part]).toEqual((expected.sequence as any)[part]);
     });
 });

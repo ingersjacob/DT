@@ -1,6 +1,5 @@
 import { expect, test } from './app';
 
-// Only lowercase int and varchar(n) are supported here (see KNOWN_ISSUES.md).
 const SQL = 'CREATE TABLE ONE(ID int, NAME varchar(20)); CREATE TABLE TWO(ONE_ID int, CODE varchar(3));';
 
 test.beforeEach(async ({ app }) => {
@@ -50,9 +49,9 @@ test('connects two tables by dragging, and removes the connection', async ({ app
     await app.dragOnto('ONE', 'TWO');
     const pickers = app.dialog.locator('.dropdown-toggle:enabled');
     await pickers.nth(0).click();
-    await app.dialog.locator('.dropdown-menu:visible').getByText('ID (int)', { exact: true }).click();
+    await app.dialog.locator('.dropdown-menu:visible').getByText('ID (INTEGER)', { exact: true }).click();
     await pickers.nth(1).click();
-    await app.dialog.locator('.dropdown-menu:visible').getByText('ONE_ID (int)', { exact: true }).click();
+    await app.dialog.locator('.dropdown-menu:visible').getByText('ONE_ID (INTEGER)', { exact: true }).click();
     await app.dialog.getByLabel('Join path').check();
     await app.press('Ok');
 
@@ -84,4 +83,24 @@ test('searches, zooms and fits', async ({ app }) => {
     await expect(content).toHaveAttribute('transform', /scale/);
     await app.page.getByRole('button', { name: 'Fit' }).click();
     await expect(content).toHaveAttribute('transform', 'translate(0,0) scale(1)');
+});
+
+test('explains what is wrong with the SQL, and saves a project that can be opened again', async ({ app }) => {
+    await app.menu('File', 'New');
+    const sql = app.dialog.getByRole('textbox');
+    await sql.fill('CREATE TABLE T (\n  ID INTEGER NOT NULL,\n  PHOTO BLOB\n);');
+    await app.press('Ok');
+    await expect(app.page.getByRole('status')).toContainText('BLOB');
+    await expect(app.page.getByRole('status')).toContainText('line 3');
+
+    await sql.fill('create table SHOP.T (ID integer not null primary key, PRICE decimal(10,2), NAME varchar(80));');
+    await app.press('Ok');
+    await expect(app.tables).toHaveCount(1);
+
+    const { content } = await app.saveAs('shop');
+    await app.open('shop.a05', content);
+    await expect(app.tables).toHaveCount(1);
+    await expect(app.tables).toContainText('PRICE');
+    const body = (text: string) => text.split('job_step')[0];
+    expect(body((await app.saveAs('shop')).content)).toBe(body(content));
 });

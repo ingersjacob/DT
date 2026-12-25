@@ -31,8 +31,6 @@ const load = async () => ({
     ...(await import('../../src/core/services/model-manager')),
     ...(await import('../../src/core/services/object-utils')),
     ...(await import('../../src/core/services/utils')),
-    ...(await import('../../src/core/sql/sql-lexer')),
-    ...(await import('../../src/core/sql/sql-parser')),
     ...(await import('../../src/core/sql/sql-to-prolog-converter')),
     ...(await import('../../src/canvas/language-entity')),
     ...(await import('../../src/canvas/db-table')),
@@ -113,8 +111,6 @@ function createDialog(app: App, name: string, locals: any) {
     }
 
     switch (name) {
-        case 'NewProjectController':
-            return new app.NewProjectDialog(close);
         case 'SaveAsController':
             return new app.SaveAsDialog(close);
         case 'DefineColumnInformationController':

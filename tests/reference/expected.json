@@ -34290,55 +34290,6 @@
    "garbage": "THROW No select statement presented",
    "SELECT A FROM T": "THROW There must be at least one db-name.table-name correlation name after FROM clause."
   },
-  "ddl": {
-   "CREATE TABLE A(aColOne varchar(255), aColTwo int);CREATE TABLE B(bColOne varchar(255), bColTwo int);": [
-    {
-     "name": "A",
-     "columns": [
-      {
-       "type": "varchar",
-       "name": "aColOne"
-      },
-      {
-       "type": "int",
-       "name": "aColTwo"
-      }
-     ]
-    },
-    {
-     "name": "B",
-     "columns": [
-      {
-       "type": "varchar",
-       "name": "bColOne"
-      },
-      {
-       "type": "int",
-       "name": "bColTwo"
-      }
-     ]
-    }
-   ],
-   "CREATE TABLE a (b int)": "THROW The machine is not in INIT sate",
-   "CREATE TABLE a ()": "THROW The machine is not in INIT sate",
-   "CREATE TABLE": "THROW The machine is not in INIT sate",
-   "": [],
-   "CREATE TABLE t(a decimal(5,2), b date);": "THROW Incomming token \"decimal\" has no match with state COLUMN_START. Line: 0",
-   "create table t(a char(3));": "THROW Incomming token \"create\" has no match with state INIT. Line: 0",
-   "CREATE TABLE t(a varchar(20), b int, c smallint, d timestamp);": "THROW Incomming token \"smallint\" has no match with state COLUMN_START. Line: 0",
-   "CREATE TABLE t(a int)\n;": [
-    {
-     "name": "t",
-     "columns": [
-      {
-       "type": "int",
-       "name": "a"
-      }
-     ]
-    }
-   ],
-   "DROP TABLE x;": "THROW Incomming token \"DROP\" has no match with state INIT. Line: 0"
-  },
   "relationships": {
    "nn|uom_weight|person": [
     {

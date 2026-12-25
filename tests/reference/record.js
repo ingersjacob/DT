@@ -60,7 +60,7 @@ function recordAll(api, inputs, sqls, words) {
         (incs || []).forEach((l) => add(l, false));
         return w;
     };
-    const out = { models: {}, sql: {}, ddl: {}, relationships: {}, search: {}, misc: {} };
+    const out = { models: {}, sql: {}, relationships: {}, search: {}, misc: {} };
 
     for (const [name, text] of Object.entries(inputs)) {
         const r = (out.models[name] = {});
@@ -190,14 +190,6 @@ function recordAll(api, inputs, sqls, words) {
             const c = new api.SQLToPrologConverter(s);
             c.process();
             return c.finalProlog;
-        });
-    for (const s of sqls.ddl)
-        out.ddl[s] = attempt(() => {
-            const l = new api.SQLLexer(s);
-            l.process();
-            const p = new api.SQLParser(l.result);
-            p.process();
-            return json(p.result);
         });
     const U = api.UtilsService,
         find = (n) => MM.findLanguageEntityByNameInExistingEntityAndBasicClasses(n);
