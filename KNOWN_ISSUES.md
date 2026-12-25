@@ -14,16 +14,14 @@ Most important first.
 3. **Deleting a classification with disjoints or a unit of measure takes two presses.** The first, after confirming, removes only the disjoints or
    the unit.
 4. **"Is subclass of" is also shown for instances.**
-5. **Cancel does not undo column changes.** Columns added or removed in Add columns stay changed after Cancel. The diagram only shows it later.
-6. **Closing the entity dialog with Escape keeps the changes**, but the diagram still shows the old name until the entity is saved again.
-7. **Add columns does nothing when there are no tables.**
-8. **Pressing Add twice for a new term clears its grammar fields.**
+5. **Closing the entity dialog with Escape keeps the changes**, but the diagram still shows the old name until the entity is saved again.
+6. **Add columns does nothing when there are no tables.**
+7. **Pressing Add twice for a new term clears its grammar fields.**
 
 ## Found in the code
 
 These follow from the code, which was ported as it was, but were not tried in the old app.
 
-- Changes to tables in Add tables may also remain after Cancel.
 - The class `volume` is looked up at the wrong place in the class list (`NAME_TO_CLASS_LOOKUP` in `src/core/data/language.ts`).
 - Editing an existing join between tables also marks it as an inclusion.
 - `TIMESTMP` and `BOOLEAN` columns have no matching columns to choose when two tables are connected
@@ -48,6 +46,8 @@ These follow from the code, which was ported as it was, but were not tried in th
 - **A file that cannot be opened no longer affects anything else.** The project that is open stays open and unchanged. Before, it was closed
   first, some entities of the broken file could stay in the list of classes, and after a file that was cut off no other file could be opened
   until the page was reloaded.
+- **Cancel and Escape undo all changes in Add tables and Add columns.** Before, added and removed columns and new table names stayed.
+  Defining a column also no longer changes a column of the same name in a table with the same name but another owner.
 - **The scale factor of a unit of measure may be written as `$100$`** as well as `100`.
 - **If saving fails for another reason, a message is shown** and Save as stays open.
 - **"for something with something" is no longer read as "for / with something"** when a file is opened.

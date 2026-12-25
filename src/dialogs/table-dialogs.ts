@@ -10,17 +10,21 @@ import { openDialog, type Close } from './dialogs';
 
 type TableFields = Partial<Pick<Table, 'name' | 'creator'>>;
 
-/** Adds, renames and removes tables. Edits to a selected table apply at once; Confirm updates the canvas. */
+/** Adds, renames and removes tables. Works on copies, so nothing changes until Confirm. */
 export class AddTablesDialog {
     selected: any = null;
     hasError = false;
+    tables: Table[];
+    private originals: Map<Table, Table>;
     private tablesExceptSelected: Table[] = [];
 
     constructor(
-        public tables: Table[],
+        tables: Table[],
         private close: Close,
         watches: Watches,
     ) {
+        this.originals = new Map(tables.map((table) => [new Table(table.name, table.columns, table.creator), table]));
+        this.tables = [...this.originals.keys()];
         watches.watch(
             () => this.selected,
             (selected) => {
@@ -76,7 +80,11 @@ export class AddTablesDialog {
 
     confirm() {
         this.selected = null;
-        emit(CONSTANTS.APP.EVENT.DB_TABLE_ADDED, this.tables);
+        const tables = this.tables.map((table) => {
+            const original = this.originals.get(table);
+            return original ? Object.assign(original, { name: table.name, creator: table.creator }) : table;
+        });
+        emit(CONSTANTS.APP.EVENT.DB_TABLE_ADDED, tables);
         this.close();
     }
 
@@ -86,19 +94,22 @@ export class AddTablesDialog {
     }
 }
 
-/** Adds and removes columns at once. Changes made in "define column" apply on Confirm. */
+/** Adds, removes and defines columns. Works on copies of the tables, so nothing changes until Confirm. */
 export class AddColumnsDialog {
     creators: string[];
     creator: string;
     tables: Table[];
     table: Table;
     columnName = '';
-    private updated: Record<string, Record<string, any>> = {};
+    private allTables: Table[];
+    private updated = new Map<Column, any>();
 
     constructor(
-        private allTables: Table[],
+        private originals: Table[],
         private close: Close,
     ) {
+        const allTables = originals.map((table) => new Table(table.name, [...(table.columns ?? [])], table.creator));
+        this.allTables = allTables;
         this.creators = _.uniq(allTables.map((table) => table.creator));
         this.tables = allTables.length > 0 ? this.tablesOf(allTables[0].creator) : [];
         this.table = this.tables[0];
@@ -120,13 +131,11 @@ export class AddColumnsDialog {
     }
 
     addColumn() {
-        this.table.columns ??= [];
         this.table.columns.push(new Column(this.columnName, CONSTANTS.DB.TYPE.VARCHAR.toUpperCase(), 128));
         this.columnName = '';
     }
 
     async openDefineColumn(column: Column) {
-        const columnName = column.name;
         const defined = await openDialog<any>(
             'defineColumn',
             (close) => new DefineColumnDialog(this.table.name, this.table.creator, column, close),
@@ -137,21 +146,13 @@ export class AddColumnsDialog {
         if (defined.numberOfDecimals) {
             defined.length = defined.length + ',' + defined.numberOfDecimals;
         }
-        (this.updated[this.table.name] ??= {})[columnName] = defined;
+        this.updated.set(column, defined);
     }
 
     confirm() {
-        this.allTables.forEach((table) => {
-            _.forEach(table.columns, (column: Column) => {
-                const updated = this.updated[table.name]?.[column.name];
-                if (updated) {
-                    column.name = updated.name;
-                    column.type = updated.type;
-                    column.length = updated.length;
-                }
-            });
-        });
-        emit(CONSTANTS.APP.EVENT.DB_TABLE_UPDATED, this.allTables);
+        this.updated.forEach(({ name, type, length }, column) => Object.assign(column, { name, type, length }));
+        this.originals.forEach((table, i) => (table.columns = this.allTables[i].columns));
+        emit(CONSTANTS.APP.EVENT.DB_TABLE_UPDATED, this.originals);
         this.close();
     }
 

@@ -36,6 +36,28 @@ test('adds a table and a column, and saves them', async ({ app }) => {
     expect(content).toContain('$EXTRA$,colinfo($DECIMAL $,$(10,2)$)');
 });
 
+test('forgets changes to tables and columns on Cancel and Escape', async ({ app }) => {
+    const before = (await app.saveAs('same')).content.split('job_step')[0];
+    for (const leave of [() => app.press('Cancel'), () => app.page.keyboard.press('Escape')]) {
+        await app.menu('Action', 'Add columns');
+        await app.dialog.getByRole('textbox').first().fill('EXTRA');
+        await app.press('Add');
+        await expect(app.item('EXTRA')).toBeVisible();
+        await leave();
+        await expect(app.page.locator('dialog')).toHaveCount(0);
+
+        await app.menu('Action', 'Add tables');
+        await app.item('ONE').click();
+        await app.dialog.getByRole('textbox').nth(1).fill('RENAMED');
+        await leave();
+        await expect(app.page.locator('dialog')).toHaveCount(0);
+    }
+    await app.menu('Action', 'Add columns');
+    await expect(app.item('EXTRA')).toHaveCount(0);
+    await app.press('Confirm');
+    expect((await app.saveAs('same')).content.split('job_step')[0]).toBe(before);
+});
+
 test('edits a column', async ({ app }) => {
     await app.dragBy('TWO', 0, 200);
     await app.label('CODE').dblclick();
