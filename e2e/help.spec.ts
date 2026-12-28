@@ -57,7 +57,7 @@ test.describe('with the example', () => {
         await page.waitForTimeout(1_000); // the layout moves for a moment
         await app.pointAt('city');
         await edit(page).click();
-        await expect(app.dialog).toContainText('Defined classifications');
+        await expect(app.dialog).toContainText('What is filled in so far?');
         await app.press('Ok');
 
         // it goes away when it is not needed

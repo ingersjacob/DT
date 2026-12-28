@@ -612,6 +612,9 @@ export class Customizer {
     private onEntityRemoved() {
         const entity = modelManager.getSelectedEntity();
         const drawable = modelManager.findLanguageEntityByName(entity.name);
+        if (!drawable) {
+            return; // It was discarded before it was added.
+        }
         modelManager.removeRelationshipsForEntity(entity);
         drawable.removeAllConnections();
         this.removeEntityFromModel(entity);

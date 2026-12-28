@@ -6,7 +6,7 @@ test.beforeEach(async ({ app }) => {
 
 test('fills in every tab of an entity', async ({ app }) => {
     await app.addEntity('event');
-    await expect(app.dialog).toContainText('Such name exists');
+    await expect(app.dialog).toContainText('This name is already used');
     await app.dialog.getByRole('textbox').fill('singer');
 
     await app.addClass('Person');
@@ -17,12 +17,14 @@ test('fills in every tab of an entity', async ({ app }) => {
 
     await app.tab('Syntax');
     await app.item('singer about something').click();
-    await app.press('Add');
-    await expect(app.dialog).toContainText('Current syntax of term');
+    await app.press('Use this');
+    await expect(app.dialog).toContainText('How it is used now');
 
-    await app.tab('Sql');
+    await app.tab('SQL');
     await app.dialog.getByRole('textbox').fill('SELECT X1.NAME FROM S.ONE X1');
-    await app.press('Save');
+    await expect(app.dialog).toContainText('You changed the SQL');
+    await app.press('Check and save SQL');
+    await expect(app.dialog).not.toContainText('You changed the SQL');
     await expect(app.page.getByRole('status')).toContainText('Successfully finished');
 
     await app.tab('Summary');
@@ -37,6 +39,45 @@ test('fills in every tab of an entity', async ({ app }) => {
     expect(content).toContain('relation($S$,$ONE$');
 });
 
+test('leads through the steps of a new entity', async ({ app }) => {
+    const step = (name: string) => app.dialog.getByRole('tab', { name, exact: true });
+    await app.addEntity('singer');
+    await expect(step('Syntax')).toBeDisabled();
+
+    await app.press('Next');
+    await expect(app.dialog.getByRole('heading', { name: 'What kind of thing is it?' })).toBeVisible();
+    await app.dialog.getByRole('button', { name: 'Person', exact: true }).click(); // the classes are shown at once
+    await app.press('Use this class');
+    await app.press('Next');
+    await expect(step('Term')).toHaveAttribute('aria-selected', 'true');
+    await app.press('Next'); // there is no word yet, so the syntax is skipped
+    await expect(step('SQL')).toHaveAttribute('aria-selected', 'true');
+    await expect(app.dialog.getByRole('button', { name: 'Next' })).toHaveCount(0);
+    await app.press('Back');
+    await app.addTerm('Noun', 'singer');
+    await app.press('Next');
+    await expect(step('Syntax')).toHaveAttribute('aria-selected', 'true');
+
+    await app.tab('Summary');
+    await expect(app.dialog.locator('.summary-row')).toHaveText([/singer/, /person/, /singer/, /Nothing yet/, /Nothing yet/]);
+    await app.dialog.getByRole('button', { name: 'Edit Name' }).click();
+    await expect(app.dialog.getByRole('textbox', { name: 'Name' })).toHaveValue('singer');
+    await app.press('Ok');
+    await expect(app.entities).toHaveText(['singer']);
+});
+
+test('discards a new entity', async ({ app }) => {
+    await app.addEntity('singer');
+    await app.addClass('Person');
+    await app.press('Discard');
+    await expect(app.page.locator('dialog')).toHaveCount(0);
+    await expect(app.entities).toHaveCount(0);
+
+    // its name and place among the classes are free again
+    await app.addEntity('singer');
+    await expect(app.dialog).not.toContainText('already used');
+});
+
 test('connects a verb and a noun by dragging, and removes an entity', async ({ app }) => {
     await app.addEntity('singer');
     await app.addClass('Person');
@@ -49,7 +90,7 @@ test('connects a verb and a noun by dragging, and removes an entity', async ({ a
     await app.addTerm('Verb', 'sing');
     await app.tab('Syntax');
     await app.item('Who').click();
-    await app.press('Add');
+    await app.press('Use this');
     await app.press('Ok');
     await app.dragBy('sing', 200, 300);
 

@@ -7,12 +7,10 @@ export function SyntaxTab({ tab }: { tab: NonNullable<EntityDialog['syntaxTab']>
     if (tab.isSyntaxAdded()) {
         return (
             <>
-                <h3 className="h5">{t('DIRECTIVE_ENTITY_SYNTAX_CURRENT_SYNTAX_LABEL')}</h3>
+                <h4 className="h6">{t('DIRECTIVE_ENTITY_SYNTAX_CURRENT_SYNTAX_LABEL')}</h4>
                 <div className="d-flex justify-content-between align-items-start gap-3">
                     <span>{tab.entity.getSyntaxDescription()}</span>
-                    <Button kind="danger" onClick={tab.onRemoveSyntaxPressed}>
-                        {t('COMMON_DELETE_BUTTON')}
-                    </Button>
+                    <Button onClick={tab.onRemoveSyntaxPressed}>{t('COMMON_DELETE_BUTTON')}</Button>
                 </div>
             </>
         );
@@ -23,7 +21,7 @@ export function SyntaxTab({ tab }: { tab: NonNullable<EntityDialog['syntaxTab']>
         <>
             {tab.isVerbPhrasesShown() && (
                 <>
-                    <h3 className="h5">{t('DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL')}</h3>
+                    <h4 className="h6">{t('DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL')}</h4>
                     <div className="scroll-list mb-3">
                         <SelectList<any>
                             elements={tab.verbPhrases}
@@ -36,12 +34,12 @@ export function SyntaxTab({ tab }: { tab: NonNullable<EntityDialog['syntaxTab']>
             )}
             {(isForNounOrAdjective || tab.isPhrasesListForVerbShown()) && (
                 <>
-                    <h3 className="h5">
+                    <h4 className="h6">
                         {t('DIRECTIVE_ENTITY_SYNTAX_SELECT_COMPLEMENTAL_FORMS_LABEL', {
                             selected: tab.selections.length,
                             alternatives: isForNounOrAdjective ? 4 : tab.alternatives,
                         })}
-                    </h3>
+                    </h4>
                     <div className="scroll-list mb-3">
                         <SelectList<any>
                             elements={tab.list}
@@ -54,7 +52,7 @@ export function SyntaxTab({ tab }: { tab: NonNullable<EntityDialog['syntaxTab']>
             )}
             {tab.isPhraseCombinationsShown() && (
                 <>
-                    <h3 className="h5">{t('DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL')}</h3>
+                    <h4 className="h6">{t('DIRECTIVE_ENTITY_SYNTAX_SELECT_PHRASE_LABEL')}</h4>
                     <div className="scroll-list mb-3">
                         <SelectList<any>
                             elements={tab.syntaxPhrases}
@@ -65,8 +63,8 @@ export function SyntaxTab({ tab }: { tab: NonNullable<EntityDialog['syntaxTab']>
                     </div>
                 </>
             )}
-            <Button kind="success" block disabled={!!tab.isAddPhraseButtonDisabled()} onClick={tab.onAddPhrase}>
-                {t('COMMON_ADD_BUTTON')}
+            <Button kind="primary" block disabled={!!tab.isAddPhraseButtonDisabled()} onClick={tab.onAddPhrase}>
+                {t('ENTITY_SYNTAX_BUTTON')}
             </Button>
         </>
     );

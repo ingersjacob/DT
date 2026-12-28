@@ -15,7 +15,7 @@ export function DialogFrame({ dialog, children }: { dialog: OpenDialog; children
     return (
         <dialog
             ref={element}
-            className={`dialog ${dialog.small ? 'dialog-small' : ''}`}
+            className={`dialog ${dialog.small ? 'dialog-small' : ''} ${dialog.kind === 'entity' ? 'dialog-wide' : ''}`}
             onCancel={(event) => {
                 if (event.target === element.current) {
                     event.preventDefault();

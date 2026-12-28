@@ -63,6 +63,8 @@ These follow from the code, which was ported as it was, but were not tried in th
 - Tables are cards with a column on each line, with its key and data type. Connections are curves between the columns they connect.
 - Entities have a colour for each type of word, with an explanation above the diagram. Long names are on two lines. Groups of entities that
   are not connected are placed closer together, and the view shows all entities after opening a file.
+- The entity window shows its tabs as steps, each with a question, an explanation and an example, and with Back and Next. The list of classes
+  opens by itself. A new entity can be discarded; that used to give an error.
 - The colours are light, with the orange of the logo for main buttons and what is selected.
 - The Help buttons, which did nothing, are gone.
 - Tables no longer open on top of each other. They are placed in columns, connected tables near each other, and the view shows all of them. A new table gets a free place. Positions are not saved, because `.A05` files have no place for them.

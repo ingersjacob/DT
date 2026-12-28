@@ -4,12 +4,13 @@ import * as _ from '../../core/lib/collections';
 import type { EntityDialog } from '../../dialogs/entity-dialog';
 import type { GrammarForm } from '../../dialogs/entity-terms';
 import { Button, Check, Field, RadioGroup, SelectList, TextInput } from '../controls';
+import { NotKept } from './entity-step';
 
-const WORD_TYPES: [string, TextKey][] = [
-    [LANGUAGE.WORD_TYPE.NOUN, 'DIRECTIVE_ENTITY_TERMS_NOUN_LABEL'],
-    [LANGUAGE.WORD_TYPE.VERB, 'DIRECTIVE_ENTITY_TERMS_VERB_LABEL'],
-    [LANGUAGE.WORD_TYPE.ADJECTIVE, 'DIRECTIVE_ENTITY_TERMS_ADJECTIVE_LABEL'],
-    [LANGUAGE.WORD_TYPE.PROPER_NAME, 'DIRECTIVE_ENTITY_TERMS_PROPER_NAME_LABEL'],
+const WORD_TYPES: [string, TextKey, TextKey][] = [
+    [LANGUAGE.WORD_TYPE.NOUN, 'DIRECTIVE_ENTITY_TERMS_NOUN_LABEL', 'ENTITY_TERM_NOUN_HINT'],
+    [LANGUAGE.WORD_TYPE.VERB, 'DIRECTIVE_ENTITY_TERMS_VERB_LABEL', 'ENTITY_TERM_VERB_HINT'],
+    [LANGUAGE.WORD_TYPE.ADJECTIVE, 'DIRECTIVE_ENTITY_TERMS_ADJECTIVE_LABEL', 'ENTITY_TERM_ADJECTIVE_HINT'],
+    [LANGUAGE.WORD_TYPE.PROPER_NAME, 'DIRECTIVE_ENTITY_TERMS_PROPER_NAME_LABEL', 'ENTITY_TERM_PROPER_NAME_HINT'],
 ];
 
 const COMPOUND_TYPES: [string, TextKey][] = [
@@ -42,15 +43,20 @@ export const TermTab = ({ tab }: { tab: EntityDialog['termTab'] }) => (
             <RadioGroup
                 value={tab.type}
                 onChange={(type) => (tab.type = type)}
-                options={WORD_TYPES.map(([value, label]) => ({
+                options={WORD_TYPES.map(([value, label, hint]) => ({
                     value,
-                    label: t(label),
+                    label: (
+                        <>
+                            {t(label)} <span className="text-secondary">– {t(hint)}</span>
+                        </>
+                    ),
                     disabled: tab.isCategoryRadioDisabled(),
                 }))}
             />
+            {tab.isCategoryRadioDisabled() && <div className="text-secondary small mt-1">{t('ENTITY_TERM_SAME_TYPE')}</div>}
         </Field>
         {tab.compound.isTypeVisible && (
-            <Field label={t('DIRECTIVE_ENTITY_TERMS_CATEGORY_LABEL')}>
+            <Field label={t('ENTITY_TERM_COMPOUND')}>
                 <RadioGroup
                     value={tab.compound.type}
                     onChange={(type) => {
@@ -70,14 +76,17 @@ export const TermTab = ({ tab }: { tab: EntityDialog['termTab'] }) => (
         {tab.termForm && <GrammarFields form={tab.termForm} />}
 
         {(tab.term || tab.compound.terms.length > 0) && (
-            <Button kind="success" block disabled={!tab.isAddTermGrammarEnabled()} onClick={tab.onAddTermGrammarPressed}>
-                {t('DIRECTIVE_ENTITY_TERMS_ADD_TERM_GRAMMAR_BUTTON')}
-            </Button>
+            <>
+                <Button kind="primary" block disabled={!tab.isAddTermGrammarEnabled()} onClick={tab.onAddTermGrammarPressed}>
+                    {t('DIRECTIVE_ENTITY_TERMS_ADD_TERM_GRAMMAR_BUTTON')}
+                </Button>
+                <NotKept />
+            </>
         )}
 
         {tab.isCurrentTermsShown() && (
             <>
-                <h3 className="h5 mt-3">{t('DIRECTIVE_ENTITY_TERMS_DEFINED_TERMS_LABEL')}</h3>
+                <h4 className="h6 mt-3">{t('DIRECTIVE_ENTITY_TERMS_DEFINED_TERMS_LABEL')}</h4>
                 <div className="d-flex gap-2 align-items-start">
                     <div className="scroll-list flex-grow-1">
                         <SelectList<any>
@@ -128,7 +137,7 @@ function GrammarFields({ form: { type, form } }: { form: GrammarForm }) {
     const { grammar } = form;
     return (
         <fieldset className="mb-3">
-            <h3 className="h5">{t('DIRECTIVE_ENTITY_TERMS_TITLE')}</h3>
+            <h4 className="h6">{t('DIRECTIVE_ENTITY_TERMS_TITLE')}</h4>
             {FIELDS[type].map(([field, label, placeholder]) => (
                 <Field key={field} label={t(label)}>
                     <TextInput
@@ -141,7 +150,7 @@ function GrammarFields({ form: { type, form } }: { form: GrammarForm }) {
             ))}
             {type === 'noun' && (
                 <>
-                    <h3 className="h5">{t('DIRECTIVE_NOUN_REFER_MESSAGE', form.translateValues)}</h3>
+                    <h4 className="h6">{t('DIRECTIVE_NOUN_REFER_MESSAGE', form.translateValues)}</h4>
                     {PRONOUNS.map(([pronoun, label]) => (
                         <Check
                             key={pronoun}

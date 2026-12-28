@@ -60,3 +60,9 @@ export const CloseIcon = () => (
         <path d="M4 4l8 8m0-8l-8 8" {...line} />
     </Icon>
 );
+
+export const DoneIcon = () => (
+    <Icon>
+        <path d="M3.5 8.5l3 3 6-7" {...line} strokeWidth={2} />
+    </Icon>
+);

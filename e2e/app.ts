@@ -68,24 +68,23 @@ export class App {
 
     async addClass(name: string) {
         await this.tab('Class');
-        await this.press('Add');
         const label = this.dialog.getByRole('button', { name, exact: true });
         if (!(await label.isVisible())) {
             await this.dialog.getByRole('button', { name: 'Open', exact: true }).first().click();
         }
         await label.click();
-        await this.press('Confirm classification changes');
+        await this.press('Use this class');
     }
 
     async addTerm(type: 'Noun' | 'Verb', word: string) {
         await this.tab('Term');
-        await this.dialog.getByLabel(type, { exact: true }).check();
-        await this.dialog.getByRole('textbox', { name: 'Term' }).fill(word);
+        await this.dialog.getByLabel(`${type} –`).check();
+        await this.dialog.getByRole('textbox', { name: 'Word' }).fill(word);
         await this.press('Add');
         if (type === 'Noun') {
             await this.dialog.getByLabel('He', { exact: true }).check();
         }
-        await this.press('Add term grammar');
+        await this.press('Save this word');
     }
 
     label(text: string): Locator {
