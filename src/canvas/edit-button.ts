@@ -44,7 +44,8 @@ export function addEditButton(container: HTMLElement, label: string): { hide(): 
         const size = target.matches('.link-line') ? 22 : Math.min(22, Math.max(12, Math.min(box.width, box.height) - 2 * MARGIN));
         const inCorner = target.matches('.dbtable, .column');
         const x = inCorner ? box.right - size - MARGIN : box.left + (box.width - size) / 2;
-        const y = target.matches('.eshp') ? box.bottom - size - MARGIN : box.top + (box.height - size) / 2;
+        // On the edge of an entity, so that its name stays readable.
+        const y = target.matches('.eshp') ? box.bottom - size / 2 : box.top + (box.height - size) / 2;
         button.style.width = button.style.height = `${size}px`;
         button.style.transform = `translate(${x - origin.left}px, ${y - origin.top}px)`;
         button.hidden = false;

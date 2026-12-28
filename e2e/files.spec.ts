@@ -124,14 +124,14 @@ test('tables do not overlap, and can be moved a little without connecting them',
     expect(await findOverlaps()).toEqual([]);
     await expect(app.label('DOCUMENTS')).toBeInViewport();
 
-    // also when there is a wide table next to it
+    // also when there is a large table next to it
     for (const name of await app.page.locator('#dbContext rect.dbtable + text').allTextContents()) {
         await app.dragBy(name, 5, 0);
         await expect(app.page.locator('dialog')).toHaveCount(0);
     }
     await app.open('NMUSIC02.A05', sample('NMUSIC02'));
 
-    // a table that becomes wider makes room for itself
+    // a table that gets more columns makes room for itself
     await app.add('columns');
     await app.dialog.locator('.dropdown-toggle').nth(1).click();
     await app.dialog.locator('.dropdown-menu:visible').getByText('TORECIPIENTS', { exact: true }).click();

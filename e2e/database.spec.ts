@@ -77,14 +77,13 @@ test('connects two tables by dragging, and removes the connection', async ({ app
     await app.dialog.getByLabel('Join path').check();
     await app.press('Ok');
 
-    const line = app.page.locator('#main-db-canvas line');
+    const line = app.page.locator('#main-db-canvas .link-line');
     await expect(line).toHaveCount(1);
     expect((await app.saveAs('joined')).content).toContain('join_path(');
 
-    const middle = await line.evaluate((element: SVGLineElement) => {
-        const { a, d, e, f } = element.getScreenCTM()!;
-        const [x1, x2, y1, y2] = ['x1', 'x2', 'y1', 'y2'].map((name) => Number(element.getAttribute(name)));
-        return { x: (a * (x1 + x2)) / 2 + e, y: (d * (y1 + y2)) / 2 + f };
+    const middle = await line.locator('.link-curve').evaluate((curve: SVGPathElement) => {
+        const { x, y } = curve.getPointAtLength(curve.getTotalLength() / 2).matrixTransform(curve.getScreenCTM()!);
+        return { x, y };
     });
     await app.page.mouse.dblclick(middle.x, middle.y);
     await app.press('Delete');
@@ -110,7 +109,7 @@ test('leaves tables and the view alone when a table is added', async ({ app }) =
 test('searches, zooms and fits', async ({ app }) => {
     const search = app.page.getByRole('textbox', { name: 'Search' });
     await search.fill('TWO');
-    await expect(app.page.locator('#dbContext > g.active')).toHaveText(/TWO$/);
+    await expect(app.page.locator('#dbContext > g.active')).toHaveText(/^TWO/);
     await search.fill('');
     await expect(app.page.locator('#dbContext > g.active')).toHaveCount(2);
 

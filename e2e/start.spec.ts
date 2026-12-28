@@ -30,7 +30,7 @@ test('opens the example, which can be saved and opened again', async ({ app }) =
     await app.page.getByRole('button', { name: 'Try an example' }).click();
     await expect(app.tables).toHaveCount(4);
     await expect(app.entities).toHaveCount(5);
-    await expect(app.page.locator('#main-db-canvas line')).toHaveCount(3);
+    await expect(app.page.locator('#main-db-canvas .link-line')).toHaveCount(3);
     await expect(app.page.getByRole('status')).toBeEmpty();
     await expect(app.label('ORDER_LINES')).toBeInViewport();
 

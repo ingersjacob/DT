@@ -60,11 +60,13 @@ These follow from the code, which was ported as it was, but were not tried in th
 - Pointing at a table, column, entity or line shows an edit button. It does the same as double-clicking, which also works on the name of a
   table now.
 - When the window changes size, all tables stay in view, unless you moved or zoomed the view yourself.
+- Tables are cards with a column on each line, with its key and data type. Connections are curves between the columns they connect.
+- Entities have a colour for each type of word, with an explanation above the diagram. Long names are on two lines. Groups of entities that
+  are not connected are placed closer together, and the view shows all entities after opening a file.
 - The colours are light, with the orange of the logo for main buttons and what is selected.
 - The Help buttons, which did nothing, are gone.
-- Tables no longer open on top of each other. They are placed in rows, with connected tables in rows close to each other, and the view
-  shows all of them. A new table gets a free place. Positions are not saved, because `.A05` files have no place for them.
-- A table counts as dropped on another one only if they really overlap. Before, that also happened at some distance to the left of a table.
+- Tables no longer open on top of each other. They are placed in columns, connected tables near each other, and the view shows all of them. A new table gets a free place. Positions are not saved, because `.A05` files have no place for them.
+- A table counts as dropped on another one only if they really overlap. Before, that also happened near a table.
 - Fit shows the whole diagram. It used to go back to the starting position at normal size, whatever was out of view.
 - Key columns show their key icon, and the relationship dialog shows its warning. Both were invisible because of missing files or texts.
 - In a relationship dialog, a table that cannot be changed is shown as text instead of a disabled menu.

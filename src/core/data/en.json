@@ -68,6 +68,8 @@
     "UI_EDIT_BUTTON": "Edit",
     "UI_DB_MODE_EXPLANATION": "The tables your data is stored in, and how they are connected.",
     "UI_LANG_MODE_EXPLANATION": "The words people use to ask about the data, and how they relate.",
+    "UI_LEGEND_LABEL": "What the shapes mean",
+    "UI_LEGEND_EMPTY": "No term yet",
     "UI_HINTS": "Double-click to edit  ·  Drag onto another to connect  ·  Scroll to zoom",
     "UI_HINTS_CLOSE": "Hide these tips",
     "UI_EMPTY_DB_TITLE": "No tables yet",

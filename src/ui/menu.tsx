@@ -36,14 +36,45 @@ export function Menu({ customizer, ref }: { customizer: Customizer; ref: Ref<HTM
                 </div>
             </nav>
             {customizer.hasProject && (
-                <p className="view-explanation">
+                <div className="view-explanation">
                     <strong>{t(isModelMode ? 'UI_MENUS_LANG_MODE_LABEL' : 'UI_MENUS_DB_MODE_LABEL')}</strong>
                     {t(isModelMode ? 'UI_LANG_MODE_EXPLANATION' : 'UI_DB_MODE_EXPLANATION')}
-                </p>
+                    {isModelMode && <Legend />}
+                </div>
             )}
         </header>
     );
 }
+
+const LEGEND = [
+    { label: t('DIRECTIVE_ENTITY_TERMS_NOUN_LABEL'), shape: <ellipse className="eshp eshp_noun" rx="62" ry="32" /> },
+    {
+        label: t('DIRECTIVE_ENTITY_TERMS_VERB_LABEL'),
+        shape: <polygon className="eshp eshp_verb" points="-58,0 -34,-36 34,-36 58,0 34,36 -34,36" />,
+    },
+    {
+        label: t('DIRECTIVE_ENTITY_TERMS_ADJECTIVE_LABEL'),
+        shape: <polygon className="eshp eshp_adj" points="-50,36 0,-42 50,36" />,
+    },
+    {
+        label: t('DIRECTIVE_ENTITY_TERMS_PROPER_NAME_LABEL'),
+        shape: <path className="eshp eshp_name" d="M-60,-32L-60,32L28,32Q92,0,28,-32Z" />,
+    },
+    { label: t('UI_LEGEND_EMPTY'), shape: <circle className="eshp eshp_empty" r="36" /> },
+];
+
+const Legend = () => (
+    <ul className="legend" aria-label={t('UI_LEGEND_LABEL')}>
+        {LEGEND.map(({ label, shape }) => (
+            <li key={label}>
+                <svg viewBox="-65 -40 130 80" aria-hidden="true">
+                    {shape}
+                </svg>
+                {label}
+            </li>
+        ))}
+    </ul>
+);
 
 function Toolbar({ customizer }: { customizer: Customizer }) {
     const isModelMode = customizer.isModelMode();

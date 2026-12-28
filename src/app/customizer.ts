@@ -59,8 +59,8 @@ export class Customizer {
     private tablesGroup: any;
     private modelZoom: any;
     private dbZoom: any;
-    /** Whether the app chose which part of the tables is shown, and the user did not change it since. */
-    private tablesAreFitted = false;
+    /** Whether the app chose which part of each diagram is shown, and the user did not change it since. */
+    private isFitted = { tables: false, entities: false };
     private editButtons: ReturnType<typeof addEditButton>[] = [];
     private nextEntityPosition = FIRST_POSITION;
     /** Where the app put each table. A table that is somewhere else was dragged there. */
@@ -76,8 +76,11 @@ export class Customizer {
             this.height = window.innerHeight - menu.offsetHeight;
             this.modelCanvas.attr('width', '100%').attr('height', this.height);
             this.dbCanvas.attr('width', '100%').attr('height', this.height);
-            if (this.tablesAreFitted) {
+            if (this.isFitted.tables) {
                 this.fitTables();
+            }
+            if (this.isFitted.entities) {
+                this.fitEntities();
             }
         };
         resize();
@@ -191,16 +194,23 @@ export class Customizer {
         if (this.isDBMode()) {
             this.fitTables(FIT_MS);
         } else {
-            const transform = this.fitTransform(this.entitiesGroup.node().getBBox());
-            this.modelCanvas.transition().duration(FIT_MS).call(this.modelZoom.transform, transform);
+            this.fitEntities(FIT_MS);
         }
+    }
+
+    private fitEntities(duration = 0) {
+        // Calculated, as shapes cannot be measured while the canvas is hidden.
+        const boxes = modelManager.getLanguageModel().map((drawable: any) => drawable.getBox());
+        const canvas = duration > 0 ? this.modelCanvas.transition().duration(duration) : this.modelCanvas;
+        canvas.call(this.modelZoom.transform, this.fitTransform(boundsOf(boxes)));
+        this.isFitted.entities = true;
     }
 
     private fitTables(duration = 0) {
         const transform = this.fitTransform(boundsOf(this.tableBoxes()));
         const canvas = duration > 0 ? this.dbCanvas.transition().duration(duration) : this.dbCanvas;
         canvas.call(this.dbZoom.transform, transform);
-        this.tablesAreFitted = true;
+        this.isFitted.tables = true;
     }
 
     zoomIn() {
@@ -214,9 +224,7 @@ export class Customizer {
     private zoomBy(factor: number) {
         const [canvas, zoom] = this.isDBMode() ? [this.dbCanvas, this.dbZoom] : [this.modelCanvas, this.modelZoom];
         canvas.transition().duration(ZOOM_MS).call(zoom.scaleBy, factor);
-        if (this.isDBMode()) {
-            this.tablesAreFitted = false;
-        }
+        this.isFitted[this.isDBMode() ? 'tables' : 'entities'] = false;
     }
 
     isDiagramEmpty(): boolean {
@@ -243,7 +251,7 @@ export class Customizer {
             .translate(-(x + width / 2), -(y + height / 2));
     }
 
-    private createZoom(...groups: any[]) {
+    private createZoom(diagram: 'tables' | 'entities', ...groups: any[]) {
         return d3
             .zoom<SVGSVGElement, unknown>()
             .extent(() => [
@@ -251,6 +259,11 @@ export class Customizer {
                 [this.width, this.height],
             ])
             .scaleExtent([0, 100])
+            .on('start', ({ sourceEvent }) => {
+                if (sourceEvent) {
+                    this.isFitted[diagram] = false;
+                }
+            })
             .on('zoom', ({ transform }) => {
                 groups.forEach((group) => group.attr('transform', transform));
                 this.editButtons.forEach((button) => button.hide());
@@ -383,18 +396,14 @@ export class Customizer {
         this.modelCanvas.selectAll('*').remove();
         this.linksGroup = this.modelCanvas.append('g').attr('id', 'modelLinks').classed('active', true);
         this.entitiesGroup = this.modelCanvas.append('g');
-        this.modelZoom = this.createZoom(this.entitiesGroup, this.linksGroup);
+        this.modelZoom = this.createZoom('entities', this.entitiesGroup, this.linksGroup);
         this.modelCanvas.call(this.modelZoom);
     }
 
     private initAndDrawDB(tables?: Table[]): any[] {
         this.dbCanvas.selectAll('*').remove();
         this.tablesGroup = this.dbCanvas.append('g').attr('id', 'dbContext');
-        this.dbZoom = this.createZoom(this.tablesGroup).on('start', ({ sourceEvent }) => {
-            if (sourceEvent) {
-                this.tablesAreFitted = false;
-            }
-        });
+        this.dbZoom = this.createZoom('tables', this.tablesGroup);
         this.dbCanvas.call(this.dbZoom);
 
         const drawables = this.drawTables(tables);
@@ -469,7 +478,7 @@ export class Customizer {
         return left >= 0 && top >= 0 && right <= this.width && bottom <= this.height;
     }
 
-    /** Makes room when tables became wider. Tables that were dragged stay where they are. */
+    /** Makes room when tables became larger. Tables that were dragged stay where they are. */
     private separateTables() {
         const model: any[] = modelManager.getDBModel();
         separateTables(this.tableBoxes(), (index) => this.wasDragged(model[index])).forEach((position, index) => {
@@ -691,6 +700,9 @@ export class Customizer {
             )
             .force('charge', d3.forceManyBody().strength(-5))
             .force('collision', d3.forceCollide().radius(80))
+            // Keeps groups that are not connected from ending up far apart.
+            .force('x', d3.forceX(this.width / 2).strength(0.06))
+            .force('y', d3.forceY(this.height / 2).strength(0.12))
             .force('center', d3.forceCenter(this.width / 2, this.height / 2))
             .on('tick', () => {
                 nodes.attr('transform', (drawable: any) => {
@@ -701,5 +713,6 @@ export class Customizer {
         simulation.tick(Math.ceil(Math.log(simulation.alphaMin()) / Math.log(1 - simulation.alphaDecay())));
 
         nodes.data(model);
+        this.fitEntities();
     }
 }

@@ -3,11 +3,17 @@ import * as d3 from './d3';
 import { AbstractDrawableEntity } from './drawable-entity';
 import { CONSTANTS } from '../core/data/constants';
 import { modelManager } from '../core/services/model-manager';
-import { DBColumnModelDrawable } from './db-column';
+import { DBColumnModelDrawable, HEADER_HEIGHT, ROW_HEIGHT } from './db-column';
 import { DBTableDrawableLink } from './db-link';
 import type { Box, Position } from './table-layout';
 import * as _ from '../core/lib/collections';
 import { equals, hide, isUndefined, isDefined } from '../core/lib/objects';
+
+const MIN_WIDTH = 170;
+const HEADER_PADDING = 14;
+/** Space below the last column, for the round corners. */
+const BOTTOM_PADDING = 6;
+const CORNER_RADIUS = 8;
 
 function restoreConnections(connections: any, isJoin: any) {
     const model = modelManager.getDBModel();
@@ -64,32 +70,20 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
     columns: any;
     totalWidth: any;
     totalHeight: any;
-    baseWidth: any;
-    baseHeight: any;
 
     constructor(context: any, entity: any, opts: any) {
         super(context, entity, opts);
 
         this.columns = [];
-        this.totalWidth = 80;
-        this.totalHeight = 40;
-        this.baseWidth = 80;
-        this.baseHeight = 40;
-        hide(this, 'columns', 'totalWidth', 'totalHeight', 'baseWidth', 'baseHeight');
+        this.totalWidth = MIN_WIDTH;
+        this.totalHeight = HEADER_HEIGHT;
+        hide(this, 'columns', 'totalWidth', 'totalHeight');
         this.init();
     }
 
     createShape(x: any, y: any, drag: any) {
         const newg = this.context.append('g');
         newg.attr('transform', 'translate(' + x + ',' + y + ')').call(drag);
-
-        let text = newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '16px');
-        let textBBox = text.node().getBBox();
-
-        const initWidth = textBBox.width + 20 > this.baseWidth ? textBBox.width + 20 : this.baseWidth;
-        this.totalWidth = initWidth;
-
-        text.remove();
 
         newg.data([this]);
 
@@ -98,14 +92,14 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
             d.startY = d.y;
         });
 
-        this.drawColumns(newg, this.entity.columns, initWidth, this.baseHeight, 2);
+        newg.append('rect').attr('class', 'table-card').attr('rx', CORNER_RADIUS);
 
         const self = this;
         newg.append('rect')
             .attr('x', 0)
             .attr('y', 0)
-            .attr('width', initWidth)
-            .attr('height', this.baseHeight)
+            .attr('height', HEADER_HEIGHT)
+            .attr('rx', CORNER_RADIUS)
             .classed('dbtable', true)
             .on('dblclick', function (this: SVGRectElement, event: any) {
                 const currentSelected = modelManager.getSelectedTable();
@@ -122,10 +116,14 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
                 event.stopPropagation();
             });
 
-        text = newg.append('text').text(this.entity.name).attr('font-family', 'sans-serif').attr('font-size', '16px');
-        textBBox = text.node().getBBox();
-        text.attr('x', -textBBox.width / 2 + initWidth / 2);
-        text.attr('y', this.baseHeight / 2 + textBBox.height / 4);
+        newg.append('text')
+            .text(this.entity.name)
+            .attr('class', 'table-name')
+            .attr('x', HEADER_PADDING)
+            .attr('y', HEADER_HEIGHT / 2)
+            .attr('dy', '0.35em');
+        newg.append('path').attr('class', 'header-line');
+        this.drawColumns(newg, this.entity.columns);
 
         // Keeps wheel and double-click over a table from zooming the whole canvas.
         const zoom = d3.zoom<SVGGElement, any>().scaleExtent([1, 10]);
@@ -141,7 +139,8 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
         });
 
         this.removeColumns(columns);
-        this.drawColumns(this.self, this.entity.columns, this.baseWidth, this.baseHeight, 2, 0);
+        this.self.select('.table-name').text(this.entity.name);
+        this.drawColumns(this.self, this.entity.columns);
         restoreConnections(this.entity.joins, true);
         restoreConnections(this.entity.inclusions, false);
 
@@ -156,8 +155,6 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
         this.self.selectAll('span').classed('hidden', (d: any) => {
             return !d.entity.isKey;
         });
-
-        this.self.select('text').text(this.entity.name);
     }
 
     ifCollide() {
@@ -166,8 +163,7 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
 
     /** The area of the table with all its columns, in the coordinates of the diagram. */
     getBox(): Box {
-        // Each column is drawn one pixel further to the right than the widths add up to.
-        return { x: this.x, y: this.y, width: this.totalWidth + this.columns.length + 1, height: this.totalHeight };
+        return { x: this.x, y: this.y, width: this.totalWidth, height: this.totalHeight };
     }
 
     moveTo({ x, y }: Position) {
@@ -369,27 +365,24 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
         });
     }
 
-    drawColumns(context: any, columns: any, baseWidth: any, baseHeight: any, border: any, startIndex?: any) {
-        if (!columns || !columns.length) {
-            return;
-        }
-
-        let columnIndex = startIndex || 0;
-
-        _.forEach(columns, (column: any) => {
-            const columnWrapper = new DBColumnModelDrawable(
-                context,
-                column,
-                baseWidth,
-                baseHeight,
-                border,
-                columnIndex,
-                this.totalWidth,
-            );
-            this.totalWidth += columnWrapper.width;
-            this.columns.push(columnWrapper);
-            columnIndex++;
+    drawColumns(context: any, columns: any) {
+        _.forEach(columns, (column: any, index: any) => {
+            this.columns.push(new DBColumnModelDrawable(context, column, index));
         });
+        this.resize(context);
+    }
+
+    /** Makes the card as large as its texts need. */
+    private resize(context: any) {
+        const headerWidth = context.select('.table-name').node().getBBox().width + 2 * HEADER_PADDING;
+        const rowWidths = this.columns.map((column: DBColumnModelDrawable) => column.getNeededWidth());
+        this.totalWidth = Math.ceil(Math.max(MIN_WIDTH, headerWidth, ...rowWidths));
+        this.totalHeight = HEADER_HEIGHT + (rowWidths.length > 0 ? rowWidths.length * ROW_HEIGHT + BOTTOM_PADDING : 0);
+
+        this.columns.forEach((column: DBColumnModelDrawable) => column.setWidth(this.totalWidth));
+        context.select('.table-card').attr('width', this.totalWidth).attr('height', this.totalHeight);
+        context.select('.dbtable').attr('width', this.totalWidth);
+        context.select('.header-line').attr('d', rowWidths.length > 0 ? `M0 ${HEADER_HEIGHT}H${this.totalWidth}` : null);
     }
 
     removeColumns(columns: any) {
@@ -414,7 +407,6 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
                     conn.object.removeConnection(conn.subject, conn.from.entity.name, conn.to.entity.name);
                 });
                 columnModel.remove();
-                this.totalWidth -= columnModel.width;
             }
         });
 

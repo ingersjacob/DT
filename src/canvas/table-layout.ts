@@ -10,11 +10,13 @@ export interface Position {
 }
 export type Box = Position & Size;
 
-/** Space between tables next to each other, and between rows. The connections run between the rows. */
-export const COLUMN_GAP = 40;
-export const ROW_GAP = 60;
+/** Space between tables next to each other, where the connections run, and between tables below each other. */
+export const COLUMN_GAP = 100;
+export const ROW_GAP = 36;
 
-const WIDTHS_TO_TRY = 40;
+const HEIGHTS_TO_TRY = 40;
+/** How much smaller the tables may become to avoid that a connection has to pass a column of other tables. */
+const DETOUR_COST = 0.1;
 
 /** How much a diagram has to shrink to fit in the view. Never more than 1: it is not enlarged. */
 export function fitScale(size: Size, view: Size): number {
@@ -47,8 +49,8 @@ function areTooClose(a: Box, b: Box): boolean {
 }
 
 /**
- * Places all tables in rows, starting at 0, 0, so that they can be shown as large as possible in the view.
- * Connected tables are put in rows close to each other, but not in the same row, where the line would cross other tables.
+ * Places all tables in columns, starting at 0, 0, so that they can be shown as large as possible in the view.
+ * Connected tables are put in columns close to each other, but not in the same one, where the line would go around other tables.
  * @param links pairs of indexes of connected tables
  */
 export function layoutTables(sizes: Size[], links: [number, number][], view: Size): Position[] {
@@ -64,16 +66,19 @@ export function layoutTables(sizes: Size[], links: [number, number][], view: Siz
     }
     const order = orderByConnections(neighbours);
 
-    const narrowest = Math.max(...sizes.map((size) => size.width));
-    const widest = sizes.reduce((sum, size) => sum + size.width + COLUMN_GAP, 0);
+    const lowest = Math.max(...sizes.map((size) => size.height));
+    const highest = sizes.reduce((sum, size) => sum + size.height + ROW_GAP, 0);
     let best: Position[] = [];
-    let bestScale = -Infinity;
-    for (let i = 0; i <= WIDTHS_TO_TRY; i++) {
-        const maxWidth = narrowest * (widest / narrowest) ** (i / WIDTHS_TO_TRY);
-        const positions = placeInRows(sizes, neighbours, order, maxWidth);
-        const scale = fitScale(boundsOf(positions.map((position, index) => ({ ...position, ...sizes[index] })))!, view);
-        if (scale > bestScale) {
-            [best, bestScale] = [positions, scale];
+    let bestScore = -Infinity;
+    for (let i = 0; i <= HEIGHTS_TO_TRY; i++) {
+        const maxHeight = lowest * (highest / lowest) ** (i / HEIGHTS_TO_TRY);
+        for (const avoidDetours of [false, true]) {
+            const { positions, detours } = placeInColumns(sizes, neighbours, order, maxHeight, avoidDetours);
+            const scale = fitScale(boundsOf(positions.map((position, index) => ({ ...sizes[index], ...position })))!, view);
+            const score = scale / (1 + DETOUR_COST * detours);
+            if (score > bestScore) {
+                [best, bestScore] = [positions, score];
+            }
         }
     }
     return best;
@@ -95,32 +100,78 @@ function orderByConnections(neighbours: Set<number>[]): number[] {
     return order;
 }
 
-function placeInRows(sizes: Size[], neighbours: Set<number>[], order: number[], maxWidth: number): Position[] {
-    const rows: { width: number; tables: number[] }[] = [];
+function placeInColumns(
+    sizes: Size[],
+    neighbours: Set<number>[],
+    order: number[],
+    maxHeight: number,
+    avoidDetours: boolean,
+): { positions: Position[]; detours: number } {
+    interface Column {
+        height: number;
+        tables: number[];
+    }
+    const columns: Column[] = [];
+    const columnOf = new Map<number, Column>();
+
     for (const table of order) {
-        const { width } = sizes[table];
-        const row = rows.find(
-            (other) => other.width + COLUMN_GAP + width <= maxWidth && !other.tables.some((t) => neighbours[table].has(t)),
-        );
-        if (row) {
-            row.width += COLUMN_GAP + width;
-            row.tables.push(table);
+        const { height } = sizes[table];
+        const connected = [...neighbours[table]].flatMap((other) => columnOf.get(other) ?? []);
+        /** How far the table would be from those it is connected to, in the column at the given index. */
+        const distance = (index: number) => connected.reduce((sum, other) => sum + Math.abs(columns.indexOf(other) - index), 0);
+
+        const [nearest] = columns
+            .map((column, index) => ({ column, distance: distance(index) }))
+            .filter(({ column }) => column.height + ROW_GAP + height <= maxHeight && !connected.includes(column))
+            .sort((a, b) => a.distance - b.distance);
+        let column = nearest?.column;
+        const distanceInNewColumn = Math.min(distance(-1), distance(columns.length));
+        if (column && !(avoidDetours && nearest.distance > distanceInNewColumn)) {
+            column.height += ROW_GAP + height;
+            column.tables.push(table);
         } else {
-            rows.push({ width, tables: [table] });
+            column = { height, tables: [table] };
+            if (distance(-1) < distance(columns.length)) {
+                columns.unshift(column);
+            } else {
+                columns.push(column);
+            }
         }
+        columnOf.set(table, column);
     }
 
     const positions: Position[] = [];
-    let y = 0;
-    for (const { tables } of rows) {
-        let x = 0;
+    const place = ({ tables }: Column) => {
+        let y = 0;
         for (const table of tables) {
-            positions[table] = { x, y };
-            x += sizes[table].width + COLUMN_GAP;
+            positions[table] = { x: 0, y };
+            y += sizes[table].height + ROW_GAP;
         }
-        y += Math.max(...tables.map((table) => sizes[table].height)) + ROW_GAP;
+    };
+    columns.forEach(place);
+
+    // Connected tables at about the same height give fewer lines that cross. Tables without connections go last.
+    const middleOfNeighbours = (table: number) => {
+        const middles = [...neighbours[table]].map((other) => positions[other].y + sizes[other].height / 2);
+        return middles.length > 0 ? middles.reduce((sum, middle) => sum + middle, 0) / middles.length : Infinity;
+    };
+    for (const column of [...columns, ...columns.toReversed()]) {
+        const wanted = new Map(column.tables.map((table) => [table, middleOfNeighbours(table)]));
+        column.tables.sort((a, b) => (wanted.get(a) === wanted.get(b) ? 0 : wanted.get(a)! - wanted.get(b)!));
+        place(column);
     }
-    return positions;
+
+    let x = 0;
+    for (const { tables } of columns) {
+        tables.forEach((table) => (positions[table].x = x));
+        x += Math.max(...tables.map((table) => sizes[table].width)) + COLUMN_GAP;
+    }
+    // Each connection is counted from both ends.
+    const indexOf = (table: number) => columns.indexOf(columnOf.get(table)!);
+    const detours = neighbours
+        .flatMap((others, table) => [...others].map((other) => Math.abs(indexOf(table) - indexOf(other)) - 1))
+        .reduce((sum, passed) => sum + passed / 2, 0);
+    return { positions, detours };
 }
 
 /** Finds the highest free place, and the leftmost one at that height, that does not make the diagram wider than the view. */
@@ -144,8 +195,8 @@ export function findFreePlace(size: Size, taken: Box[], view: Size): Position {
 }
 
 /**
- * Returns new positions for tables that are covered, for instance because the table to their left became wider.
- * Where possible they move to the right.
+ * Returns new positions for tables that are covered, for instance because the table above them got more columns.
+ * They move down.
  * @param isFixed whether a table has to stay where it is
  */
 export function separateTables(boxes: Box[], isFixed: (index: number) => boolean): Map<number, Position> {
@@ -155,13 +206,13 @@ export function separateTables(boxes: Box[], isFixed: (index: number) => boolean
     const indexes = [...boxes.keys()];
     const placed = indexes.filter(isFixed).map((index) => boxes[index]);
 
-    for (const index of indexes.filter((i) => !isFixed(i)).sort((a, b) => boxes[a].x - boxes[b].x)) {
+    for (const index of indexes.filter((i) => !isFixed(i)).sort((a, b) => boxes[a].y - boxes[b].y)) {
         const box = { ...boxes[index] };
         // Every step goes past at least one table, so this ends.
         for (let other; (other = placed.find((p) => overlaps(box, p)));) {
-            box.x = other.x + other.width + COLUMN_GAP;
+            box.y = other.y + other.height + ROW_GAP;
         }
-        if (box.x !== boxes[index].x) {
+        if (box.y !== boxes[index].y) {
             moved.set(index, { x: box.x, y: box.y });
         }
         placed.push(box);

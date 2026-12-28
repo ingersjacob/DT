@@ -2,6 +2,28 @@ import { hide } from '../core/lib/objects';
 import { emit } from '../core/events';
 import { CONSTANTS } from '../core/data/constants';
 
+const MIN_BEND = 36;
+const MAX_BEND = 160;
+
+interface Sides {
+    left: number;
+    right: number;
+}
+
+/** Returns the x of both ends, and for each end whether the curve leaves to the left (-1) or to the right (1). */
+function chooseSides(start: Sides, end: Sides): [number, number, number, number] {
+    if (end.left >= start.right) {
+        return [start.right, end.left, 1, -1];
+    }
+    if (end.right <= start.left) {
+        return [start.left, end.right, -1, 1];
+    }
+    // One is above the other: go around on the side where they are most in line.
+    return Math.abs(end.left - start.left) < Math.abs(end.right - start.right)
+        ? [start.left, end.left, -1, -1]
+        : [start.right, end.right, 1, 1];
+}
+
 /**
      *  Class that incapsulates a link (or a connection) between two data tables. Some fields are immutable and
      *          some could be changed.
@@ -13,11 +35,7 @@ import { CONSTANTS } from '../core/data/constants';
      *  @isJoin - a boolean which shows if the connection is a join. Mutable object.
      *  @isInclusion - a boolean which shows if the connection is an inclusion. Mutable object.
      *  @link - d3 object of line that represents conncetion on the canvas. Used to make graphic manipulation
-     *          easier. The class incapsulates selection of the link for instance which will use the link object. Immutable object.
-     *  @x1 - x coordinate of the start point of the connection.
-     *  @y1 - y coordinate of the start point of the connection.
-     *  @x2 - x coordinate of the end point of the connection.
-     *  @y2 - y coordinate of the end point of the connection.
+     *          easier. A group with the curve, its ends and a wide invisible curve that is easy to click.
      *  @isReverce - shows if this connection is a back link from a child to parent. This link used to update links coordinates
      *               if child is moving around.
      *  @type - must be eather LANGUAGE.DEPENDENCY.SUBSET or LANGUAGE.DEPENDENCY.SUPERSET .
@@ -32,12 +50,8 @@ export class DBTableDrawableLink {
     from: any;
     to: any;
     link: any;
-    x1: any;
-    y1: any;
     isJoin: any;
     isInclusion: any;
-    x2: any;
-    y2: any;
     isReverce: any;
     type: any;
 
@@ -58,56 +72,33 @@ export class DBTableDrawableLink {
         this.from = from;
         this.to = to;
         this.link = undefined;
-        this.x1 = 0;
-        this.y1 = 0;
         this.isJoin = isJoin;
         this.isInclusion = isInclusion;
-        this.x2 = 0;
-        this.y2 = 0;
         this.isReverce = isReverce;
         this.type = type;
         // Tables keep their links, and tables are copied and compared. The drawing details must stay out of that.
-        hide(
-            this,
-            'context',
-            'object',
-            'subject',
-            'from',
-            'to',
-            'link',
-            'x1',
-            'y1',
-            'x2',
-            'y2',
-            'isJoin',
-            'isInclusion',
-            'isReverce',
-            'type',
-        );
-        this.init();
+        hide(this, 'context', 'object', 'subject', 'from', 'to', 'link', 'isJoin', 'isInclusion', 'isReverce', 'type');
         this.draw();
     }
 
-    /**
-     *   Updates coordinates of the end of the link-line. The start point do not need to be updated
-     *   as it will be moved with the context.
-     */
+    /** Draws the curve again, from the line of one column to that of the other. It moves along with the object. */
     update() {
-        const x1 = this.from.outX;
-        const y1 = this.subject.y > this.object.y ? 2 * this.from.outY : 0;
-        const x2 = this.to.inX + this.subject.x - this.object.x;
-        const yAlpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
-        const y2 = yAlpha + this.subject.y - this.object.y;
-        this.link.attr('x1', x1).attr('y1', y1);
-        this.link.attr('x2', x2).attr('y2', y2);
-    }
+        if (!this.link) {
+            return;
+        }
+        const own = this.object.getBox();
+        const other = this.subject.getBox();
+        const start = { left: 0, right: own.width, y: this.from.y + this.from.height / 2 };
+        const otherX = other.x - own.x;
+        const end = { left: otherX, right: otherX + other.width, y: other.y - own.y + this.to.y + this.to.height / 2 };
 
-    init() {
-        this.x1 = this.from.outX;
-        this.y1 = this.subject.y > this.object.y ? 2 * this.from.outY : 0;
-        const y2Alpha = this.subject.y > this.object.y ? 0 : 2 * this.to.inY;
-        this.x2 = this.to.inX + this.subject.x - this.object.x;
-        this.y2 = y2Alpha + this.subject.y - this.object.y;
+        const [x1, x2, out1, out2] = chooseSides(start, end);
+        const bend = Math.min(MAX_BEND, Math.max(MIN_BEND, Math.abs(x2 - x1) / 2));
+        const curve = `M${x1} ${start.y}C${x1 + out1 * bend} ${start.y} ${x2 + out2 * bend} ${end.y} ${x2} ${end.y}`;
+
+        this.link.selectAll('path').attr('d', curve);
+        this.link.select('.link-start').attr('cx', x1).attr('cy', start.y);
+        this.link.select('.link-end').attr('cx', x2).attr('cy', end.y);
     }
 
     draw() {
@@ -116,29 +107,18 @@ export class DBTableDrawableLink {
             return;
         }
 
-        const line = this.context.append('line').data([this]);
+        const link = this.context.append('g').data([this]);
+        link.classed('link-line active', true);
+        link.append('path').attr('class', 'link-area');
+        link.append('path').attr('class', 'link-curve');
+        link.append('circle').attr('class', 'link-start').attr('r', 3.5);
+        link.append('circle').attr('class', 'link-end').attr('r', 3.5);
 
-        line.attr('x1', (d: any) => {
-            return d.x1;
-        })
-            .attr('y1', (d: any) => {
-                return d.y1;
-            })
-            .attr('x2', (d: any) => {
-                return d.x2;
-            })
-            .attr('y2', (d: any) => {
-                return d.y2;
-            })
-            .attr('stroke-width', 4)
-            .classed('link-line active', true);
-
-        line.on('dblclick', () => {
+        link.on('dblclick', () => {
             emit(CONSTANTS.APP.EVENT.ENTITY_DRAGGED_AND_DROPPED, this);
         });
 
-        //$log.debug('Adding link from (' + this.x1 + ', ' + this.y1 + '), to (' + this.x2 + ', ' + this.y2 + ')');
-
-        this.link = line;
+        this.link = link;
+        this.update();
     }
 }
