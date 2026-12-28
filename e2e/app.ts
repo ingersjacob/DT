@@ -107,14 +107,19 @@ export class App {
 
 export const sample = (name: string): string => readFileSync(`docs/${name}.A05`, 'utf8');
 
-export const test = base.extend<{ app: App; allowedErrors: RegExp[] }>({
+export const test = base.extend<{ app: App; allowedErrors: RegExp[]; startScreen: boolean }>({
+    /** Whether the test begins at the start screen instead of with an empty project. */
+    startScreen: [false, { option: true }],
     /** Console errors a test expects. Any other error fails it. */
     allowedErrors: [[], { option: true }],
-    app: async ({ page, allowedErrors }, use) => {
+    app: async ({ page, allowedErrors, startScreen }, use) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(String(error)));
         page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
         await page.goto('/');
+        if (!startScreen) {
+            await page.getByRole('button', { name: 'Start empty' }).click();
+        }
         await use(new App(page));
         expect(errors.filter((error) => !allowedErrors.some((allowed) => allowed.test(error)))).toEqual([]);
     },

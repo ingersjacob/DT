@@ -54,7 +54,8 @@ These follow from the code, which was ported as it was, but were not tried in th
 
 ## What is different from the old app
 
-- The layout is the same, with updated Bootstrap styling.
+- The app begins with a start screen: open a file, start empty, create from SQL, or try a small example. The menus appear after that.
+- The colours are light, with the orange of the logo for main buttons and what is selected.
 - The Help buttons, which did nothing, are gone.
 - Tables no longer open on top of each other. They are placed in rows, with connected tables in rows close to each other, and the view
   shows all of them. A new table gets a free place. Positions are not saved, because `.A05` files have no place for them.

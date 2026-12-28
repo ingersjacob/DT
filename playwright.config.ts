@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 const DEV = 'http://127.0.0.1:5183';
 const BUILD = 'http://127.0.0.1:4183';
+const env = { VITE_CACHE_DIR: 'node_modules/.vite-e2e' };
 
 /** Every test runs twice: against the development server and against the production build. */
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
         { name: 'build', use: { baseURL: BUILD } },
     ],
     webServer: [
-        { command: 'npx vite --host 127.0.0.1 --port 5183 --strictPort', url: DEV },
-        { command: 'npx vite build && npx vite preview --host 127.0.0.1 --port 4183 --strictPort', url: BUILD },
+        { command: 'npx vite --host 127.0.0.1 --port 5183 --strictPort', url: DEV, env },
+        { command: 'npx vite build && npx vite preview --host 127.0.0.1 --port 4183 --strictPort', url: BUILD, env },
     ],
 });

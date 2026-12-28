@@ -43,6 +43,8 @@ const POSITION_STEP = 10;
 export class Customizer {
     query = '';
     mode: string = CONSTANTS.APP.DB_MODE;
+    /** False until a project is started or opened. The start screen is shown until then. */
+    hasProject = false;
 
     private width = 0;
     private height = 0;
@@ -282,6 +284,7 @@ export class Customizer {
     }
 
     private startNewProject(tables?: Table[]) {
+        this.hasProject = true;
         this.initAndDrawDB(tables);
         this.arrangeTables();
         this.cleanLanguageModel();

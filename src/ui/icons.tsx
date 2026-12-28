@@ -28,3 +28,29 @@ export const InstanceIcon = () => (
         <circle cx="8" cy="8" r="3" fill="currentColor" />
     </Icon>
 );
+
+const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+export const OpenIcon = () => (
+    <Icon>
+        <path d="M1.5 12.5v-9h4l1.5 2h7.5v7z" {...line} />
+    </Icon>
+);
+
+export const AddIcon = () => (
+    <Icon>
+        <path d="M8 3v10M3 8h10" {...line} />
+    </Icon>
+);
+
+export const SqlIcon = () => (
+    <Icon>
+        <path d="M5 4.5L1.5 8 5 11.5m6-7L14.5 8 11 11.5M9 3L7 13" {...line} />
+    </Icon>
+);
+
+export const StarIcon = () => (
+    <Icon>
+        <path d="M8 1.8l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.5l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" {...line} />
+    </Icon>
+);

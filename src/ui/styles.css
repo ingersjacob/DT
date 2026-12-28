@@ -1,5 +1,78 @@
+:root {
+    /* The orange of the logo, a little darker so that white text on it can be read. */
+    --accent: #c2470f;
+    --accent-dark: #a33a0a;
+    --accent-soft: #fdeee6;
+    --text-soft: #5b6472;
+    --canvas: #f5f6f8;
+
+    --bs-primary: var(--accent);
+    --bs-primary-rgb: 194, 71, 15;
+    --bs-link-color-rgb: 163, 58, 10;
+    --bs-link-hover-color-rgb: 122, 43, 7;
+    --bs-body-color: #1f2733;
+    --bs-body-color-rgb: 31, 39, 51;
+    --bs-body-font-size: 0.9375rem;
+    --bs-border-color: #d5d9e0;
+    --bs-border-radius: 0.45rem;
+    --bs-focus-ring-color: rgb(194 71 15 / 30%);
+}
+
 body {
     overflow: hidden;
+}
+
+.btn {
+    --bs-btn-font-size: 0.9375rem;
+    --bs-btn-border-radius: var(--bs-border-radius);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+    --bs-btn-disabled-bg: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: 194, 71, 15;
+}
+
+.btn-outline-dark,
+.btn-outline-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: #edf0f4;
+    --bs-btn-hover-border-color: #b9c0cb;
+    --bs-btn-active-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-soft);
+    --bs-btn-active-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: 194, 71, 15;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.list-group {
+    --bs-list-group-active-color: var(--accent-dark);
+    --bs-list-group-active-bg: var(--accent-soft);
+    --bs-list-group-active-border-color: var(--accent);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--accent);
+    --bs-dropdown-border-color: var(--bs-border-color);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
 }
 
 textarea.form-control {
@@ -26,7 +99,117 @@ textarea.form-control {
 
 .canvas {
     width: 100%;
-    background-color: white;
+    background: var(--canvas) radial-gradient(#dde1e7 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+#menu {
+    min-height: 57px; /* the same with and without the menus */
+    background: white;
+}
+
+main {
+    position: relative;
+}
+
+.start-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    color: var(--text-soft);
+    text-align: center;
+    background: var(--canvas);
+}
+
+/* in the middle when there is room, and reachable by scrolling when there is not */
+.start-screen > :first-child {
+    margin-top: auto;
+}
+
+.start-screen > :last-child {
+    padding-bottom: 1rem;
+    margin-bottom: auto !important;
+}
+
+.start-screen h1 {
+    color: var(--bs-body-color);
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.start-screen .lead {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.start-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.9rem;
+    width: min(680px, 100%);
+    margin-bottom: 1.5rem;
+}
+
+.start-choice {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 1.1rem;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: white;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.65rem;
+}
+
+.start-choice:hover {
+    border-color: var(--accent);
+    box-shadow: 0 3px 12px rgb(0 0 0 / 8%);
+}
+
+.start-choice:focus-visible,
+.start-choice:focus-within {
+    outline: 3px solid var(--bs-focus-ring-color);
+}
+
+.start-choice-main {
+    border: 2px solid var(--accent);
+}
+
+.start-choice strong {
+    display: block;
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+.start-text {
+    font-size: 0.85rem;
+}
+
+.start-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--bs-body-color);
+    font-size: 1.15rem;
+    background: #edf0f4;
+    border-radius: 0.55rem;
+}
+
+.start-choice-main .start-icon {
+    color: white;
+    background: var(--accent);
+}
+
+.start-icon .icon {
+    margin: 0;
 }
 
 .canvas > svg {

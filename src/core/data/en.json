@@ -74,6 +74,18 @@
     "UI_MENUS_ACTION_ADD_ENTITY_LABEL": "Add entity",
     "UI_MENUS_SEARCH_PLACEHOLDER": "Search",
 
+    "UI_START_TITLE": "Welcome to Web Customizer",
+    "UI_START_INTRODUCTION": "Describe your database and the words people use to ask about it, then save it as an .a05 file.",
+    "UI_START_OPEN": "Open a file",
+    "UI_START_OPEN_TEXT": "Continue with an .a05 file from your computer",
+    "UI_START_EMPTY": "Start empty",
+    "UI_START_EMPTY_TEXT": "Add your own tables and words step by step",
+    "UI_START_SQL": "Create from SQL",
+    "UI_START_SQL_TEXT": "Paste CREATE TABLE statements",
+    "UI_START_EXAMPLE": "Try an example",
+    "UI_START_EXAMPLE_TEXT": "A small shop with customers and orders",
+    "UI_START_PRIVACY": "Your files stay on your computer. Nothing is uploaded.",
+
     "UI_NEW_PROJECT_TITLE": " You can write the SQL commands directly in this window to define the database or use the commands in database mode. If you choose the latter delete the text in the window below and select OK",
 
     "UI_OPEN_FILE_BROWSE_LABEL": "Browse",

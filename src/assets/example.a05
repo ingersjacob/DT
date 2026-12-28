@@ -1,0 +1,80 @@
+workunit($Customization Tool Work Unit$).
+version($1.0$,$English$).
+schema($example$).
+table($SHOP$,$CUSTOMERS$).
+column($SHOP$,$CUSTOMERS$,$CUSTOMER_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$CUSTOMERS$,$NAME$,colinfo($VARCHAR $,$80$),$n$,$n$).
+column($SHOP$,$CUSTOMERS$,$CITY$,colinfo($VARCHAR $,$40$),$n$,$n$).
+column($SHOP$,$CUSTOMERS$,$EMAIL$,colinfo($VARCHAR $,$80$),$n$,$n$).
+key($SHOP$,$CUSTOMERS$,[$CUSTOMER_ID$]).
+join_path($SHOP$,$ORDERS$,[$CUSTOMER_ID$],$SHOP$,$CUSTOMERS$,[$CUSTOMER_ID$]).
+inc_dep($SHOP$,$ORDERS$,[$CUSTOMER_ID$],$SHOP$,$CUSTOMERS$,[$CUSTOMER_ID$]).
+table($SHOP$,$ORDERS$).
+column($SHOP$,$ORDERS$,$ORDER_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$ORDERS$,$CUSTOMER_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$ORDERS$,$ORDER_DATE$,colinfo($DATE    $,$4$),$n$,$n$).
+column($SHOP$,$ORDERS$,$TOTAL$,colinfo($DECIMAL $,$(10,2)$),$n$,$n$).
+key($SHOP$,$ORDERS$,[$ORDER_ID$]).
+join_path($SHOP$,$ORDER_LINES$,[$ORDER_ID$],$SHOP$,$ORDERS$,[$ORDER_ID$]).
+table($SHOP$,$ORDER_LINES$).
+column($SHOP$,$ORDER_LINES$,$ORDER_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$ORDER_LINES$,$PRODUCT_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$ORDER_LINES$,$QUANTITY$,colinfo($INTEGER $,$4$),$n$,$n$).
+key($SHOP$,$ORDER_LINES$,[$ORDER_ID$,$PRODUCT_ID$]).
+table($SHOP$,$PRODUCTS$).
+column($SHOP$,$PRODUCTS$,$PRODUCT_ID$,colinfo($INTEGER $,$4$),$n$,$n$).
+column($SHOP$,$PRODUCTS$,$NAME$,colinfo($VARCHAR $,$80$),$n$,$n$).
+column($SHOP$,$PRODUCTS$,$PRICE$,colinfo($DECIMAL $,$(10,2)$),$n$,$n$).
+key($SHOP$,$PRODUCTS$,[$PRODUCT_ID$]).
+join_path($SHOP$,$ORDER_LINES$,[$PRODUCT_ID$],$SHOP$,$PRODUCTS$,[$PRODUCT_ID$]).
+acc($e5$,$e2$).
+category($t1$,$noun$).
+category($t2$,$noun$).
+category($t3$,$noun$).
+category($t4$,$noun$).
+category($t5$,$noun$).
+category($t6$,$verb$).
+db($e1$,set(_0000,relation($SHOP$,$CUSTOMERS$,[$NAME$ = _0000]))).
+db($e2$,set(_0000,relation($SHOP$,$PRODUCTS$,[$NAME$ = _0000]))).
+db($e3$,set(_0000,relation($SHOP$,$CUSTOMERS$,[$CITY$ = _0000]))).
+db($e4$,set(_0000,relation($SHOP$,$ORDERS$,[$ORDER_ID$ = _0000]))).
+description($e1$,$customer$).
+description($e2$,$product$).
+description($e3$,$city$).
+description($e4$,$order$).
+description($e5$,$buy$).
+frame($e5$,[$na$,0,0,0,0]).
+image($e1$,$t1$).
+image($e1$,$t2$).
+image($e2$,$t3$).
+image($e3$,$t4$).
+image($e4$,$t5$).
+image($e5$,$t6$).
+nom($e5$,$e1$).
+possesses($e1$,$e3$).
+possesses($e1$,$e4$).
+sql($e1$,$SELECT X1.NAME FROM SHOP.CUSTOMERS X1$).
+sql($e2$,$SELECT X1.NAME FROM SHOP.PRODUCTS X1$).
+sql($e3$,$SELECT X1.CITY FROM SHOP.CUSTOMERS X1$).
+sql($e4$,$SELECT X1.ORDER_ID FROM SHOP.ORDERS X1$).
+subtype($e1$,$person$).
+subtype($e2$,$material_thing$).
+subtype($e3$,$place$).
+subtype($e4$,$material_thing$).
+subtype($e5$,$event$).
+syntax($t1$,[$customer$,$customers$,$hs$]).
+syntax($t2$,[$buyer$,$buyers$,$hs$]).
+syntax($t3$,[$product$,$products$,$i$]).
+syntax($t4$,[$city$,$cities$,$i$]).
+syntax($t5$,[$order$,$orders$,$i$]).
+syntax($t6$,[$buy$,$buys$,$bought$,$bought$,$buying$]).
+term($t1$,$customer$).
+term($t2$,$buyer$).
+term($t3$,$product$).
+term($t4$,$city$).
+term($t5$,$order$).
+term($t6$,$buy$).
+job_step(1).
+create($$,$2026-12-28$,$11.02$).
+abstract($$).
+dev_level($11.4$).
