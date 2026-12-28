@@ -75,6 +75,31 @@ test('opens everything except a connection to a column that does not exist', asy
     await expect(warning).toBeEmpty();
 });
 
+test('Fit shows the whole diagram', async ({ app }) => {
+    await app.open('NMUSIC02.A05', sample('NMUSIC02'));
+    const canvases = { Database: '#main-db-canvas', Language: '#main-model-canvas' };
+    for (const [mode, canvas] of Object.entries(canvases)) {
+        await app.menu('Mode', mode);
+        await app.page.mouse.move(700, 500);
+        await app.page.mouse.wheel(0, -600); // zoom in, so that much is out of view
+        await app.page.getByRole('button', { name: 'Fit' }).click();
+        await expect
+            .poll(() =>
+                app.page.locator(`${canvas} > svg`).evaluate((svg) => {
+                    const view = svg.getBoundingClientRect();
+                    const boxes = [...svg.querySelectorAll('rect, circle, ellipse, text')].map((e) => e.getBoundingClientRect());
+                    const outside = boxes.filter(
+                        (box) =>
+                            box.width > 0 &&
+                            (box.left < view.left || box.right > view.right || box.top < view.top || box.bottom > view.bottom),
+                    );
+                    return boxes.length > 20 ? outside.length : 'nothing drawn';
+                }),
+            )
+            .toBe(0);
+    }
+});
+
 test.describe('files with mistakes in them', () => {
     test.use({ allowedErrors: [/no entity|not known/i] });
 

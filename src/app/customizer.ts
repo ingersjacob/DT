@@ -23,6 +23,8 @@ import { AddColumnsDialog, AddTablesDialog, DefineColumnInformationDialog } from
 const MAX_PROBLEMS_SHOWN = 8;
 const EVENT = CONSTANTS.APP.EVENT;
 const FIT_MS = 500;
+/** Space kept free around the diagram, in pixels. */
+const FIT_MARGIN = 40;
 /** New tables and entities are placed a little further down and right each time. */
 const FIRST_POSITION = 100;
 const POSITION_STEP = 10;
@@ -158,10 +160,21 @@ export class Customizer {
         this.linksGroup.classed('active', active);
     }
 
-    /** Animates the current canvas back to its original position and scale. */
+    /** Moves the current diagram to the middle, and makes it smaller if that is needed to show all of it. */
     zoomFit() {
-        const canvas = this.isDBMode() ? this.dbCanvas : this.modelCanvas;
-        canvas.transition().duration(FIT_MS).call(this.zoom.transform, d3.zoomIdentity);
+        const [canvas, content] = this.isDBMode() ? [this.dbCanvas, this.tablesGroup] : [this.modelCanvas, this.entitiesGroup];
+        canvas.transition().duration(FIT_MS).call(this.zoom.transform, this.fitTransform(content.node().getBBox()));
+    }
+
+    private fitTransform({ x, y, width, height }: DOMRect) {
+        if (width === 0 || height === 0) {
+            return d3.zoomIdentity;
+        }
+        const scale = Math.min(1, (this.width - 2 * FIT_MARGIN) / width, (this.height - 2 * FIT_MARGIN) / height);
+        return d3.zoomIdentity
+            .translate(this.width / 2, this.height / 2)
+            .scale(Math.max(scale, 0.01))
+            .translate(-(x + width / 2), -(y + height / 2));
     }
 
     private createZoom() {

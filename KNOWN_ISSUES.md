@@ -56,6 +56,7 @@ These follow from the code, which was ported as it was, but were not tried in th
 
 - The layout is the same, with updated Bootstrap styling.
 - The Help buttons, which did nothing, are gone.
+- Fit shows the whole diagram. It used to go back to the starting position at normal size, whatever was out of view.
 - Key columns show their key icon, and the relationship dialog shows its warning. Both were invisible because of missing files or texts.
 - In a relationship dialog, a table that cannot be changed is shown as text instead of a disabled menu.
 - Not carried over because nothing could open them: the hide-columns dialog and an older copy of the New project dialog.
