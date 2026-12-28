@@ -100,6 +100,48 @@ test('Fit shows the whole diagram', async ({ app }) => {
     }
 });
 
+test('tables do not overlap, and can be moved a little without connecting them', async ({ app }) => {
+    const findOverlaps = () =>
+        app.tables.evaluateAll((tables) => {
+            const boxes = tables.map((table) => {
+                const rects = [...table.querySelectorAll(':scope > rect')].map((rect) => rect.getBoundingClientRect());
+                return {
+                    name: table.querySelector(':scope > rect.dbtable + text')!.textContent,
+                    left: Math.min(...rects.map((r) => r.left)),
+                    right: Math.max(...rects.map((r) => r.right)),
+                    top: rects[0].top,
+                    bottom: rects[0].bottom,
+                };
+            });
+            return boxes.flatMap((a, i) =>
+                boxes
+                    .slice(i + 1)
+                    .filter((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+                    .map((b) => `${a.name} / ${b.name}`),
+            );
+        });
+    await app.open('NMUSIC02.A05', sample('NMUSIC02'));
+    expect(await findOverlaps()).toEqual([]);
+    await expect(app.label('DOCUMENTS')).toBeInViewport();
+
+    // also when there is a wide table next to it
+    for (const name of await app.page.locator('#dbContext rect.dbtable + text').allTextContents()) {
+        await app.dragBy(name, 5, 0);
+        await expect(app.page.locator('dialog')).toHaveCount(0);
+    }
+    await app.open('NMUSIC02.A05', sample('NMUSIC02'));
+
+    // a table that becomes wider makes room for itself
+    await app.menu('Action', 'Add columns');
+    await app.dialog.locator('.dropdown-toggle').nth(1).click();
+    await app.dialog.locator('.dropdown-menu:visible').getByText('TORECIPIENTS', { exact: true }).click();
+    await app.dialog.getByRole('textbox').first().fill('A_COLUMN_WITH_A_VERY_LONG_NAME');
+    await app.press('Add');
+    await app.press('Confirm');
+    await expect(app.tables.filter({ hasText: 'A_COLUMN_WITH_A_VERY_LONG_NAME' })).toHaveCount(1);
+    expect(await findOverlaps()).toEqual([]);
+});
+
 test.describe('files with mistakes in them', () => {
     test.use({ allowedErrors: [/no entity|not known/i] });
 

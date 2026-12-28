@@ -91,6 +91,22 @@ test('connects two tables by dragging, and removes the connection', async ({ app
     await expect(line).toHaveCount(0);
 });
 
+test('leaves tables and the view alone when a table is added', async ({ app }) => {
+    await app.dragBy('TWO', 150, 220);
+    const places = () => app.tables.evaluateAll((all) => all.map((g) => g.getAttribute('transform')).sort());
+    const [before, view] = [await places(), await app.page.locator('#dbContext').getAttribute('transform')];
+
+    await app.menu('Action', 'Add tables');
+    await app.dialog.getByRole('textbox').nth(0).fill('S');
+    await app.dialog.getByRole('textbox').nth(1).fill('THREE');
+    await app.press('Add');
+    await app.press('Confirm');
+    await expect(app.tables).toHaveCount(3);
+    expect(await places()).toEqual(expect.arrayContaining(before));
+    expect(await app.page.locator('#dbContext').getAttribute('transform')).toBe(view);
+    await expect(app.label('THREE')).toBeInViewport();
+});
+
 test('searches, zooms and fits', async ({ app }) => {
     const search = app.page.getByRole('textbox', { name: 'Search' });
     await search.fill('TWO');

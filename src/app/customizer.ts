@@ -1,6 +1,16 @@
 import * as d3 from '../canvas/d3';
 import { DBTableModelDrawableEntity } from '../canvas/db-table';
 import { ConceptualModelDrawableEntity } from '../canvas/language-entity';
+import {
+    boundsOf,
+    findFreePlace,
+    fitScale,
+    layoutTables,
+    separateTables,
+    type Box,
+    type Position,
+    type Size,
+} from '../canvas/table-layout';
 import { CONSTANTS } from '../core/data/constants';
 import { LANGUAGE } from '../core/data/language';
 import { on } from '../core/events';
@@ -25,7 +35,7 @@ const EVENT = CONSTANTS.APP.EVENT;
 const FIT_MS = 500;
 /** Space kept free around the diagram, in pixels. */
 const FIT_MARGIN = 40;
-/** New tables and entities are placed a little further down and right each time. */
+/** New entities are placed a little further down and right each time. */
 const FIRST_POSITION = 100;
 const POSITION_STEP = 10;
 
@@ -41,9 +51,11 @@ export class Customizer {
     private entitiesGroup: any;
     private linksGroup: any;
     private tablesGroup: any;
-    private zoom: any;
+    private modelZoom: any;
+    private dbZoom: any;
     private nextEntityPosition = FIRST_POSITION;
-    private nextTablePosition = FIRST_POSITION;
+    /** Where the app put each table. A table that is somewhere else was dragged there. */
+    private placedAt = new WeakMap<object, Position>();
 
     /** Creates the canvases inside the given elements and starts listening. Returns a function that undoes it. */
     attach(menu: HTMLElement, modelElement: HTMLElement, dbElement: HTMLElement): () => void {
@@ -162,34 +174,46 @@ export class Customizer {
 
     /** Moves the current diagram to the middle, and makes it smaller if that is needed to show all of it. */
     zoomFit() {
-        const [canvas, content] = this.isDBMode() ? [this.dbCanvas, this.tablesGroup] : [this.modelCanvas, this.entitiesGroup];
-        canvas.transition().duration(FIT_MS).call(this.zoom.transform, this.fitTransform(content.node().getBBox()));
+        if (this.isDBMode()) {
+            this.fitTables(FIT_MS);
+        } else {
+            const transform = this.fitTransform(this.entitiesGroup.node().getBBox());
+            this.modelCanvas.transition().duration(FIT_MS).call(this.modelZoom.transform, transform);
+        }
     }
 
-    private fitTransform({ x, y, width, height }: DOMRect) {
-        if (width === 0 || height === 0) {
+    private fitTables(duration = 0) {
+        const transform = this.fitTransform(boundsOf(this.tableBoxes()));
+        const canvas = duration > 0 ? this.dbCanvas.transition().duration(duration) : this.dbCanvas;
+        canvas.call(this.dbZoom.transform, transform);
+    }
+
+    /** The part of the canvas that a diagram has to fit in. */
+    private getView(): Size {
+        return { width: Math.max(this.width - 2 * FIT_MARGIN, 1), height: Math.max(this.height - 2 * FIT_MARGIN, 1) };
+    }
+
+    private fitTransform(content?: Box) {
+        if (!content || content.width === 0 || content.height === 0) {
             return d3.zoomIdentity;
         }
-        const scale = Math.min(1, (this.width - 2 * FIT_MARGIN) / width, (this.height - 2 * FIT_MARGIN) / height);
+        const { x, y, width, height } = content;
+        const scale = fitScale(content, this.getView());
         return d3.zoomIdentity
             .translate(this.width / 2, this.height / 2)
             .scale(Math.max(scale, 0.01))
             .translate(-(x + width / 2), -(y + height / 2));
     }
 
-    private createZoom() {
-        this.zoom = d3
+    private createZoom(...groups: any[]) {
+        return d3
             .zoom<SVGSVGElement, unknown>()
+            .extent(() => [
+                [0, 0],
+                [this.width, this.height],
+            ])
             .scaleExtent([0, 100])
-            .on('zoom', ({ transform }) => {
-                if (this.isModelMode()) {
-                    this.entitiesGroup.attr('transform', transform);
-                    this.linksGroup.attr('transform', transform);
-                } else {
-                    this.tablesGroup.attr('transform', transform);
-                }
-            });
-        return this.zoom;
+            .on('zoom', ({ transform }) => groups.forEach((group) => group.attr('transform', transform)));
     }
 
     // ---- Menu actions ----
@@ -259,6 +283,7 @@ export class Customizer {
 
     private startNewProject(tables?: Table[]) {
         this.initAndDrawDB(tables);
+        this.arrangeTables();
         this.cleanLanguageModel();
         modelManager.setFileName(undefined);
         this.setTitle();
@@ -276,6 +301,7 @@ export class Customizer {
 
             const { tables, entities, joins, inclusions } = file;
             this.showLeftOut(modelManager.createDBConnections(this.initAndDrawDB(tables), joins, inclusions));
+            this.arrangeTables();
 
             // The language model is drawn separately, so a problem there does not stop the tables from loading.
             setTimeout(() =>
@@ -315,13 +341,15 @@ export class Customizer {
         this.modelCanvas.selectAll('*').remove();
         this.linksGroup = this.modelCanvas.append('g').attr('id', 'modelLinks').classed('active', true);
         this.entitiesGroup = this.modelCanvas.append('g');
-        this.modelCanvas.call(this.createZoom());
+        this.modelZoom = this.createZoom(this.entitiesGroup, this.linksGroup);
+        this.modelCanvas.call(this.modelZoom);
     }
 
     private initAndDrawDB(tables?: Table[]): any[] {
         this.dbCanvas.selectAll('*').remove();
         this.tablesGroup = this.dbCanvas.append('g').attr('id', 'dbContext');
-        this.dbCanvas.call(this.createZoom());
+        this.dbZoom = this.createZoom(this.tablesGroup);
+        this.dbCanvas.call(this.dbZoom);
 
         const drawables = this.drawTables(tables);
         modelManager.setDBModel(drawables);
@@ -343,10 +371,63 @@ export class Customizer {
     // ---- Tables ----
 
     private drawTables(tables?: Table[]): any[] {
-        return _.map(tables, (table: Table) => {
-            const position = { x: this.nextTablePosition, y: this.nextTablePosition };
-            this.nextTablePosition += POSITION_STEP;
-            return new DBTableModelDrawableEntity(this.tablesGroup, table, position);
+        return _.map(tables, (table: Table) => new DBTableModelDrawableEntity(this.tablesGroup, table, {}));
+    }
+
+    private tableBoxes(): Box[] {
+        return modelManager.getDBModel().map((drawable: any) => drawable.getBox());
+    }
+
+    private placeTable(drawable: any, position: Position) {
+        drawable.moveTo(position);
+        this.placedAt.set(drawable, position);
+    }
+
+    private wasDragged(drawable: any): boolean {
+        const placed = this.placedAt.get(drawable);
+        return placed !== undefined && (placed.x !== drawable.x || placed.y !== drawable.y);
+    }
+
+    /** Places all tables so that they do not overlap and connected ones are close to each other, and shows them all. */
+    private arrangeTables() {
+        const model: any[] = modelManager.getDBModel();
+        const links = model.flatMap((drawable) =>
+            drawable.connections.map((connection: any): [number, number] => [
+                model.indexOf(connection.object),
+                model.indexOf(connection.subject),
+            ]),
+        );
+        layoutTables(this.tableBoxes(), links, this.getView()).forEach((position, index) => {
+            this.placeTable(model[index], position);
+        });
+        this.fitTables();
+    }
+
+    /** Adds tables to the diagram in free places. The others stay where they are, and so does the view if it shows the new ones. */
+    private addTables(tables: Table[]) {
+        const model: any[] = modelManager.getDBModel();
+        const added = this.drawTables(tables);
+        for (const drawable of added) {
+            this.placeTable(drawable, findFreePlace(drawable.getBox(), this.tableBoxes(), this.getView()));
+            model.push(drawable);
+        }
+        if (!added.every((drawable) => this.isInView(drawable.getBox()))) {
+            this.fitTables();
+        }
+    }
+
+    private isInView({ x, y, width, height }: Box): boolean {
+        const transform = d3.zoomTransform(this.dbCanvas.node());
+        const [left, top] = transform.apply([x, y]);
+        const [right, bottom] = transform.apply([x + width, y + height]);
+        return left >= 0 && top >= 0 && right <= this.width && bottom <= this.height;
+    }
+
+    /** Makes room when tables became wider. Tables that were dragged stay where they are. */
+    private separateTables() {
+        const model: any[] = modelManager.getDBModel();
+        separateTables(this.tableBoxes(), (index) => this.wasDragged(model[index])).forEach((position, index) => {
+            this.placeTable(model[index], position);
         });
     }
 
@@ -366,12 +447,14 @@ export class Customizer {
         _.forEach(model, (drawable: any) => {
             drawable.refresh();
         });
-        model.push(...this.drawTables(_.difference(tables, existing)));
 
         const removedNames = _.difference(existing, tables).map((table) => table.name);
         const isRemoved = (drawable: any) => removedNames.includes(drawable.entity.name);
         _.filter(model, isRemoved).forEach((drawable: any) => drawable.remove());
         _.remove(model, isRemoved);
+
+        this.separateTables();
+        this.addTables(_.difference(tables, existing));
     }
 
     private onTablesUpdated(tables?: Table[]) {
@@ -380,9 +463,10 @@ export class Customizer {
             if (drawable) {
                 drawable.refresh();
             } else {
-                modelManager.getDBModel().push(new DBTableModelDrawableEntity(this.tablesGroup, table, {}));
+                this.addTables([table]);
             }
         });
+        this.separateTables();
     }
 
     private onColumnsConnected(dependency: TableDependency) {

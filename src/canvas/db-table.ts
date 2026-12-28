@@ -5,6 +5,7 @@ import { CONSTANTS } from '../core/data/constants';
 import { modelManager } from '../core/services/model-manager';
 import { DBColumnModelDrawable } from './db-column';
 import { DBTableDrawableLink } from './db-link';
+import type { Box, Position } from './table-layout';
 import * as _ from '../core/lib/collections';
 import { equals, hide, isUndefined, isDefined } from '../core/lib/objects';
 
@@ -163,27 +164,25 @@ export class DBTableModelDrawableEntity extends AbstractDrawableEntity {
         return modelManager.ifTableCollide(this);
     }
 
-    /*
-     *   Will find if point is inside the area of table node. The area
-     *   starts at the left upper corner of the table icon, the width
-     *   is the total width, summ of the table icon's width plus widths of
-     *   all the columns. The height is the height of the table icon.
-     *   @x x coordinate of the point in question
-     *   @y y coordinate of the point in question
-     */
+    /** The area of the table with all its columns, in the coordinates of the diagram. */
+    getBox(): Box {
+        // Each column is drawn one pixel further to the right than the widths add up to.
+        return { x: this.x, y: this.y, width: this.totalWidth + this.columns.length + 1, height: this.totalHeight };
+    }
 
-    isInside(x: any, y: any) {
-        const thisX = this.self.datum().x;
-        const thisY = this.self.datum().y;
+    moveTo({ x, y }: Position) {
+        this.x = x;
+        this.y = y;
+        this.self.attr('transform', 'translate(' + x + ',' + y + ')');
+        this.updateConnections();
+    }
 
-        const collisionByX =
-            (x >= thisX && x <= thisX + this.totalWidth) ||
-            (x + this.totalWidth >= thisX && x + this.totalWidth <= thisX + this.totalWidth);
-
-        const collisionByY =
-            (y >= thisY && y <= thisY + this.totalHeight) ||
-            (y + this.totalHeight >= thisY && y + this.totalHeight <= thisY + this.totalHeight);
-        return collisionByX && collisionByY;
+    /** Whether any part of the area is over this table. */
+    isInside(box: Box) {
+        const own = this.getBox();
+        return (
+            box.x <= own.x + own.width && own.x <= box.x + box.width && box.y <= own.y + own.height && own.y <= box.y + box.height
+        );
     }
 
     updateConnections() {

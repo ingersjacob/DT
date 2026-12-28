@@ -263,9 +263,7 @@ export class ModelManager {
                 return false;
             }
 
-            const x = table.self.datum().x;
-            const y = table.self.datum().y;
-            return tableInModel.isInside(x, y);
+            return tableInModel.isInside(table.getBox());
         });
         return ret;
     }
