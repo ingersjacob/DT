@@ -29,6 +29,9 @@ Open the address it prints, normally <http://localhost:5173>.
 ## Put it online
 
 Run `npm run build` and upload the contents of `dist/` to any static host (Firebase Hosting, GitHub Pages, Netlify, a company web server).
+
+Every push to the branch `modernize` also publishes the app on GitHub Pages, if all checks pass (`.github/workflows/publish.yml`). This needs
+Settings → Pages → Deploy from a branch → `gh-pages`, once.
 All paths are relative, so it also works in a subfolder. Anyone with the address can open the app, but not anyone else's files.
 
 ## How the code is organised

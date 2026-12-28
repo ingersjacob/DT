@@ -1,0 +1,37 @@
+# Puts the app on GitHub Pages after every push, if all checks pass.
+# The built app goes to the branch gh-pages, which is replaced each time.
+name: Publish
+
+on:
+    push:
+        branches: [modernize]
+
+permissions:
+    contents: write
+
+concurrency:
+    group: publish
+    cancel-in-progress: true
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm run check
+            - run: npm run build
+            - run: npm run test:e2e
+            - name: Replace the branch gh-pages
+              working-directory: dist
+              run: |
+                  touch .nojekyll
+                  git init -q -b gh-pages
+                  git add -A
+                  git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish $GITHUB_SHA"
+                  git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
