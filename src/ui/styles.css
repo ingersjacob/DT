@@ -49,6 +49,8 @@ body {
     --bs-btn-active-color: var(--accent-dark);
     --bs-btn-active-bg: var(--accent-soft);
     --bs-btn-active-border-color: var(--accent);
+    --bs-btn-disabled-color: var(--text-soft);
+    --bs-btn-disabled-border-color: var(--bs-border-color);
     --bs-btn-focus-shadow-rgb: 194, 71, 15;
 }
 
@@ -98,17 +100,79 @@ textarea.form-control {
 }
 
 .canvas {
+    position: relative;
     width: 100%;
+    overflow: hidden;
     background: var(--canvas) radial-gradient(#dde1e7 1px, transparent 1px) 0 0 / 22px 22px;
 }
 
 #menu {
-    min-height: 57px; /* the same with and without the menus */
     background: white;
+    border-bottom: 1px solid var(--bs-border-color);
 }
 
+.toolbar {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.view-switch {
+    display: flex;
+    margin: 0 0.6rem;
+    padding: 3px;
+    background: #e9ecf1;
+    border-radius: 0.55rem;
+}
+
+.view-switch button {
+    padding: 0.25rem 0.9rem;
+    color: var(--text-soft);
+    background: none;
+    border: 0;
+    border-radius: 0.4rem;
+}
+
+.view-switch button[aria-pressed='true'] {
+    color: var(--bs-body-color);
+    font-weight: 600;
+    background: white;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+}
+
+.toolbar .search {
+    flex: 0 1 210px;
+    min-width: 130px;
+    margin-left: auto;
+}
+
+.view-explanation {
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    border-top: 1px solid #e6e9ee;
+}
+
+.view-explanation strong {
+    margin-right: 0.5rem;
+    font-weight: 600;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* The canvases are below each other in Language view. Only the upper one is seen. */
 main {
     position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .start-screen {
@@ -219,8 +283,86 @@ main {
 
 #button-menu {
     position: absolute;
-    right: 3em;
-    bottom: 3em;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    background: white;
+    border-radius: var(--bs-border-radius);
+}
+
+.hints {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    max-width: calc(100% - 24rem);
+    padding: 0.45rem 1rem;
+    color: white;
+    font-size: 0.85rem;
+    background: var(--bs-body-color);
+    border-radius: 1.2rem;
+    transform: translateX(-50%);
+    pointer-events: none; /* only the button can be clicked, the diagram behind it stays usable */
+}
+
+.hints button {
+    margin-left: 0.6rem;
+    padding: 0 0.25rem;
+    color: inherit;
+    background: none;
+    border: 0;
+    opacity: 0.75;
+    pointer-events: auto;
+}
+
+.hints button:hover {
+    opacity: 1;
+}
+
+.hints .icon {
+    margin: 0;
+}
+
+/* no room next to the zoom buttons */
+@media (width < 850px) {
+    .hints {
+        bottom: 4.25rem;
+        width: max-content;
+        max-width: calc(100% - 2rem);
+    }
+}
+
+.empty-diagram {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: min(420px, calc(100% - 2rem));
+    padding: 1.75rem;
+    color: var(--text-soft);
+    text-align: center;
+    background: white;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    transform: translate(-50%, -50%);
+}
+
+.empty-diagram h2 {
+    color: var(--bs-body-color);
+}
+
+.edit-button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0;
+    background: white
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13l.7-2.8 7-7 2.1 2.1-7 7z' fill='none' stroke='%23c2470f' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 80% no-repeat;
+    border: 1px solid var(--accent);
+    border-radius: 0.3rem;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background-color: var(--accent-soft);
 }
 
 .toasts {
@@ -357,6 +499,13 @@ main {
 }
 
 /* ---- Diagrams ---- */
+
+/* What is under a text gets the clicks. Double-clicking the name of a table did nothing before. */
+.canvas text,
+.canvas foreignObject {
+    pointer-events: none;
+    user-select: none;
+}
 
 .dbtable {
     fill: rgb(242, 104, 34);

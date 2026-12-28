@@ -3,100 +3,106 @@ import type { Customizer } from '../app/customizer';
 import logo from '../assets/logotype.png';
 import { t } from '../core/i18n';
 import { run } from '../core/runtime';
-import { Dropdown, TextInput } from './controls';
+import { Button, Dropdown, TextInput } from './controls';
+import { AddIcon } from './icons';
 
 export function Menu({ customizer, ref }: { customizer: Customizer; ref: Ref<HTMLElement> }) {
     const [expanded, setExpanded] = useState(false);
     const isModelMode = customizer.isModelMode();
-    const modes = [
+
+    return (
+        <header ref={ref} id="menu">
+            <nav className="navbar navbar-expand-lg">
+                <div className="container-fluid">
+                    <span className="navbar-brand">
+                        <img className="logo" src={logo} alt="Web Customizer" />
+                    </span>
+                    {customizer.hasProject && (
+                        <>
+                            <button
+                                type="button"
+                                className="navbar-toggler"
+                                aria-expanded={expanded}
+                                aria-label={t('UI_MENUS_TOGGLE_NAV_LABEL')}
+                                onClick={() => setExpanded(!expanded)}
+                            >
+                                <span className="navbar-toggler-icon" />
+                            </button>
+                            <div className={`collapse navbar-collapse ${expanded ? 'show' : ''}`}>
+                                <Toolbar customizer={customizer} />
+                            </div>
+                        </>
+                    )}
+                </div>
+            </nav>
+            {customizer.hasProject && (
+                <p className="view-explanation">
+                    <strong>{t(isModelMode ? 'UI_MENUS_LANG_MODE_LABEL' : 'UI_MENUS_DB_MODE_LABEL')}</strong>
+                    {t(isModelMode ? 'UI_LANG_MODE_EXPLANATION' : 'UI_DB_MODE_EXPLANATION')}
+                </p>
+            )}
+        </header>
+    );
+}
+
+function Toolbar({ customizer }: { customizer: Customizer }) {
+    const isModelMode = customizer.isModelMode();
+    const views = [
         { label: t('UI_MENUS_DB_MODE_LABEL'), isActive: !isModelMode, onSelect: () => customizer.switchToDBMode() },
         { label: t('UI_MENUS_LANG_MODE_LABEL'), isActive: isModelMode, onSelect: () => customizer.switchToModelMode() },
     ];
 
     return (
-        <nav className="navbar navbar-expand-md border-bottom" ref={ref} id="menu">
-            <div className="container-fluid">
-                <span className="navbar-brand">
-                    <img className="logo" src={logo} alt="Web Customizer" />
-                </span>
-                {customizer.hasProject && (
-                    <>
-                        <button
-                            type="button"
-                            className="navbar-toggler"
-                            aria-expanded={expanded}
-                            aria-label={t('UI_MENUS_TOGGLE_NAV_LABEL')}
-                            onClick={() => setExpanded(!expanded)}
-                        >
-                            <span className="navbar-toggler-icon" />
-                        </button>
-                        <div className={`collapse navbar-collapse ${expanded ? 'show' : ''}`}>
-                            <div className="navbar-nav me-auto">
-                                <Dropdown
-                                    className="nav-link"
-                                    label={t('UI_MENUS_FILE_LABEL')}
-                                    items={[
-                                        { label: t('UI_MENUS_OPEN_LABEL'), onSelect: () => customizer.openOpenFile() },
-                                        { label: t('UI_MENUS_NEW_LABEL'), onSelect: () => customizer.openNewProject() },
-                                        { label: t('UI_MENUS_SAVE_LABEL'), onSelect: () => customizer.save() },
-                                        { label: t('UI_MENUS_SAVE_AS_LABEL'), onSelect: () => customizer.openSaveAs() },
-                                    ]}
-                                />
-                                <Dropdown className="nav-link" label={t('UI_MENUS_MODE_LABEL')} items={modes} />
-                                <Dropdown
-                                    className="nav-link"
-                                    label={t('UI_MENUS_ACTION_LABEL')}
-                                    items={[
-                                        {
-                                            label: t('UI_MENUS_ACTION_ADD_TABLES_LABEL'),
-                                            onSelect: () => customizer.openAddTables(),
-                                            disabled: isModelMode,
-                                        },
-                                        {
-                                            label: t('UI_MENUS_ACTION_ADD_COLUMNS_LABEL'),
-                                            onSelect: () => customizer.openAddColumns(),
-                                            disabled: isModelMode,
-                                        },
-                                        {
-                                            label: t('UI_MENUS_ACTION_ADD_ENTITY_LABEL'),
-                                            onSelect: () => customizer.openAddEntity(),
-                                            disabled: !isModelMode,
-                                        },
-                                    ]}
-                                />
-                            </div>
-                            <form
-                                className="d-flex align-items-center gap-2"
-                                role="search"
-                                onSubmit={(event) => event.preventDefault()}
-                            >
-                                <TextInput
-                                    aria-label={t('UI_MENUS_SEARCH_PLACEHOLDER')}
-                                    placeholder={t('UI_MENUS_SEARCH_PLACEHOLDER')}
-                                    value={customizer.query}
-                                    onChange={(query) => {
-                                        customizer.query = query;
-                                        customizer.search();
-                                    }}
-                                />
-                                <div className="btn-group btn-group-sm" role="group">
-                                    {modes.map((mode) => (
-                                        <button
-                                            key={mode.label}
-                                            type="button"
-                                            className={`btn btn-outline-secondary ${mode.isActive ? 'active' : ''}`}
-                                            aria-pressed={mode.isActive}
-                                            onClick={() => run(mode.onSelect)}
-                                        >
-                                            {mode.label}
-                                        </button>
-                                    ))}
-                                </div>
-                            </form>
-                        </div>
-                    </>
-                )}
+        <div className="toolbar">
+            <Dropdown
+                className="btn btn-outline-dark"
+                label={t('UI_MENUS_FILE_LABEL')}
+                items={[
+                    { label: t('UI_MENUS_OPEN_LABEL'), onSelect: () => customizer.openOpenFile() },
+                    { label: t('UI_MENUS_NEW_LABEL'), onSelect: () => customizer.openNewProject() },
+                    { label: t('UI_MENUS_SAVE_LABEL'), onSelect: () => customizer.save() },
+                    { label: t('UI_MENUS_SAVE_AS_LABEL'), onSelect: () => customizer.openSaveAs() },
+                ]}
+            />
+            <Button onClick={() => customizer.save()}>{t('UI_MENUS_SAVE_LABEL')}</Button>
+
+            <div className="view-switch" role="group" aria-label={t('UI_MENUS_MODE_LABEL')}>
+                {views.map((view) => (
+                    <button key={view.label} type="button" aria-pressed={view.isActive} onClick={() => run(view.onSelect)}>
+                        {view.label}
+                    </button>
+                ))}
             </div>
-        </nav>
+
+            {isModelMode ? (
+                <Button kind="primary" onClick={() => customizer.openAddEntity()}>
+                    <AddIcon />
+                    {t('UI_MENUS_ACTION_ADD_ENTITY_LABEL')}
+                </Button>
+            ) : (
+                <>
+                    <Button kind="primary" onClick={() => customizer.openAddTables()}>
+                        <AddIcon />
+                        {t('UI_MENUS_ACTION_ADD_TABLES_LABEL')}
+                    </Button>
+                    <Button disabled={customizer.isDiagramEmpty()} onClick={() => customizer.openAddColumns()}>
+                        <AddIcon />
+                        {t('UI_MENUS_ACTION_ADD_COLUMNS_LABEL')}
+                    </Button>
+                </>
+            )}
+
+            <form className="search" role="search" onSubmit={(event) => event.preventDefault()}>
+                <TextInput
+                    aria-label={t('UI_MENUS_SEARCH_PLACEHOLDER')}
+                    placeholder={t('UI_MENUS_SEARCH_PLACEHOLDER')}
+                    value={customizer.query}
+                    onChange={(query) => {
+                        customizer.query = query;
+                        customizer.search();
+                    }}
+                />
+            </form>
+        </div>
     );
 }

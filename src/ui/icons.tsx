@@ -54,3 +54,9 @@ export const StarIcon = () => (
         <path d="M8 1.8l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.5l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" {...line} />
     </Icon>
 );
+
+export const CloseIcon = () => (
+    <Icon>
+        <path d="M4 4l8 8m0-8l-8 8" {...line} />
+    </Icon>
+);

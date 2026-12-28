@@ -26,8 +26,10 @@ export const ConfirmView = ({ dialog }: { dialog: ConfirmDialog }) => (
 
 export const NewProjectView = ({ dialog }: { dialog: NewProjectDialog }) => (
     <>
-        <p className="lead">{t('UI_NEW_PROJECT_TITLE')}</p>
+        <DialogTitle>{t('UI_NEW_PROJECT_TITLE')}</DialogTitle>
+        <p>{t('UI_NEW_PROJECT_TEXT')}</p>
         <TextArea aria-label="SQL" value={dialog.sql} onChange={(sql) => (dialog.sql = sql)} />
+        <p className="mt-3 mb-0">{t('UI_CLOSES_PROJECT')}</p>
         <DialogButtons>
             <Button kind="primary" onClick={() => dialog.onOkPressed()}>
                 {t('COMMON_OK_BUTTON')}
@@ -39,7 +41,8 @@ export const NewProjectView = ({ dialog }: { dialog: NewProjectDialog }) => (
 
 export const OpenFileView = ({ dialog }: { dialog: OpenFileDialog }) => (
     <>
-        <DialogTitle>{t('UI_OPEN_FILE_WARNING_MESSAGE')}</DialogTitle>
+        <DialogTitle>{t('UI_OPEN_FILE_TITLE')}</DialogTitle>
+        <p>{t('UI_CLOSES_PROJECT')}</p>
         <DialogButtons>
             <label className="btn btn-primary">
                 {t('UI_OPEN_FILE_BROWSE_LABEL')}

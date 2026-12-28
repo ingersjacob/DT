@@ -55,6 +55,11 @@ These follow from the code, which was ported as it was, but were not tried in th
 ## What is different from the old app
 
 - The app begins with a start screen: open a file, start empty, create from SQL, or try a small example. The menus appear after that.
+- The Mode and Action menus are now a view switch and buttons, and Save has its own button. Add columns is off while there are no tables.
+- Tips, an explanation of each view and texts in empty diagrams say what to do. The tips stay away once they are closed.
+- Pointing at a table, column, entity or line shows an edit button. It does the same as double-clicking, which also works on the name of a
+  table now.
+- When the window changes size, all tables stay in view, unless you moved or zoomed the view yourself.
 - The colours are light, with the orange of the logo for main buttons and what is selected.
 - The Help buttons, which did nothing, are gone.
 - Tables no longer open on top of each other. They are placed in rows, with connected tables in rows close to each other, and the view

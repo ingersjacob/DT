@@ -1,4 +1,5 @@
 import * as d3 from '../canvas/d3';
+import { addEditButton } from '../canvas/edit-button';
 import { DBTableModelDrawableEntity } from '../canvas/db-table';
 import { ConceptualModelDrawableEntity } from '../canvas/language-entity';
 import {
@@ -33,8 +34,11 @@ import { AddColumnsDialog, AddTablesDialog, DefineColumnInformationDialog } from
 const MAX_PROBLEMS_SHOWN = 8;
 const EVENT = CONSTANTS.APP.EVENT;
 const FIT_MS = 500;
-/** Space kept free around the diagram, in pixels. */
+/** Space kept free around the diagram, in pixels. The zoom buttons and hints are at the bottom. */
 const FIT_MARGIN = 40;
+const FIT_MARGIN_BOTTOM = 76;
+const ZOOM_STEP = 1.3;
+const ZOOM_MS = 200;
 /** New entities are placed a little further down and right each time. */
 const FIRST_POSITION = 100;
 const POSITION_STEP = 10;
@@ -55,6 +59,9 @@ export class Customizer {
     private tablesGroup: any;
     private modelZoom: any;
     private dbZoom: any;
+    /** Whether the app chose which part of the tables is shown, and the user did not change it since. */
+    private tablesAreFitted = false;
+    private editButtons: ReturnType<typeof addEditButton>[] = [];
     private nextEntityPosition = FIRST_POSITION;
     /** Where the app put each table. A table that is somewhere else was dragged there. */
     private placedAt = new WeakMap<object, Position>();
@@ -69,12 +76,16 @@ export class Customizer {
             this.height = window.innerHeight - menu.offsetHeight;
             this.modelCanvas.attr('width', '100%').attr('height', this.height);
             this.dbCanvas.attr('width', '100%').attr('height', this.height);
+            if (this.tablesAreFitted) {
+                this.fitTables();
+            }
         };
         resize();
         const menuSize = new ResizeObserver(resize);
         menuSize.observe(menu);
         window.addEventListener('resize', resize);
 
+        this.editButtons = [modelElement, dbElement].map((element) => addEditButton(element, t('UI_EDIT_BUTTON')));
         const stopListening = this.listen();
         this.initModelCanvas();
         this.initAndDrawDB();
@@ -82,6 +93,7 @@ export class Customizer {
 
         return () => {
             stopListening();
+            this.editButtons.forEach((button) => button.remove());
             menuSize.disconnect();
             window.removeEventListener('resize', resize);
             this.modelCanvas.remove();
@@ -188,11 +200,35 @@ export class Customizer {
         const transform = this.fitTransform(boundsOf(this.tableBoxes()));
         const canvas = duration > 0 ? this.dbCanvas.transition().duration(duration) : this.dbCanvas;
         canvas.call(this.dbZoom.transform, transform);
+        this.tablesAreFitted = true;
+    }
+
+    zoomIn() {
+        this.zoomBy(ZOOM_STEP);
+    }
+
+    zoomOut() {
+        this.zoomBy(1 / ZOOM_STEP);
+    }
+
+    private zoomBy(factor: number) {
+        const [canvas, zoom] = this.isDBMode() ? [this.dbCanvas, this.dbZoom] : [this.modelCanvas, this.modelZoom];
+        canvas.transition().duration(ZOOM_MS).call(zoom.scaleBy, factor);
+        if (this.isDBMode()) {
+            this.tablesAreFitted = false;
+        }
+    }
+
+    isDiagramEmpty(): boolean {
+        return (this.isDBMode() ? modelManager.getDBModel() : modelManager.getLanguageModel()).length === 0;
     }
 
     /** The part of the canvas that a diagram has to fit in. */
     private getView(): Size {
-        return { width: Math.max(this.width - 2 * FIT_MARGIN, 1), height: Math.max(this.height - 2 * FIT_MARGIN, 1) };
+        return {
+            width: Math.max(this.width - 2 * FIT_MARGIN, 1),
+            height: Math.max(this.height - FIT_MARGIN - FIT_MARGIN_BOTTOM, 1),
+        };
     }
 
     private fitTransform(content?: Box) {
@@ -202,7 +238,7 @@ export class Customizer {
         const { x, y, width, height } = content;
         const scale = fitScale(content, this.getView());
         return d3.zoomIdentity
-            .translate(this.width / 2, this.height / 2)
+            .translate(this.width / 2, (this.height + FIT_MARGIN - FIT_MARGIN_BOTTOM) / 2)
             .scale(Math.max(scale, 0.01))
             .translate(-(x + width / 2), -(y + height / 2));
     }
@@ -215,7 +251,10 @@ export class Customizer {
                 [this.width, this.height],
             ])
             .scaleExtent([0, 100])
-            .on('zoom', ({ transform }) => groups.forEach((group) => group.attr('transform', transform)));
+            .on('zoom', ({ transform }) => {
+                groups.forEach((group) => group.attr('transform', transform));
+                this.editButtons.forEach((button) => button.hide());
+            });
     }
 
     // ---- Menu actions ----
@@ -351,7 +390,11 @@ export class Customizer {
     private initAndDrawDB(tables?: Table[]): any[] {
         this.dbCanvas.selectAll('*').remove();
         this.tablesGroup = this.dbCanvas.append('g').attr('id', 'dbContext');
-        this.dbZoom = this.createZoom(this.tablesGroup);
+        this.dbZoom = this.createZoom(this.tablesGroup).on('start', ({ sourceEvent }) => {
+            if (sourceEvent) {
+                this.tablesAreFitted = false;
+            }
+        });
         this.dbCanvas.call(this.dbZoom);
 
         const drawables = this.drawTables(tables);

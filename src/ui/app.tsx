@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Customizer } from '../app/customizer';
-import { t } from '../core/i18n';
-import { getVersion, run, subscribe } from '../core/runtime';
+import { getVersion, subscribe } from '../core/runtime';
 import { getDialogs } from '../dialogs/dialogs';
+import { DiagramHelp, ZoomButtons } from './diagram-help';
 import { DialogFrame } from './dialog-frame';
 import { Menu } from './menu';
 import { StartScreen } from './start-screen';
@@ -27,15 +27,15 @@ export function App() {
                 <div className="canvas" id="main-model-canvas" ref={modelCanvas} hidden={!customizer.isModelMode()} />
                 {/* Always shown, below the model canvas in model mode: tables can only be measured while they are visible. */}
                 <div className="canvas" id="main-db-canvas" ref={dbCanvas} />
-                {!customizer.hasProject && <StartScreen customizer={customizer} />}
+                {customizer.hasProject ? (
+                    <>
+                        <DiagramHelp customizer={customizer} />
+                        <ZoomButtons customizer={customizer} />
+                    </>
+                ) : (
+                    <StartScreen customizer={customizer} />
+                )}
             </main>
-            {customizer.hasProject && (
-                <div id="button-menu">
-                    <button type="button" className="btn btn-light border" onClick={() => run(() => customizer.zoomFit())}>
-                        {t('UI_FIT_BUTTON')}
-                    </button>
-                </div>
-            )}
             {dialogs.map((dialog, index) => {
                 const View = dialogViews[dialog.kind];
                 return (

@@ -1,7 +1,7 @@
 import { expect, test } from './app';
 
 test.beforeEach(async ({ app }) => {
-    await app.menu('Mode', 'Language');
+    await app.switchTo('Language');
 });
 
 test('fills in every tab of an entity', async ({ app }) => {
@@ -71,7 +71,7 @@ test('connects a verb and a noun by dragging, and removes an entity', async ({ a
     await expect(app.page.locator('#main-model-canvas line')).toHaveCount(0);
     expect((await app.saveAs('music')).content).not.toContain('nom(');
 
-    await app.label('singer').dblclick();
+    await app.doubleClick('singer');
     await app.press('Delete');
     await expect(app.entities).toHaveText(['sing']);
 });

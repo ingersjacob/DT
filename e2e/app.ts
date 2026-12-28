@@ -22,6 +22,17 @@ export class App {
         await this.page.locator('.dropdown-menu:visible').getByText(item, { exact: true }).click();
     }
 
+    async switchTo(view: string) {
+        await this.page.getByRole('group', { name: 'View' }).getByRole('button', { name: view, exact: true }).click();
+    }
+
+    async add(what: 'table' | 'columns' | 'entity') {
+        await this.page
+            .getByRole('navigation')
+            .getByRole('button', { name: `Add ${what}`, exact: true })
+            .click();
+    }
+
     async press(name: string) {
         await this.dialog.getByRole('button', { name, exact: true }).click();
     }
@@ -51,7 +62,7 @@ export class App {
     }
 
     async addEntity(name: string) {
-        await this.menu('Action', 'Add entity');
+        await this.add('entity');
         await this.dialog.getByRole('textbox').fill(name);
     }
 
@@ -84,6 +95,16 @@ export class App {
     private async center(text: string) {
         const box = (await this.label(text).boundingBox())!;
         return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    }
+
+    async pointAt(text: string) {
+        const { x, y } = await this.center(text);
+        await this.page.mouse.move(x, y);
+    }
+
+    async doubleClick(text: string) {
+        const { x, y } = await this.center(text);
+        await this.page.mouse.dblclick(x, y);
     }
 
     async dragOnto(from: string, to: string) {

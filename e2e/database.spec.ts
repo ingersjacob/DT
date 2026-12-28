@@ -10,7 +10,7 @@ test.beforeEach(async ({ app }) => {
 });
 
 test('adds a table and a column, and saves them', async ({ app }) => {
-    await app.menu('Action', 'Add tables');
+    await app.add('table');
     await app.dialog.getByRole('textbox').nth(0).fill('S');
     await app.dialog.getByRole('textbox').nth(1).fill('THREE');
     await app.press('Add');
@@ -18,7 +18,7 @@ test('adds a table and a column, and saves them', async ({ app }) => {
     await app.press('Confirm');
     await expect(app.tables).toHaveCount(3);
 
-    await app.menu('Action', 'Add columns');
+    await app.add('columns');
     await app.dialog.getByRole('textbox').first().fill('EXTRA');
     await app.press('Add');
     await app.item('EXTRA').dblclick();
@@ -39,20 +39,20 @@ test('adds a table and a column, and saves them', async ({ app }) => {
 test('forgets changes to tables and columns on Cancel and Escape', async ({ app }) => {
     const before = (await app.saveAs('same')).content.split('job_step')[0];
     for (const leave of [() => app.press('Cancel'), () => app.page.keyboard.press('Escape')]) {
-        await app.menu('Action', 'Add columns');
+        await app.add('columns');
         await app.dialog.getByRole('textbox').first().fill('EXTRA');
         await app.press('Add');
         await expect(app.item('EXTRA')).toBeVisible();
         await leave();
         await expect(app.page.locator('dialog')).toHaveCount(0);
 
-        await app.menu('Action', 'Add tables');
+        await app.add('table');
         await app.item('ONE').click();
         await app.dialog.getByRole('textbox').nth(1).fill('RENAMED');
         await leave();
         await expect(app.page.locator('dialog')).toHaveCount(0);
     }
-    await app.menu('Action', 'Add columns');
+    await app.add('columns');
     await expect(app.item('EXTRA')).toHaveCount(0);
     await app.press('Confirm');
     expect((await app.saveAs('same')).content.split('job_step')[0]).toBe(before);
@@ -60,7 +60,7 @@ test('forgets changes to tables and columns on Cancel and Escape', async ({ app 
 
 test('edits a column', async ({ app }) => {
     await app.dragBy('TWO', 0, 200);
-    await app.label('CODE').dblclick();
+    await app.doubleClick('CODE');
     await app.dialog.getByRole('checkbox').first().check();
     await app.press('Ok');
     await expect(app.page.locator('.icon-key:not(.hidden)')).toHaveCount(1);
@@ -96,7 +96,7 @@ test('leaves tables and the view alone when a table is added', async ({ app }) =
     const places = () => app.tables.evaluateAll((all) => all.map((g) => g.getAttribute('transform')).sort());
     const [before, view] = [await places(), await app.page.locator('#dbContext').getAttribute('transform')];
 
-    await app.menu('Action', 'Add tables');
+    await app.add('table');
     await app.dialog.getByRole('textbox').nth(0).fill('S');
     await app.dialog.getByRole('textbox').nth(1).fill('THREE');
     await app.press('Add');

@@ -27,7 +27,7 @@ test('opens a database model and saves the same tables', async ({ app }) => {
 });
 
 test('opens a language model and saves it again unchanged', async ({ app }) => {
-    await app.menu('Mode', 'Language');
+    await app.switchTo('Language');
     await app.open('music.a05', MODEL);
     await expect(app.entities).toHaveText(['singer']);
 
@@ -44,7 +44,7 @@ image($e2$,$t2$).
 subtype($e2$,$person$).
 syntax($t2$,[$band$,$bands$,$i$]).
 term($t2$,$band$).`;
-    await app.menu('Mode', 'Language');
+    await app.switchTo('Language');
     await app.open('music.a05', MODEL.replace('job_step', [second, ...added, 'job_step'].join('\n')));
 
     // twice, as the saved file must open and save as well
@@ -79,7 +79,7 @@ test('Fit shows the whole diagram', async ({ app }) => {
     await app.open('NMUSIC02.A05', sample('NMUSIC02'));
     const canvases = { Database: '#main-db-canvas', Language: '#main-model-canvas' };
     for (const [mode, canvas] of Object.entries(canvases)) {
-        await app.menu('Mode', mode);
+        await app.switchTo(mode);
         await app.page.mouse.move(700, 500);
         await app.page.mouse.wheel(0, -600); // zoom in, so that much is out of view
         await app.page.getByRole('button', { name: 'Fit' }).click();
@@ -132,7 +132,7 @@ test('tables do not overlap, and can be moved a little without connecting them',
     await app.open('NMUSIC02.A05', sample('NMUSIC02'));
 
     // a table that becomes wider makes room for itself
-    await app.menu('Action', 'Add columns');
+    await app.add('columns');
     await app.dialog.locator('.dropdown-toggle').nth(1).click();
     await app.dialog.locator('.dropdown-menu:visible').getByText('TORECIPIENTS', { exact: true }).click();
     await app.dialog.getByRole('textbox').first().fill('A_COLUMN_WITH_A_VERY_LONG_NAME');
@@ -151,7 +151,7 @@ test.describe('files with mistakes in them', () => {
         ['TPASEMC', 'The data type "VARHCAR" on line 823'],
     ] as const) {
         test(`shows what is wrong with ${name}`, async ({ app }) => {
-            await app.menu('Mode', 'Language');
+            await app.switchTo('Language');
             await app.open('music.a05', MODEL);
             await expect(app.entities).toHaveText(['singer']);
 
